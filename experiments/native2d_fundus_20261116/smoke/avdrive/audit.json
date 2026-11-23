@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "script": "prepare_native2d_fundus_20261116.py",
+  "created": "2026-11-16 21:23",
+  "seconds": 4.651918172836304,
+  "images": [
+    {
+      "subject": "drive21",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/DRIVE_paddleseg_mirror_20261116/extracted/images/training/21.png",
+      "image_sha256": "baaa2de9752796b1de0832cdf54298a7454702a7a6f68717bc24ff31ce2e1470",
+      "vertex_to_manual_mask_px": {
+        "median": 0.0,
+        "mean": 0.364118492584021,
+        "within_1px": 0.9221789883268483
+      },
+      "dense_nodes": 1028,
+      "dense_edges": 1061,
+      "image_shape": [
+        584,
+        565
+      ],
+      "contracted_nodes": 205,
+      "contracted_edges": 238,
+      "edges_shorter_than_2px": 0,
+      "terminal_edges_shorter_than_5px": 1,
+      "degree4plus": 34,
+      "tiles": 25,
+      "tile_nodes": [
+        0,
+        15,
+        16,
+        6,
+        2,
+        30,
+        28,
+        25,
+        15,
+        10,
+        23,
+        18,
+        26,
+        26,
+        25,
+        8,
+        27,
+        27,
+        25,
+        20,
+        2,
+        22,
+        25,
+        12,
+        9
+      ]
+    },
+    {
+      "subject": "drive22",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/DRIVE_paddleseg_mirror_20261116/extracted/images/training/22.png",
+      "image_sha256": "1928f565b8bd5d0e7e9859bd6e8d96ae475fe9af8d62cf9d6927a05eea289965",
+      "vertex_to_manual_mask_px": {
+        "median": 0.0,
+        "mean": 0.13789606163345167,
+        "within_1px": 0.9884664673216574
+      },
+      "dense_nodes": 2341,
+      "dense_edges": 2374,
+      "image_shape": [
+        584,
+        565
+      ],
+      "contracted_nodes": 304,
+      "contracted_edges": 337,
+      "edges_shorter_than_2px": 5,
+      "terminal_edges_shorter_than_5px": 5,
+      "degree4plus": 33,
+      "tiles": 25,
+      "tile_nodes": [
+        2,
+        20,
+        24,
+        6,
+        2,
+        22,
+        43,
+        44,
+        43,
+        30,
+        29,
+        48,
+        32,
+        37,
+        38,
+        12,
+        36,
+        45,
+        21,
+        10,
+        2,
+        23,
+        24,
+        8,
+        4
+      ]
+    }
+  ],
+  "crops": {
+    "train": 50,
+    "validation": 0
+  },
+  "empty_crops": 1,
+  "training_node_quantiles": {
+    "min": 0.0,
+    "p50": 22.5,
+    "p90": 38.50000000000001,
+    "p99": 46.529999999999994,
+    "max": 48.0
+  }
+}

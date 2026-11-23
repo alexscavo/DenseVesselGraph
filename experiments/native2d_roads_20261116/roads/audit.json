@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "script": "prepare_native2d_roads_20261116.py",
+  "created": "2026-11-16 20:33",
+  "seconds": 686.9115114212036,
+  "regions": {
+    "train": [
+      "region_122",
+      "region_124",
+      "region_130",
+      "region_137",
+      "region_148",
+      "region_155",
+      "region_159",
+      "region_161",
+      "region_166",
+      "region_172",
+      "region_21",
+      "region_22",
+      "region_23",
+      "region_27",
+      "region_39",
+      "region_41",
+      "region_42",
+      "region_47",
+      "region_49",
+      "region_53",
+      "region_6",
+      "region_64",
+      "region_65",
+      "region_66",
+      "region_70",
+      "region_71",
+      "region_82",
+      "region_84",
+      "region_90",
+      "region_91"
+    ],
+    "val": [
+      "region_168",
+      "region_20",
+      "region_24",
+      "region_43",
+      "region_60",
+      "region_75",
+      "region_86",
+      "region_93"
+    ]
+  },
+  "crops": {
+    "train": 25020,
+    "val": 6824
+  },
+  "empty_crops": 0,
+  "alignment": {
+    "probe_patches": 200,
+    "scale": 1.0,
+    "median_distance_xy": 16.91403544598093,
+    "median_distance_swapped": 0.0,
+    "order": "YX (swapped)"
+  },
+  "crops_with_self_loop_records": 0,
+  "quarantined": 0,
+  "training_node_quantiles": {
+    "min": 2.0,
+    "p50": 8.0,
+    "p90": 14.0,
+    "p99": 22.0,
+    "max": 50.0
+  },
+  "splits_csv_sha256": "3b382eed881a9245e498d968948bd3cbf015dee50ea5c39d86a6de064e05faf8"
+}

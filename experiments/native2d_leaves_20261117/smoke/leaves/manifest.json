@@ -1,0 +1,1930 @@
+{
+  "dataset": "leaves",
+  "units": "pixel",
+  "samples": [
+    {
+      "sample_id": "leaves_0001_x0_y0",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y0.png",
+      "target": "leaves_0001_x0_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y0",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y0.png",
+      "target": "leaves_0001_x64_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 26,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y0",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y0.png",
+      "target": "leaves_0001_x128_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 22,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y0",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y0.png",
+      "target": "leaves_0001_x151_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 9,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y64",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y64.png",
+      "target": "leaves_0001_x0_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y64",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y64.png",
+      "target": "leaves_0001_x64_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y64",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y64.png",
+      "target": "leaves_0001_x128_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 22,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y64",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y64.png",
+      "target": "leaves_0001_x151_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 12,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y128",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y128.png",
+      "target": "leaves_0001_x0_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y128",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y128.png",
+      "target": "leaves_0001_x64_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 19,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y128",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y128.png",
+      "target": "leaves_0001_x128_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y128",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y128.png",
+      "target": "leaves_0001_x151_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 12,
+      "edges": 9,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y192",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y192.png",
+      "target": "leaves_0001_x0_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y192",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y192.png",
+      "target": "leaves_0001_x64_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y192",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y192.png",
+      "target": "leaves_0001_x128_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 30,
+      "edges": 29,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y192",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y192.png",
+      "target": "leaves_0001_x151_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y256",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y256.png",
+      "target": "leaves_0001_x0_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 12,
+      "edges": 8,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y256",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y256.png",
+      "target": "leaves_0001_x64_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y256",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y256.png",
+      "target": "leaves_0001_x128_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y256",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y256.png",
+      "target": "leaves_0001_x151_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y320",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y320.png",
+      "target": "leaves_0001_x0_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y320",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y320.png",
+      "target": "leaves_0001_x64_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 18,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y320",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y320.png",
+      "target": "leaves_0001_x128_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 15,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y320",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y320.png",
+      "target": "leaves_0001_x151_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y384",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y384.png",
+      "target": "leaves_0001_x0_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y384",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y384.png",
+      "target": "leaves_0001_x64_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y384",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y384.png",
+      "target": "leaves_0001_x128_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y384",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y384.png",
+      "target": "leaves_0001_x151_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x0_y410",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x0_y410.png",
+      "target": "leaves_0001_x0_y410.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        410
+      ],
+      "units": "pixel",
+      "nodes": 6,
+      "edges": 4,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x64_y410",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x64_y410.png",
+      "target": "leaves_0001_x64_y410.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        410
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x128_y410",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x128_y410.png",
+      "target": "leaves_0001_x128_y410.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        410
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0001_x151_y410",
+      "subject_id": "leaves_0001",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0001_x151_y410.png",
+      "target": "leaves_0001_x151_y410.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        151,
+        410
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y0",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y0.png",
+      "target": "leaves_0019_x0_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y0",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y0.png",
+      "target": "leaves_0019_x64_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y0",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y0.png",
+      "target": "leaves_0019_x121_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y64",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y64.png",
+      "target": "leaves_0019_x0_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y64",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y64.png",
+      "target": "leaves_0019_x64_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 26,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y64",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y64.png",
+      "target": "leaves_0019_x121_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y128",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y128.png",
+      "target": "leaves_0019_x0_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 18,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y128",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y128.png",
+      "target": "leaves_0019_x64_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 25,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y128",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y128.png",
+      "target": "leaves_0019_x121_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 16,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y192",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y192.png",
+      "target": "leaves_0019_x0_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 18,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y192",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y192.png",
+      "target": "leaves_0019_x64_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 19,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y192",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y192.png",
+      "target": "leaves_0019_x121_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 16,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y256",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y256.png",
+      "target": "leaves_0019_x0_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 17,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y256",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y256.png",
+      "target": "leaves_0019_x64_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 17,
+      "edges": 14,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y256",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y256.png",
+      "target": "leaves_0019_x121_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y320",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y320.png",
+      "target": "leaves_0019_x0_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 23,
+      "edges": 22,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y320",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y320.png",
+      "target": "leaves_0019_x64_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 25,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y320",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y320.png",
+      "target": "leaves_0019_x121_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x0_y372",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x0_y372.png",
+      "target": "leaves_0019_x0_y372.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        372
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x64_y372",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x64_y372.png",
+      "target": "leaves_0019_x64_y372.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        372
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0019_x121_y372",
+      "subject_id": "leaves_0019",
+      "split": "train",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0019_x121_y372.png",
+      "target": "leaves_0019_x121_y372.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        121,
+        372
+      ],
+      "units": "pixel",
+      "nodes": 6,
+      "edges": 4,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y0",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y0.png",
+      "target": "leaves_0000_x0_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y0",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y0.png",
+      "target": "leaves_0000_x64_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 33,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y0",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y0.png",
+      "target": "leaves_0000_x128_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 31,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y0",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y0.png",
+      "target": "leaves_0000_x178_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y64",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y64.png",
+      "target": "leaves_0000_x0_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y64",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y64.png",
+      "target": "leaves_0000_x64_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 34,
+      "edges": 32,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y64",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y64.png",
+      "target": "leaves_0000_x128_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 32,
+      "edges": 29,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y64",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y64.png",
+      "target": "leaves_0000_x178_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 11,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y128",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y128.png",
+      "target": "leaves_0000_x0_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 11,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y128",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y128.png",
+      "target": "leaves_0000_x64_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y128",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y128.png",
+      "target": "leaves_0000_x128_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y128",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y128.png",
+      "target": "leaves_0000_x178_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y192",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y192.png",
+      "target": "leaves_0000_x0_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y192",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y192.png",
+      "target": "leaves_0000_x64_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 15,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y192",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y192.png",
+      "target": "leaves_0000_x128_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 18,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y192",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y192.png",
+      "target": "leaves_0000_x178_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 12,
+      "edges": 9,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y256",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y256.png",
+      "target": "leaves_0000_x0_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y256",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y256.png",
+      "target": "leaves_0000_x64_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 16,
+      "edges": 11,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y256",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y256.png",
+      "target": "leaves_0000_x128_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 13,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y256",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y256.png",
+      "target": "leaves_0000_x178_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y320",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y320.png",
+      "target": "leaves_0000_x0_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y320",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y320.png",
+      "target": "leaves_0000_x64_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 10,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y320",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y320.png",
+      "target": "leaves_0000_x128_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 16,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y320",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y320.png",
+      "target": "leaves_0000_x178_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y384",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y384.png",
+      "target": "leaves_0000_x0_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y384",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y384.png",
+      "target": "leaves_0000_x64_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 16,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y384",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y384.png",
+      "target": "leaves_0000_x128_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y384",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y384.png",
+      "target": "leaves_0000_x178_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y448",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y448.png",
+      "target": "leaves_0000_x0_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y448",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y448.png",
+      "target": "leaves_0000_x64_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 14,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y448",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y448.png",
+      "target": "leaves_0000_x128_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 13,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y448",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y448.png",
+      "target": "leaves_0000_x178_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y512",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y512.png",
+      "target": "leaves_0000_x0_y512.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        512
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y512",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y512.png",
+      "target": "leaves_0000_x64_y512.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        512
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y512",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y512.png",
+      "target": "leaves_0000_x128_y512.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        512
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 15,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y512",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y512.png",
+      "target": "leaves_0000_x178_y512.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        512
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x0_y517",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x0_y517.png",
+      "target": "leaves_0000_x0_y517.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        517
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 5,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x64_y517",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x64_y517.png",
+      "target": "leaves_0000_x64_y517.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        517
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 19,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x128_y517",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x128_y517.png",
+      "target": "leaves_0000_x128_y517.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        128,
+        517
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 17,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0000_x178_y517",
+      "subject_id": "leaves_0000",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0000_x178_y517.png",
+      "target": "leaves_0000_x178_y517.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        178,
+        517
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y0",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y0.png",
+      "target": "leaves_0061_x0_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 30,
+      "edges": 33,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y0",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y0.png",
+      "target": "leaves_0061_x64_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 32,
+      "edges": 36,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y0",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y0.png",
+      "target": "leaves_0061_x118_y0.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        0
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 7,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y64",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y64.png",
+      "target": "leaves_0061_x0_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 30,
+      "edges": 30,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y64",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y64.png",
+      "target": "leaves_0061_x64_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 32,
+      "edges": 32,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y64",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y64.png",
+      "target": "leaves_0061_x118_y64.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        64
+      ],
+      "units": "pixel",
+      "nodes": 14,
+      "edges": 11,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y128",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y128.png",
+      "target": "leaves_0061_x0_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 28,
+      "edges": 27,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y128",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y128.png",
+      "target": "leaves_0061_x64_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 32,
+      "edges": 27,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y128",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y128.png",
+      "target": "leaves_0061_x118_y128.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        128
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 19,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y192",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y192.png",
+      "target": "leaves_0061_x0_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 22,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y192",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y192.png",
+      "target": "leaves_0061_x64_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y192",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y192.png",
+      "target": "leaves_0061_x118_y192.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        192
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y256",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y256.png",
+      "target": "leaves_0061_x0_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 18,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y256",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y256.png",
+      "target": "leaves_0061_x64_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y256",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y256.png",
+      "target": "leaves_0061_x118_y256.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        256
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y320",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y320.png",
+      "target": "leaves_0061_x0_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 18,
+      "edges": 12,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y320",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y320.png",
+      "target": "leaves_0061_x64_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y320",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y320.png",
+      "target": "leaves_0061_x118_y320.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        320
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y384",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y384.png",
+      "target": "leaves_0061_x0_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 12,
+      "edges": 9,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y384",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y384.png",
+      "target": "leaves_0061_x64_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 21,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y384",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y384.png",
+      "target": "leaves_0061_x118_y384.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        384
+      ],
+      "units": "pixel",
+      "nodes": 24,
+      "edges": 24,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y448",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y448.png",
+      "target": "leaves_0061_x0_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 10,
+      "edges": 8,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y448",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y448.png",
+      "target": "leaves_0061_x64_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 26,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y448",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y448.png",
+      "target": "leaves_0061_x118_y448.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        448
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 23,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x0_y481",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x0_y481.png",
+      "target": "leaves_0061_x0_y481.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        0,
+        481
+      ],
+      "units": "pixel",
+      "nodes": 8,
+      "edges": 6,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x64_y481",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x64_y481.png",
+      "target": "leaves_0061_x64_y481.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        64,
+        481
+      ],
+      "units": "pixel",
+      "nodes": 22,
+      "edges": 20,
+      "inserted_nodes": 0
+    },
+    {
+      "sample_id": "leaves_0061_x118_y481",
+      "subject_id": "leaves_0061",
+      "split": "validation",
+      "image": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/native2d_leaves_20261117/smoke/leaves/tiles/leaves_0061_x118_y481.png",
+      "target": "leaves_0061_x118_y481.npz",
+      "target_archive": "targets.zip",
+      "crop_start_xy": [
+        118,
+        481
+      ],
+      "units": "pixel",
+      "nodes": 20,
+      "edges": 20,
+      "inserted_nodes": 0
+    }
+  ],
+  "no_test": true,
+  "split_scope": "HALVS release split (annotation/train -> train, annotation/val -> validation); leaf = image id",
+  "geometry_provenance": "HALVS red+green vein mask skeleton (from_mask) at full resolution, coordinates x 1/5, 64 px crop stride, crop re-contraction, uniform-K8 refit (pixel); empty crops dropped",
+  "target_revision": "native2d_leaves_20261117 (format of native2d_recontracted_20261105)"
+}

@@ -1,0 +1,4839 @@
+{
+ "description": "Pretraining source comparison, 3D and 2D (18 Nov 2026): every source arm against scratch, and sources against each other,\nwith subject-paired CIs. Validation only (test never read); one seed per arm; thresholds from each run's train monitor.\n\n3D (E4-pilot, BRAVA-simp2 at 5 / 25 / 100% of the training subjects; $SCRATCH/experiments/gnbm/dense_graph_20261030):\n  scratch  pilot_scratch_traced_r1116 (5%, 25%) / traced_unet_wide_long_r1111 (100%)\n  plants (new projection) pilot_plants3d_traced_r1116, plants (old MICCAI/Berger projection) pilot_plants3dlegacy_traced_r1116,\n  roads pilot_roads3d_traced_r1116, leaves pilot_leaves3d_traced_r1116  (cluster/jean_zay/submit_pretraining_pilot_20261116.sh)\n  5% and 25% only (18 Nov, cluster/jean_zay/pilot_chain.slurm, jobs 372122-372125): syntheticmri pilot_syntheticmri_traced_r1116\n  (source SyntheticMRI-simp2, pretrain job 372121) and scratch_matched pilot_scratchmatched_traced_r1116 (scratch with stage 1\n  lengthened by the 60k pretraining updates: 65.2k / 87.1k, the compute-matched control for every pretrained arm).\n  subject = BRAVA subject (sample id field 1).\n2D (twin, plan2d '<target>-simp2'; $SCRATCH/experiments/gnbm/dense_graph_2d_20261116):\n  scratch traced_unet_wide_r1116; source arms pre-<source>_traced_unet_wide_r1116, source in octasynth / plants / roads / leaves\n  (cluster/jean_zay/submit_dense_graph_2d_20261116.sh). subject = source image (sample id without the _x<..>_y<..> crop suffix).\nDecodings: plain (final.json) and re-scored (final-v2-nms5-flipavg-edges.json). Per-patch counts as\nflip_stage2_summary_20261113.counts (pooled edge F1 asserted equal to the run's own json); bootstrap as\nprotocol_report_20261106.paired (2000 subject resamples, seed 261030).",
+ "setups": {
+  "3D BRAVA 5%": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_scratch_traced_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_plants3d_traced_r1116",
+    "plants_old_projection": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_plants3dlegacy_traced_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_roads3d_traced_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_leaves3d_traced_r1116",
+    "syntheticmri": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_syntheticmri_traced_r1116",
+    "scratch_matched": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b05/pilot_scratchmatched_traced_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4798,
+      "edge_f1": 0.1048,
+      "branch_f1": 0.0357
+     },
+     "plants": {
+      "node_f1": 0.5176,
+      "edge_f1": 0.1553,
+      "branch_f1": 0.0478
+     },
+     "plants_old_projection": {
+      "node_f1": 0.4974,
+      "edge_f1": 0.1022,
+      "branch_f1": 0.0337
+     },
+     "roads": {
+      "node_f1": 0.5188,
+      "edge_f1": 0.1687,
+      "branch_f1": 0.05
+     },
+     "leaves": {
+      "node_f1": 0.5204,
+      "edge_f1": 0.183,
+      "branch_f1": 0.0591
+     },
+     "syntheticmri": {
+      "node_f1": 0.4873,
+      "edge_f1": 0.1447,
+      "branch_f1": 0.0386
+     },
+     "scratch_matched": {
+      "node_f1": 0.3909,
+      "edge_f1": 0.0675,
+      "branch_f1": 0.021
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0379,
+       "ci95": [
+        0.0313,
+        0.0448
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0505,
+       "ci95": [
+        0.0372,
+        0.0634
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0122,
+       "ci95": [
+        0.0045,
+        0.0207
+       ],
+       "p": 0.0
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": 0.0176,
+       "ci95": [
+        0.0114,
+        0.0244
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0026,
+       "ci95": [
+        -0.0091,
+        0.0044
+       ],
+       "p": 0.459
+      },
+      "branch_f1": {
+       "point": -0.0019,
+       "ci95": [
+        -0.0055,
+        0.0013
+       ],
+       "p": 0.267
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.039,
+       "ci95": [
+        0.0345,
+        0.0442
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0639,
+       "ci95": [
+        0.0569,
+        0.0705
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0143,
+       "ci95": [
+        0.0086,
+        0.0207
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": 0.0407,
+       "ci95": [
+        0.0322,
+        0.0493
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0782,
+       "ci95": [
+        0.0677,
+        0.0881
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0234,
+       "ci95": [
+        0.0187,
+        0.0276
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": 0.0202,
+       "ci95": [
+        0.017,
+        0.0238
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.053,
+       "ci95": [
+        0.0391,
+        0.0652
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0141,
+       "ci95": [
+        0.0091,
+        0.0198
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0011,
+       "ci95": [
+        -0.0051,
+        0.0025
+       ],
+       "p": 0.618
+      },
+      "edge_f1": {
+       "point": -0.0134,
+       "ci95": [
+        -0.0269,
+        -0.0019
+       ],
+       "p": 0.015
+      },
+      "branch_f1": {
+       "point": -0.0022,
+       "ci95": [
+        -0.0083,
+        0.0059
+       ],
+       "p": 0.555
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": -0.0028,
+       "ci95": [
+        -0.0055,
+        0.0003
+       ],
+       "p": 0.074
+      },
+      "edge_f1": {
+       "point": -0.0278,
+       "ci95": [
+        -0.0385,
+        -0.0164
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0113,
+       "ci95": [
+        -0.0174,
+        -0.0045
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0017,
+       "ci95": [
+        -0.0042,
+        0.0063
+       ],
+       "p": 0.515
+      },
+      "edge_f1": {
+       "point": 0.0143,
+       "ci95": [
+        0.0028,
+        0.0237
+       ],
+       "p": 0.013
+      },
+      "branch_f1": {
+       "point": 0.0091,
+       "ci95": [
+        0.0058,
+        0.012
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch": {
+      "node_f1": {
+       "point": 0.0075,
+       "ci95": [
+        0.0013,
+        0.0126
+       ],
+       "p": 0.022
+      },
+      "edge_f1": {
+       "point": 0.0399,
+       "ci95": [
+        0.0275,
+        0.054
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.003,
+       "ci95": [
+        -0.0048,
+        0.0099
+       ],
+       "p": 0.388
+      }
+     },
+     "scratch_matched - scratch": {
+      "node_f1": {
+       "point": -0.0889,
+       "ci95": [
+        -0.0958,
+        -0.0811
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0373,
+       "ci95": [
+        -0.0451,
+        -0.0293
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0146,
+       "ci95": [
+        -0.0202,
+        -0.0084
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - scratch_matched": {
+      "node_f1": {
+       "point": 0.1267,
+       "ci95": [
+        0.1154,
+        0.138
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0877,
+       "ci95": [
+        0.0713,
+        0.1025
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0268,
+       "ci95": [
+        0.0205,
+        0.0345
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch_matched": {
+      "node_f1": {
+       "point": 0.1278,
+       "ci95": [
+        0.1181,
+        0.137
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1012,
+       "ci95": [
+        0.0941,
+        0.108
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.029,
+       "ci95": [
+        0.0261,
+        0.0318
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch_matched": {
+      "node_f1": {
+       "point": 0.1295,
+       "ci95": [
+        0.1158,
+        0.142
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1155,
+       "ci95": [
+        0.1018,
+        0.1298
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0381,
+       "ci95": [
+        0.0336,
+        0.0423
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch_matched": {
+      "node_f1": {
+       "point": 0.0964,
+       "ci95": [
+        0.092,
+        0.1001
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0771,
+       "ci95": [
+        0.0649,
+        0.0909
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0176,
+       "ci95": [
+        0.0133,
+        0.0229
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - syntheticmri": {
+      "node_f1": {
+       "point": 0.0304,
+       "ci95": [
+        0.0217,
+        0.0401
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0106,
+       "ci95": [
+        -0.0086,
+        0.0274
+       ],
+       "p": 0.266
+      },
+      "branch_f1": {
+       "point": 0.0092,
+       "ci95": [
+        0.0012,
+        0.0177
+       ],
+       "p": 0.017
+      }
+     },
+     "roads - syntheticmri": {
+      "node_f1": {
+       "point": 0.0315,
+       "ci95": [
+        0.0245,
+        0.0391
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.024,
+       "ci95": [
+        0.013,
+        0.035
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0114,
+       "ci95": [
+        0.007,
+        0.0153
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - syntheticmri": {
+      "node_f1": {
+       "point": 0.0332,
+       "ci95": [
+        0.0226,
+        0.0437
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0384,
+       "ci95": [
+        0.0274,
+        0.047
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0205,
+       "ci95": [
+        0.0154,
+        0.025
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5618,
+      "edge_f1": 0.1894,
+      "branch_f1": 0.073
+     },
+     "plants": {
+      "node_f1": 0.5712,
+      "edge_f1": 0.2179,
+      "branch_f1": 0.0854
+     },
+     "plants_old_projection": {
+      "node_f1": 0.5609,
+      "edge_f1": 0.1878,
+      "branch_f1": 0.0679
+     },
+     "roads": {
+      "node_f1": 0.5865,
+      "edge_f1": 0.2521,
+      "branch_f1": 0.0863
+     },
+     "leaves": {
+      "node_f1": 0.5893,
+      "edge_f1": 0.267,
+      "branch_f1": 0.0959
+     },
+     "syntheticmri": {
+      "node_f1": 0.5764,
+      "edge_f1": 0.235,
+      "branch_f1": 0.0853
+     },
+     "scratch_matched": {
+      "node_f1": 0.4235,
+      "edge_f1": 0.0904,
+      "branch_f1": 0.0373
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0094,
+       "ci95": [
+        0.0048,
+        0.0155
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0285,
+       "ci95": [
+        0.018,
+        0.04
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0123,
+       "ci95": [
+        0.0055,
+        0.0191
+       ],
+       "p": 0.0
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": -0.0009,
+       "ci95": [
+        -0.0053,
+        0.0039
+       ],
+       "p": 0.729
+      },
+      "edge_f1": {
+       "point": -0.0016,
+       "ci95": [
+        -0.0141,
+        0.013
+       ],
+       "p": 0.84
+      },
+      "branch_f1": {
+       "point": -0.0051,
+       "ci95": [
+        -0.0121,
+        0.0012
+       ],
+       "p": 0.119
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0247,
+       "ci95": [
+        0.0209,
+        0.0301
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0627,
+       "ci95": [
+        0.0548,
+        0.0709
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0133,
+       "ci95": [
+        0.0097,
+        0.0172
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": 0.0275,
+       "ci95": [
+        0.0229,
+        0.0341
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0776,
+       "ci95": [
+        0.0691,
+        0.0868
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0229,
+       "ci95": [
+        0.0188,
+        0.0268
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": 0.0103,
+       "ci95": [
+        0.0068,
+        0.0145
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0301,
+       "ci95": [
+        0.0226,
+        0.0378
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0175,
+       "ci95": [
+        0.014,
+        0.0202
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0152,
+       "ci95": [
+        -0.0188,
+        -0.0119
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0342,
+       "ci95": [
+        -0.0481,
+        -0.0187
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0009,
+       "ci95": [
+        -0.0056,
+        0.0036
+       ],
+       "p": 0.699
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": -0.0181,
+       "ci95": [
+        -0.0219,
+        -0.0139
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0491,
+       "ci95": [
+        -0.0619,
+        -0.033
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0105,
+       "ci95": [
+        -0.0194,
+        -0.0008
+       ],
+       "p": 0.03
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0028,
+       "ci95": [
+        -0.0012,
+        0.0056
+       ],
+       "p": 0.156
+      },
+      "edge_f1": {
+       "point": 0.0149,
+       "ci95": [
+        0.0082,
+        0.0234
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0096,
+       "ci95": [
+        0.0039,
+        0.0152
+       ],
+       "p": 0.001
+      }
+     },
+     "syntheticmri - scratch": {
+      "node_f1": {
+       "point": 0.0146,
+       "ci95": [
+        0.0088,
+        0.0204
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0456,
+       "ci95": [
+        0.0344,
+        0.0583
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0123,
+       "ci95": [
+        0.0059,
+        0.0202
+       ],
+       "p": 0.0
+      }
+     },
+     "scratch_matched - scratch": {
+      "node_f1": {
+       "point": -0.1383,
+       "ci95": [
+        -0.1478,
+        -0.1287
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.099,
+       "ci95": [
+        -0.1038,
+        -0.0925
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0357,
+       "ci95": [
+        -0.0393,
+        -0.0322
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - scratch_matched": {
+      "node_f1": {
+       "point": 0.1477,
+       "ci95": [
+        0.1346,
+        0.1618
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1275,
+       "ci95": [
+        0.115,
+        0.1409
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.048,
+       "ci95": [
+        0.0404,
+        0.0563
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch_matched": {
+      "node_f1": {
+       "point": 0.1629,
+       "ci95": [
+        0.1503,
+        0.1767
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1617,
+       "ci95": [
+        0.1506,
+        0.1706
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0489,
+       "ci95": [
+        0.0446,
+        0.054
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch_matched": {
+      "node_f1": {
+       "point": 0.1658,
+       "ci95": [
+        0.154,
+        0.1785
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1766,
+       "ci95": [
+        0.1651,
+        0.1863
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0585,
+       "ci95": [
+        0.0535,
+        0.0631
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch_matched": {
+      "node_f1": {
+       "point": 0.1529,
+       "ci95": [
+        0.1447,
+        0.163
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1446,
+       "ci95": [
+        0.1307,
+        0.1562
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.048,
+       "ci95": [
+        0.0428,
+        0.0545
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - syntheticmri": {
+      "node_f1": {
+       "point": -0.0052,
+       "ci95": [
+        -0.0137,
+        0.0036
+       ],
+       "p": 0.276
+      },
+      "edge_f1": {
+       "point": -0.0171,
+       "ci95": [
+        -0.0315,
+        -0.0009
+       ],
+       "p": 0.04
+      },
+      "branch_f1": {
+       "point": 0.0,
+       "ci95": [
+        -0.0099,
+        0.0097
+       ],
+       "p": 0.972
+      }
+     },
+     "roads - syntheticmri": {
+      "node_f1": {
+       "point": 0.01,
+       "ci95": [
+        0.0031,
+        0.0168
+       ],
+       "p": 0.008
+      },
+      "edge_f1": {
+       "point": 0.0171,
+       "ci95": [
+        0.0076,
+        0.0261
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0009,
+       "ci95": [
+        -0.0065,
+        0.0073
+       ],
+       "p": 0.774
+      }
+     },
+     "leaves - syntheticmri": {
+      "node_f1": {
+       "point": 0.0129,
+       "ci95": [
+        0.0046,
+        0.0202
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.032,
+       "ci95": [
+        0.0261,
+        0.0377
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0106,
+       "ci95": [
+        0.0034,
+        0.0164
+       ],
+       "p": 0.003
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  },
+  "3D BRAVA 25%": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_scratch_traced_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_plants3d_traced_r1116",
+    "plants_old_projection": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_plants3dlegacy_traced_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_roads3d_traced_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_leaves3d_traced_r1116",
+    "syntheticmri": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_syntheticmri_traced_r1116",
+    "scratch_matched": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2-b25/pilot_scratchmatched_traced_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5611,
+      "edge_f1": 0.252,
+      "branch_f1": 0.0734
+     },
+     "plants": {
+      "node_f1": 0.5701,
+      "edge_f1": 0.2547,
+      "branch_f1": 0.0837
+     },
+     "plants_old_projection": {
+      "node_f1": 0.5625,
+      "edge_f1": 0.2384,
+      "branch_f1": 0.0705
+     },
+     "roads": {
+      "node_f1": 0.5685,
+      "edge_f1": 0.2675,
+      "branch_f1": 0.0868
+     },
+     "leaves": {
+      "node_f1": 0.5678,
+      "edge_f1": 0.2714,
+      "branch_f1": 0.0771
+     },
+     "syntheticmri": {
+      "node_f1": 0.5697,
+      "edge_f1": 0.2633,
+      "branch_f1": 0.085
+     },
+     "scratch_matched": {
+      "node_f1": 0.5693,
+      "edge_f1": 0.2592,
+      "branch_f1": 0.1098
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.009,
+       "ci95": [
+        0.0049,
+        0.0141
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0026,
+       "ci95": [
+        -0.0046,
+        0.0089
+       ],
+       "p": 0.454
+      },
+      "branch_f1": {
+       "point": 0.0103,
+       "ci95": [
+        0.0053,
+        0.0148
+       ],
+       "p": 0.0
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": 0.0014,
+       "ci95": [
+        -0.0014,
+        0.0047
+       ],
+       "p": 0.374
+      },
+      "edge_f1": {
+       "point": -0.0136,
+       "ci95": [
+        -0.0232,
+        -0.0033
+       ],
+       "p": 0.004
+      },
+      "branch_f1": {
+       "point": -0.0028,
+       "ci95": [
+        -0.012,
+        0.0053
+       ],
+       "p": 0.56
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0074,
+       "ci95": [
+        0.0037,
+        0.0124
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0155,
+       "ci95": [
+        0.0091,
+        0.0232
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0134,
+       "ci95": [
+        0.0103,
+        0.016
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": 0.0067,
+       "ci95": [
+        0.0033,
+        0.0114
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0194,
+       "ci95": [
+        0.0114,
+        0.0278
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0038,
+       "ci95": [
+        0.0006,
+        0.0075
+       ],
+       "p": 0.022
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": 0.0076,
+       "ci95": [
+        0.0018,
+        0.0146
+       ],
+       "p": 0.011
+      },
+      "edge_f1": {
+       "point": 0.0163,
+       "ci95": [
+        0.0081,
+        0.0252
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0132,
+       "ci95": [
+        0.0047,
+        0.0226
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0016,
+       "ci95": [
+        -0.0006,
+        0.0039
+       ],
+       "p": 0.167
+      },
+      "edge_f1": {
+       "point": -0.0129,
+       "ci95": [
+        -0.0225,
+        -0.0046
+       ],
+       "p": 0.005
+      },
+      "branch_f1": {
+       "point": -0.0031,
+       "ci95": [
+        -0.0089,
+        0.0024
+       ],
+       "p": 0.257
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0023,
+       "ci95": [
+        -0.0036,
+        0.0062
+       ],
+       "p": 0.367
+      },
+      "edge_f1": {
+       "point": -0.0167,
+       "ci95": [
+        -0.0295,
+        -0.006
+       ],
+       "p": 0.003
+      },
+      "branch_f1": {
+       "point": 0.0066,
+       "ci95": [
+        -0.0006,
+        0.0121
+       ],
+       "p": 0.065
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0007,
+       "ci95": [
+        -0.0038,
+        0.0041
+       ],
+       "p": 0.68
+      },
+      "edge_f1": {
+       "point": 0.0039,
+       "ci95": [
+        -0.0031,
+        0.0116
+       ],
+       "p": 0.309
+      },
+      "branch_f1": {
+       "point": -0.0096,
+       "ci95": [
+        -0.0131,
+        -0.006
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch": {
+      "node_f1": {
+       "point": 0.0086,
+       "ci95": [
+        0.0051,
+        0.013
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0113,
+       "ci95": [
+        0.0054,
+        0.0179
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0116,
+       "ci95": [
+        0.0046,
+        0.0173
+       ],
+       "p": 0.006
+      }
+     },
+     "scratch_matched - scratch": {
+      "node_f1": {
+       "point": 0.0082,
+       "ci95": [
+        0.0012,
+        0.0148
+       ],
+       "p": 0.015
+      },
+      "edge_f1": {
+       "point": 0.0071,
+       "ci95": [
+        0.0034,
+        0.0111
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0364,
+       "ci95": [
+        0.0282,
+        0.0426
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - scratch_matched": {
+      "node_f1": {
+       "point": 0.0008,
+       "ci95": [
+        -0.0058,
+        0.0103
+       ],
+       "p": 0.893
+      },
+      "edge_f1": {
+       "point": -0.0045,
+       "ci95": [
+        -0.0124,
+        0.0022
+       ],
+       "p": 0.204
+      },
+      "branch_f1": {
+       "point": -0.0261,
+       "ci95": [
+        -0.0313,
+        -0.0191
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch_matched": {
+      "node_f1": {
+       "point": -0.0008,
+       "ci95": [
+        -0.0082,
+        0.009
+       ],
+       "p": 0.83
+      },
+      "edge_f1": {
+       "point": 0.0084,
+       "ci95": [
+        0.0024,
+        0.0152
+       ],
+       "p": 0.005
+      },
+      "branch_f1": {
+       "point": -0.023,
+       "ci95": [
+        -0.0295,
+        -0.0165
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch_matched": {
+      "node_f1": {
+       "point": -0.0015,
+       "ci95": [
+        -0.0103,
+        0.0092
+       ],
+       "p": 0.787
+      },
+      "edge_f1": {
+       "point": 0.0122,
+       "ci95": [
+        0.0036,
+        0.0206
+       ],
+       "p": 0.003
+      },
+      "branch_f1": {
+       "point": -0.0326,
+       "ci95": [
+        -0.0383,
+        -0.0256
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch_matched": {
+      "node_f1": {
+       "point": 0.0004,
+       "ci95": [
+        -0.0089,
+        0.0105
+       ],
+       "p": 0.901
+      },
+      "edge_f1": {
+       "point": 0.0041,
+       "ci95": [
+        -0.0031,
+        0.012
+       ],
+       "p": 0.264
+      },
+      "branch_f1": {
+       "point": -0.0248,
+       "ci95": [
+        -0.032,
+        -0.0153
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - syntheticmri": {
+      "node_f1": {
+       "point": 0.0004,
+       "ci95": [
+        -0.0056,
+        0.0055
+       ],
+       "p": 0.896
+      },
+      "edge_f1": {
+       "point": -0.0086,
+       "ci95": [
+        -0.0185,
+        0.0006
+       ],
+       "p": 0.068
+      },
+      "branch_f1": {
+       "point": -0.0013,
+       "ci95": [
+        -0.0047,
+        0.0019
+       ],
+       "p": 0.412
+      }
+     },
+     "roads - syntheticmri": {
+      "node_f1": {
+       "point": -0.0012,
+       "ci95": [
+        -0.0061,
+        0.0038
+       ],
+       "p": 0.629
+      },
+      "edge_f1": {
+       "point": 0.0042,
+       "ci95": [
+        -0.002,
+        0.0099
+       ],
+       "p": 0.142
+      },
+      "branch_f1": {
+       "point": 0.0018,
+       "ci95": [
+        -0.0056,
+        0.0097
+       ],
+       "p": 0.637
+      }
+     },
+     "leaves - syntheticmri": {
+      "node_f1": {
+       "point": -0.0019,
+       "ci95": [
+        -0.006,
+        0.0021
+       ],
+       "p": 0.392
+      },
+      "edge_f1": {
+       "point": 0.0081,
+       "ci95": [
+        0.0039,
+        0.0133
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0078,
+       "ci95": [
+        -0.0149,
+        0.0005
+       ],
+       "p": 0.068
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6292,
+      "edge_f1": 0.3317,
+      "branch_f1": 0.1215
+     },
+     "plants": {
+      "node_f1": 0.627,
+      "edge_f1": 0.3313,
+      "branch_f1": 0.1266
+     },
+     "plants_old_projection": {
+      "node_f1": 0.6236,
+      "edge_f1": 0.3104,
+      "branch_f1": 0.1186
+     },
+     "roads": {
+      "node_f1": 0.6346,
+      "edge_f1": 0.3483,
+      "branch_f1": 0.1416
+     },
+     "leaves": {
+      "node_f1": 0.6344,
+      "edge_f1": 0.3527,
+      "branch_f1": 0.1363
+     },
+     "syntheticmri": {
+      "node_f1": 0.6319,
+      "edge_f1": 0.3406,
+      "branch_f1": 0.1344
+     },
+     "scratch_matched": {
+      "node_f1": 0.638,
+      "edge_f1": 0.3534,
+      "branch_f1": 0.1695
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.0022,
+       "ci95": [
+        -0.0068,
+        0.0027
+       ],
+       "p": 0.398
+      },
+      "edge_f1": {
+       "point": -0.0003,
+       "ci95": [
+        -0.0078,
+        0.0077
+       ],
+       "p": 0.905
+      },
+      "branch_f1": {
+       "point": 0.0051,
+       "ci95": [
+        0.0007,
+        0.0093
+       ],
+       "p": 0.024
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": -0.0056,
+       "ci95": [
+        -0.0098,
+        -0.0003
+       ],
+       "p": 0.036
+      },
+      "edge_f1": {
+       "point": -0.0213,
+       "ci95": [
+        -0.0315,
+        -0.0108
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0029,
+       "ci95": [
+        -0.0076,
+        0.0015
+       ],
+       "p": 0.203
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0054,
+       "ci95": [
+        0.002,
+        0.0105
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0166,
+       "ci95": [
+        0.0102,
+        0.0235
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0201,
+       "ci95": [
+        0.0127,
+        0.0272
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": 0.0051,
+       "ci95": [
+        0.0003,
+        0.0116
+       ],
+       "p": 0.036
+      },
+      "edge_f1": {
+       "point": 0.0211,
+       "ci95": [
+        0.0154,
+        0.0284
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0149,
+       "ci95": [
+        0.0063,
+        0.0226
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": 0.0034,
+       "ci95": [
+        0.0007,
+        0.0065
+       ],
+       "p": 0.012
+      },
+      "edge_f1": {
+       "point": 0.021,
+       "ci95": [
+        0.0166,
+        0.0252
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.008,
+       "ci95": [
+        0.0046,
+        0.0118
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0076,
+       "ci95": [
+        -0.01,
+        -0.0051
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0169,
+       "ci95": [
+        -0.0261,
+        -0.0085
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.015,
+       "ci95": [
+        -0.0213,
+        -0.0092
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": -0.0073,
+       "ci95": [
+        -0.0101,
+        -0.0049
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0214,
+       "ci95": [
+        -0.0328,
+        -0.0109
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0097,
+       "ci95": [
+        -0.0164,
+        -0.0032
+       ],
+       "p": 0.002
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0002,
+       "ci95": [
+        -0.0027,
+        0.0019
+       ],
+       "p": 0.858
+      },
+      "edge_f1": {
+       "point": 0.0045,
+       "ci95": [
+        -0.0008,
+        0.0106
+       ],
+       "p": 0.115
+      },
+      "branch_f1": {
+       "point": -0.0053,
+       "ci95": [
+        -0.0081,
+        -0.0007
+       ],
+       "p": 0.023
+      }
+     },
+     "syntheticmri - scratch": {
+      "node_f1": {
+       "point": 0.0027,
+       "ci95": [
+        -0.0005,
+        0.006
+       ],
+       "p": 0.092
+      },
+      "edge_f1": {
+       "point": 0.0089,
+       "ci95": [
+        0.0029,
+        0.0146
+       ],
+       "p": 0.003
+      },
+      "branch_f1": {
+       "point": 0.013,
+       "ci95": [
+        0.0052,
+        0.0205
+       ],
+       "p": 0.0
+      }
+     },
+     "scratch_matched - scratch": {
+      "node_f1": {
+       "point": 0.0088,
+       "ci95": [
+        0.003,
+        0.0149
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0218,
+       "ci95": [
+        0.0141,
+        0.0296
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0481,
+       "ci95": [
+        0.0356,
+        0.0587
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - scratch_matched": {
+      "node_f1": {
+       "point": -0.011,
+       "ci95": [
+        -0.0193,
+        -0.0023
+       ],
+       "p": 0.012
+      },
+      "edge_f1": {
+       "point": -0.0221,
+       "ci95": [
+        -0.0367,
+        -0.0068
+       ],
+       "p": 0.007
+      },
+      "branch_f1": {
+       "point": -0.0429,
+       "ci95": [
+        -0.0526,
+        -0.0312
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch_matched": {
+      "node_f1": {
+       "point": -0.0034,
+       "ci95": [
+        -0.0106,
+        0.0039
+       ],
+       "p": 0.403
+      },
+      "edge_f1": {
+       "point": -0.0051,
+       "ci95": [
+        -0.0162,
+        0.0058
+       ],
+       "p": 0.396
+      },
+      "branch_f1": {
+       "point": -0.0279,
+       "ci95": [
+        -0.0356,
+        -0.0195
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch_matched": {
+      "node_f1": {
+       "point": -0.0036,
+       "ci95": [
+        -0.0114,
+        0.0045
+       ],
+       "p": 0.423
+      },
+      "edge_f1": {
+       "point": -0.0007,
+       "ci95": [
+        -0.0085,
+        0.0085
+       ],
+       "p": 0.928
+      },
+      "branch_f1": {
+       "point": -0.0332,
+       "ci95": [
+        -0.039,
+        -0.0257
+       ],
+       "p": 0.0
+      }
+     },
+     "syntheticmri - scratch_matched": {
+      "node_f1": {
+       "point": -0.0061,
+       "ci95": [
+        -0.0132,
+        0.0021
+       ],
+       "p": 0.139
+      },
+      "edge_f1": {
+       "point": -0.0129,
+       "ci95": [
+        -0.0243,
+        -0.0011
+       ],
+       "p": 0.033
+      },
+      "branch_f1": {
+       "point": -0.0351,
+       "ci95": [
+        -0.0441,
+        -0.024
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - syntheticmri": {
+      "node_f1": {
+       "point": -0.0049,
+       "ci95": [
+        -0.0071,
+        -0.0023
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0092,
+       "ci95": [
+        -0.0144,
+        -0.0046
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0078,
+       "ci95": [
+        -0.0128,
+        -0.003
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - syntheticmri": {
+      "node_f1": {
+       "point": 0.0027,
+       "ci95": [
+        0.0,
+        0.0064
+       ],
+       "p": 0.049
+      },
+      "edge_f1": {
+       "point": 0.0077,
+       "ci95": [
+        0.0025,
+        0.0134
+       ],
+       "p": 0.002
+      },
+      "branch_f1": {
+       "point": 0.0072,
+       "ci95": [
+        0.0006,
+        0.0149
+       ],
+       "p": 0.031
+      }
+     },
+     "leaves - syntheticmri": {
+      "node_f1": {
+       "point": 0.0024,
+       "ci95": [
+        -0.0004,
+        0.0069
+       ],
+       "p": 0.123
+      },
+      "edge_f1": {
+       "point": 0.0122,
+       "ci95": [
+        0.0054,
+        0.0195
+       ],
+       "p": 0.001
+      },
+      "branch_f1": {
+       "point": 0.0019,
+       "ci95": [
+        -0.0036,
+        0.0093
+       ],
+       "p": 0.634
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  },
+  "3D BRAVA 100%": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2/traced_unet_wide_long_r1111",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2/pilot_plants3d_traced_r1116",
+    "plants_old_projection": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2/pilot_plants3dlegacy_traced_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2/pilot_roads3d_traced_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/BRAVA-simp2/pilot_leaves3d_traced_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6188,
+      "edge_f1": 0.3352,
+      "branch_f1": 0.1359
+     },
+     "plants": {
+      "node_f1": 0.6064,
+      "edge_f1": 0.3167,
+      "branch_f1": 0.1348
+     },
+     "plants_old_projection": {
+      "node_f1": 0.6068,
+      "edge_f1": 0.3125,
+      "branch_f1": 0.1246
+     },
+     "roads": {
+      "node_f1": 0.6211,
+      "edge_f1": 0.3413,
+      "branch_f1": 0.1557
+     },
+     "leaves": {
+      "node_f1": 0.5894,
+      "edge_f1": 0.3036,
+      "branch_f1": 0.095
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.0124,
+       "ci95": [
+        -0.0156,
+        -0.0077
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0185,
+       "ci95": [
+        -0.0274,
+        -0.0103
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0011,
+       "ci95": [
+        -0.0081,
+        0.006
+       ],
+       "p": 0.745
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": -0.012,
+       "ci95": [
+        -0.0157,
+        -0.0083
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0227,
+       "ci95": [
+        -0.0321,
+        -0.0126
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0113,
+       "ci95": [
+        -0.0163,
+        -0.0063
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0023,
+       "ci95": [
+        -0.0042,
+        0.0082
+       ],
+       "p": 0.458
+      },
+      "edge_f1": {
+       "point": 0.0062,
+       "ci95": [
+        -0.0047,
+        0.0158
+       ],
+       "p": 0.287
+      },
+      "branch_f1": {
+       "point": 0.0198,
+       "ci95": [
+        0.0112,
+        0.0293
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0294,
+       "ci95": [
+        -0.0361,
+        -0.0202
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0316,
+       "ci95": [
+        -0.0392,
+        -0.0216
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0409,
+       "ci95": [
+        -0.0483,
+        -0.033
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": -0.0004,
+       "ci95": [
+        -0.0038,
+        0.003
+       ],
+       "p": 0.78
+      },
+      "edge_f1": {
+       "point": 0.0041,
+       "ci95": [
+        -0.0072,
+        0.0151
+       ],
+       "p": 0.496
+      },
+      "branch_f1": {
+       "point": 0.0102,
+       "ci95": [
+        0.0048,
+        0.0145
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0147,
+       "ci95": [
+        -0.0196,
+        -0.0094
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0247,
+       "ci95": [
+        -0.0284,
+        -0.0197
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0209,
+       "ci95": [
+        -0.0281,
+        -0.0146
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.017,
+       "ci95": [
+        0.011,
+        0.0218
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0131,
+       "ci95": [
+        0.0054,
+        0.0207
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0398,
+       "ci95": [
+        0.0303,
+        0.0486
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0317,
+       "ci95": [
+        -0.0392,
+        -0.0243
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0377,
+       "ci95": [
+        -0.048,
+        -0.0258
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0607,
+       "ci95": [
+        -0.0703,
+        -0.0486
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6637,
+      "edge_f1": 0.4045,
+      "branch_f1": 0.209
+     },
+     "plants": {
+      "node_f1": 0.6536,
+      "edge_f1": 0.3847,
+      "branch_f1": 0.192
+     },
+     "plants_old_projection": {
+      "node_f1": 0.6532,
+      "edge_f1": 0.378,
+      "branch_f1": 0.1768
+     },
+     "roads": {
+      "node_f1": 0.6592,
+      "edge_f1": 0.4013,
+      "branch_f1": 0.2065
+     },
+     "leaves": {
+      "node_f1": 0.6522,
+      "edge_f1": 0.3851,
+      "branch_f1": 0.1562
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.0102,
+       "ci95": [
+        -0.0136,
+        -0.0064
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0198,
+       "ci95": [
+        -0.025,
+        -0.0134
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.017,
+       "ci95": [
+        -0.0283,
+        -0.007
+       ],
+       "p": 0.0
+      }
+     },
+     "plants_old_projection - scratch": {
+      "node_f1": {
+       "point": -0.0105,
+       "ci95": [
+        -0.0159,
+        -0.0049
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0265,
+       "ci95": [
+        -0.0322,
+        -0.0206
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0321,
+       "ci95": [
+        -0.0419,
+        -0.0221
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0045,
+       "ci95": [
+        -0.0088,
+        0.0005
+       ],
+       "p": 0.063
+      },
+      "edge_f1": {
+       "point": -0.0033,
+       "ci95": [
+        -0.0103,
+        0.0039
+       ],
+       "p": 0.367
+      },
+      "branch_f1": {
+       "point": -0.0024,
+       "ci95": [
+        -0.0113,
+        0.0054
+       ],
+       "p": 0.654
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0116,
+       "ci95": [
+        -0.015,
+        -0.0081
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0194,
+       "ci95": [
+        -0.0272,
+        -0.0129
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0528,
+       "ci95": [
+        -0.0683,
+        -0.0351
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - plants_old_projection": {
+      "node_f1": {
+       "point": 0.0004,
+       "ci95": [
+        -0.004,
+        0.004
+       ],
+       "p": 0.829
+      },
+      "edge_f1": {
+       "point": 0.0067,
+       "ci95": [
+        -0.0021,
+        0.0139
+       ],
+       "p": 0.142
+      },
+      "branch_f1": {
+       "point": 0.0152,
+       "ci95": [
+        0.0073,
+        0.0245
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0057,
+       "ci95": [
+        -0.0101,
+        -0.0022
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0166,
+       "ci95": [
+        -0.026,
+        -0.0079
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0145,
+       "ci95": [
+        -0.0216,
+        -0.0076
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0014,
+       "ci95": [
+        -0.0011,
+        0.0035
+       ],
+       "p": 0.258
+      },
+      "edge_f1": {
+       "point": -0.0004,
+       "ci95": [
+        -0.0087,
+        0.0077
+       ],
+       "p": 0.926
+      },
+      "branch_f1": {
+       "point": 0.0358,
+       "ci95": [
+        0.0233,
+        0.0461
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0071,
+       "ci95": [
+        -0.0092,
+        -0.005
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0162,
+       "ci95": [
+        -0.0224,
+        -0.0093
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0503,
+       "ci95": [
+        -0.0601,
+        -0.0389
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  },
+  "2D avwide": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avwide-simp2/traced_unet_wide_r1116",
+    "octasynth": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avwide-simp2/pre-octasynth_traced_unet_wide_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avwide-simp2/pre-plants_traced_unet_wide_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avwide-simp2/pre-roads_traced_unet_wide_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avwide-simp2/pre-leaves_traced_unet_wide_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4119,
+      "edge_f1": 0.1195,
+      "branch_f1": 0.0256
+     },
+     "octasynth": {
+      "node_f1": 0.3892,
+      "edge_f1": 0.0963,
+      "branch_f1": 0.0222
+     },
+     "plants": {
+      "node_f1": 0.4324,
+      "edge_f1": 0.1291,
+      "branch_f1": 0.0301
+     },
+     "roads": {
+      "node_f1": 0.3912,
+      "edge_f1": 0.1109,
+      "branch_f1": 0.0275
+     },
+     "leaves": {
+      "node_f1": 0.3951,
+      "edge_f1": 0.1027,
+      "branch_f1": 0.0231
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0205,
+       "ci95": [
+        0.0106,
+        0.0333
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0096,
+       "ci95": [
+        -0.0037,
+        0.024
+       ],
+       "p": 0.188
+      },
+      "branch_f1": {
+       "point": 0.0045,
+       "ci95": [
+        -0.0036,
+        0.0129
+       ],
+       "p": 0.314
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0207,
+       "ci95": [
+        -0.0278,
+        -0.0134
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0086,
+       "ci95": [
+        -0.0261,
+        0.0079
+       ],
+       "p": 0.342
+      },
+      "branch_f1": {
+       "point": 0.0019,
+       "ci95": [
+        -0.0092,
+        0.012
+       ],
+       "p": 0.731
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0168,
+       "ci95": [
+        -0.026,
+        -0.0076
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0168,
+       "ci95": [
+        -0.0353,
+        0.0038
+       ],
+       "p": 0.104
+      },
+      "branch_f1": {
+       "point": -0.0025,
+       "ci95": [
+        -0.0103,
+        0.0052
+       ],
+       "p": 0.552
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0226,
+       "ci95": [
+        -0.0271,
+        -0.0184
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0231,
+       "ci95": [
+        -0.0314,
+        -0.0122
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0034,
+       "ci95": [
+        -0.0099,
+        0.0034
+       ],
+       "p": 0.365
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0412,
+       "ci95": [
+        0.0331,
+        0.0491
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0182,
+       "ci95": [
+        0.0069,
+        0.0285
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0026,
+       "ci95": [
+        -0.0026,
+        0.0084
+       ],
+       "p": 0.373
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0373,
+       "ci95": [
+        0.028,
+        0.0492
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0264,
+       "ci95": [
+        0.0178,
+        0.0345
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.007,
+       "ci95": [
+        -0.0016,
+        0.0169
+       ],
+       "p": 0.147
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0432,
+       "ci95": [
+        0.0344,
+        0.0551
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0328,
+       "ci95": [
+        0.0254,
+        0.0405
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0079,
+       "ci95": [
+        0.003,
+        0.0122
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0019,
+       "ci95": [
+        -0.0035,
+        0.0082
+       ],
+       "p": 0.511
+      },
+      "edge_f1": {
+       "point": 0.0146,
+       "ci95": [
+        0.0015,
+        0.0297
+       ],
+       "p": 0.033
+      },
+      "branch_f1": {
+       "point": 0.0053,
+       "ci95": [
+        -0.0007,
+        0.0103
+       ],
+       "p": 0.079
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0059,
+       "ci95": [
+        -0.0019,
+        0.0133
+       ],
+       "p": 0.131
+      },
+      "edge_f1": {
+       "point": 0.0064,
+       "ci95": [
+        -0.0046,
+        0.0169
+       ],
+       "p": 0.259
+      },
+      "branch_f1": {
+       "point": 0.0009,
+       "ci95": [
+        -0.007,
+        0.0089
+       ],
+       "p": 0.823
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0039,
+       "ci95": [
+        -0.0031,
+        0.0107
+       ],
+       "p": 0.313
+      },
+      "edge_f1": {
+       "point": -0.0082,
+       "ci95": [
+        -0.0195,
+        0.0055
+       ],
+       "p": 0.209
+      },
+      "branch_f1": {
+       "point": -0.0044,
+       "ci95": [
+        -0.0139,
+        0.0073
+       ],
+       "p": 0.439
+      }
+     }
+    },
+    "subjects": 6,
+    "patches": 506
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4609,
+      "edge_f1": 0.1599,
+      "branch_f1": 0.0341
+     },
+     "octasynth": {
+      "node_f1": 0.4502,
+      "edge_f1": 0.1341,
+      "branch_f1": 0.0313
+     },
+     "plants": {
+      "node_f1": 0.4707,
+      "edge_f1": 0.1754,
+      "branch_f1": 0.0444
+     },
+     "roads": {
+      "node_f1": 0.4521,
+      "edge_f1": 0.1524,
+      "branch_f1": 0.0338
+     },
+     "leaves": {
+      "node_f1": 0.4562,
+      "edge_f1": 0.1467,
+      "branch_f1": 0.0322
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0097,
+       "ci95": [
+        0.0022,
+        0.0182
+       ],
+       "p": 0.004
+      },
+      "edge_f1": {
+       "point": 0.0155,
+       "ci95": [
+        0.0015,
+        0.0323
+       ],
+       "p": 0.028
+      },
+      "branch_f1": {
+       "point": 0.0103,
+       "ci95": [
+        0.002,
+        0.0173
+       ],
+       "p": 0.016
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0088,
+       "ci95": [
+        -0.0148,
+        -0.0022
+       ],
+       "p": 0.001
+      },
+      "edge_f1": {
+       "point": -0.0075,
+       "ci95": [
+        -0.0128,
+        -0.0027
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0003,
+       "ci95": [
+        -0.0069,
+        0.0065
+       ],
+       "p": 0.887
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0047,
+       "ci95": [
+        -0.011,
+        0.0008
+       ],
+       "p": 0.094
+      },
+      "edge_f1": {
+       "point": -0.0132,
+       "ci95": [
+        -0.0256,
+        0.0019
+       ],
+       "p": 0.073
+      },
+      "branch_f1": {
+       "point": -0.0019,
+       "ci95": [
+        -0.0075,
+        0.0018
+       ],
+       "p": 0.426
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0107,
+       "ci95": [
+        -0.017,
+        -0.0043
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0258,
+       "ci95": [
+        -0.0295,
+        -0.0227
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0028,
+       "ci95": [
+        -0.0106,
+        0.0047
+       ],
+       "p": 0.36
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0185,
+       "ci95": [
+        0.0108,
+        0.0251
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.023,
+       "ci95": [
+        0.0104,
+        0.0366
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0106,
+       "ci95": [
+        0.0019,
+        0.0186
+       ],
+       "p": 0.01
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0145,
+       "ci95": [
+        0.0066,
+        0.025
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0287,
+       "ci95": [
+        0.0164,
+        0.0424
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0122,
+       "ci95": [
+        0.006,
+        0.0175
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0205,
+       "ci95": [
+        0.0118,
+        0.0271
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0413,
+       "ci95": [
+        0.0256,
+        0.0578
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0131,
+       "ci95": [
+        0.008,
+        0.02
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0019,
+       "ci95": [
+        -0.0031,
+        0.0076
+       ],
+       "p": 0.442
+      },
+      "edge_f1": {
+       "point": 0.0183,
+       "ci95": [
+        0.0115,
+        0.0252
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0025,
+       "ci95": [
+        -0.0008,
+        0.0075
+       ],
+       "p": 0.229
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.006,
+       "ci95": [
+        -0.0044,
+        0.0134
+       ],
+       "p": 0.21
+      },
+      "edge_f1": {
+       "point": 0.0126,
+       "ci95": [
+        0.0026,
+        0.0254
+       ],
+       "p": 0.004
+      },
+      "branch_f1": {
+       "point": 0.0009,
+       "ci95": [
+        -0.0064,
+        0.0063
+       ],
+       "p": 0.707
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0041,
+       "ci95": [
+        -0.0029,
+        0.0098
+       ],
+       "p": 0.265
+      },
+      "edge_f1": {
+       "point": -0.0057,
+       "ci95": [
+        -0.0203,
+        0.0067
+       ],
+       "p": 0.403
+      },
+      "branch_f1": {
+       "point": -0.0016,
+       "ci95": [
+        -0.0083,
+        0.0039
+       ],
+       "p": 0.615
+      }
+     }
+    },
+    "subjects": 6,
+    "patches": 506
+   }
+  },
+  "2D reaver": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reaver-simp2/traced_unet_wide_r1116",
+    "octasynth": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reaver-simp2/pre-octasynth_traced_unet_wide_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reaver-simp2/pre-plants_traced_unet_wide_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reaver-simp2/pre-roads_traced_unet_wide_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reaver-simp2/pre-leaves_traced_unet_wide_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.7701,
+      "edge_f1": 0.4977,
+      "branch_f1": 0.4068
+     },
+     "octasynth": {
+      "node_f1": 0.7974,
+      "edge_f1": 0.5174,
+      "branch_f1": 0.3934
+     },
+     "plants": {
+      "node_f1": 0.8187,
+      "edge_f1": 0.5861,
+      "branch_f1": 0.4685
+     },
+     "roads": {
+      "node_f1": 0.8293,
+      "edge_f1": 0.6341,
+      "branch_f1": 0.5175
+     },
+     "leaves": {
+      "node_f1": 0.8245,
+      "edge_f1": 0.5939,
+      "branch_f1": 0.4503
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0487,
+       "ci95": [
+        0.0318,
+        0.0638
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0883,
+       "ci95": [
+        0.0567,
+        0.1146
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0617,
+       "ci95": [
+        -0.0163,
+        0.1269
+       ],
+       "p": 0.505
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0592,
+       "ci95": [
+        0.056,
+        0.0631
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1364,
+       "ci95": [
+        0.1247,
+        0.1534
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.1108,
+       "ci95": [
+        0.1018,
+        0.1199
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": 0.0544,
+       "ci95": [
+        0.0492,
+        0.0591
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0962,
+       "ci95": [
+        0.0807,
+        0.1131
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0436,
+       "ci95": [
+        0.032,
+        0.0488
+       ],
+       "p": 0.0
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": 0.0273,
+       "ci95": [
+        0.0186,
+        0.035
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0197,
+       "ci95": [
+        0.0097,
+        0.0325
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0133,
+       "ci95": [
+        -0.0205,
+        -0.0031
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0106,
+       "ci95": [
+        -0.0313,
+        0.0077
+       ],
+       "p": 0.515
+      },
+      "edge_f1": {
+       "point": -0.0481,
+       "ci95": [
+        -0.0967,
+        -0.0101
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0491,
+       "ci95": [
+        -0.1362,
+        0.0251
+       ],
+       "p": 0.515
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": -0.0058,
+       "ci95": [
+        -0.0174,
+        0.0046
+       ],
+       "p": 0.515
+      },
+      "edge_f1": {
+       "point": -0.0079,
+       "ci95": [
+        -0.0564,
+        0.0339
+       ],
+       "p": 0.515
+      },
+      "branch_f1": {
+       "point": 0.0181,
+       "ci95": [
+        -0.0651,
+        0.0949
+       ],
+       "p": 0.505
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0214,
+       "ci95": [
+        0.0132,
+        0.0288
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0687,
+       "ci95": [
+        0.0243,
+        0.1048
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.075,
+       "ci95": [
+        -0.0132,
+        0.1474
+       ],
+       "p": 0.505
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0319,
+       "ci95": [
+        0.0211,
+        0.0445
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1168,
+       "ci95": [
+        0.115,
+        0.121
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.1241,
+       "ci95": [
+        0.1224,
+        0.1241
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0271,
+       "ci95": [
+        0.0242,
+        0.0306
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0765,
+       "ci95": [
+        0.071,
+        0.0807
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0569,
+       "ci95": [
+        0.052,
+        0.0569
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0048,
+       "ci95": [
+        -0.0139,
+        0.0031
+       ],
+       "p": 0.515
+      },
+      "edge_f1": {
+       "point": -0.0402,
+       "ci95": [
+        -0.044,
+        -0.0402
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0672,
+       "ci95": [
+        -0.0711,
+        -0.0672
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 2,
+    "patches": 128
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6418,
+      "edge_f1": 0.302,
+      "branch_f1": 0.295
+     },
+     "octasynth": {
+      "node_f1": 0.6206,
+      "edge_f1": 0.2575,
+      "branch_f1": 0.2609
+     },
+     "plants": {
+      "node_f1": 0.6489,
+      "edge_f1": 0.2765,
+      "branch_f1": 0.2744
+     },
+     "roads": {
+      "node_f1": 0.7014,
+      "edge_f1": 0.3967,
+      "branch_f1": 0.3708
+     },
+     "leaves": {
+      "node_f1": 0.6269,
+      "edge_f1": 0.2849,
+      "branch_f1": 0.2752
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.0071,
+       "ci95": [
+        -0.0018,
+        0.0154
+       ],
+       "p": 0.505
+      },
+      "edge_f1": {
+       "point": -0.0255,
+       "ci95": [
+        -0.0494,
+        -0.0111
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0206,
+       "ci95": [
+        -0.0452,
+        -0.0026
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": 0.0596,
+       "ci95": [
+        0.0565,
+        0.0619
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0947,
+       "ci95": [
+        0.0871,
+        0.0947
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0758,
+       "ci95": [
+        0.0588,
+        0.088
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0149,
+       "ci95": [
+        -0.0386,
+        0.0065
+       ],
+       "p": 0.515
+      },
+      "edge_f1": {
+       "point": -0.0171,
+       "ci95": [
+        -0.0497,
+        0.0082
+       ],
+       "p": 0.515
+      },
+      "branch_f1": {
+       "point": -0.0198,
+       "ci95": [
+        -0.0375,
+        -0.0047
+       ],
+       "p": 0.0
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0212,
+       "ci95": [
+        -0.0403,
+        -0.004
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0445,
+       "ci95": [
+        -0.0943,
+        -0.0034
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0341,
+       "ci95": [
+        -0.0689,
+        -0.0036
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": -0.0525,
+       "ci95": [
+        -0.0583,
+        -0.0465
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.1203,
+       "ci95": [
+        -0.1436,
+        -0.0982
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0964,
+       "ci95": [
+        -0.1333,
+        -0.0614
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0221,
+       "ci95": [
+        0.0089,
+        0.0368
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0084,
+       "ci95": [
+        -0.0192,
+        0.0003
+       ],
+       "p": 0.505
+      },
+      "branch_f1": {
+       "point": -0.0008,
+       "ci95": [
+        -0.0077,
+        0.0021
+       ],
+       "p": 0.515
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0283,
+       "ci95": [
+        0.0194,
+        0.0386
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.019,
+       "ci95": [
+        -0.0077,
+        0.0449
+       ],
+       "p": 0.515
+      },
+      "branch_f1": {
+       "point": 0.0135,
+       "ci95": [
+        0.0011,
+        0.0237
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0808,
+       "ci95": [
+        0.0659,
+        0.0968
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.1393,
+       "ci95": [
+        0.0905,
+        0.1885
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.1099,
+       "ci95": [
+        0.0624,
+        0.157
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0063,
+       "ci95": [
+        0.0018,
+        0.0106
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0274,
+       "ci95": [
+        0.0116,
+        0.0447
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0144,
+       "ci95": [
+        -0.001,
+        0.0314
+       ],
+       "p": 0.515
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0745,
+       "ci95": [
+        -0.0951,
+        -0.0554
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.1119,
+       "ci95": [
+        -0.1438,
+        -0.0789
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0956,
+       "ci95": [
+        -0.1255,
+        -0.0635
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 2,
+    "patches": 128
+   }
+  },
+  "2D avdrive": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avdrive-simp2/traced_unet_wide_r1116",
+    "octasynth": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avdrive-simp2/pre-octasynth_traced_unet_wide_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avdrive-simp2/pre-plants_traced_unet_wide_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avdrive-simp2/pre-roads_traced_unet_wide_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/avdrive-simp2/pre-leaves_traced_unet_wide_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4401,
+      "edge_f1": 0.1355,
+      "branch_f1": 0.0324
+     },
+     "octasynth": {
+      "node_f1": 0.3868,
+      "edge_f1": 0.0813,
+      "branch_f1": 0.0131
+     },
+     "plants": {
+      "node_f1": 0.4199,
+      "edge_f1": 0.1081,
+      "branch_f1": 0.0215
+     },
+     "roads": {
+      "node_f1": 0.3942,
+      "edge_f1": 0.0934,
+      "branch_f1": 0.0145
+     },
+     "leaves": {
+      "node_f1": 0.4231,
+      "edge_f1": 0.1123,
+      "branch_f1": 0.0256
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.0203,
+       "ci95": [
+        -0.0319,
+        -0.0041
+       ],
+       "p": 0.022
+      },
+      "edge_f1": {
+       "point": -0.0274,
+       "ci95": [
+        -0.0451,
+        -0.0062
+       ],
+       "p": 0.012
+      },
+      "branch_f1": {
+       "point": -0.0109,
+       "ci95": [
+        -0.015,
+        -0.0049
+       ],
+       "p": 0.002
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0459,
+       "ci95": [
+        -0.064,
+        -0.0264
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0421,
+       "ci95": [
+        -0.0526,
+        -0.0311
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0179,
+       "ci95": [
+        -0.0279,
+        -0.0084
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.017,
+       "ci95": [
+        -0.0359,
+        0.0025
+       ],
+       "p": 0.147
+      },
+      "edge_f1": {
+       "point": -0.0232,
+       "ci95": [
+        -0.0411,
+        -0.002
+       ],
+       "p": 0.012
+      },
+      "branch_f1": {
+       "point": -0.0068,
+       "ci95": [
+        -0.0109,
+        -0.0019
+       ],
+       "p": 0.002
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0533,
+       "ci95": [
+        -0.0614,
+        -0.0414
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0543,
+       "ci95": [
+        -0.0646,
+        -0.0444
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0193,
+       "ci95": [
+        -0.0293,
+        -0.0094
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0257,
+       "ci95": [
+        0.0045,
+        0.0456
+       ],
+       "p": 0.04
+      },
+      "edge_f1": {
+       "point": 0.0147,
+       "ci95": [
+        -0.0017,
+        0.0319
+       ],
+       "p": 0.098
+      },
+      "branch_f1": {
+       "point": 0.0071,
+       "ci95": [
+        -0.002,
+        0.0166
+       ],
+       "p": 0.118
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": -0.0032,
+       "ci95": [
+        -0.0137,
+        0.0062
+       ],
+       "p": 0.56
+      },
+      "edge_f1": {
+       "point": -0.0043,
+       "ci95": [
+        -0.0112,
+        0.0015
+       ],
+       "p": 0.191
+      },
+      "branch_f1": {
+       "point": -0.0041,
+       "ci95": [
+        -0.0102,
+        0.002
+       ],
+       "p": 0.183
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0331,
+       "ci95": [
+        0.0283,
+        0.0382
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0268,
+       "ci95": [
+        0.0137,
+        0.0428
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0084,
+       "ci95": [
+        -0.0012,
+        0.0178
+       ],
+       "p": 0.055
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0074,
+       "ci95": [
+        -0.0077,
+        0.0271
+       ],
+       "p": 0.448
+      },
+      "edge_f1": {
+       "point": 0.0122,
+       "ci95": [
+        0.008,
+        0.0169
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0013,
+       "ci95": [
+        -0.0017,
+        0.0046
+       ],
+       "p": 0.4
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0363,
+       "ci95": [
+        0.0253,
+        0.0482
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0311,
+       "ci95": [
+        0.0204,
+        0.0459
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0125,
+       "ci95": [
+        0.0046,
+        0.0207
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0289,
+       "ci95": [
+        0.0106,
+        0.0478
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0189,
+       "ci95": [
+        0.0039,
+        0.0356
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0111,
+       "ci95": [
+        0.0022,
+        0.0207
+       ],
+       "p": 0.002
+      }
+     }
+    },
+    "subjects": 5,
+    "patches": 125
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4828,
+      "edge_f1": 0.133,
+      "branch_f1": 0.0299
+     },
+     "octasynth": {
+      "node_f1": 0.4484,
+      "edge_f1": 0.1184,
+      "branch_f1": 0.0219
+     },
+     "plants": {
+      "node_f1": 0.4988,
+      "edge_f1": 0.1646,
+      "branch_f1": 0.0306
+     },
+     "roads": {
+      "node_f1": 0.4657,
+      "edge_f1": 0.1234,
+      "branch_f1": 0.0156
+     },
+     "leaves": {
+      "node_f1": 0.4622,
+      "edge_f1": 0.1048,
+      "branch_f1": 0.0324
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": 0.016,
+       "ci95": [
+        -0.0027,
+        0.0301
+       ],
+       "p": 0.069
+      },
+      "edge_f1": {
+       "point": 0.0316,
+       "ci95": [
+        0.0092,
+        0.0537
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0007,
+       "ci95": [
+        -0.0084,
+        0.0111
+       ],
+       "p": 0.88
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0171,
+       "ci95": [
+        -0.0418,
+        0.0033
+       ],
+       "p": 0.125
+      },
+      "edge_f1": {
+       "point": -0.0095,
+       "ci95": [
+        -0.0325,
+        0.0194
+       ],
+       "p": 0.499
+      },
+      "branch_f1": {
+       "point": -0.0143,
+       "ci95": [
+        -0.0282,
+        -0.0039
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0206,
+       "ci95": [
+        -0.0362,
+        -0.0045
+       ],
+       "p": 0.004
+      },
+      "edge_f1": {
+       "point": -0.0281,
+       "ci95": [
+        -0.0448,
+        -0.0086
+       ],
+       "p": 0.003
+      },
+      "branch_f1": {
+       "point": 0.0025,
+       "ci95": [
+        -0.0089,
+        0.0143
+       ],
+       "p": 0.657
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0344,
+       "ci95": [
+        -0.0472,
+        -0.0211
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0146,
+       "ci95": [
+        -0.0275,
+        -0.002
+       ],
+       "p": 0.016
+      },
+      "branch_f1": {
+       "point": -0.008,
+       "ci95": [
+        -0.0191,
+        0.0003
+       ],
+       "p": 0.141
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0332,
+       "ci95": [
+        0.0244,
+        0.0424
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0412,
+       "ci95": [
+        0.0099,
+        0.0813
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0151,
+       "ci95": [
+        0.006,
+        0.0238
+       ],
+       "p": 0.002
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0367,
+       "ci95": [
+        0.0311,
+        0.0427
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0598,
+       "ci95": [
+        0.0373,
+        0.0836
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0017,
+       "ci95": [
+        -0.0113,
+        0.0069
+       ],
+       "p": 0.688
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0504,
+       "ci95": [
+        0.0364,
+        0.0633
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0462,
+       "ci95": [
+        0.0292,
+        0.0631
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0088,
+       "ci95": [
+        0.0019,
+        0.0148
+       ],
+       "p": 0.01
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0173,
+       "ci95": [
+        0.002,
+        0.031
+       ],
+       "p": 0.042
+      },
+      "edge_f1": {
+       "point": 0.0051,
+       "ci95": [
+        -0.024,
+        0.0306
+       ],
+       "p": 0.71
+      },
+      "branch_f1": {
+       "point": -0.0063,
+       "ci95": [
+        -0.0112,
+        -0.0006
+       ],
+       "p": 0.031
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0138,
+       "ci95": [
+        -0.0036,
+        0.0288
+       ],
+       "p": 0.11
+      },
+      "edge_f1": {
+       "point": -0.0135,
+       "ci95": [
+        -0.025,
+        -0.0001
+       ],
+       "p": 0.048
+      },
+      "branch_f1": {
+       "point": 0.0105,
+       "ci95": [
+        0.0026,
+        0.0185
+       ],
+       "p": 0.019
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": -0.0035,
+       "ci95": [
+        -0.018,
+        0.0087
+       ],
+       "p": 0.65
+      },
+      "edge_f1": {
+       "point": -0.0186,
+       "ci95": [
+        -0.0339,
+        -0.0001
+       ],
+       "p": 0.032
+      },
+      "branch_f1": {
+       "point": 0.0168,
+       "ci95": [
+        0.0072,
+        0.0273
+       ],
+       "p": 0.0
+      }
+     }
+    },
+    "subjects": 5,
+    "patches": 125
+   }
+  },
+  "2D reta": {
+   "runs": {
+    "scratch": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reta-simp2/traced_unet_wide_r1116",
+    "octasynth": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reta-simp2/pre-octasynth_traced_unet_wide_r1116",
+    "plants": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reta-simp2/pre-plants_traced_unet_wide_r1116",
+    "roads": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reta-simp2/pre-roads_traced_unet_wide_r1116",
+    "leaves": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_2d_20261116/reta-simp2/pre-leaves_traced_unet_wide_r1116"
+   },
+   "plain": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5352,
+      "edge_f1": 0.2797,
+      "branch_f1": 0.103
+     },
+     "octasynth": {
+      "node_f1": 0.5104,
+      "edge_f1": 0.2473,
+      "branch_f1": 0.0899
+     },
+     "plants": {
+      "node_f1": 0.5312,
+      "edge_f1": 0.2656,
+      "branch_f1": 0.0964
+     },
+     "roads": {
+      "node_f1": 0.513,
+      "edge_f1": 0.2457,
+      "branch_f1": 0.0779
+     },
+     "leaves": {
+      "node_f1": 0.5154,
+      "edge_f1": 0.2455,
+      "branch_f1": 0.0819
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.004,
+       "ci95": [
+        -0.0122,
+        0.0089
+       ],
+       "p": 0.463
+      },
+      "edge_f1": {
+       "point": -0.0141,
+       "ci95": [
+        -0.0237,
+        -0.0034
+       ],
+       "p": 0.013
+      },
+      "branch_f1": {
+       "point": -0.0066,
+       "ci95": [
+        -0.0239,
+        0.0089
+       ],
+       "p": 0.442
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0222,
+       "ci95": [
+        -0.0299,
+        -0.0134
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.034,
+       "ci95": [
+        -0.0454,
+        -0.0205
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0251,
+       "ci95": [
+        -0.0369,
+        -0.0137
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0198,
+       "ci95": [
+        -0.027,
+        -0.0126
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0342,
+       "ci95": [
+        -0.0438,
+        -0.0239
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0212,
+       "ci95": [
+        -0.0344,
+        -0.0079
+       ],
+       "p": 0.001
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0247,
+       "ci95": [
+        -0.0312,
+        -0.0178
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0324,
+       "ci95": [
+        -0.0481,
+        -0.0152
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0131,
+       "ci95": [
+        -0.0302,
+        0.0025
+       ],
+       "p": 0.115
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0182,
+       "ci95": [
+        0.0073,
+        0.0292
+       ],
+       "p": 0.004
+      },
+      "edge_f1": {
+       "point": 0.0199,
+       "ci95": [
+        0.0044,
+        0.0336
+       ],
+       "p": 0.016
+      },
+      "branch_f1": {
+       "point": 0.0185,
+       "ci95": [
+        0.0078,
+        0.0293
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0158,
+       "ci95": [
+        0.0048,
+        0.0288
+       ],
+       "p": 0.003
+      },
+      "edge_f1": {
+       "point": 0.0201,
+       "ci95": [
+        0.0056,
+        0.0354
+       ],
+       "p": 0.005
+      },
+      "branch_f1": {
+       "point": 0.0146,
+       "ci95": [
+        0.0061,
+        0.0247
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0208,
+       "ci95": [
+        0.0119,
+        0.0297
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0183,
+       "ci95": [
+        -0.0016,
+        0.037
+       ],
+       "p": 0.075
+      },
+      "branch_f1": {
+       "point": 0.0065,
+       "ci95": [
+        -0.008,
+        0.0201
+       ],
+       "p": 0.395
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": 0.0026,
+       "ci95": [
+        -0.0033,
+        0.0096
+       ],
+       "p": 0.455
+      },
+      "edge_f1": {
+       "point": -0.0016,
+       "ci95": [
+        -0.0157,
+        0.0108
+       ],
+       "p": 0.831
+      },
+      "branch_f1": {
+       "point": -0.012,
+       "ci95": [
+        -0.0211,
+        -0.0016
+       ],
+       "p": 0.028
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.005,
+       "ci95": [
+        -0.0023,
+        0.0137
+       ],
+       "p": 0.228
+      },
+      "edge_f1": {
+       "point": -0.0018,
+       "ci95": [
+        -0.0163,
+        0.0126
+       ],
+       "p": 0.788
+      },
+      "branch_f1": {
+       "point": -0.008,
+       "ci95": [
+        -0.0242,
+        0.006
+       ],
+       "p": 0.318
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0024,
+       "ci95": [
+        -0.006,
+        0.0107
+       ],
+       "p": 0.592
+      },
+      "edge_f1": {
+       "point": -0.0003,
+       "ci95": [
+        -0.0133,
+        0.0137
+       ],
+       "p": 0.93
+      },
+      "branch_f1": {
+       "point": 0.004,
+       "ci95": [
+        -0.0098,
+        0.0188
+       ],
+       "p": 0.658
+      }
+     }
+    },
+    "subjects": 9,
+    "patches": 576
+   },
+   "rescored": {
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5918,
+      "edge_f1": 0.3332,
+      "branch_f1": 0.1149
+     },
+     "octasynth": {
+      "node_f1": 0.5724,
+      "edge_f1": 0.294,
+      "branch_f1": 0.1054
+     },
+     "plants": {
+      "node_f1": 0.5827,
+      "edge_f1": 0.3239,
+      "branch_f1": 0.1331
+     },
+     "roads": {
+      "node_f1": 0.5701,
+      "edge_f1": 0.2914,
+      "branch_f1": 0.0948
+     },
+     "leaves": {
+      "node_f1": 0.581,
+      "edge_f1": 0.3075,
+      "branch_f1": 0.0996
+     }
+    },
+    "contrasts": {
+     "plants - scratch": {
+      "node_f1": {
+       "point": -0.0091,
+       "ci95": [
+        -0.015,
+        -0.0022
+       ],
+       "p": 0.013
+      },
+      "edge_f1": {
+       "point": -0.0093,
+       "ci95": [
+        -0.0253,
+        0.006
+       ],
+       "p": 0.273
+      },
+      "branch_f1": {
+       "point": 0.0182,
+       "ci95": [
+        0.0094,
+        0.0277
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - scratch": {
+      "node_f1": {
+       "point": -0.0217,
+       "ci95": [
+        -0.0312,
+        -0.0138
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": -0.0418,
+       "ci95": [
+        -0.0655,
+        -0.0216
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0202,
+       "ci95": [
+        -0.034,
+        -0.0059
+       ],
+       "p": 0.0
+      }
+     },
+     "leaves - scratch": {
+      "node_f1": {
+       "point": -0.0109,
+       "ci95": [
+        -0.0185,
+        -0.0026
+       ],
+       "p": 0.005
+      },
+      "edge_f1": {
+       "point": -0.0257,
+       "ci95": [
+        -0.047,
+        -0.004
+       ],
+       "p": 0.02
+      },
+      "branch_f1": {
+       "point": -0.0154,
+       "ci95": [
+        -0.0263,
+        -0.0038
+       ],
+       "p": 0.014
+      }
+     },
+     "octasynth - scratch": {
+      "node_f1": {
+       "point": -0.0194,
+       "ci95": [
+        -0.0289,
+        -0.0079
+       ],
+       "p": 0.004
+      },
+      "edge_f1": {
+       "point": -0.0392,
+       "ci95": [
+        -0.0609,
+        -0.0172
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": -0.0095,
+       "ci95": [
+        -0.0261,
+        0.0074
+       ],
+       "p": 0.277
+      }
+     },
+     "plants - roads": {
+      "node_f1": {
+       "point": 0.0126,
+       "ci95": [
+        0.0041,
+        0.0216
+       ],
+       "p": 0.003
+      },
+      "edge_f1": {
+       "point": 0.0325,
+       "ci95": [
+        0.0186,
+        0.0494
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0383,
+       "ci95": [
+        0.031,
+        0.0451
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - leaves": {
+      "node_f1": {
+       "point": 0.0017,
+       "ci95": [
+        -0.0052,
+        0.0094
+       ],
+       "p": 0.66
+      },
+      "edge_f1": {
+       "point": 0.0164,
+       "ci95": [
+        0.0008,
+        0.0343
+       ],
+       "p": 0.035
+      },
+      "branch_f1": {
+       "point": 0.0336,
+       "ci95": [
+        0.0266,
+        0.0409
+       ],
+       "p": 0.0
+      }
+     },
+     "plants - octasynth": {
+      "node_f1": {
+       "point": 0.0103,
+       "ci95": [
+        0.0046,
+        0.0159
+       ],
+       "p": 0.0
+      },
+      "edge_f1": {
+       "point": 0.0299,
+       "ci95": [
+        0.0191,
+        0.0439
+       ],
+       "p": 0.0
+      },
+      "branch_f1": {
+       "point": 0.0277,
+       "ci95": [
+        0.0135,
+        0.0442
+       ],
+       "p": 0.0
+      }
+     },
+     "roads - octasynth": {
+      "node_f1": {
+       "point": -0.0023,
+       "ci95": [
+        -0.0119,
+        0.0076
+       ],
+       "p": 0.601
+      },
+      "edge_f1": {
+       "point": -0.0026,
+       "ci95": [
+        -0.0191,
+        0.016
+       ],
+       "p": 0.757
+      },
+      "branch_f1": {
+       "point": -0.0106,
+       "ci95": [
+        -0.0247,
+        0.0101
+       ],
+       "p": 0.277
+      }
+     },
+     "leaves - octasynth": {
+      "node_f1": {
+       "point": 0.0085,
+       "ci95": [
+        -0.0025,
+        0.0176
+       ],
+       "p": 0.106
+      },
+      "edge_f1": {
+       "point": 0.0135,
+       "ci95": [
+        -0.001,
+        0.0268
+       ],
+       "p": 0.067
+      },
+      "branch_f1": {
+       "point": -0.0059,
+       "ci95": [
+        -0.019,
+        0.0095
+       ],
+       "p": 0.427
+      }
+     },
+     "leaves - roads": {
+      "node_f1": {
+       "point": 0.0109,
+       "ci95": [
+        -0.0007,
+        0.0225
+       ],
+       "p": 0.066
+      },
+      "edge_f1": {
+       "point": 0.0161,
+       "ci95": [
+        -0.0064,
+        0.0369
+       ],
+       "p": 0.162
+      },
+      "branch_f1": {
+       "point": 0.0048,
+       "ci95": [
+        -0.0068,
+        0.0149
+       ],
+       "p": 0.395
+      }
+     }
+    },
+    "subjects": 9,
+    "patches": 576
+   }
+  }
+ },
+ "missing": []
+}

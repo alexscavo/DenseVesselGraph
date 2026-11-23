@@ -1,0 +1,524 @@
+{
+ "description": "E4-pilot summary (17 Nov 2026): plants-pretrained minus scratch on BRAVA-simp2, per budget, subject-paired CIs.\n\nRuns (stage 2, $SCRATCH/experiments/gnbm/dense_graph_20261030/<entry>/<run>; cluster/jean_zay/submit_pretraining_pilot_20261116.sh):\n  5%    BRAVA-simp2-b05  pilot_scratch_traced_r1116   vs pilot_plants3d_traced_r1116\n  25%   BRAVA-simp2-b25  pilot_scratch_traced_r1116   vs pilot_plants3d_traced_r1116\n  100%  BRAVA-simp2      traced_unet_wide_long_r1111  vs pilot_plants3d_traced_r1116  (scratch = the existing reference)\nDecodings: plain (final.json) and re-scored (final-v2-nms5-flipavg-edges.json), each at its own train-monitor thresholds.\nPer-patch counts from the saved validation rows as flip_stage2_summary_20261113.counts; subject-paired bootstrap as\nprotocol_report_20261106.paired (2000 subject resamples, seed 261030). Validation only; test never read. Single seed.",
+ "budgets": {
+  "5%": {
+   "entry": "BRAVA-simp2-b05",
+   "scratch_run": "pilot_scratch_traced_r1116",
+   "plants_run": "pilot_plants3d_traced_r1116",
+   "plain": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.35,
+      "edge": 0.85,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.3,
+      "edge": 0.75,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.4798,
+      "edge_f1": 0.1048,
+      "branch_f1": 0.0357,
+      "curve_f1": 0.2164,
+      "mae_beta0": 7.5479,
+      "mae_beta1": 0.0718
+     },
+     "plants": {
+      "node_f1": 0.5176,
+      "edge_f1": 0.1553,
+      "branch_f1": 0.0478,
+      "curve_f1": 0.2675,
+      "mae_beta0": 5.7895,
+      "mae_beta1": 0.2094
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": 0.0379,
+      "ci95": [
+       0.0313,
+       0.0448
+      ],
+      "p": 0.0
+     },
+     "edge_f1": {
+      "point": 0.0505,
+      "ci95": [
+       0.0372,
+       0.0634
+      ],
+      "p": 0.0
+     },
+     "branch_f1": {
+      "point": 0.0122,
+      "ci95": [
+       0.0045,
+       0.0207
+      ],
+      "p": 0.0
+     },
+     "curve_f1": {
+      "point": 0.0511,
+      "ci95": [
+       0.0387,
+       0.062
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": -1.7584,
+      "ci95": [
+       -1.9401,
+       -1.5959
+      ],
+      "p": 0.0
+     },
+     "mae_beta1": {
+      "point": 0.1375,
+      "ci95": [
+       0.0488,
+       0.2389
+      ],
+      "p": 0.0
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.25,
+      "edge": 0.45,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.25,
+      "edge": 0.5,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5618,
+      "edge_f1": 0.1894,
+      "branch_f1": 0.073,
+      "curve_f1": 0.3957,
+      "mae_beta0": 3.1693,
+      "mae_beta1": 0.172
+     },
+     "plants": {
+      "node_f1": 0.5712,
+      "edge_f1": 0.2179,
+      "branch_f1": 0.0854,
+      "curve_f1": 0.3635,
+      "mae_beta0": 3.2823,
+      "mae_beta1": 0.1514
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": 0.0094,
+      "ci95": [
+       0.0048,
+       0.0155
+      ],
+      "p": 0.0
+     },
+     "edge_f1": {
+      "point": 0.0285,
+      "ci95": [
+       0.018,
+       0.04
+      ],
+      "p": 0.0
+     },
+     "branch_f1": {
+      "point": 0.0123,
+      "ci95": [
+       0.0055,
+       0.0191
+      ],
+      "p": 0.0
+     },
+     "curve_f1": {
+      "point": -0.0322,
+      "ci95": [
+       -0.0434,
+       -0.0232
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": 0.113,
+      "ci95": [
+       -0.0088,
+       0.2486
+      ],
+      "p": 0.078
+     },
+     "mae_beta1": {
+      "point": -0.0206,
+      "ci95": [
+       -0.0582,
+       0.02
+      ],
+      "p": 0.326
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  },
+  "25%": {
+   "entry": "BRAVA-simp2-b25",
+   "scratch_run": "pilot_scratch_traced_r1116",
+   "plants_run": "pilot_plants3d_traced_r1116",
+   "plain": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.3,
+      "edge": 0.8,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.3,
+      "edge": 0.8,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.5611,
+      "edge_f1": 0.252,
+      "branch_f1": 0.0734,
+      "curve_f1": 0.4558,
+      "mae_beta0": 4.8085,
+      "mae_beta1": 0.7572
+     },
+     "plants": {
+      "node_f1": 0.5701,
+      "edge_f1": 0.2547,
+      "branch_f1": 0.0837,
+      "curve_f1": 0.4199,
+      "mae_beta0": 4.0618,
+      "mae_beta1": 0.6297
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": 0.009,
+      "ci95": [
+       0.0049,
+       0.0141
+      ],
+      "p": 0.0
+     },
+     "edge_f1": {
+      "point": 0.0026,
+      "ci95": [
+       -0.0046,
+       0.0089
+      ],
+      "p": 0.454
+     },
+     "branch_f1": {
+      "point": 0.0103,
+      "ci95": [
+       0.0053,
+       0.0148
+      ],
+      "p": 0.0
+     },
+     "curve_f1": {
+      "point": -0.0359,
+      "ci95": [
+       -0.0425,
+       -0.029
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": -0.7467,
+      "ci95": [
+       -0.928,
+       -0.5934
+      ],
+      "p": 0.0
+     },
+     "mae_beta1": {
+      "point": -0.1275,
+      "ci95": [
+       -0.1925,
+       -0.0593
+      ],
+      "p": 0.0
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.25,
+      "edge": 0.75,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.25,
+      "edge": 0.7,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6292,
+      "edge_f1": 0.3317,
+      "branch_f1": 0.1215,
+      "curve_f1": 0.4903,
+      "mae_beta0": 2.8608,
+      "mae_beta1": 0.3163
+     },
+     "plants": {
+      "node_f1": 0.627,
+      "edge_f1": 0.3313,
+      "branch_f1": 0.1266,
+      "curve_f1": 0.4749,
+      "mae_beta0": 2.6787,
+      "mae_beta1": 0.3513
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": -0.0022,
+      "ci95": [
+       -0.0068,
+       0.0027
+      ],
+      "p": 0.398
+     },
+     "edge_f1": {
+      "point": -0.0003,
+      "ci95": [
+       -0.0078,
+       0.0077
+      ],
+      "p": 0.905
+     },
+     "branch_f1": {
+      "point": 0.0051,
+      "ci95": [
+       0.0007,
+       0.0093
+      ],
+      "p": 0.024
+     },
+     "curve_f1": {
+      "point": -0.0154,
+      "ci95": [
+       -0.0194,
+       -0.0119
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": -0.1821,
+      "ci95": [
+       -0.2737,
+       -0.0924
+      ],
+      "p": 0.0
+     },
+     "mae_beta1": {
+      "point": 0.0351,
+      "ci95": [
+       -0.0264,
+       0.0953
+      ],
+      "p": 0.275
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  },
+  "100%": {
+   "entry": "BRAVA-simp2",
+   "scratch_run": "traced_unet_wide_long_r1111",
+   "plants_run": "pilot_plants3d_traced_r1116",
+   "plain": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.3,
+      "edge": 0.75,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.3,
+      "edge": 0.8,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6188,
+      "edge_f1": 0.3352,
+      "branch_f1": 0.1359,
+      "curve_f1": 0.5701,
+      "mae_beta0": 2.7433,
+      "mae_beta1": 1.2739
+     },
+     "plants": {
+      "node_f1": 0.6064,
+      "edge_f1": 0.3167,
+      "branch_f1": 0.1348,
+      "curve_f1": 0.5201,
+      "mae_beta0": 3.4154,
+      "mae_beta1": 0.7149
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": -0.0124,
+      "ci95": [
+       -0.0156,
+       -0.0077
+      ],
+      "p": 0.0
+     },
+     "edge_f1": {
+      "point": -0.0185,
+      "ci95": [
+       -0.0274,
+       -0.0103
+      ],
+      "p": 0.0
+     },
+     "branch_f1": {
+      "point": -0.0011,
+      "ci95": [
+       -0.0081,
+       0.006
+      ],
+      "p": 0.745
+     },
+     "curve_f1": {
+      "point": -0.05,
+      "ci95": [
+       -0.0577,
+       -0.0419
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": 0.672,
+      "ci95": [
+       0.4824,
+       0.8528
+      ],
+      "p": 0.0
+     },
+     "mae_beta1": {
+      "point": -0.559,
+      "ci95": [
+       -0.6974,
+       -0.415
+      ],
+      "p": 0.0
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   },
+   "rescored": {
+    "thresholds": {
+     "scratch": {
+      "node": 0.25,
+      "edge": 0.8,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     },
+     "plants": {
+      "node": 0.25,
+      "edge": 0.8,
+      "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+     }
+    },
+    "validation": {
+     "scratch": {
+      "node_f1": 0.6637,
+      "edge_f1": 0.4045,
+      "branch_f1": 0.209,
+      "curve_f1": 0.5856,
+      "mae_beta0": 3.0212,
+      "mae_beta1": 0.3324
+     },
+     "plants": {
+      "node_f1": 0.6536,
+      "edge_f1": 0.3847,
+      "branch_f1": 0.192,
+      "curve_f1": 0.5468,
+      "mae_beta0": 3.0651,
+      "mae_beta1": 0.2439
+     }
+    },
+    "plants_minus_scratch": {
+     "node_f1": {
+      "point": -0.0102,
+      "ci95": [
+       -0.0136,
+       -0.0064
+      ],
+      "p": 0.0
+     },
+     "edge_f1": {
+      "point": -0.0198,
+      "ci95": [
+       -0.025,
+       -0.0134
+      ],
+      "p": 0.0
+     },
+     "branch_f1": {
+      "point": -0.017,
+      "ci95": [
+       -0.0283,
+       -0.007
+      ],
+      "p": 0.0
+     },
+     "curve_f1": {
+      "point": -0.0388,
+      "ci95": [
+       -0.0462,
+       -0.0322
+      ],
+      "p": 0.0
+     },
+     "mae_beta0": {
+      "point": 0.044,
+      "ci95": [
+       -0.0728,
+       0.1646
+      ],
+      "p": 0.455
+     },
+     "mae_beta1": {
+      "point": -0.0885,
+      "ci95": [
+       -0.1461,
+       -0.0385
+      ],
+      "p": 0.0
+     }
+    },
+    "subjects": 8,
+    "patches": 1796
+   }
+  }
+ }
+}

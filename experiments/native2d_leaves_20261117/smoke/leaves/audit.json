@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "script": "prepare_native2d_leaves_20261117.py",
+  "created": "2026-11-17 11:14",
+  "seconds": 29.34574604034424,
+  "scale": "1/5",
+  "stride": 64,
+  "veins": "red+green",
+  "leaves": [
+    {
+      "mask_fraction": 0.023052675371223758,
+      "full_shape": [
+        2688,
+        1395
+      ],
+      "shape": [
+        538,
+        279
+      ],
+      "contracted_nodes": 62,
+      "contracted_edges": 86,
+      "leaf": "0001",
+      "split": "train",
+      "crops": 32,
+      "empty": 0
+    },
+    {
+      "mask_fraction": 0.01734349919743178,
+      "full_shape": [
+        2500,
+        1246
+      ],
+      "shape": [
+        500,
+        249
+      ],
+      "contracted_nodes": 55,
+      "contracted_edges": 69,
+      "leaf": "0019",
+      "split": "train",
+      "crops": 21,
+      "empty": 0
+    },
+    {
+      "mask_fraction": 0.017455540355677153,
+      "full_shape": [
+        3225,
+        1530
+      ],
+      "shape": [
+        645,
+        306
+      ],
+      "contracted_nodes": 70,
+      "contracted_edges": 91,
+      "leaf": "0000",
+      "split": "validation",
+      "crops": 40,
+      "empty": 0
+    },
+    {
+      "mask_fraction": 0.019130449643942754,
+      "full_shape": [
+        3047,
+        1229
+      ],
+      "shape": [
+        609,
+        246
+      ],
+      "contracted_nodes": 96,
+      "contracted_edges": 121,
+      "leaf": "0061",
+      "split": "validation",
+      "crops": 27,
+      "empty": 0
+    }
+  ],
+  "crops": {
+    "train": 53,
+    "validation": 67
+  },
+  "render_input": {
+    "root": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/render_inputs_20261117/smoke/leaves",
+    "train": 50,
+    "val": 20
+  },
+  "training_node_quantiles": {
+    "min": 6.0,
+    "p50": 18.0,
+    "p90": 24.800000000000004,
+    "p99": 28.959999999999994,
+    "max": 30.0
+  }
+}
