@@ -1979,6 +1979,48 @@ before it. Decoding of the recipe: `--flip-average --flip-average-edges --nms 5`
 seed, validation only. The throw-away figures and the fine-tune runs of the arms that were not adopted were
 deleted on 16 Nov; their result files stay in `experiments/final_try_20261113/`.
 
+### 4.19 Could a global selection step remove our false edges? (DONE, 17 Nov 2026; CPU, descriptive)
+
+**Why.** Trace-and-classify methods (Türetken TPAMI 2016, Mosinska TPAMI 2020) put a global selection step (an
+integer program) after the path classifier. Ours keeps each candidate with P(edge) ≥ τ independently. The question was
+whether that missing step explains part of our false edges, before building arm A3 of
+`competitor_selection_20261117.md`.
+
+**How.** `scripts/selection_diagnosis_20261117.py` on the saved validation rows of `traced_unet_wide_long_r1111`
+(adopted decoding, own training-monitor thresholds; the recomputed edge F1 equals the reported one on all three).
+Each accepted false edge is classed on the interior of its curve (> 2 mm from both end nodes): *redundant* = ≥ 80%
+within 1.5 mm of another accepted edge (the vessel is drawn twice); else *on-vessel* = ≥ 80% within 1.5 mm of the GT
+centreline; else *off-vessel*. Then the simplest global rule: lowest score first, drop an edge when the edges still
+kept cover ≥ θ of its interior; θ = 0.8 fixed in advance (0.6 / 0.9 give the same picture), subject-paired CIs. Job
+335301; results `experiments/selection_diagnosis_20261117/<entry>-traced_unet_wide_long_r1111.json`.
+
+| | IXI | BRAVA | TopBrain CTA |
+|---|---|---|---|
+| Correct / false edges per patch | 6.24 / 3.43 | 3.36 / 3.55 | 2.16 / 3.28 |
+| False edges: redundant / on-vessel / off-vessel | 30% / 59% / 11% | 21% / 48% / 30% | 36% / 39% / 25% |
+| Oracle: drop only the redundant false edges, edge F1 | +0.027 | +0.019 | +0.038 |
+| Oracle: drop only the on-vessel false edges | +0.056 | +0.046 | +0.042 |
+| Correct edges that are themselves ≥ 80% covered by another edge | 17% | 12% | 24% |
+| Greedy rule θ = 0.8: correct / false edges dropped per patch | 0.76 / 0.77 | 0.20 / 0.51 | 0.30 / 0.82 |
+| Greedy rule, edge F1 | −0.032 [−0.036, −0.028] | −0.007 [−0.009, −0.004] | −0.018 [−0.023, −0.012] |
+| Greedy rule, Branch / Curve F1 | −0.053 / −0.009 | +0.005 / −0.006 | −0.012 / −0.009 |
+| Greedy rule, \|β₁\| / \|β₀\| error | +0.02 (ns) / +0.69 | −0.30 / +0.36 | −0.32 / +0.46 |
+
+**Reading.**
+- Redundant routes are real: a fifth to a third of the false edges. A perfect selection that removed only them would
+  give +0.02 to +0.04 edge F1 (oracle, uses GT labels; ceiling, not a result).
+- A geometric rule cannot find which of two overlapping edges is the wrong one. Duplicates come in pairs where one is
+  usually correct (12–24% of correct edges are covered by another edge), and the edge score does not separate them
+  (median score of false edges 0.92–0.95 vs correct 0.96–0.98). On IXI the rule drops as many correct edges as false
+  ones. It also breaks components (|β₀| error up everywhere), and lowers loops only on BRAVA and CTA.
+- Most false edges are on the vessel but end at the wrong node (59% / 48% / 39%; for false edges with both ends
+  matched, 55–70% skip exactly one GT node, i.e. they jump over a junction or end at a spurious detection). Off-vessel
+  edges mostly join two unmatched detections. Both are node errors, which no edge selection fixes.
+- Same conclusion as §4.15 item 5 and the 12 Nov hysteresis and dedupe decoding: the deciding question is whether a
+  detection is a real node. A useful selection step would need node evidence (a learned, joint node and edge
+  decision), not only edge scores or geometry. Not adopted; A3 stays optional, with this ceiling as its motivation.
+  Single seed, validation only.
+
 ## 5. 2D (validation; node / edge F1 @2 units)
 
 | Dataset | RelationFormer B0 (mixed pretraining) | Dense 16-NN, from scratch |
@@ -1991,7 +2033,48 @@ deleted on 16 Nov; their result files stay in `experiments/final_try_20261113/`.
 - AV-WIDE is node-limited.
 - REAVER overfits and has 2 validation images.
 
-Report: `DenseVesselGraph/experiments/dense_graph_2d_20261030/report.md`.
+Report: `DenseVesselGraph/experiments/dense_graph_2d_20261030/report.md`. The table above is the 30 Oct 2D port (16-NN, K8,
+plain U-Net, original crop graphs); it is superseded by the 2D twin below.
+
+**2D twin of the current recipe (16 Nov 2026; RUNNING).** The 2D pipeline now follows the 3D one step for step:
+- **GT:** the 5 Nov re-contracted crops, simplified with the 3D code at the 2D matching tolerance (2 native units: pixels
+  for AV-WIDE and OCTA-Synth, µm for REAVER), as the 3D 2 mm rule (`scripts/native2d_graph_caches_20261116.py`; the
+  crops are embedded in the 3D cache format with a zero third coordinate and `simplify_cache` runs unchanged). Nodes
+  −2.2% (AV-WIDE), −8.0% (REAVER), −2.7% (OCTA-Synth), mostly crop leftovers (junctions moved to the crop exit,
+  fragments); no crop rejected. Entries `<dataset>` and `<dataset>-simp2` in `experiments/native2d_graphs_20261116/plan2d.json`
+  (monitors: 256 training / 128 validation crops, seeded).
+- **Model and training** (`scripts/dense_graph_2d_20261116.py`, `scripts/dense_graph_traced_2d_20261116.py`): U-Net wide;
+  stage 1 about 100 epochs capped at 60k updates (AV-WIDE 17.3k, REAVER 3.2k, OCTA-Synth 60k); stage 2 traced
+  candidates (8-neighbourhood geodesic Voronoi) + 16-NN fallback, one K24 head, arc penalty 0.1, offsets in the 3x3
+  neighbourhood, 7.5k updates at lr 3e-4 from stage 1; augmentation = quarter turns + the 3D image noise; re-scored with
+  `--flip-average --flip-average-edges --nms 5` (4 flips in 2D). Everything dimension-free is imported from the 3D
+  modules (labels, candidate union, K rule, compression, evaluation, threshold selection), so it cannot drift; the 3D
+  `resample` was made dimension-generic (identical results in 3D). Scored with the 3D evaluation (`D.evaluate`).
+- **Checks** (`scripts/check_dense_graph_2d_20261116.py`, `experiments/native2d_graphs_20261116/checks*.json`): rotations
+  and flips exact; GT orientation confirmed against the image; oracle decoding node / edge F1 1.000 / 1.000 (AV-WIDE,
+  REAVER), 0.997 / 0.995 (OCTA-Synth); tracing on the GT centreline reaches 98% / 100% / 83% of the GT edges; the full
+  prediction path (tracing, K24, compression, flip-averaged edges) runs on real candidates; GPU smoke of all three steps.
+- Not ported (not in the current recipe): node roles, two-hop / pass-through, gap features. Runs: jobs 290021–290029
+  (`$SCRATCH/experiments/gnbm/dense_graph_2d_20261116/<entry>/{spline6,traced}_unet_wide_r1116`). Single seed, validation.
+- **First results (DONE for AV-WIDE, REAVER, OCTA-Synth; validation, single seed; node / edge F1).** OCTA-Synth 0.938 /
+  0.845 re-scored (stage 1 0.933 / 0.845). AV-WIDE 0.461 / 0.160 re-scored; its validation peaks at ~5.8k of 17.3k
+  stage-1 updates and then overfits (17 training images); 98% of missed edges lack an endpoint node. REAVER 0.770 / 0.498
+  before re-scoring but 0.642 / 0.302 after: the training monitor is the whole 4-image training set and is memorised
+  (F1 ≈ 1), so train-only threshold selection is degenerate (node threshold 0.2 → 0.45, recall 0.68 → 0.48). Not
+  comparable to the 30 Oct table (different GT).
+- **2D pretraining test (RUNNING, 16 Nov).** Same target recipe, stage 1 warm-started from a 60k-update stage 1 on a
+  source (`submit_dense_graph_2d_20261116.sh pre <source> <targets>`; runs `pre-<source>_*`). Sources: OCTA-Synth,
+  2D plants (`plants-simp2`), 20 US Cities roads (`roads-simp2`, new: `scripts/prepare_native2d_roads_20261116.py`,
+  30 / 8 seeded regions, 25,020 / 6,824 crops; the pickle graphs are (row, col), checked against the road mask).
+  Stage 1 so far: REAVER OCTA-pretrained 0.820 / 0.567 vs scratch 0.786 / 0.483 (different thresholds); AV-WIDE
+  0.406 / 0.105 vs 0.420 / 0.119 (no gain).
+- **Two more real 2D targets (RUNNING, 16 Nov; `scripts/prepare_native2d_fundus_20261116.py`).** Same construction as the
+  other 2D and 3D targets (whole-image graph → degree-2 contraction → 128 px grid with all tiles → crop re-contraction →
+  2-unit rule). **AV-DRIVE**: the AV-DRIVE graphs (AV-WIDE format and conversion) on the DRIVE images (PaddleSeg mirror;
+  92–100% of vertices within 1 px of the DRIVE manual mask per image); DRIVE training images 21–40 → 15 train / 5
+  validation, DRIVE test 01–20 → test (not cropped); 375 / 125 crops. **RETA** (IDRiD fundus, 1024²): graph = skeleton of
+  the whole vessel mask (`from_mask`, the REAVER mask path), 54 masked images → 36 / 9 / 9 seeded (test not cropped);
+  2,304 / 576 crops. Entries `avdrive(-simp2)`, `reta(-simp2)`; scratch and OCTA-Synth-pretrained runs launched.
 
 ## 6. Limitations and next steps
 

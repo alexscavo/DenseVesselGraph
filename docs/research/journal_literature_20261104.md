@@ -542,6 +542,46 @@ carry radius, so check before relying on it.
 
 ---
 
+## E. Update, 16 Nov 2026: methods found after 4 Nov, and who uses which dataset
+
+The 13 Nov survey [`architecture_competitors_20261113.md`](architecture_competitors_20261113.md) (primary sources,
+links there) adds the first four rows; VesselFusion was found by a search on 16 Nov (abstract-level only). The
+competitor and dataset decisions taken from this are in the journal plan, §2 and §4.
+
+| Method | Mechanism | 3D data | Code |
+|---|---|---|---|
+| **Sobisch et al.** (MICCAI 2026, SWITCH workshop) | ResNet/FPN node detector on an anchor lattice, sliding windows; gated GNN scores k-NN pairs; spanning-tree decoder (no loops) | TopCoW MRA / CTA | not found |
+| **TopoVST** (arXiv 2603.14909, under review) | GNN on multi-scale sphere graphs predicts directions and radii; wave-propagation skeleton tracing; seeds from a coarse nnU-Net | ASOCA, AortaSeg24 | github.com/EndoluminalSurgicalVision-IMR/TopoVST, partial |
+| **RefTr** (now confirmed in MICCAI 2026 proceedings) | as §A.6 item 1 | as Trexplorer Super | README still "cleaning up" |
+| **VisAdj** (CIKM 2026, 2D) | SAM-family backbone, dense node map, adaptive neighbour sampling, line-graph transformer; samples features along a learned quadratic Bézier path | 2D only (OCTA-500, roads, diagrams) | github.com/Jiahao-Xie-86/VisAdj |
+| **VesselFusion** (ISBI 2026, arXiv 2603.08135) | conditional diffusion over centreline point coordinates, coarse-to-fine, voting aggregation | ImageCAS | not found |
+
+Cited but out of scope as baselines: VesselTok (ECCV 2026; graph tokenisation and generation, not image-to-graph),
+PPCAR-Net (sparse X-ray views to coronary B-splines), FPG-Seg (2D annotation-free segmentation).
+
+**Consequence for the novelty claims.** Dense detection followed by learned connectivity is published (Mathys 2025,
+Sobisch 2026), and feature sampling along a curved candidate path is published in 2D (VisAdj). What remains ours:
+geodesic traced candidates in 3D, path-aligned corridor features, loop-capable output, and learned compact B-spline
+edge geometry.
+
+**Who reports on which 3D dataset**
+
+| Dataset | Methods |
+|---|---|
+| Synthetic vessels (Tetteh) | RelationFormer, Vesselformer, Berger, Trexplorer, Vesselpose (multi-tree) |
+| PARSE 2022 | Trexplorer Super, RefTr, Vesselpose |
+| ATM'22 | Trexplorer Super, RefTr |
+| Single-tree synthetic (Naeem) | Trexplorer Super, RefTr, Vesselpose |
+| TopCoW | Sobisch, Musio (CoW graphs), Skeleton Recall |
+| ImageCAS | DeformCL, VesselFusion |
+| ASOCA, AortaSeg24 | TopoVST |
+| VesSAP | Berger |
+| TPLSM microscopy | Mathys |
+
+No competitor reports on BRAVA, TubeTK, IXI, TopBrain or SMILE-UHURA.
+
+---
+
 ## Sources (primary pages used)
 
 - **Relationformer:**
@@ -608,6 +648,8 @@ carry radius, so check before relying on it.
   - VesselSim: arXiv 2605.26277;
   - VessShape: arXiv 2510.27646;
   - FreeCOS: arXiv 2307.07245.
+- **Section E (16 Nov):** the links in `architecture_competitors_20261113.md`; VesselFusion: arxiv.org/abs/2603.08135
+  (abstract and search summaries only); TopoVST: arxiv.org/abs/2603.14909.
 - **Section C:** URLs are given in the delegated survey. Key records:
   - registry.opendata.aws/janelia-mouselight;
   - github.com/BigNeuron/Data;

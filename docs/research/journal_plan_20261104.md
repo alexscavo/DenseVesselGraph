@@ -3,8 +3,12 @@
 Target: **Medical Image Analysis** (MICCAI-extension special issue), submission in about 3 months
 (early Feb 2027). This is the journal extension of the MICCAI 2026 paper *"Structural Congruence
 Matters"* (provisional accept). Status labels: DONE / RUNNING / PROPOSED. Literature and resources:
-[`journal_literature_20261104.md`](journal_literature_20261104.md). The current model and its results:
+[`journal_literature_20261104.md`](journal_literature_20261104.md) and the 13 Nov architecture survey
+[`architecture_competitors_20261113.md`](architecture_competitors_20261113.md). The current model and its results:
 [`dense_traced_model_20261102.md`](dense_traced_model_20261102.md).
+
+**16 Nov 2026 (decisions by U in a QA session):** competitor set, fairness protocol, cost reporting, datasets and
+their tiers, seeds for baselines. They replace §2's 3D-target table and §4, and update §6–§11.
 
 Shorthand:
 - **Dense model**: the two-stage detect-and-trace extractor (stage 1 U-Net maps; stage 2 traced candidates, edge head, B-spline geometry).
@@ -30,17 +34,40 @@ These claims address the MICCAI reviews: medically relevant baselines; more than
 
 ## 2. Datasets
 
-**3D targets** (fine-tuning and evaluation). Graph GT extraction must start from very good segmentations.
+**3D targets** (fine-tuning and evaluation), decided 16 Nov. Graph GT extraction must start from very good
+segmentations. Every target is trained and scored on its 2 mm GT (§4.14 of the model doc), with the original GT
+reported next to it.
 
-| Dataset | Modality | GT | Status |
-|---|---|---|---|
-| SyntheticMRI (DeepVesselNet / Tetteh) | synthetic MRA | provided graphs | DONE (in use); the shared benchmark of RelationFormer, Vesselformer, Berger, Trexplorer, Vesselpose |
-| IXI | MRA | graphs from vessel masks (Voreen/Vedo pipeline) | DONE (in use); **mask provenance undocumented, must be settled** |
-| BRAVA | MRA | manual SWC traces | DONE (in use) |
-| TopBrain (MICCAI 2025 challenge) | CTA + MRA | graphs from its segmentations with our pipeline | PROPOSED |
-| VesSAP | mouse-brain microscopy | graphs as in Berger et al. | PROPOSED |
-| Circle of Willis centreline graphs (Musio et al., 250, CC BY-NC) | MRA/CTA | provided graphs | PROPOSED |
-| Others with excellent segmentations | — | — | open |
+*Core targets: every method, baselines with 3 seeds.*
+
+| Dataset | Modality | GT | Why core | Status |
+|---|---|---|---|---|
+| BRAVA | MRA, healthy | manual SWC traces | expert-traced | DONE (in use) |
+| TubeTK (Skwerer trees) | MRA, healthy, 97 subjects (67/14/16) | expert semi-automatic centreline trees with radii; rooted, loop-free | second expert-traced MRA set; trackers run natively | prepared 5 Nov (`TubeTK_skwerer_20261105`); not yet trained |
+| TopBrain CTA | CTA, patients | graphs from masks with our pipeline | CT modality, mask-derived GT | DONE (in use) |
+| PARSE 2022 | CT pulmonary arteries | Kimimaro graphs (Naeem et al., Zenodo 15888958, academic use only) | shared benchmark of Trexplorer Super, RefTr and Vesselpose | PROPOSED (to acquire) |
+
+*Extended targets: our model + RelationFormer + Vesselpose + nnU-Net/Skeleton Recall; baselines with 1 seed.*
+
+| Dataset | Modality | GT | Role | Status |
+|---|---|---|---|---|
+| SyntheticMRI (DeepVesselNet / Tetteh, Berger's version) | synthetic MRA | provided graphs | literature benchmark of the RelationFormer family; clean-label control (terminal recall 0.92 against 0.07–0.31 on real data). Reported on the original and the 2 mm GT | DONE (in use) |
+| IXI | MRA, healthy | graphs from vessel masks (our pipeline) | largest real set | DONE (in use); **mask provenance: U documents it (Phase 0)** |
+| TopBrain MRA | MRA, same patients as TopBrain CTA | graphs from masks | modality pair | entries exist (`TopBrainMRA-simp2`); not yet trained |
+| SMILE-UHURA | 7T TOF MRA, 14 subjects | graphs to derive from the corrected masks | small vessels at ultra-high resolution | raw + preprocessed here; graphs PROPOSED |
+
+*Reproduction benchmarks: only each competitor's native method plus our model, to reproduce the published number
+first and then add our metrics (§4.1).*
+
+| Dataset | Native competitors | Status |
+|---|---|---|
+| TopCoW 2024 + CoW centreline graphs (Musio et al., CC BY-NC) | Sobisch et al., Musio et al. | images here (125 MRA + 125 CTA); graphs to download. **TopBrain patients are TopCoW patients: splits must be subject-disjoint** |
+| ATM'22 | Trexplorer Super, RefTr (airways) | PROPOSED (to acquire) |
+| ImageCAS | DeformCL, VesselFusion | PROPOSED (to acquire); masks only, graphs derived by us |
+| SyntheticMRI | RelationFormer, Vesselformer, Berger | already a target |
+
+Not adopted (16 Nov): VesSAP, single-tree synthetic (Naeem), ASOCA / AortaSeg24 (TopoVST's benchmarks; TopoVST is
+reproduced on our core targets only).
 
 **2D targets:** retinal fundus (AV-WIDE; DRIVE-like sets), REAVER, OCTA (OCTA-Synth plus a real OCTA set).
 Status: AV-WIDE, REAVER and OCTA-Synth DONE (prepared); the rest PROPOSED. More datasets are coming from
@@ -74,21 +101,61 @@ Proposed default (PROPOSED):
 
 Ablation: flat slab vs bent textured sheet vs tube rendering vs tube rendering with multi-tree composition.
 
-## 4. Baselines
+## 4. Baselines (decided 16 Nov 2026)
 
-| Baseline | Type | Notes |
-|---|---|---|
-| RelationFormer (Shit 2022) | set prediction | Apache-2.0; already run at literature scale (DONE on IXI/BRAVA) |
-| Berger et al. 2024/25 (cross-domain, cross-dimension) | set prediction + transfer | MIT; also a pretraining baseline (roads/OCTA to 3D) |
-| Vesselformer | set prediction | no stated license (research comparison) |
-| Trexplorer Super (MICCAI 2025) | tree tracking | tree-only (cannot represent loops); heavy (4×A100, ~2M iterations); no license; evaluated where GT is a tree, with the limitation stated |
-| Vesselpose (MIDL 2026) | mask + direction field + guided TEASAR | MIT; strong on real data |
-| nnU-Net (± Skeleton Recall) → Kimimaro/Voreen | segment + skeletonise | the classic pipeline reviewers asked for; GT-tool bias noted (the GT generator favours itself) |
-| clDice / DSCNet segmentation → same skeletonisation | topology-aware segmentation | optional |
-| Mathys et al. 2025 (U-Net detector + adjacency) | dense, closest prior | no code found: cite and contrast; reimplement only if time allows |
+Scope: methods that map an image to a vessel (or airway) graph or centreline. Excluded: pure graph models
+(unconditional vessel-graph generation such as Prabhakar 2024 diffusion or VesselTok's generation; link prediction on
+VesselGraph / ogbl-vessel) and road-only methods. Details and links: [`architecture_competitors_20261113.md`](architecture_competitors_20261113.md).
 
-All baselines are trained on our splits with their published recipes, at literature-scale budgets. All are
-evaluated by our metric suite (§5) at patch level; full volume is added when available.
+| Baseline | Paradigm | Native regime | Notes |
+|---|---|---|---|
+| RelationFormer (ECCV 2022) | set prediction | 64³ patches | Apache-2.0; DONE on IXI / BRAVA / SyntheticMRI on the original GT; to redo on the 2 mm GT |
+| Vesselformer (MIDL 2023) | set prediction + radius token + patch merger | 64³ patches | separate row (built for 3D vessels); no stated license. Its merger is the zero-overlap stitching row of E7 |
+| Berger et al. (WACV 2025) | RelationFormer + 2D→3D projection | 64³ patches | MIT; the **pretraining** baseline of pillar 2, not a separate architecture row |
+| Sobisch et al. (MICCAI 2026, SWITCH workshop) | detector + kNN GNN + spanning-tree decoder | whole volume (sliding windows) | closest architecture; TopCoW only; no code: **reimplemented**, labelled as such, checked against its TopCoW number first. Cannot output loops |
+| Mathys et al. (ICLR 2025 workshop) | node regressor + full adjacency network | patches | no code: **reimplemented**, labelled as such |
+| Vesselpose (MIDL 2026) | mask + direction field + guided TEASAR | whole volume | MIT; closest "dense map + tracing" method; tree-oriented reconstruction |
+| DeformCL (CVPR 2025) | deformable centreline graph from coarse segmentation | whole volume | no license; old Detectron2 / PyTorch3D stack |
+| TopoVST (2026 preprint, under review) | GNN tracker on sphere graphs + wave-propagation tracing | whole volume, seeds from a coarse nnU-Net | code partial (configurations "coming soon") |
+| RefTr (MICCAI 2026), else Trexplorer Super (MICCAI 2025) | tree tracking | whole volume, one root per tree | one tracker only; RefTr if its code can be run faithfully. **GT roots given on every dataset** (oracle advantage, disclosed); loops it cannot output count against it, and a loop-free subset is reported too |
+| nnU-Net ResEnc + Skeleton Recall → Voreen → 2 mm rule | segment, then skeletonise | whole volume | the reference reviewers asked for |
+| clDice → Voreen → 2 mm rule | segment, then skeletonise | whole volume | topology-aware loss |
+| DSCNet → Voreen → 2 mm rule | segment, then skeletonise | whole volume | dynamic snake convolution |
+
+Not adopted as trained baselines: plain nnU-Net and vesselFM (U, 16 Nov; vesselFM can come back if a reviewer asks),
+GraphMorph (no code), VesselFusion (ISBI 2026, no code; cite), Musio's CoW A* baseline (reproduced on TopCoW only).
+**Novelty caveat:** dense detection plus learned connectivity already exists (Mathys, Sobisch), and curved-path
+feature sampling exists in 2D (VisAdj, CIKM 2026). The claims rest on geodesic traced candidates, path-aligned 3D
+features, loop-capable output and the learned compact B-spline geometry.
+
+### 4.1 Fairness protocol (decided 16 Nov 2026)
+
+1. **Native input regime.** Patch-native methods (RelationFormer, Vesselformer, Mathys) train and predict on our
+   64³ patches. Volume-native methods (Sobisch, Vesselpose, DeformCL, TopoVST, the tracker, segment-then-skeletonise)
+   train and predict on whole volumes; their output graph is cut into our evaluation patches with the same
+   boundary-node rule as the GT. Segment-then-skeletonise graphs are built exactly as our GT patches are built (to
+   verify in the cache code). No method is forced onto an input it was not designed for.
+2. **Identical scoring.** Every method is scored on the 2 mm GT with the full metric suite (§5): graph F1s, Curve F1,
+   components, loops, Betti errors, representation size and compute.
+3. **Published recipes, trained to convergence**, checkpoint and thresholds chosen on training data only (§6.1).
+   Each method may use its usual test-time mirroring, since our flip-averaged decoding is test-time augmentation; our
+   tables give both of our decodings.
+4. **Reproduction first.** On each competitor's own benchmark (§2) we rerun it, reproduce its published number, and
+   then add our metrics, including the ones its paper does not report (components, loops, Betti errors,
+   efficiency). This needs each method's outputs, not only its published tables.
+5. **Disclosed adaptations.** GT roots for the tracker, reimplementations (Sobisch, Mathys), any conversion of
+   densely sampled centreline graphs to junction / end / boundary nodes, and any post-hoc spline fitting of a
+   competitor's curves are all labelled.
+
+### 4.2 Training cost (decided 16 Nov 2026)
+
+- The main table compares every method at its own best (published recipe, trained to convergence).
+- A **measured cost table** for every method, all on our H100 nodes: training GPU-hours, updates × batch (samples
+  seen), parameters, peak memory, inference time per patch and per volume (ours with and without flip averaging).
+  Numbers quoted from papers on other hardware are not compared.
+- **Accuracy against GPU-hours** on one dataset: saved checkpoints of every method scored at matched compute points
+  (e.g. 1, 3, 10, 30, 100 GPU-hours). Checkpoints must be saved during the main runs.
+- Compute efficiency is kept separate from label efficiency (pillar 2, E4).
 
 ## 5. Metric suite
 
@@ -112,7 +179,18 @@ Each metric is computed at patch level and, when available, at full-volume level
 - Fixed subject-level train/val/test splits per dataset. The test sets stay untouched until a single
   final locked evaluation.
 - Thresholds, checkpoints and hyperparameters are chosen on the train monitor only (current rule).
-- Three seeds for every main and ablation run. Report mean ± sd and subject-paired bootstrap 95% CIs on paired differences.
+- Three seeds for every main and ablation run of our model. Report mean ± sd and subject-paired bootstrap 95% CIs on
+  paired differences.
+- **Baselines: 1 seed, extended only by a rule fixed in advance (decided by U, 16 Nov 2026; replaces "3 seeds on the
+  core targets" of the same day).** The heaviest (tracker, TopoVST, DeformCL) run on the core targets only. A baseline
+  on a given target gets 2 more seeds (3 in total) when, after its first seed, either:
+  1. its primary endpoint (edge F1, Curve F1, |β₀| or |β₁| error at the headline operating point, §6.1) is within
+     0.03 F1 or 0.10 Betti error per patch of our model's 3-seed mean, or ahead of it; or
+  2. the subject-paired 95% CI of our model minus that seed includes zero on a primary endpoint.
+
+  The rule is applied once, per baseline, target and endpoint, and its outcome is reported (which baselines got more
+  seeds and why). A baseline that is clearly behind keeps one seed, which is usual in this literature (only Trexplorer
+  Super reports repeated runs). Single-seed baselines are stated as such in the tables.
 - Equal total update counts across regimes, so "more exposure" is not mistaken for transfer.
 - Literature-scale training budget for every method before any option is dismissed.
 
@@ -155,9 +233,13 @@ on training monitors). Dotted line: per-dataset choice; dashed: leave-one-datase
 ## 7. Experiments
 
 **E1. Main comparison (method pillar).**
-- Final dense model vs all baselines.
-- 3D targets: SyntheticMRI, IXI, BRAVA, TopBrain, VesSAP / CoW. 2D targets: fundus, REAVER, OCTA.
-- 3 seeds, full budget.
+- Final dense model vs all baselines (§4), under the fairness protocol (§4.1).
+- 3D core targets (every method): BRAVA, TubeTK, TopBrain CTA, PARSE. 3D extended targets (ours + RelationFormer +
+  Vesselpose + nnU-Net/Skeleton Recall): SyntheticMRI, IXI, TopBrain MRA, SMILE-UHURA. 2D targets: fundus, REAVER, OCTA.
+- E1b, reproduction benchmarks: TopCoW (Sobisch, Musio), ATM'22 (tracker), ImageCAS (DeformCL), SyntheticMRI
+  (RelationFormer family), plus PARSE (tracker, Vesselpose); our model run there, our metrics added for everyone.
+- Seeds: 3 for ours; baselines 1, extended to 3 only by the pre-set rule of §6. Full budget. Cost table and
+  accuracy-vs-GPU-hours curve (§4.2).
 
 **E2. Continuous vs straight edges.**
 - The same model with straight, polyline and spline edges (fixed K vs adaptive K), with nodes identical.
@@ -175,6 +257,32 @@ on training monitors). Dotted line: per-dataset choice; dashed: leave-one-datase
 
 Many of these are DONE on a single seed; they need 3 seeds on the final configuration.
 
+**E4-pilot. Does pretraining help the dense model at all? (decided by U, 16 Nov 2026; PROPOSED)** A go / no-go for
+the pretraining pillar before Phase 3 is built. Pretraining has never been tested on the dense model, which already
+beats the pretrained RelationFormer from scratch.
+- **Target:** BRAVA (2 mm GT), U-Net wide, current recipe.
+- **Arms:** scratch / plants (3D2cut) / leaves (HALVS) / roads (20 US Cities) / **procedural control** (random
+  branching trees, size statistics matched to the plants: nodes per patch, branch lengths, branching angles).
+- **Input, identical for every source:** each source is drawn from its GT graph only (node positions and edge paths),
+  with one line profile and one width rule for all (U, 16 Nov). **No per-source or per-target attribute is used:**
+  the sources' own widths (plant drawing widths, vein widths) are discarded, and target radii (e.g. BRAVA's SWC
+  radii) are not used, because not every source has them. Width is drawn per edge from one fixed distribution, a
+  renderer constant set once before the runs and identical for every arm. The drawing is then placed as a 5-voxel slab at a random depth, bent by the smooth height field (nodes and paths warped
+  consistently), noise-textured, then rotated / flipped as the targets are. Arms therefore differ only in graph
+  structure. This answers the objection "you changed the inputs so much that synthetic data would do the same": the
+  procedural control is that synthetic data, rendered identically.
+- **Regime:** sequential (pretrain once per source, then fine-tune on BRAVA). **No domain-adaptation head** in the
+  pilot. The MICCAI RelationFormer used Berger's image- and graph-level adversarial heads (B0 configs); they align
+  source and target during co-training, which this regime does not do. The graph-level head has no counterpart in the
+  dense model. If the pilot shows no gain, step 2 is the mixed regime with an image-level adversarial head on the
+  U-Net bottleneck.
+- **Budgets:** 5%, 25%, 100% of BRAVA training subjects; 1 seed, then 3 seeds at the deciding budget.
+- **Go / no-go, fixed in advance:** go if plants or leaves beat scratch at 5% or 25% on edge F1 (subject-paired CI
+  excludes zero) **and** beat both roads and the procedural control. If biological ≈ procedural > scratch, the
+  finding is "any branching structure helps" and the claim drops "biological". If nothing beats scratch, the journal
+  becomes a method paper with a limited-label analysis, and the null result is reported.
+- **Cost:** roughly 15 fine-tunes and 4 pretraining runs, ~60–100 GPU-hours (estimate, to measure).
+
 **E4. Pretraining pillar**, pruned as agreed:
 - Full label-budget curves on 1–2 2D targets and 1–2 3D targets:
   - budgets 1, 2, 5, 10, 25 and 100% of subjects;
@@ -188,7 +296,10 @@ Many of these are DONE on a single seed; they need 3 seeds on the final configur
 
 **E6. Structural congruence.** Per-source structural statistics (branch angles, segment lengths, tortuosity, loop density, radius distribution) versus per-target statistics, related to the transfer gain from E4.
 
-**E7. Full-volume evaluation.** Stitched whole-subject graphs. A section of its own if strong, otherwise supplementary.
+**E7. Full-volume evaluation.** A single experiment (U, 16 Nov), with the methods that produce whole-volume graphs:
+ours (stitched), Vesselformer + its merger, Vesselpose, Sobisch, DeformCL, TopoVST, the tracker and the
+segment-then-skeletonise rows. Methods not designed for whole volumes are not forced into it. A section of its own
+if strong, otherwise supplementary.
 
 ## 8. Compute (rough)
 
@@ -203,6 +314,12 @@ Many of these are DONE on a single seed; they need 3 seeds on the final configur
 | E1–E3 with 3 seeds | | ~300 |
 
 At today's usage rate (~50 GPU-h/day) this fits in about 2 months, if the H100 queue cooperates.
+
+**To re-estimate (16 Nov).** The table above predates the 16 Nov baseline and dataset decisions: 8 targets, about
+12 trained methods. Untiered, at 3 seeds, that was about 290 runs and several thousand GPU-hours before the tracker
+(reported at 4×A100 for ~2M iterations per run). The tiering (core / extended, heavy methods on the core only) and
+single-seed baselines extended only by the §6 rule were chosen to bring this back towards the plan. Each baseline's cost is to be measured with a smoke
+run before its production runs, and this section rewritten from those measurements.
 
 ## 9. Timeline (13 weeks)
 
@@ -225,6 +342,15 @@ At today's usage rate (~50 GPU-h/day) this fits in about 2 months, if the H100 q
 - **GT coverage (10 Nov, §4.14):** 40–59% of the false node detections on IXI and TopBrain CTA are outside the vessel mask, and 97% of BRAVA's are at the patch face, mostly off any traced vessel. Precision on these datasets is bounded by what the labels cover; it concerns every method and must be stated. It makes the IXI mask provenance item more important.
 - **Terminals:** recall 0.07–0.31 on real data whatever the edge length (0.92 on SyntheticMRI): a free end is where the mask or the manual trace stops, not an image feature.
 - **Backbone:** U-KAN shows no gain at our budget. DSCNet is RUNNING; its capacity is 3× the U-Net's, so a straight-branch control is needed before any claim.
+- **Baseline compute (16 Nov):** see §8. The tracker dominates; if its measured cost does not fit, the fallback is
+  its own benchmarks only (PARSE, ATM'22), to be decided by U with the measurement in hand.
+- **Reimplementations (Sobisch, Mathys):** a weak reimplementation invites the reply "not their method". Each must
+  first reach the published number on the paper's own data (Sobisch: TopCoW), or the gap must be reported.
+- **Licences of the added data:** PARSE and ATM'22 graphs (Zenodo 15888958) are academic-only, redistribution needs
+  permission; CoW graphs CC BY-NC; TubeTK free for medical research (non-medical use needs Bullitt's approval);
+  SMILE-UHURA terms on its Synapse page, to check before release.
+- **Subject overlap:** TopBrain patients are TopCoW patients; TopCoW's external test set also contains IXI images
+  (`MRA_IXI_HH`). Splits across these sets must be subject-disjoint, checked by patient ID.
 
 ## 11. Checklist (ordered)
 
@@ -266,10 +392,16 @@ Work through the phases in order. Within a phase, items can run in parallel unle
 - [ ] **C** Merge the `KanKan` / `DSCNet` work into the main line; push after U approves.
 
 ### Phase 2: data and ground truth (weeks 1–3, parallel with Phase 1)
-- [ ] **C** TopBrain: download, check segmentation quality, extract graph GT with our pipeline, make patches, define splits.
-- [ ] **C** VesSAP: obtain the data, extract graphs as in Berger et al., make patches, define splits.
-- [ ] **C** Circle of Willis graphs (Musio et al.): obtain the images, align with the provided graphs, make patches, define splits.
-- [ ] **C** Search for further 3D vessel datasets with excellent segmentations; U approves each one.
+- [x] **U** Datasets and tiers decided (16 Nov, §2): core BRAVA / TubeTK / TopBrain CTA / PARSE; extended
+  SyntheticMRI / IXI / TopBrain MRA / SMILE-UHURA; reproduction-only TopCoW, ATM'22, ImageCAS. VesSAP dropped.
+- [x] **C** TopBrain CTA / MRA: graph GT extracted, patches and splits made (entries `TopBrain*-simp2`).
+- [ ] **C** TubeTK (Skwerer): 2 mm GT entry, first training run of the final model.
+- [ ] **C** SMILE-UHURA: graph GT from the corrected masks with our pipeline, 2 mm rule, patches, splits.
+- [ ] **C** PARSE 2022: images from the challenge, Kimimaro graphs from Zenodo 15888958 (academic terms), splits as
+  in Naeem et al., 2 mm GT entry next to the original.
+- [ ] **C** TopCoW + CoW graphs (Musio et al.): download the graphs, align with the local TopCoW images, splits
+  subject-disjoint from TopBrain by patient ID.
+- [ ] **C** ATM'22 and ImageCAS: acquire, graphs as in their competitors' papers (reproduction only).
 - [ ] **C** 2D: check AV-WIDE / REAVER / OCTA-Synth splits; add a real OCTA set and a DRIVE-like fundus set.
 - [ ] **C** Write a held-out test split for every dataset, and lock it (no access until Phase 6).
 - [ ] **C** GT quality audit per dataset: alignment with the image, as in the BRAVA check; skeleton-tool bias.
@@ -300,15 +432,22 @@ Work through the phases in order. Within a phase, items can run in parallel unle
 - [x] **C** Edge scores averaged over the flips as well, adopted by U on 16 Nov (`--flip-average-edges`, in the pipeline, reproduces the study exactly): a further +0.009 edge F1 on each dataset; patch-level node / edge / Branch F1 now IXI 0.782 / 0.560 / 0.403, BRAVA 0.664 / 0.405 / 0.209, TopBrain CTA 0.589 / 0.353 / 0.238.
 - [x] **C** Stitched full-volume scores with the adopted decoding (16 Nov, §4.18): node / edge F1 IXI 0.576 / 0.425, BRAVA 0.275 / 0.134, TopBrain CTA 0.316 / 0.178 (edge F1 +0.053, +0.046, +0.036 against the decoding before 13 Nov; all intervals exclude zero; 26 / 8 / 5 subjects).
 - [ ] **C** Defence of the 2 mm GT (12 Nov, §4.14): on expert-traced BRAVA, 96.8% of the operations remove patch-cropping leftovers; 0.26% of the nodes are changed inside a patch. At volume level (DONE 12 Nov) the rule makes 20 junction merges in the 8 BRAVA validation subjects (203.0 → 200.5 nodes per volume) and the stitched prediction scores the same against the untouched expert GT (node / edge F1 0.211 / 0.084 against 0.211 / 0.088). Decoder ceiling (DONE 12 Nov, ten-patch overfit): node / edge F1 on the training patches 0.883 / 0.711 (IXI), 0.975 / 0.925 (BRAVA), 0.898 / 0.730 (TopBrain CTA) on the original GT against 0.994 / 0.975, 0.997 / 0.989, 0.982 / 0.975 on the 2 mm GT; every missed node has another GT node within 2 mm. One seed. PROPOSED: count of sub-2 mm labelled Circle-of-Willis segments on TopBrain.
-- [ ] **C** Baselines, on our splits and with published recipes:
-  - [x] RelationFormer (IXI, BRAVA, SyntheticMRI);
-  - [ ] RelationFormer on the new datasets;
-  - [ ] Berger et al.;
+- [x] **U** Competitors, fairness protocol and cost reporting decided (16 Nov, §4).
+- [ ] **C** Baselines, on our splits, with published recipes and the fairness protocol (§4.1); smoke run first,
+  with its measured cost recorded for §8:
+  - [x] RelationFormer (IXI, BRAVA, SyntheticMRI; original GT);
+  - [ ] RelationFormer on the 2 mm GT and the new targets;
+  - [ ] Berger et al. (pretraining pillar);
   - [ ] Vesselformer;
-  - [ ] Trexplorer Super, on tree targets only;
+  - [ ] Sobisch et al. (reimplementation; TopCoW number first);
+  - [ ] Mathys et al. (reimplementation);
   - [ ] Vesselpose;
-  - [ ] nnU-Net and nnU-Net + Skeleton Recall, each followed by Kimimaro / Voreen.
-- [ ] **C** Sanity check each baseline: reproduce its own published number on its own dataset where possible before training on ours.
+  - [ ] DeformCL (core targets);
+  - [ ] TopoVST (core targets);
+  - [ ] RefTr, else Trexplorer Super, with GT roots (core targets);
+  - [ ] nnU-Net ResEnc + Skeleton Recall, clDice, DSCNet, each → Voreen → 2 mm rule.
+- [ ] **C** Reproduce each baseline's own published number on its own benchmark before training on ours (§4.1 item 4).
+- [ ] **C** Save checkpoints at matched compute points in every main run, for the accuracy-vs-GPU-hours curve (§4.2).
 
 ### Phase 5: experiments (weeks 3–9)
 - [ ] **C** E1: final model vs all baselines, all targets, 3 seeds *(needs Phases 1, 2, 4)*.

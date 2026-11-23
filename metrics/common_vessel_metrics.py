@@ -62,21 +62,26 @@ def evaluate_common_vessels(prediction, cache_path):
         errors.append(((forward.mean()+backward.mean())/2,abs(tortuosity(curve)-tortuosity(guide))))
     degrees=np.bincount(edges.ravel(),minlength=len(nodes))
     roles=predicted.roles
+    # Anchor accounting (fixed 20 Nov 2026): every anchor counts on both sides -- endpoints, junctions, isolated nodes
+    # and the virtual centroid anchor of a pure degree-2 ring -- and anchor_mapping matches exactly that set
+    # (include_isolated=True). Before, isolates could never be matched and predicted ring anchors could be matched
+    # but were left out of the predicted total (a perfect standalone ring gave FP = -1 and Anchor F1 = 2).
+    pred_anchor_total,target_anchor_total=len(predicted.anchors),len(reference.anchors)
     result={'common_anchor_tp':len(anchor_mapping),
-            'common_anchor_fp':sum(role!='cycle' for role in roles.values())-len(anchor_mapping),
-            'common_anchor_fn':len(reference.anchors)-len(anchor_mapping),
+            'common_anchor_fp':pred_anchor_total-len(anchor_mapping),
+            'common_anchor_fn':target_anchor_total-len(anchor_mapping),
             'common_curve_pred_samples':pred_sample_count,'common_curve_gt_samples':target_sample_count,
             'common_curve_supported_pred_samples':pred_supported,'common_curve_supported_gt_samples':gt_supported,
             'common_branch_tp':matched,'common_branch_fp':len(predicted.branches)-matched,'common_branch_fn':len(reference.branches)-matched,
             'common_predicted_branches':len(predicted.branches),'common_target_branches':len(reference.branches),
-            'common_predicted_anchors':sum(role!='cycle' for role in roles.values()),'common_target_anchors':len(reference.anchors),
+            'common_predicted_anchors':pred_anchor_total,'common_target_anchors':target_anchor_total,
             'common_predicted_junctions':sum(role=='junction' for role in roles.values()),'common_target_junctions':sum(role=='junction' for role in reference.roles.values()),
             'common_predicted_endpoints':sum(role=='endpoint' for role in roles.values()),'common_target_endpoints':sum(role=='endpoint' for role in reference.roles.values()),
             'common_predicted_isolates':sum(role=='isolated' for role in roles.values()),
             'native_predicted_nodes':len(nodes),'native_predicted_degree2':int((degrees==2).sum()),
             'representation_internal_controls':sum(len(controls)-2 for controls in prediction['spline_controls']) if len(edges) and 'spline_controls' in prediction else 0,
             'common_betti0_abs_error':abs(predicted.betti_0-reference.betti_0),'common_betti1_abs_error':abs(predicted.betti_1-reference.betti_1),
-            'common_anchor_count_abs_error':abs(sum(role!='cycle' for role in roles.values())-len(reference.anchors))}
+            'common_anchor_count_abs_error':abs(pred_anchor_total-target_anchor_total)}
     for i,key in enumerate(('common_guide_distance_mm','common_tortuosity_error')):
         values=[row[i] for row in errors];result[key+'_sum']=float(sum(values));result[key]=float(np.mean(values)) if values else None
     return result

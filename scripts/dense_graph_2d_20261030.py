@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Native 2D port of the WS3 two-stage dense vessel-graph model (30 Oct 2026).
 
+SUPERSEDED (16 Nov 2026) by the 2D twin of the current recipe: scripts/dense_graph_2d_20261116.py (stage 1) and
+scripts/dense_graph_traced_2d_20261116.py (stage 2). Kept unchanged to reproduce the 30 Oct 2D results.
+
 Faithful 2D analogue of GNBM scripts/dense_graph_20261030.py (3D), changing only what
 2D requires.
 

@@ -128,15 +128,19 @@ def contract_degree_two(nodes: np.ndarray, edges: np.ndarray, *, edge_polylines=
 
 
 def match_anchors(predicted: ContractedGraph, target: ContractedGraph, threshold_mm: float, *, include_isolated=False) -> dict[int, int]:
-    """Maximum-cardinality, then minimum-distance one-to-one role-aware match."""
+    """Maximum-cardinality, then minimum-distance one-to-one role-aware match.
+
+    By default isolated anchors are skipped: they have no contracted branches, so they cannot contribute to a branch
+    match, and skipping them avoids a potentially huge Hungarian matrix for query-based models that retain many
+    isolates. include_isolated=True keeps them (anchor scoring, where an isolated node is an anchor like any other).
+    Virtual cycle anchors (pure degree-2 rings) are always included and only match each other.
+    """
 
     if not np.isfinite(threshold_mm) or threshold_mm < 0:
         raise ValueError("threshold_mm must be finite and non-negative")
-    # Isolated detections have no contracted branches, and therefore cannot
-    # contribute to a branch match. Skipping them avoids a potentially huge
-    # Hungarian matrix for query-based models that retain many isolates.
-    pred_ids = sorted(i for i in predicted.anchors if predicted.roles[i] != "isolated")
-    gt_ids = sorted(i for i in target.anchors if target.roles[i] != "isolated")
+    keep = lambda graph, i: include_isolated or graph.roles[i] != "isolated"  # noqa: E731
+    pred_ids = sorted(i for i in predicted.anchors if keep(predicted, i))
+    gt_ids = sorted(i for i in target.anchors if keep(target, i))
     p, g = len(pred_ids), len(gt_ids)
     if not p or not g:
         return {}

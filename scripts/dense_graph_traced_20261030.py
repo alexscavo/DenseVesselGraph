@@ -224,7 +224,8 @@ def descend(dist_b, label_b, start, target_label, steps=256):
 
 
 def resample(path, n):
-    """Arc-length resampling of polylines (P,T,3) -> (P,n,3)."""
+    """Arc-length resampling of polylines (P,T,D) -> (P,n,D); D = 3 here, 2 in the 2D twin (16 Nov 2026: the last
+    dimension was hard-coded to 3; identical results for D = 3)."""
     seg = (path[:, 1:] - path[:, :-1]).norm(dim=-1)
     cum = torch.cat([torch.zeros_like(seg[:, :1]), seg.cumsum(1)], 1)
     total = cum[:, -1:].clamp_min(1e-6)
@@ -232,8 +233,8 @@ def resample(path, n):
     i = torch.searchsorted(cum, t.contiguous()).clamp(1, path.shape[1] - 1)
     c0, c1 = cum.gather(1, i - 1), cum.gather(1, i)
     w = ((t - c0) / (c1 - c0).clamp_min(1e-6)).clamp(0, 1)[..., None]
-    p0 = path.gather(1, (i - 1)[..., None].expand(-1, -1, 3))
-    p1 = path.gather(1, i[..., None].expand(-1, -1, 3))
+    p0 = path.gather(1, (i - 1)[..., None].expand(-1, -1, path.shape[-1]))
+    p1 = path.gather(1, i[..., None].expand(-1, -1, path.shape[-1]))
     return p0 * (1 - w) + p1 * w
 
 
@@ -859,6 +860,15 @@ def final_evaluation(model, a, monitor, val_ids, device, out_dir, name='final.js
                   passthrough=passthrough)
     (out_dir / name).write_text(json.dumps(result, indent=1))
     print('FINAL ' + json.dumps(result), flush=True)
+    # 17 Nov 2026: the final graph of every validation patch as B-splines (scripts/graph_export_20261117.py), next to the
+    # rows. Written after final.json and guarded, so it can never cost a run its results.
+    try:
+        from graph_export_20261117 import write_patch_graphs
+        if tau is None:
+            info = write_patch_graphs(val_rows, node_t, edge_t, out_dir / name.replace('.json', '-validation-graphs.jsonl'), out_dir.name)
+            print('GRAPHS ' + json.dumps(info), flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f'GRAPHS export failed: {exc!r}', flush=True)
 
 
 def neighbourhood_offsets(nodes, device, radius):

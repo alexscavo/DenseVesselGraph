@@ -97,6 +97,8 @@ def build(d):
     on = np.concatenate(gp) if gp else np.zeros((0, 3))
     vi = np.clip(np.round(on), 0, SIZE - 1).astype(int)
     init = float(np.percentile(img8[vi[:, 0], vi[:, 1], vi[:, 2]], 25)) if len(vi) else 160.0
+    # Bright vessel samples may saturate at 255 after display normalization.
+    init = float(np.clip(init, 20, 250))
     data = dict(
         dataset=d, sample=sid, size=SIZE, spacing=spacing.round(4).tolist(), vessel_seg=VESSEL_SEG[d],
         thresholds=dict(node=nt, edge=et), image_threshold=round(init, 1),
@@ -142,7 +144,8 @@ const N = DATA.size;
 function decode(b){const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
 const X=new Float32Array(N*N*N),Y=new Float32Array(N*N*N),Z=new Float32Array(N*N*N);
 for(let i=0,n=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++,n++){X[n]=i;Y[n]=j;Z[n]=k;}
-function iso(name,vals,lo,color,opacity,visible){return {type:'isosurface',name,x:X,y:Y,z:Z,value:vals,isomin:lo,isomax:255,
+// A single Plotly surface uses the midpoint of the bounds; equal bounds select the exact level.
+function iso(name,vals,lo,color,opacity,visible){return {type:'isosurface',name,x:X,y:Y,z:Z,value:vals,isomin:lo,isomax:lo,
   surface:{count:1},caps:{x:{show:false},y:{show:false},z:{show:false}},colorscale:[[0,color],[1,color]],showscale:false,
   opacity,visible,hoverinfo:'skip',lighting:{ambient:0.6,diffuse:0.7,specular:0.2}};}
 function line(name,d,color,width,dash,visible){return {type:'scatter3d',mode:'lines',name,...d,line:{color,width,dash},visible,hoverinfo:'name'};}
@@ -191,7 +194,7 @@ html+=`<fieldset><legend>This patch</legend><table>
 c.innerHTML=html;
 c.querySelectorAll('input[type=checkbox]').forEach(b=>b.addEventListener('change',e=>Plotly.restyle('plot',{visible:e.target.checked},[+e.target.dataset.i])));
 const thr=document.getElementById('thr');
-thr.addEventListener('change',e=>{document.getElementById('tv').textContent=e.target.value;Plotly.restyle('plot',{isomin:+e.target.value},[imgIdx]);});
+thr.addEventListener('change',e=>{document.getElementById('tv').textContent=e.target.value;Plotly.restyle('plot',{isomin:+e.target.value,isomax:+e.target.value},[imgIdx]);});
 thr.addEventListener('input',e=>{document.getElementById('tv').textContent=e.target.value;});
 </script></body></html>
 '''

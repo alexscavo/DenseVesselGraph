@@ -518,6 +518,8 @@ def _generate_patient(task: Mapping[str, object]) -> dict[str, object]:
     if not np.allclose(raw_image.affine, segmentation_image.affine, atol=1e-4):
         raise ValueError(f"Raw/segmentation affine mismatch for {patient_id}")
 
+    materialize = task.get("materialize")
+    materialize = None if materialize is None else set(materialize)
     reuse_rows = task.get("reuse_rows")
     if reuse_rows is None:
         raw = np.asanyarray(raw_image.dataobj)
@@ -602,7 +604,10 @@ def _generate_patient(task: Mapping[str, object]) -> dict[str, object]:
         sample_id = f"sample_{token}_{patch_index:04d}"
         raw_destination = output / split / "raw" / f"{sample_id}_data.nii.gz"
         segmentation_destination = output / split / "seg" / f"{sample_id}_seg.nii.gz"
-        if reuse_patch_root is None:
+        write_files = materialize is None or sample_id in materialize
+        if not write_files:
+            pass
+        elif reuse_patch_root is None:
             write_nifti(raw_destination, image_patch)
             write_nifti(segmentation_destination, segmentation_patch)
         else:
@@ -617,13 +622,14 @@ def _generate_patient(task: Mapping[str, object]) -> dict[str, object]:
                 seg_source = reuse_patch_root / "excluded_train" / "seg" / segmentation_destination.name
             hardlink_patch(raw_source, raw_destination)
             hardlink_patch(seg_source, segmentation_destination)
-        write_vtp_graph(
-            output / split / "vtp" / f"{sample_id}_graph.vtp",
-            normalized_positions,
-            cropped.edges,
-            boundary_intersections=cropped.boundary_intersections,
-            boundary_source_edges=cropped.boundary_source_edges,
-        )
+        if write_files:
+            write_vtp_graph(
+                output / split / "vtp" / f"{sample_id}_graph.vtp",
+                normalized_positions,
+                cropped.edges,
+                boundary_intersections=cropped.boundary_intersections,
+                boundary_source_edges=cropped.boundary_source_edges,
+            )
         rows.append(
             {
                 "sample_id": sample_id,
@@ -750,6 +756,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-patients", type=int)
     parser.add_argument("--intensity-window", type=float, nargs=2, metavar=("LO", "HI"),
                         help="opt-in fixed window normalization instead of the legacy MAD clip")
+    # 23 Nov 2026 (PARSE): keep the exhaustive grid index but write patch files only where needed, so very large
+    # volumes do not produce hundreds of thousands of files. Default (neither flag) = every earlier dataset.
+    parser.add_argument("--index-only", action="store_true",
+                        help="compute the full patch_index.csv but write no raw/seg/vtp files")
+    parser.add_argument("--selection", type=Path,
+                        help="CSV with a sample_id column: write raw/seg/vtp only for these patches")
     return parser
 
 
@@ -783,6 +795,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     if any(value <= 0 for value in args.maximum_stride):
         raise ValueError("Maximum strides must be positive")
 
+    if args.index_only and args.selection:
+        raise ValueError("--index-only and --selection are exclusive")
+    selected = None
+    selection_filter = None
+    if args.index_only:
+        selected, selection_filter = set(), "index_only"
+    elif args.selection:
+        with args.selection.open(newline="") as handle:
+            selected = {row["sample_id"].strip() for row in csv.DictReader(handle)}
+        selection_filter = "selection_sha256:" + hashlib.sha256(args.selection.read_bytes()).hexdigest()
     sources = discover_sources(root)
     if output.exists() and any(output.iterdir()) and not args.resume:
         raise FileExistsError(
@@ -856,7 +878,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.intensity_window else "legacy_mad_clip_v1"
         ),
         "graph_crop": "voxel_cell_box_endpoint_aware_with_boundary_provenance_v4",
-        "selection_filter": None,
+        "selection_filter": selection_filter,
         "raw_seg_materialization": (
             "hardlink_from_existing" if reuse_patch_root is not None else "generated"
         ),
@@ -1014,6 +1036,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     list(args.intensity_window) if args.intensity_window else None
                 ),
                 "fingerprint": fingerprint,
+                "materialize": (
+                    None if selected is None
+                    else sorted(i for i in selected if i.startswith(f"sample_{patient_token(patient_id)}_"))
+                ),
                 "reuse_patch_root": (
                     str(reuse_patch_root) if reuse_patch_root is not None else None
                 ),

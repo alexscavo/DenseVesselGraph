@@ -71,7 +71,11 @@ Outputs of the current comparison are in `experiments/dense_graph_20261030/`.
   sample is supported if it lies within **1 mm** of the other graph's polylines. Precision and
   recall are pooled sample fractions, so missing and extra geometry both count. No branch match
   is needed.
-- **Anchor F1.** Anchors, isolated nodes included, matched at 1 mm.
+- **Anchor F1.** Auxiliary. All anchors (endpoints, junctions, isolated nodes, and the virtual
+  centroid anchor of a pure degree-2 ring), matched one-to-one at 1 mm with equal roles, and counted
+  the same way on both sides. Fixed 20 Nov 2026: before, isolates could never be matched and
+  predicted ring anchors were left out of the predicted total (a perfect standalone ring scored 2).
+  Anchor F1 values computed before that date are not comparable.
 - **Guide distance and tortuosity error.** Computed only on topology-matched branches (symmetric
   mean point-to-polyline distance), so they must be read together with branch coverage,
   TP / (TP + FN).
