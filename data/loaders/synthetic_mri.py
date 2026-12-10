@@ -165,6 +165,25 @@ class SyntheticMRIDataset(Dataset):
         if self.input_modality == 'raw_mra':
             image = image - self.foreground_mean
         segmentation = mask.unsqueeze(0) - 0.5
+        sdf = None
+        if getattr(self, 'sdf_target', False):  # 8 Dec 2026, opt-in (radius v1): precomputed (scripts/radius_sdf_cache_20261208.py)
+            import numpy as np
+            sdf = torch.from_numpy(np.load(record.graph.parent.parent / 'sdf' / f'{record.sample_id}_sdf.npy').astype(np.float32)).unsqueeze(0)
+            if tuple(sdf.shape[-3:]) != tuple(segmentation.shape[-3:]):
+                raise ValueError(f'SDF / segmentation shape mismatch: {record.sample_id}')
+        context = context_line = None
+        if getattr(self, 'context_stream', False):  # 10 Dec 2026, opt-in (T2 context stream): scripts/context_stream_20261210.py
+            # cache: <split>/context/<id>.npz = image (64^3 float16, normalised like the patch, 4x the spacing, same centre)
+            # and line (64^3 uint8, GT centreline rasterised on that grid). Same quarter turns / flips as the patch (both
+            # grids are centred on the same point); no image noise on the context crop. Appended as input channel 1.
+            import numpy as np
+            if self.input_modality != 'raw_mra':
+                raise ValueError('The context stream needs raw image input')
+            with np.load(record.graph.parent.parent / 'context' / f'{record.sample_id}.npz', allow_pickle=False) as z:
+                context = torch.from_numpy(z['image'].astype(np.float32)).unsqueeze(0) - self.foreground_mean
+                context_line = torch.from_numpy(z['line'].astype(np.float32)).unsqueeze(0)
+            if tuple(context.shape[-3:]) != self.image_size or tuple(context_line.shape[-3:]) != self.image_size:
+                raise ValueError(f'Context crop shape mismatch: {record.sample_id}')
         nodes, edges = self.graph_reader(record.graph)
 
         if tuple(image.shape[-3:]) != self.image_size:
@@ -191,6 +210,10 @@ class SyntheticMRIDataset(Dataset):
                 if family != self.spline_family:
                     raise ValueError(f'Spline cache family mismatch: {record.sample_id}: {family} != {self.spline_family}')
                 geometry = {key: torch.from_numpy(cache[key].copy()) for key in ('controls','curves','guides','metric')}
+                if 'node_radius_mm' in cache.files:  # 7 Dec 2026, opt-in: only the thick-vessel pilot cache stores it (per node, mm)
+                    geometry['node_radius_mm'] = torch.from_numpy(cache['node_radius_mm'].copy())
+                if 'guide_radius_mm' in cache.files:  # 8 Dec 2026, opt-in: radius cache only (per guide point, mm)
+                    geometry['guide_radius_mm'] = torch.from_numpy(cache['guide_radius_mm'].copy())
                 if not np.allclose(cache['nodes'], nodes.numpy(), atol=1e-6) or not np.array_equal(cache['edges'], edges.numpy()):
                     raise ValueError(f'Spline cache / graph mismatch: {record.sample_id}')
             if geometry['controls'].shape != (len(edges), int(self.spline_controls), 3):
@@ -207,6 +230,10 @@ class SyntheticMRIDataset(Dataset):
             shape_before_rotation = tuple(int(value) for value in image.shape[-3:])
             image = rotate_volume(image, turns)
             segmentation = rotate_volume(segmentation, turns)
+            if sdf is not None:  # same exact quarter turns as the segmentation
+                sdf = rotate_volume(sdf, turns)
+            if context is not None:  # 10 Dec 2026: same quarter turns about the shared centre
+                context, context_line = rotate_volume(context, turns), rotate_volume(context_line, turns)
             nodes = rotate_coordinates(
                 nodes, turns, shape_before_rotation, allow_patch_faces=True
             )
@@ -222,6 +249,10 @@ class SyntheticMRIDataset(Dataset):
                     dims = [d for d, f in zip((-3, -2, -1), axes) if f]
                     image = image.flip(dims)
                     segmentation = segmentation.flip(dims)
+                    if sdf is not None:
+                        sdf = sdf.flip(dims)
+                    if context is not None:  # 10 Dec 2026: same flips about the shared centre
+                        context, context_line = context.flip(dims), context_line.flip(dims)
                     # voxel index i -> size-1-i, i.e. normalized x -> (size-1)/size - x on flipped axes
                     sign = torch.tensor([-1.0 if f else 1.0 for f in axes], dtype=nodes.dtype)
                     shift = torch.tensor([(s - 1) / s if f else 0.0 for f, s in zip(axes, shape)], dtype=nodes.dtype)
@@ -235,6 +266,10 @@ class SyntheticMRIDataset(Dataset):
                 zoom_factor = self.rng.uniform(*self.zoom_range)
                 image = zoom_volume(image, zoom_factor, mode="nearest" if self.input_modality == 'vessel_mask' else "bilinear")
                 segmentation = zoom_volume(segmentation, zoom_factor, mode="nearest")
+                if sdf is not None:
+                    raise ValueError('The SDF target does not support zoom (distances would change)')
+                if context is not None:
+                    raise ValueError('The context stream does not support zoom')
                 nodes = zoom_coordinates(
                     nodes, zoom_factor, segmentation.shape[-3:],
                     allow_patch_faces=True,
@@ -244,6 +279,13 @@ class SyntheticMRIDataset(Dataset):
 
         if self.input_modality == 'vessel_mask' and not ((image == 0) | (image == 1)).all():
             raise ValueError('Spatial augmentation changed a binary vessel-mask value')
+        if geometry is not None and sdf is not None:  # 8 Dec 2026, opt-in (radius v1); geometry passes through collate
+            geometry['sdf'] = sdf[0]
+        if context is not None:  # 10 Dec 2026, opt-in (T2): after the patch's own intensity transform (its noise draws unchanged)
+            image = torch.cat([image, context], 0)
+            if geometry is None:
+                raise ValueError('The context stream needs the spline geometry dict (context_line target)')
+            geometry['context_line'] = context_line[0]
 
         return (
             [image],
@@ -253,6 +295,23 @@ class SyntheticMRIDataset(Dataset):
             [geometry],
             [self.domain_label],
         )
+
+
+def sdf_target(segmentation, clip_in=32.0, clip_out=8.0, scale=8.0):
+    """8 Dec 2026 (radius v1): truncated signed distance to the vessel wall of a (1, D, H, W) segmentation (vessel > 0),
+    in voxels: negative inside (|value| at the centreline ~ radius), positive outside; clipped to [-clip_in, clip_out]
+    and divided by scale. Reference / checks only: training reads the full-volume version precomputed by
+    scripts/radius_sdf_cache_20261208.py (same definition; correct at the patch faces; the loader is too slow for EDT)."""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+    m = (segmentation[0] > 0).numpy()
+    if not m.any():
+        d = np.full(m.shape, clip_out, np.float32)
+    elif m.all():
+        d = np.full(m.shape, -clip_in, np.float32)
+    else:
+        d = distance_transform_edt(~m) - distance_transform_edt(m)
+    return torch.from_numpy((np.clip(d, -clip_in, clip_out) / scale).astype(np.float32))
 
 
 def build_synthetic_mri_dataset(

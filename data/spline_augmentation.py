@@ -30,6 +30,10 @@ def rotate_spline_geometry(geometry, turns, shape):
               if key in ('controls', 'curves', 'guides', 'full_paths')}
     metric = geometry['metric']
     result['metric'] = metric @ torch.linalg.inv(matrix.to(metric))
+    if 'node_radius_mm' in geometry:  # 7 Dec 2026: per-node scalar, unchanged by rotations
+        result['node_radius_mm'] = geometry['node_radius_mm']
+    if 'guide_radius_mm' in geometry:  # 8 Dec 2026: per-guide-point scalar, unchanged by rotations (edge order kept)
+        result['guide_radius_mm'] = geometry['guide_radius_mm']
     return result
 
 
@@ -43,6 +47,10 @@ def flip_spline_geometry(geometry, axes, shape):
               if key in ('controls', 'curves', 'guides', 'full_paths')}
     metric = geometry['metric']
     result['metric'] = metric @ torch.linalg.inv(matrix.to(metric))
+    if 'node_radius_mm' in geometry:  # 7 Dec 2026: per-node scalar, unchanged by flips
+        result['node_radius_mm'] = geometry['node_radius_mm']
+    if 'guide_radius_mm' in geometry:  # 8 Dec 2026: per-guide-point scalar, unchanged by flips (edge order kept)
+        result['guide_radius_mm'] = geometry['guide_radius_mm']
     return result
 
 

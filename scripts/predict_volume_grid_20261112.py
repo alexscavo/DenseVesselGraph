@@ -58,7 +58,12 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import dense_graph_20261030 as D  # noqa: E402
 import dense_graph_traced_20261030 as T  # noqa: E402
 from node_heatmap_probe_20261030 import PLAN  # noqa: E402
-from scripts.generate_synthetic_mri_dataset import endpoint_axis_starts, normalize_vessel_image, normalize_window  # noqa: E402
+from scripts.generate_synthetic_mri_dataset import (  # noqa: E402
+    endpoint_axis_starts,
+    normalize_vessel_image,
+    normalize_vessel_image_nonzero,
+    normalize_window,
+)
 
 SIZE = 64
 FOREGROUND_MEAN = 0.33335259556770325  # as node_heatmap_probe_20261030.make_dataset
@@ -72,6 +77,8 @@ def normalise(raw_image, normalization):
     raw = np.asanyarray(raw_image.dataobj)
     if normalization == 'legacy_mad_clip_v1':
         return normalize_vessel_image(raw)[0]
+    if normalization == 'legacy_mad_clip_v1_nonzero':  # 9-10 Dec 2026, opt-in (skull-stripped / float MRA): shared float32 nonzero MAD
+        return normalize_vessel_image_nonzero(raw)[0]
     m = re.fullmatch(r'window_(.+)_(.+)_v1', normalization)
     if m:
         return normalize_window(raw, (float(m.group(1)), float(m.group(2))))[0]
@@ -92,9 +99,10 @@ class GridPatches(torch.utils.data.Dataset):
     """What T.predict needs: items as SyntheticMRIDataset (image minus the foreground mean, geometry['metric']) and
     records with sample_id / graph. There is no GT here: nodes and edges are empty."""
 
-    def __init__(self, volume, starts, metric, patient):
+    def __init__(self, volume, starts, metric, patient, context=False):
         self.volume, self.starts, self.patient = volume, [tuple(int(x) for x in s) for s in starts], patient
         self.metric = torch.as_tensor(np.asarray(metric, np.float32))
+        self.context = bool(context)  # 10 Dec 2026 (T2), opt-in: append the context crop as channel 1 (default unchanged)
         nowhere = Path('/nonexistent/vtp/none.vtp')  # T.predict derives a 'cache' path from it; overwritten below
         self.records = [SimpleNamespace(sample_id=f'{patient}_{d:03d}_{h:03d}_{w:03d}', graph=nowhere) for d, h, w in self.starts]
 
@@ -105,7 +113,11 @@ class GridPatches(torch.utils.data.Dataset):
         d, h, w = self.starts[i]
         crop = np.ascontiguousarray(self.volume[d:d + SIZE, h:h + SIZE, w:w + SIZE])
         assert crop.shape == (SIZE,) * 3, (self.patient, self.starts[i], crop.shape)
-        return torch.from_numpy(crop).float().unsqueeze(0) - FOREGROUND_MEAN  # same ops, same order as the loader
+        image = torch.from_numpy(crop).float().unsqueeze(0) - FOREGROUND_MEAN  # same ops, same order as the loader
+        if self.context:  # the cache's rule (scripts/context_stream_20261210.context_crop), same order as the loader
+            from context_stream_20261210 import context_crop
+            image = torch.cat([image, torch.from_numpy(context_crop(self.volume, self.starts[i])).unsqueeze(0) - FOREGROUND_MEAN], 0)
+        return image
 
     def __getitem__(self, i):
         return ([self.image(i)], [None], [torch.zeros(0, 3)], [torch.zeros(0, 2, dtype=torch.long)], [{'metric': self.metric}], [1])
@@ -117,6 +129,7 @@ def main():
     ap.add_argument('run')
     ap.add_argument('--split', choices=('val', 'train'), default='val')
     ap.add_argument('--subjects', type=int, default=0, help='first N patients of the split (sorted); 0 = all')
+    ap.add_argument('--patients', nargs='+', help='these patients of the split only (overrides --subjects)')
     ap.add_argument('--grids', nargs='+', default=['overlap'], choices=('overlap', 'thin', 'tile0'))
     ap.add_argument('--node-thresholds', type=float, nargs='+', help="default: the run's own node threshold")
     ap.add_argument('--out', type=Path)
@@ -170,6 +183,10 @@ def main():
     for i in ids:
         plan_ids[by_sample[i]['patient_id']].append(i)
     patients = sorted(plan_ids)[:a.subjects] if a.subjects else sorted(plan_ids)
+    if a.patients:
+        missing = sorted(set(a.patients) - set(plan_ids))
+        assert not missing, f'not in the {a.split} split: {missing}'
+        patients = sorted(a.patients)
     stored = defaultdict(list)
     for r in index:
         stored[r['patient_id']].append(r)

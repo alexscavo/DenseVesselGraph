@@ -28,6 +28,10 @@ from data.loaders.synthetic_mri import SyntheticMRIDataset  # noqa: E402
 PLAN = ROOT / 'experiments/multidataset_continuous/plan.json'
 SIZE = 64
 SIGMA = 1.5  # voxels
+# 7 Dec 2026 (thick-vessel pilot), opt-in: when > 0 and the cache stores geometry['node_radius_mm'], each node's heatmap
+# Gaussian has sigma = max(sigma, RADIUS_SIGMA * radius / voxel size) voxels (wider target on thick vessels; the peak
+# voxel stays 1, so the focal loss's positives are unchanged). 0 = every run before.
+RADIUS_SIGMA = 0.0
 THRESHOLDS = [round(t, 2) for t in np.arange(0.05, 0.96, 0.05)]
 
 
@@ -40,10 +44,19 @@ def records(dataset, ids):
     return [by_id[i] for i in ids]
 
 
+SDF_TARGET = False  # 8 Dec 2026 (radius v1, opt-in): datasets also return geometry['sdf'] (data/loaders/synthetic_mri.sdf_target)
+# 10 Dec 2026 (T2 context stream, opt-in; set by dense_graph_20261030.configure_node_ideas): datasets append the cached
+# context crop as input channel 1 and return geometry['context_line'] (scripts/context_stream_20261210.py cache)
+CONTEXT_STREAM = False
+
+
 def make_dataset(dataset, ids, augment, flip=False):
     """flip: also random axis flips in the training augmentation (13 Nov 2026; default off = every earlier run)."""
-    return SyntheticMRIDataset(records(dataset, ids), augment=augment, zoom_range=None,
-                               spline_controls=8, foreground_mean=0.33335259556770325, flip=flip)
+    ds = SyntheticMRIDataset(records(dataset, ids), augment=augment, zoom_range=None,
+                             spline_controls=8, foreground_mean=0.33335259556770325, flip=flip)
+    ds.sdf_target = SDF_TARGET
+    ds.context_stream = CONTEXT_STREAM
+    return ds
 
 
 def collate(batch):
@@ -71,9 +84,16 @@ def targets(nodes, geometry, device, sigma=None):
         v = n.to(device) * SIZE
         if len(v):
             c = v.round().clamp(0, SIZE - 1)
-            for chunk in torch.split(c, 32):
+            sig = None
+            if RADIUS_SIGMA > 0 and isinstance(g, dict) and 'node_radius_mm' in g:
+                r = g['node_radius_mm'].to(device).float()
+                assert len(r) == len(c), (len(r), len(c))
+                vox = float(torch.linalg.norm(g['metric'].float(), dim=0).mean()) / SIZE  # metric: normalised -> mm
+                sig = torch.clamp(RADIUS_SIGMA * r / vox, min=sigma)
+            for k, chunk in enumerate(torch.split(c, 32)):
                 d2 = ((GRID[:, None, :] - chunk[None]) ** 2).sum(-1)
-                heat[b] = torch.maximum(heat[b], torch.exp(-d2 / (2 * sigma ** 2)).amax(1))
+                den = 2 * sigma ** 2 if sig is None else (2 * sig[32 * k:32 * k + len(chunk)] ** 2)[None]
+                heat[b] = torch.maximum(heat[b], torch.exp(-d2 / den).amax(1))
             i = c.long()
             peak[b, i[:, 0], i[:, 1], i[:, 2]] = True
             offset[b, :, i[:, 0], i[:, 1], i[:, 2]] = (v - c).T
@@ -86,10 +106,15 @@ def targets(nodes, geometry, device, sigma=None):
     return heat.view(B, 1, SIZE, SIZE, SIZE), offset, peak, line
 
 
-def focal(logits, heat):
+def focal(logits, heat, neg_weight=None):
+    """CenterNet penalty-reduced focal loss. neg_weight (optional, same shape, 26 Nov 2026): per-voxel factor on the
+    negative term only (positive-unlabelled node loss, dense_graph_20261030.pu_negative_weight); None = unchanged."""
     p = logits.sigmoid().clamp(1e-4, 1 - 1e-4)
     pos = heat.eq(1).float()
-    loss = -(pos * (1 - p) ** 2 * p.log() + (1 - pos) * (1 - heat) ** 4 * p ** 2 * (1 - p).log())
+    neg = (1 - pos) * (1 - heat) ** 4 * p ** 2 * (1 - p).log()
+    if neg_weight is not None:
+        neg = neg * neg_weight
+    loss = -(pos * (1 - p) ** 2 * p.log() + neg)
     return loss.sum() / pos.sum().clamp_min(1)
 
 

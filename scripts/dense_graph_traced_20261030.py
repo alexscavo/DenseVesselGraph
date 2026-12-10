@@ -63,7 +63,12 @@ INTERIOR = (6, 14, 22)  # K8 / K16 / K24
 #                 Uses only the traced path (no GT). 16-NN fallback pairs stay K8 under both rules.
 MODE = dict(soft=False, knn_fallback=True, gap_features=False, two_hop=False, passthrough=False, k_min_arc=(0.0, 0.0),
             arc_penalty=0.0, k_rule='ratio', k_fit_tol=0.5, k_fit_smooth_mm=1.0, compress_tol=0.0, roles=False, role_tau=0.5,
-            single_head=False)
+            single_head=False, bridge=False, radius_k=0, radius_bias=0.0)
+# Opt-in (8 Dec 2026, docs/research/radius_20261208.md "joint"): radius_k > 0 adds a radius head on the edge features x:
+#   MLP 256 -> radius_k controls of a clamped cubic B-spline of LOG radius (voxels) over the same 64 samples as the curve;
+#   last layer zero, bias radius_bias (log voxels; starts constant). Loss (training, --radius-weight): per positive pair,
+#   L1 on log radius (floor RADIUS_MIN voxels) against the cache's guide_radius_mm, nearest point in mm both ways between
+#   the detached predicted curve and the oriented GT guide (as scripts/radius_head_20261208.py, v0). 0 = no head.
 #   single_head (12 Nov 2026): under a 'fixed<K>' rule build only that head. Runs up to 12 Nov carry the K8 and K16 heads
 #                 as well (3.59M parameters that the K24 rule never uses); False keeps their checkpoints loadable.
 # Opt-in (11 Nov 2026):
@@ -77,6 +82,14 @@ MODE = dict(soft=False, knn_fallback=True, gap_features=False, two_hop=False, pa
 #                 unmatched peak within 1.5 mm of a GT centreline is intermediate, any other is off-vessel; jittered
 #                 GT nodes, points sampled on GT centrelines away from nodes and random background points are added.
 ROLE_GRID, ROLE_HALF, ROLE_NAMES = 7, 4.5, ('junction', 'end', 'intermediate', 'off')
+RADIUS_MIN = 0.25  # voxels, log floor of the radius loss
+# 9 Dec 2026 (external review, verified), opt-in, defaults = every earlier run:
+#   JITTER_PER_AXIS: the 0.5 mm GT-node jitter uses each voxel axis's own size (metric column norms) instead of one
+#     scalar (metric[0].norm(), the first row); identical on isotropic data (PARSE, BRAVA, SyntheticMRI).
+#   RADIUS_LENGTH_WEIGHT: the radius loss weights each positive edge by its GT length (sum(loss * L) / sum(L) over the
+#     batch) instead of one vote per edge; evaluation is length-weighted.
+JITTER_PER_AXIS = False
+RADIUS_LENGTH_WEIGHT = False
 # k_rule 'fixed24' = every pair (traced and fallback) uses the K24 head: one head learns from every edge, no rule.
 # compress_tol (evaluation only, voxels): replace each predicted curve by the fewest-control (K8 / K16) endpoint-pinned
 # least-squares spline that reproduces it within this Hausdorff tolerance; curves needing more keep their K24 shape.
@@ -134,8 +147,19 @@ def neighbours(x, fill, offsets=OFFSETS):
 
 
 @torch.no_grad()
-def geodesic_regions(prob, seeds):
-    """Geodesic Voronoi labels/distances inside the centreline mask for each patch's seeds."""
+def bridge_points(seeds, anchors):
+    """MODE['bridge'] (3 Dec 2026, D.OFFSET_MODE 'graph'): rounded voxels (M,3) on each segment from a node's heat peak
+    (anchor) to the node (peak + long-range offset), in <= 0.5-voxel steps, so a node moved past the end of the centreline
+    mask stays connected to the vessel its peak lies on."""
+    d = seeds - anchors
+    n = int(torch.ceil(d.norm(dim=1).max() * 2).item()) + 1 if len(d) else 1
+    t = torch.linspace(0, 1, n + 1, device=seeds.device)
+    return (anchors[:, None] + t[None, :, None] * d[:, None]).round().reshape(-1, 3).long()
+
+
+def geodesic_regions(prob, seeds, anchors=None):
+    """Geodesic Voronoi labels/distances inside the centreline mask for each patch's seeds.
+    anchors (optional, per patch (N,3) or None): with MODE['bridge'], the segments anchor -> seed join the mask."""
     B, dev = prob.shape[0], prob.device
     mask = torch.ones_like(prob, dtype=torch.bool) if MODE['soft'] else prob >= TAU
     dist = torch.full_like(prob, float('inf'))
@@ -147,6 +171,9 @@ def geodesic_regions(prob, seeds):
         v = s.round().clamp(0, SIZE - 1).long()
         around = (v[:, None] + ball[None]).clamp(0, SIZE - 1).reshape(-1, 3)
         mask[b, around[:, 0], around[:, 1], around[:, 2]] = True
+        if anchors is not None and anchors[b] is not None and len(anchors[b]):
+            br = bridge_points(s, anchors[b]).clamp(0, SIZE - 1)
+            mask[b, br[:, 0], br[:, 1], br[:, 2]] = True
         dist[b, v[:, 0], v[:, 1], v[:, 2]] = 0.0
         label[b, v[:, 0], v[:, 1], v[:, 2]] = torch.arange(len(v), device=dev, dtype=prob.dtype)
     weight = torch.where(mask, 1.0 / (prob + 0.05), torch.full_like(prob, float('inf')))
@@ -164,9 +191,9 @@ def geodesic_regions(prob, seeds):
 
 
 @torch.no_grad()
-def traced_pairs(prob, seeds):
-    """Per patch: dict (i,j)->contact (voxel_i, voxel_j) for touching geodesic regions."""
-    mask, dist, label, weight = geodesic_regions(prob, seeds)
+def traced_pairs(prob, seeds, anchors=None):
+    """Per patch: dict (i,j)->contact (voxel_i, voxel_j) for touching geodesic regions (anchors: geodesic_regions)."""
+    mask, dist, label, weight = geodesic_regions(prob, seeds, anchors)
     B, dev = prob.shape[0], prob.device
     out = [dict() for _ in range(B)]
     nl, nd, nm = neighbours(label, -1.0, HALF), neighbours(dist, float('inf'), HALF), neighbours(mask.float(), 0.0, HALF)
@@ -359,8 +386,9 @@ def fit_errors(paths_mm, controls):
                          point_polyline_distance(paths_mm, fitted).max(-1).values)
 
 
-def fit_spline_batch(paths, controls):
-    """Endpoint-pinned least-squares cubic B-spline with `controls` controls, sampled at the paths' sample count."""
+def fit_spline_batch(paths, controls, return_controls=False):
+    """Endpoint-pinned least-squares cubic B-spline with `controls` controls, sampled at the paths' sample count.
+    return_controls (7 Dec 2026, opt-in): also return the (P, controls, 3) control points; the curve is B @ them."""
     key = (controls, paths.shape[1], str(paths.device))
     if key not in _FIT:
         B = cubic_basis(controls, paths.shape[1])[0].to(paths.device)
@@ -368,26 +396,43 @@ def fit_spline_batch(paths, controls):
     B, pinv = _FIT[key]
     ends = B[None, :, :1] * paths[:, :1] + B[None, :, -1:] * paths[:, -1:]
     inner = pinv[None] @ (paths - ends)
-    return B[None] @ torch.cat([paths[:, :1], inner, paths[:, -1:]], 1)
+    ctrl = torch.cat([paths[:, :1], inner, paths[:, -1:]], 1)
+    if return_controls:
+        return B[None] @ ctrl, ctrl
+    return B[None] @ ctrl
 
 
-def compress_curves(curves, tol, interior=None):
+def compress_curves(curves, tol, interior=None, controls_in=None):
     """(P,64,3) predicted curves (voxels) -> (curves, interior counts): the fewest-control fit (K8, then K16) of each
     arc-length-resampled curve within Hausdorff tol voxels; otherwise the curve is kept as predicted. Never more
-    controls than the curve already has (`interior`, 6 / 14 / 22; default 22): a K8 curve stays as it is."""
+    controls than the curve already has (`interior`, 6 / 14 / 22; default 22): a K8 curve stays as it is.
+    controls_in (7 Dec 2026, opt-in): the (P, Kmax, 3) controls of the input curves (path_curves(..., return_controls=
+    True), NaN-padded); then (curves, interior counts, controls) is returned, controls (P, Kmax, 3) NaN-padded: the
+    fit_spline_batch controls of a compressed curve, the input controls otherwise; curve k = basis(m_k + 2) @
+    controls[k, :m_k + 2]. The curves and counts are the same with or without it."""
     q = resample(curves, curves.shape[1])
     m = interior.clone() if interior is not None else torch.full((len(curves),), 22, dtype=torch.long, device=curves.device)
     out, open_ = curves.clone(), m > 6
+    ctrl_out = controls_in.clone() if controls_in is not None else None
     for controls in (8, 16, 24, 32):  # 24 / 32 only matter for curves drawn with more controls than that
         open_ &= m > controls - 2
         if not open_.any():
             break
         idx = open_.nonzero().squeeze(1)
-        fitted = fit_spline_batch(q[idx], controls)
+        if ctrl_out is not None:
+            fitted, fc = fit_spline_batch(q[idx], controls, return_controls=True)
+        else:
+            fitted = fit_spline_batch(q[idx], controls)
         err = torch.maximum(point_polyline_distance(fitted, q[idx]).max(-1).values, point_polyline_distance(q[idx], fitted).max(-1).values)
         ok = err <= tol
         out[idx[ok]], m[idx[ok]] = fitted[ok], controls - 2
+        if ctrl_out is not None and ok.any():
+            assert controls <= ctrl_out.shape[1], (controls, ctrl_out.shape)
+            ctrl_out[idx[ok]] = float('nan')
+            ctrl_out[idx[ok], :controls] = fc[ok]
         open_[idx[ok]] = False
+    if ctrl_out is not None:
+        return out, m, ctrl_out
     return out, m
 
 
@@ -461,6 +506,16 @@ class TracedDenseGraph(D.DenseGraph):
             basis, greville = cubic_basis(m + 2, SAMPLES)
             self.register_buffer(f'basis{m}', basis)
             self.register_buffer(f'greville{m}', greville[1:-1])
+        if MODE.get('radius_k'):  # 8 Dec 2026, opt-in; MODE must be set before the model is built
+            k = int(MODE['radius_k'])
+            self.radius_head = nn.Sequential(nn.Linear(width, 256), nn.GELU(), nn.Linear(256, k))
+            nn.init.zeros_(self.radius_head[-1].weight)
+            nn.init.constant_(self.radius_head[-1].bias, float(MODE.get('radius_bias', 0.0)))
+            self.register_buffer('radius_basis', cubic_basis(k, SAMPLES)[0])
+
+    def path_radius(self, x):
+        """Log radius (voxels) at the 64 curve samples, (P, 64); radius head only (MODE['radius_k'] > 0)."""
+        return self.radius_head(x) @ self.radius_basis.T
 
     def path_features(self, volume, heat, paths, prob=None, via=None):
         a, b = paths[:, 0], paths[:, -1]
@@ -502,9 +557,13 @@ class TracedDenseGraph(D.DenseGraph):
         at_c = F.grid_sample(volume[None], g, align_corners=True).view(volume.shape[0], -1).T
         return self.pass_head(torch.cat([x, at_c], -1)).squeeze(-1)
 
-    def path_curves(self, x, paths, interior, traced):
-        """Adaptive-K B-spline around the path; residuals in path frames (12 vox chord / 4 vox traced)."""
+    def path_curves(self, x, paths, interior, traced, return_controls=False):
+        """Adaptive-K B-spline around the path; residuals in path frames (12 vox chord / 4 vox traced).
+        return_controls (7 Dec 2026, opt-in): also return the controls (P, max K, 3), NaN-padded beyond K = interior + 2
+        (path ends + predicted interior controls); curve k = basis(K_k) @ controls[k, :K_k]. Curves unchanged."""
         curves = torch.empty(len(paths), SAMPLES, 3, device=paths.device)
+        all_controls = (torch.full((len(paths), max(self.interiors) + 2, 3), float('nan'), device=paths.device)
+                        if return_controls else None)
         for m in self.interiors:
             sel = interior == m
             if not sel.any():
@@ -518,6 +577,10 @@ class TracedDenseGraph(D.DenseGraph):
             interior_pts = base[:, idx] + res[..., :1] * t[:, idx] + res[..., 1:2] * u[:, idx] + res[..., 2:] * w[:, idx]
             controls = torch.cat([base[:, :1], interior_pts, base[:, -1:]], 1)
             curves[sel] = getattr(self, f'basis{m}') @ controls
+            if return_controls:
+                all_controls[sel, :m + 2] = controls
+        if return_controls:
+            return curves, all_controls
         return curves
 
 
@@ -593,7 +656,8 @@ def synthetic_role_points(gt_vox, guides, metric):
     pts.append(rnd[:max(2, n // 2)])
     cls.append(torch.full((len(pts[-1]),), 3, dtype=torch.long, device=dev))
     pts = torch.cat(pts)
-    return (pts + torch.randn_like(pts) * (0.5 / float(metric[0].norm()))).clamp(0, SIZE - 1), torch.cat(cls)
+    scale = 0.5 / (metric.norm(dim=0) if JITTER_PER_AXIS else float(metric[0].norm()))
+    return (pts + torch.randn_like(pts) * scale).clamp(0, SIZE - 1), torch.cat(cls)
 
 
 @torch.no_grad()
@@ -626,7 +690,42 @@ def patch_candidates(cand, metric, contacts, hops=None):
     return torch.tensor(sorted(keys), dtype=torch.long, device=cand.device)
 
 
-def patch_terms(model, feats, heat, cand, gt_vox, gt_edges, guides, metric, mapping, contacts, dist_b, label_b, prob_b=None):
+def guide_radius_for(pairs, mapping, gt_edges, guides, radii, gt_vox):
+    """GT radii (mm, P x 64) of the guides D.guide_for returns, in the same orientation."""
+    index = {tuple(sorted(map(int, e))): k for k, e in enumerate(gt_edges.tolist())}
+    out = []
+    for a, b in pairs.tolist():
+        k = index[tuple(sorted((mapping[a], mapping[b])))]
+        g, start = guides[k], gt_vox[mapping[a]]
+        out.append(radii[k] if (g[0] - start).norm() <= (g[-1] - start).norm() else radii[k].flip(0))
+    return torch.stack(out) if out else radii[:0]
+
+
+def radius_term(model, x, curve, ref, rad_mm, m, voxel_mm):
+    """Per positive pair: L1 on log radius (voxels), nearest point in mm both ways, curve detached.
+    Returns (loss per pair, GT length per pair in mm). 9 Dec 2026: guide points without a finite radius are masked
+    (design doc: 'masked where no radius exists'); a pair with none is dropped. Without non-finite radii the loss is
+    computed exactly as before."""
+    lr = model.path_radius(x)
+    ref_mm = to_mm(ref, m)
+    length = (ref_mm[:, 1:] - ref_mm[:, :-1]).norm(dim=-1).sum(-1).detach()
+    valid = torch.isfinite(rad_mm)
+    lg = (torch.where(valid, rad_mm, torch.ones_like(rad_mm)) / voxel_mm).clamp_min(RADIUS_MIN).log()
+    d = torch.cdist(to_mm(curve.detach(), m), ref_mm)
+    i2, i1 = d.argmin(2), d.argmin(1)
+    if bool(valid.all()):
+        return 0.5 * ((lr - lg.gather(1, i2)).abs().mean(1) + (lr.gather(1, i1) - lg).abs().mean(1)), length
+    v2, v1 = valid.gather(1, i2).float(), valid.float()
+    a = ((lr - lg.gather(1, i2)).abs() * v2).sum(1) / v2.sum(1).clamp_min(1)
+    b = ((lr.gather(1, i1) - lg).abs() * v1).sum(1) / v1.sum(1).clamp_min(1)
+    keep = (v1.sum(1) > 0) & (v2.sum(1) > 0)
+    return (0.5 * (a + b))[keep], length[keep]
+
+
+def patch_terms(model, feats, heat, cand, gt_vox, gt_edges, guides, metric, mapping, contacts, dist_b, label_b, prob_b=None,
+                radii=None):
+    """radii (8 Dec 2026, opt-in): the patch's guide_radius_mm (E, 64); with MODE['radius_k'] the 5th result is the
+    per-pair radius loss of the positive pairs (else None)."""
     if len(cand) < 2:
         return None
     hops = two_hop_pairs(contacts) if MODE['two_hop'] else None
@@ -657,7 +756,7 @@ def patch_terms(model, feats, heat, cand, gt_vox, gt_edges, guides, metric, mapp
         z = model.pass_logits(feats, x[hop], via[hop])
         npos = target.sum()
         passthrough = F.binary_cross_entropy_with_logits(z, target, pos_weight=((len(target) - npos) / npos.clamp_min(1)).clamp(max=20.0))
-    geo = None
+    geo, rad = None, None
     positive = labels.bool()
     if positive.any():
         m = metric[None].expand(int(positive.sum()), 3, 3)
@@ -670,7 +769,10 @@ def patch_terms(model, feats, heat, cand, gt_vox, gt_edges, guides, metric, mapp
             arc_pred = (curve_mm[:, 1:] - curve_mm[:, :-1]).norm(dim=-1).sum(-1)
             arc_ref = (ref_mm[:, 1:] - ref_mm[:, :-1]).norm(dim=-1).sum(-1)
             geo = geo + MODE['arc_penalty'] * F.relu(arc_pred - 1.02 * arc_ref - 0.1)
-    return edge, geo, traced, passthrough
+        if MODE.get('radius_k') and radii is not None:
+            rref = guide_radius_for(pairs[positive], mapping, gt_edges, guides, radii, gt_vox)
+            rad = radius_term(model, x[positive], curve, ref, rref, m, voxel_size(metric))
+    return edge, geo, traced, passthrough, rad
 
 
 def hop_rows(pairs, contacts, hops):
@@ -754,11 +856,15 @@ def predict(model, ds, device, node_threshold, workers, batch=8):
         feats, heat, prob = out[:, 5:].float(), out[:, :1].float().sigmoid(), out[:, 4].float().sigmoid()
         if PROB_HOOK is not None:
             prob = PROB_HOOK(prob, nodes, geometry)
-        found = D.peaks(decoded, node_threshold)
+        found = D.peaks(decoded, node_threshold, anchors=MODE['bridge'])
+        if D.OFFSET_MODE in D.TIP_MODES:  # 4 Dec 2026: merge nodes moved onto each other
+            found = [D.dedup_shifted(f[0], f[1], f[2], geometry[b]['metric'].to(device) / SIZE) for b, f in enumerate(found)]
+        anchors = [f[2] for f in found] if MODE['bridge'] else None
+        found = [(f[0], f[1]) for f in found]
         role_probs = None
         if MODE['roles']:  # intermediate nodes are removed before tracing
             found, role_probs = drop_intermediate(model, feats, heat, prob, found)
-        contacts, dist, label = traced_pairs(prob, [p for p, _ in found])
+        contacts, dist, label = traced_pairs(prob, [p for p, _ in found], anchors)
         for b, (p, score) in enumerate(found):
             metric = geometry[b]['metric'].to(device) / SIZE
             row = dict(nodes=(p / SIZE).cpu().numpy(), node_scores=score.cpu().numpy(), pairs=np.zeros((0, 2), int),
@@ -858,6 +964,10 @@ def final_evaluation(model, a, monitor, val_ids, device, out_dir, name='final.js
                   validation_by_arc_length=length_breakdown(val_rows, node_t, edge_t),
                   validation_candidates=dict(traced_fraction=traced_share, interior_histogram={str(m): int((interior == m).sum()) for m in model.interiors}),
                   passthrough=passthrough)
+    if getattr(model, 'context_stream', False):  # 10 Dec 2026 (T2): recorded only when on (default output unchanged)
+        result.update(context_stream=True, context_factor=D.CONTEXT_FACTOR, context_weight=D.CONTEXT_WEIGHT)
+    if getattr(a, 'r_ref_mm', None) is not None:  # 10 Dec 2026: recorded when set for zero-shot scale normalisation
+        result['r_ref_mm'] = float(a.r_ref_mm)
     (out_dir / name).write_text(json.dumps(result, indent=1))
     print('FINAL ' + json.dumps(result), flush=True)
     # 17 Nov 2026: the final graph of every validation patch as B-splines (scripts/graph_export_20261117.py), next to the
@@ -920,6 +1030,8 @@ def main():
     p.add_argument('--eval-batch', type=int, default=8)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--smoke', action='store_true')
+    p.add_argument('--r-ref-mm', type=float, default=None,
+                   help='10 Dec 2026, opt-in: dataset training median vessel radius r_ref (mm), stored in final.json for zero-shot resampling')
     p.add_argument('--init-from', type=Path, help='Warm start from a dense-model checkpoint (matching tensors)')
     p.add_argument('--run-name', default=None, help='Output subfolder name')
     p.add_argument('--soft-tracing', action='store_true', help='No hard centreline mask: cost 1/(p+0.05) everywhere')
@@ -964,6 +1076,9 @@ def main():
     p.add_argument('--no-augment', action='store_true',
                    help='Train without augmentation (quarter turns + image noise). Default off = augmented, as every run '
                         'before 12 Nov 2026; used for the overfit ceiling (scripts/overfit_ceiling_20261112.py)')
+    p.add_argument('--sigma-radius-scale', type=float, default=0.0,
+                   help='7 Dec 2026, opt-in: node-heatmap sigma = max(sigma, scale * GT radius / voxel) per node, read from '
+                        'geometry["node_radius_mm"] (thick-vessel pilot caches only); 0 = off (every run before)')
     p.add_argument('--sigma', type=float, default=None,
                    help='Width (voxels) of the Gaussian node-heatmap target. Default: the value recorded for the --init-from '
                         'checkpoint (stage-1 run: final.json next to model.pt, else its args) or for the run with '
@@ -984,9 +1099,35 @@ def main():
                         '16 Nov 2026. Outputs are named ...-flipavg-edges.json / ...-edgeflipavg.json (D.eval_name); an '
                         'existing file of that name is never overwritten')
     p.add_argument('--evaluate-only', action='store_true')
+    p.add_argument('--radius-controls', type=int, default=0,
+                   help='8 Dec 2026, opt-in: radius head with this many log-radius controls (needs guide_radius_mm in the cache, '
+                        'e.g. entry PARSE-simp2-radius); 0 = none (every earlier run)')
+    p.add_argument('--radius-weight', type=float, default=1.0, help='Weight of the radius loss (with --radius-controls)')
+    p.add_argument('--radius-length-weight', action='store_true',
+                   help='9 Dec 2026, opt-in: weight each edge\'s radius loss by its GT length (default: one vote per edge)')
+    p.add_argument('--jitter-per-axis', action='store_true',
+                   help='9 Dec 2026, opt-in: 0.5 mm GT-node jitter per voxel axis (default: first-row scalar, every earlier run)')
+    p.add_argument('--sdf-weight', type=float, default=0.0,
+                   help='8 Dec 2026 (radius v1), opt-in: weight of a Huber loss (beta 1 voxel) training the LAST feature channel '
+                        '(output 4 + feature channels) to the truncated signed distance to the vessel wall (clip -32..+8 voxels, '
+                        '/8; data/loaders/synthetic_mri.sdf_target); use with --feature-channels 33. 0 = every earlier run')
+    p.add_argument('--sdf-balance', action='store_true',
+                   help='9 Dec 2026 (radius v1b), opt-in: region-balanced SDF loss (see dense_graph_20261030.sdf_loss)')
+    p.add_argument('--radius-init-vox', type=float, default=2.0,
+                   help='Initial constant radius (voxels) of the head: PARSE training median 1.0 mm / 0.5 mm voxels')
     p.add_argument('--breakdown-rows', type=Path, help='Only compute the arc-length breakdown for saved rows (CPU)')
     p.add_argument('--breakdown-thresholds', type=float, nargs=2)
+    D.add_pu_arguments(p)
+    D.add_node_idea_arguments(p)
     a = p.parse_args()
+    import node_heatmap_probe_20261030 as _NHP  # 7 Dec 2026: opt-in radius-scaled node target (default 0 = unchanged)
+    _NHP.RADIUS_SIGMA = float(a.sigma_radius_scale)
+    global JITTER_PER_AXIS, RADIUS_LENGTH_WEIGHT
+    JITTER_PER_AXIS, RADIUS_LENGTH_WEIGHT = bool(a.jitter_per_axis), bool(a.radius_length_weight)
+    _NHP.SDF_TARGET = a.sdf_weight > 0 and not a.evaluate_only  # 8 Dec 2026 (radius v1): loader returns geometry['sdf']
+    D.SDF_BALANCE = bool(a.sdf_balance)
+    if a.pu_teacher and not a.evaluate_only:
+        D.load_pu_teacher(a.pu_teacher, a.pu_c, a.pu_radius_mm, 'cuda' if torch.cuda.is_available() else 'cpu')
     MODE.update(arc_penalty=a.arc_penalty)
     MODE.update(soft=a.soft_tracing, knn_fallback=not a.no_knn_fallback, gap_features=a.gap_features,
                 two_hop=a.two_hop or a.passthrough, passthrough=a.passthrough, roles=a.node_roles, role_tau=a.role_tau)
@@ -1003,6 +1144,9 @@ def main():
         saved = json.loads((out_dir / 'final.json').read_text()).get('mode', {})
     if a.evaluate_only:  # the penalty only affects training: keep the value the model was trained with in final.json
         MODE['arc_penalty'] = saved.get('arc_penalty', 0.0)
+        MODE['radius_k'], MODE['radius_bias'] = int(saved.get('radius_k', 0)), float(saved.get('radius_bias', 0.0))
+    else:  # 8 Dec 2026: radius head (opt-in)
+        MODE['radius_k'], MODE['radius_bias'] = int(a.radius_controls), float(np.log(a.radius_init_vox))
     for key, arg, train_default in (('k_min_arc', a.k_min_arc, K_MIN_ARC_DEFAULT), ('k_rule', a.k_rule, K_RULE_DEFAULT),
                                     ('compress_tol', a.compress_tol, COMPRESS_TOL_DEFAULT),
                                     ('k_fit_tol', a.k_fit_tol, MODE_DEFAULTS['k_fit_tol']),
@@ -1018,6 +1162,9 @@ def main():
     MODE['single_head'] = bool(saved.get('single_head', False)) if a.evaluate_only else True
     a.backbone = D.resolve_backbone(a, out_dir)
     heat_record = D.resolve_heat(a, out_dir)  # sets D.NMS: stage 2 decodes (and trains its heat) as its stage 1 did
+    D.configure_node_ideas(a, out_dir)
+    MODE['bridge'] = D.OFFSET_MODE in ('graph',) + D.TIP_MODES  # 3-4 Dec 2026: trace moved nodes through their peaks (bridge_points)
+    assert not (MODE['bridge'] and MODE['roles']), '--offset-mode graph and --node-roles are not combined'
     D.FLIP_AVERAGE = bool(a.flip_average)
     global FLIP_AVERAGE_EDGES
     FLIP_AVERAGE_EDGES = bool(a.flip_average_edges)
@@ -1040,6 +1187,9 @@ def main():
     if a.init_from:
         (out_dir / 'warm-start.json').write_text(json.dumps(warm_start(model, a.init_from, device), indent=1))
     train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip)
+    if MODE['radius_k']:  # 10 Dec 2026: check dataset startup instead of step 1 (safe for mixed radius/no-radius batches)
+        probe_n = min(len(train_ds), 32)
+        assert any('guide_radius_mm' in train_ds[i][3] for i in range(probe_n)), '--radius-controls needs a cache with guide_radius_mm'
     opt =torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.updates, pct_start=0.05)
     sampler = torch.utils.data.RandomSampler(train_ds, replacement=True, num_samples=a.updates * a.batch)
@@ -1054,26 +1204,35 @@ def main():
         heat_t, offset_t, peak_t, line_t = targets(nodes, geometry, device, sigma=a.sigma)
         with torch.autocast(device, dtype=torch.bfloat16, enabled=device == 'cuda'):
             out = model.forward_image(images.to(device))
-        node_loss = focal(out[:, :1].float(), heat_t)
+        node_loss = D.node_objective(model, out, heat_t, images, line_t, nodes, edges, geometry, device)
         if a.offset_radius > 0:
             offset_t, peak_t = neighbourhood_offsets(nodes, device, a.offset_radius)
         m = peak_t.unsqueeze(1).expand_as(offset_t)
         off_loss = F.l1_loss(out[:, 1:4].float()[m], offset_t[m]) if m.any() else out.sum() * 0
+        if D.OFFSET_MODE == 'graph':
+            off_loss = off_loss + D.graph_offset_loss(out, nodes, edges, geometry, device, a.train_peak_threshold)
+        elif D.OFFSET_MODE in D.TIP_MODES:  # 4 Dec 2026: replaces the offset term (ball included)
+            off_loss = D.tip_mode_loss(out, nodes, edges, geometry, device)
         line_loss = F.binary_cross_entropy_with_logits(out[:, 4:5].float(), line_t, pos_weight=torch.tensor(5.0, device=device))
         feats, heat, prob = out[:, 5:].float(), out[:, :1].float().sigmoid().detach(), out[:, 4].float().sigmoid().detach()
-        sources = [('gt', None)] + ([('pred', D.peaks(out.detach(), a.train_peak_threshold))] if step > a.warmup_gt else [])
-        edge_terms, geo_terms, traced_counts, pass_terms, role_terms, role_hits = [], [], [], [], [], []
+        sources = [('gt', None)] + ([('pred', D.peaks(out.detach(), a.train_peak_threshold, anchors=MODE['bridge']))] if step > a.warmup_gt else [])
+        edge_terms, geo_terms, traced_counts, pass_terms, role_terms, role_hits, rad_terms = [], [], [], [], [], [], []
+        rad_lens = []
         for kind, predicted in sources:
-            cands, maps = [], []
+            cands, maps, anchors = [], [], []
             for b in range(len(images)):
                 metric = geometry[b]['metric'].to(device) / SIZE
                 gt_vox = nodes[b].to(device) * SIZE
                 if kind == 'gt':
-                    c = gt_vox + torch.randn_like(gt_vox) * (0.5 / float(metric[0].norm()))
+                    c = gt_vox + torch.randn_like(gt_vox) * (0.5 / (metric.norm(dim=0) if JITTER_PER_AXIS else float(metric[0].norm())))
                     mp = {i: i for i in range(len(gt_vox))}
                 else:
                     c = predicted[b][0][:D.MAX_PEAKS]
+                    anc_b = predicted[b][2][:D.MAX_PEAKS] if MODE['bridge'] else None
+                    if D.OFFSET_MODE in D.TIP_MODES:  # 4 Dec 2026: merge nodes moved onto each other
+                        c, _, anc_b = D.dedup_shifted(c, predicted[b][1][:D.MAX_PEAKS], anc_b, metric)
                     mp = D.match(c @ metric.T, gt_vox @ metric.T)
+                anchors.append(anc_b if kind == 'pred' and MODE['bridge'] else None)
                 if MODE['roles']:  # role loss on these nodes (+ synthetic points with the GT source); filter the predicted ones
                     guides_b, edges_b = geometry[b]['guides'].to(device) * SIZE, edges[b].to(device)
                     pts, target = c, role_targets(c, mp, gt_vox, edges_b, guides_b, metric)
@@ -1090,13 +1249,17 @@ def main():
                             mp = D.match(c @ metric.T, gt_vox @ metric.T)
                 cands.append(c)
                 maps.append(mp)
-            contacts, dist, label = traced_pairs(prob, cands)
+            contacts, dist, label = traced_pairs(prob, cands, anchors)
             for b in range(len(images)):
                 metric = geometry[b]['metric'].to(device) / SIZE
                 res = patch_terms(model, feats[b], heat[b], cands[b], nodes[b].to(device) * SIZE, edges[b].to(device),
-                                  geometry[b]['guides'].to(device) * SIZE, metric, maps[b], contacts[b], dist[b], label[b], prob[b])
+                                  geometry[b]['guides'].to(device) * SIZE, metric, maps[b], contacts[b], dist[b], label[b], prob[b],
+                                  radii=geometry[b]['guide_radius_mm'].to(device) if MODE['radius_k'] and 'guide_radius_mm' in geometry[b] else None)
                 if res is None:
                     continue
+                if res[4] is not None:
+                    rad_terms.append(res[4][0])
+                    rad_lens.append(res[4][1])
                 edge_terms.append(res[0])
                 if res[1] is not None:
                     geo_terms.append(res[1])
@@ -1107,7 +1270,18 @@ def main():
         pass_loss = torch.stack(pass_terms).mean() if pass_terms else out.sum() * 0
         geo_loss = torch.cat(geo_terms).mean() if geo_terms else out.sum() * 0
         role_loss = torch.stack(role_terms).mean() if role_terms else out.sum() * 0
-        loss = node_loss + off_loss + line_loss + edge_loss + geo_loss + pass_loss + role_loss
+        if rad_terms and RADIUS_LENGTH_WEIGHT:  # 9 Dec 2026, opt-in: each edge weighted by its GT length
+            rl = torch.cat(rad_lens)
+            rad_loss = (torch.cat(rad_terms) * rl).sum() / rl.sum().clamp_min(1e-6)
+        else:
+            rad_loss = torch.cat(rad_terms).mean() if rad_terms else out.sum() * 0
+        sdf_l = D.sdf_loss(model, out, geometry, device) if a.sdf_weight > 0 else out.sum() * 0
+        loss = (node_loss + off_loss + line_loss + edge_loss + geo_loss + pass_loss + role_loss + a.radius_weight * rad_loss
+                + a.sdf_weight * sdf_l)
+        if model.context_stream:  # 10 Dec 2026 (T2): auxiliary centreline BCE of the context stream (default path unchanged)
+            ctx_l = D.context_aux_loss(model, geometry, device)
+            loss = loss + D.CONTEXT_WEIGHT * ctx_l
+            D.NODE_TERMS['context_centreline'] = float(ctx_l)
         assert torch.isfinite(loss), 'nonfinite loss'
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -1119,8 +1293,8 @@ def main():
                        passthrough=float(pass_loss), role=float(role_loss),
                        role_accuracy=float(torch.stack(role_hits).mean()) if role_hits else 0.0,
                        max_memory_gb=torch.cuda.max_memory_allocated() / 1e9 if device == 'cuda' else 0.0,
-                       geometry_mm=float(geo_loss), traced_pair_fraction=float(np.mean(traced_counts)) if traced_counts else 0.0,
-                       predicted_candidates=step > a.warmup_gt)
+                       geometry_mm=float(geo_loss), radius_l1_log=float(rad_loss), sdf=float(sdf_l), traced_pair_fraction=float(np.mean(traced_counts)) if traced_counts else 0.0,
+                       predicted_candidates=step > a.warmup_gt, **D.NODE_TERMS)
             log.write(json.dumps(row) + '\n')
             log.flush()
             print('STEP ' + json.dumps(row), flush=True)

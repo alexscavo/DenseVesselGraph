@@ -128,6 +128,699 @@ def eval_name(base, nms, trained_nms, flip_average=False, flip_average_edges=Fal
     return name
 
 
+# Positive-unlabelled node loss (26 Nov 2026, docs/research/node_literature_20261126.md idea 1; off by default = every
+# earlier run). Unannotated vessel should not be trained as node background. A FROZEN teacher (the U-Net of a fixed
+# checkpoint, --pu-teacher) gives its centreline probability p on the same augmented batch; the negative term of the node
+# focal loss is multiplied by 1 - c * maxpool3(p), but only farther than r mm from every GT centreline voxel, so annotated
+# vessels (incl. mid-vessel false peaks) stay fully supervised and positives are never touched. Soft weight, no vessel
+# decision; a gap in p simply leaves the current loss. The teacher is never updated (no feedback loop).
+PU = None
+
+
+def load_pu_teacher(path, c, radius_mm, device):
+    """Frozen BasicUNet of a plain U-Net checkpoint (stage 1 or 2); sets the module PU config."""
+    global PU
+    from monai.networks.nets import BasicUNet
+    ck = torch.load(path, map_location=device)
+    args = ck.get('args', {})
+    backbone = args.get('backbone', 'unet')
+    assert backbone in ('unet', 'unet_wide'), f'PU teacher must be a plain U-Net, got {backbone}'
+    fc = int(args.get('feature_channels', 32))
+    net = BasicUNet(spatial_dims=3, in_channels=1, out_channels=5 + fc, features=WIDTHS.get(backbone, (32, 32, 64, 128, 256, 32)))
+    net.load_state_dict({k[len('unet.'):]: v for k, v in ck['model'].items() if k.startswith('unet.')})
+    net.to(device).eval().requires_grad_(False)
+    PU = dict(teacher=net, c=float(c), radius_mm=float(radius_mm), path=str(path))
+    return PU
+
+
+def pu_negative_weight(images, line_t, geometry):
+    """(B,1,S,S,S) factor on the node focal loss's negative term, or None when PU is off."""
+    if PU is None:
+        return None
+    with torch.no_grad():
+        with torch.autocast('cuda', dtype=torch.bfloat16, enabled=images.is_cuda):
+            p = PU['teacher'](images)[:, 4:5].float().sigmoid()
+        p = F.max_pool3d(p, 3, 1, 1)
+        far = torch.ones_like(p, dtype=torch.bool)
+        for b in range(len(images)):
+            vox_mm = float((geometry[b]['metric'] / SIZE).norm(dim=0).min())
+            r = int(np.ceil(PU['radius_mm'] / vox_mm))
+            near = F.max_pool3d(line_t[b:b + 1].float(), 2 * r + 1, 1, r) > 0
+            far[b] = ~near[0]
+        w = 1 - PU['c'] * p * far.float()
+        if not PU.get('logged'):
+            PU['logged'] = True
+            print('PU first batch: share of voxels with negative weight < 0.5: %.4f | mean weight %.4f | share far from GT '
+                  'centreline %.3f | teacher %s' % (float((w < 0.5).float().mean()), float(w.mean()), float(far.float().mean()),
+                                                     PU['path']), flush=True)
+        return w
+
+
+def add_pu_arguments(p):
+    p.add_argument('--pu-teacher', type=Path, default=None,
+                   help='Positive-unlabelled node loss (26 Nov 2026): frozen checkpoint whose centreline map down-weights '
+                        'node negatives off the GT centreline (pu_negative_weight). Default off = every earlier run')
+    p.add_argument('--pu-c', type=float, default=1.0, help='PU strength c: negative weight 1 - c * p_teacher')
+    p.add_argument('--pu-radius-mm', type=float, default=2.0, help='PU applies only farther than this from the GT centreline')
+
+
+# Node ideas 2 and 3 of docs/research/node_literature_20261126.md (27 Nov 2026). Both off by default = every earlier run.
+# Idea 2, VOTE: a vote head on the shared U-Net features (channels 5..5+F) predicts, at every centreline voxel, the offsets
+#   (voxels) to the two end nodes of its GT edge; trained with an order-free L1 (min over the two assignments) at the
+#   rasterised GT centreline voxels that belong to exactly one edge. Voxels with centreline probability >= VOTE_TAU cast
+#   both votes, weighted by that probability, splatted trilinearly into a vote density; a learned 2-layer conv of
+#   log(1 + density) is ADDED to the node heat logit (last layer zero-initialised, so a warm start is unchanged at step 0).
+#   Votes and centreline probability enter the density detached: the vote head learns only from its L1 term, the fusion
+#   only from the node focal loss. Every consumer of forward_image (peaks, flip average, stage 2) sees the fused heat.
+# Idea 3, TERMINAL_BAG_MM > 0: each GT terminal (degree 1, farther than 1.5 voxels from every patch face) is a bag of
+#   positions along its vessel within TERMINAL_BAG_MM: back along its edge's guide (arc length) and forward along the end
+#   tangent. Its single positive voxel is replaced by a multiple-instance positive on the bag maximum,
+#   -(1 - p_max)^2 log p_max, and bag voxels carry no negative penalty. Matching tolerance at evaluation is 2 mm, so a
+#   2 mm bag never rewards a position the evaluation would reject along the vessel. Training only.
+VOTE = False
+VOTE_SCALE = 8.0  # vote head output x VOTE_SCALE = offset in voxels
+VOTE_TAU = 0.5
+TERMINAL_BAG_MM = 0.0
+# Window exits (3 Dec 2026; docs/research/parse_dvg_20261128.md: at patch level 69% of the degree-1 GT nodes the model
+# learns are vessels leaving the window and real vessel ends have recall 0.04). EXIT_NODES = 'ignore': every GT node of
+# degree 1 within 1.5 voxels of a patch face (a window exit; the rule of terminal_bags) loses its heat positive, and the
+# voxels within EXIT_RADIUS voxels of it (and farther than EXIT_RADIUS from every other GT node) carry no node loss at
+# all: the model is neither asked to put a node where a vessel leaves the window nor punished for it (it cannot see
+# whether the vessel continues). 'keep' (default) = every earlier run.
+EXIT_NODES = 'keep'
+EXIT_RADIUS = 4.5  # voxels = 3 sigma of the heat target (sigma 1.5)
+NODE_TERMS = {}  # last step's extra loss terms, for the training log
+# Graph-partitioned long-range offsets (3 Dec 2026; docs/research/parse_dvg_20261128.md "Vessel ends"; user: "learn to
+# move a bit or more based on the real distance of the peak from the GT node"). OFFSET_MODE = 'graph': every voxel of the
+# GT centreline target region (each GT guide sample's rounded voxel and its 3x3x3 neighbours, the centreline loss's mask)
+# gets offset target = (the nearer end node of its nearest guide sample, by arc length along that sample's own GT edge,
+# i.e. the edge split at its midpoint) - voxel. No distance constant: the reach is half the local edge length. Added to
+# each stage's own offset term (stage 1: GT voxel; stage 2: --offset-radius ball):
+#   peaks  L1 at the model's own heat peaks (detached heat, module NMS, >= the training peak threshold) that lie in the
+#          region: the offset is trained where decoding reads it, toward the node the peak belongs to;
+#   dense  OFFSET_DENSE_WEIGHT x L1 over the whole region (a smooth field wherever a peak may fall, e.g. after averaging).
+# Decoding is unchanged (node = peak + offset); stage 2 sets its MODE['bridge'] so a moved node stays connected to its
+# vessel when traced. 'ball' (default) = every earlier run.
+OFFSET_MODE = 'ball'
+OFFSET_DENSE_WEIGHT = 0.25
+# OFFSET_HEAD (3 Dec 2026 evening, --offset-head; needs OFFSET_MODE 'graph'): the graph offsets through the U-Net's shared
+# last 1x1 layer did not learn (moves ~0.02 voxel for 3-6 voxel targets on PARSE). A dedicated head reads the 32 output
+# features + the detached heat and centreline probability through three 3x3x3 convolutions (dilation 1, 2, 4: ~7 voxels
+# of context each side) and ADDS OFFSET_SCALE x its output to offset channels 1:4 (last layer zero-initialised, so a
+# warm start is unchanged at step 0). Every consumer of forward_image (peaks, fusion, stage 2) sees the summed offsets.
+OFFSET_HEAD = False
+OFFSET_SCALE = 8.0
+# T2 context stream (10 Dec 2026, --context-stream; docs/research/scale_normalisation_20261209.md, "How the two streams
+# work together (v1)" and the "T2 + thick-vessel follow-up" pilot). Opt-in module flag, set by configure_node_ideas before
+# the model is built (from the args, the --init-from checkpoint or the re-evaluated run); False = every earlier run, whose
+# model, forward pass and losses are unchanged. With it, the input carries a second channel: a 64^3 context crop at
+# CONTEXT_FACTOR x the fine spacing centred on the fine window (the fine window = its central 16^3; built by
+# scripts/context_stream_20261210.context_crop, block-averaged). A lighter BasicUNet (half the widths) runs on it; the
+# central part of its last decoder features is upsampled x4 (trilinear) onto the fine grid and concatenated with the fine
+# U-Net's last decoder features before a widened final 1x1 conv, which produces the same outputs as before (heat,
+# offsets, centreline, F). Its own final conv gives an auxiliary centreline logit at context resolution, trained with BCE
+# (pos_weight 5, as the fine centreline) against geometry['context_line'] with weight CONTEXT_WEIGHT (deep supervision).
+CONTEXT_STREAM = False
+CONTEXT_FACTOR = 4
+CONTEXT_WEIGHT = 0.5
+
+
+def unet_features(unet, x):
+    """MONAI BasicUNet.forward without its final_conv: the last decoder features u1 (checked against unet(x) by
+    scripts/checks/check_context_stream_20261210.py)."""
+    x0 = unet.conv_0(x)
+    x1 = unet.down_1(x0)
+    x2 = unet.down_2(x1)
+    x3 = unet.down_3(x2)
+    x4 = unet.down_4(x3)
+    u4 = unet.upcat_4(x4, x3)
+    u3 = unet.upcat_3(u4, x2)
+    u2 = unet.upcat_2(u3, x1)
+    return unet.upcat_1(u2, x0)
+
+
+def context_to_fine(c, factor=None):
+    """(B, C, S, S, S) features on the context grid (spacing factor x fine, centred on the fine window) -> (B, C, S, S, S)
+    on the fine grid by trilinear interpolation. Fine voxel i sits at context index (i + 0.5) / factor + S/2 - S/(2 factor)
+    - 0.5 (voxel centres; factor 4, S 64: (i + 94.5) / 4); the central S/factor voxels plus one on each side are upsampled
+    (align_corners=False) and the fine window is cut out, so every fine voxel, the faces included, is interpolated between
+    its true context neighbours (no border clamping)."""
+    f = int(factor or CONTEXT_FACTOR)
+    S = c.shape[-1]
+    n = S // f + 2
+    m = S // 2 - S // (2 * f) - 1
+    up = F.interpolate(c[:, :, m:m + n, m:m + n, m:m + n], scale_factor=f, mode='trilinear', align_corners=False)
+    return up[:, :, f:f + S, f:f + S, f:f + S]
+
+
+def context_aux_loss(model, geometry, device):
+    """Auxiliary centreline BCE of the context stream at context resolution (pos_weight 5, as the fine centreline loss)."""
+    target = torch.stack([g['context_line'] for g in geometry]).to(device).float().unsqueeze(1)
+    return F.binary_cross_entropy_with_logits(model.last_context_logit.float(), target, pos_weight=torch.tensor(5.0, device=device))
+
+
+class OffsetHead(nn.Module):
+    def __init__(self, fc):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv3d(fc + 2, 32, 3, padding=1), nn.GELU(),
+                                 nn.Conv3d(32, 32, 3, padding=2, dilation=2), nn.GELU(),
+                                 nn.Conv3d(32, 32, 3, padding=4, dilation=4), nn.GELU(),
+                                 nn.Conv3d(32, 3, 1))
+        nn.init.zeros_(self.net[-1].weight)
+        nn.init.zeros_(self.net[-1].bias)
+
+
+def add_long_offsets(model, out, images=None):
+    if isinstance(model.offset_head, OffsetHeadV2):  # tip_graph: features + image + centreline, no heat
+        x = torch.cat([out[:, 5:5 + model.fc], images.to(out.dtype), out[:, 4:5].detach().sigmoid()], 1)
+    else:
+        x = torch.cat([out[:, 5:5 + model.fc], out[:, :1].detach().sigmoid(), out[:, 4:5].detach().sigmoid()], 1)
+    delta = model.offset_head.net(x) * OFFSET_SCALE
+    return torch.cat([out[:, :1], out[:, 1:4] + delta.to(out.dtype), out[:, 4:]], 1)
+
+
+# OFFSET_MODE 'tip_graph' (4 Dec 2026; the goff / goffh pilots were confounded: heat input + a peak term where most peaks
+# need no move, long-range targets toward window faces, midpoint sign flips; docs/research/parse_dvg_20261128.md).
+#   targets   tip_offset_field: window exits (degree 1, < 1.5 voxels from a face) get only local targets (samples within
+#             EXIT_LOCAL_VOX of the exit); a real node (any other GT node) attracts the samples within TIP_REACH_MM of
+#             arc on its side of each edge (its half if the other end is real; all but the exit's local samples if the
+#             other end is an exit, so the basin does not depend on the crop); every other sample is unsupervised. Voxels = the centreline
+#             loss's mask (each sample's 3^3 neighbourhood), each taking its nearest sample.
+#   head      OffsetHeadV2 (--offset-head): 32 features + the model input image + detached centreline probability (no
+#             heat), 3x3x3 convolutions with dilation 1, 2, 4, 6 (13 voxels of context), 1x1 -> 3, x OFFSET_SCALE; last
+#             layer N(0, 1e-3) so gradients reach the features from the first update.
+#   loss      tip_offset_loss REPLACES the stage's offset term: smooth L1 (beta 1 voxel), mean over tip-basin voxels and
+#             mean over the other voxels, 0.5 each.
+#   decoding  decoding_output averages the offsets over the 8 flips too (vector components negated along flipped axes);
+#             dedup_shifted drops a node whose shifted position is within DEDUP_MM of a higher-scoring kept node.
+TIP_REACH_MM = 6.0
+EXIT_LOCAL_VOX = 1.75
+DEDUP_MM = 1.5
+
+
+class OffsetHeadV2(nn.Module):
+    def __init__(self, fc):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv3d(fc + 2, 32, 3, padding=1), nn.GELU(),
+                                 nn.Conv3d(32, 32, 3, padding=2, dilation=2), nn.GELU(),
+                                 nn.Conv3d(32, 32, 3, padding=4, dilation=4), nn.GELU(),
+                                 nn.Conv3d(32, 32, 3, padding=6, dilation=6), nn.GELU(),
+                                 nn.Conv3d(32, 3, 1))
+        nn.init.normal_(self.net[-1].weight, std=1e-3)
+        nn.init.zeros_(self.net[-1].bias)
+
+
+def tip_offset_field(nodes, edges, geometry, device):
+    """(B,3,S,S,S) targets (voxels), (B,S,S,S) region, (B,S,S,S) tip basin (owner is a real degree-1 node)."""
+    from itertools import product
+    B = len(nodes)
+    target = torch.zeros(B, 3, SIZE, SIZE, SIZE, device=device)
+    region = torch.zeros(B, SIZE ** 3, dtype=torch.bool, device=device)
+    tipb = torch.zeros(B, SIZE ** 3, dtype=torch.bool, device=device)
+    nb = torch.tensor(list(product((-1, 0, 1), repeat=3)), device=device)
+    for b in range(B):
+        e = edges[b].to(device).long().reshape(-1, 2)
+        g = geometry[b]['guides'].to(device).float() * SIZE
+        if not len(e) or not len(g):
+            continue
+        v = nodes[b].to(device).float() * SIZE
+        mm = geometry[b]['metric'].to(device).float() / SIZE
+        deg = torch.bincount(e.reshape(-1), minlength=len(v))
+        exit_ = (deg == 1) & (torch.minimum(v + 0.5, SIZE - 0.5 - v).min(1).values < 1.5)
+        dense = F.interpolate(g.transpose(1, 2), size=256, mode='linear', align_corners=True).transpose(1, 2)
+        va, vb = v[e[:, 0]], v[e[:, 1]]
+        fwd = ((dense[:, 0] - va).norm(dim=1) + (dense[:, -1] - vb).norm(dim=1)) <= ((dense[:, 0] - vb).norm(dim=1) + (dense[:, -1] - va).norm(dim=1))
+        si = torch.where(fwd, e[:, 0], e[:, 1])  # node at the guide's first sample
+        ei = torch.where(fwd, e[:, 1], e[:, 0])
+        seg = ((dense[:, 1:] - dense[:, :-1]) @ mm.T).norm(dim=-1)
+        arc = torch.cat([torch.zeros_like(seg[:, :1]), seg.cumsum(1)], 1)  # (E,256) mm from the first sample
+        L = arc[:, -1:]
+        # ownership: two real ends split at the midpoint; one real end + one exit: the real end owns everything but the
+        # exit's local samples (an exit does not compete, so a tip's basin does not depend on where the window cut its
+        # edge); two exits: each owns its half, local samples only
+        se, ee = exit_[si][:, None], exit_[ei][:, None]
+        d_s, d_e = (dense - v[si][:, None]).norm(dim=-1), (dense - v[ei][:, None]).norm(dim=-1)
+        half = arc <= L / 2
+        near_start = torch.where(~se & ee, d_e > EXIT_LOCAL_VOX, torch.where(se & ~ee, d_s <= EXIT_LOCAL_VOX, half))
+        owner = torch.where(near_start, si[:, None], ei[:, None]).reshape(-1)  # (E*256,) node index
+        dist_arc = torch.where(near_start, arc, L - arc).reshape(-1)
+        pts = dense.reshape(-1, 3)
+        is_exit = exit_[owner]
+        sup = torch.where(is_exit, (pts - v[owner]).norm(dim=1) <= EXIT_LOCAL_VOX, dist_arc <= TIP_REACH_MM)
+        vox = (pts.round().clamp(0, SIZE - 1)[:, None].long() + nb[None]).reshape(-1, 3)
+        src = torch.arange(len(pts), device=device).repeat_interleave(len(nb))
+        ok = ((vox >= 0) & (vox < SIZE)).all(1)
+        vox, src = vox[ok], src[ok]
+        d = (vox.float() - pts[src]).norm(dim=1)
+        flat = (vox[:, 0] * SIZE + vox[:, 1]) * SIZE + vox[:, 2]
+        best = torch.full((SIZE ** 3,), float('inf'), device=device).scatter_reduce(0, flat, d, 'amin')
+        win = (d <= best[flat]) & sup[src]  # the voxel's nearest sample decides; unsupervised samples give no target
+        vox, src, flat = vox[win], src[win], flat[win]
+        target[b, :, vox[:, 0], vox[:, 1], vox[:, 2]] = (v[owner[src]] - vox.float()).T
+        region[b, flat] = True
+        tipb[b, flat] = (~is_exit[src]) & (deg[owner[src]] == 1)
+    S3 = (B, SIZE, SIZE, SIZE)
+    return target, region.view(S3), tipb.view(S3)
+
+
+def tip_offset_loss(out, nodes, edges, geometry, device):
+    target, region, tipb = tip_offset_field(nodes, edges, geometry, device)
+    off = out[:, 1:4].float()
+    terms = []
+    for name, m in (('tip', region & tipb), ('other', region & ~tipb)):
+        n = int(m.sum())
+        NODE_TERMS[f'offset_{name}_voxels'] = n
+        if n:
+            mm = m.unsqueeze(1).expand_as(target)
+            t = F.smooth_l1_loss(off[mm], target[mm], beta=1.0)
+            NODE_TERMS[f'offset_{name}_l1'] = float((off[mm] - target[mm]).abs().mean())
+            NODE_TERMS[f'offset_{name}_target_vox'] = float(target.permute(0, 2, 3, 4, 1)[m].norm(dim=1).mean())
+            terms.append(t)
+    return torch.stack(terms).mean() if terms else off.sum() * 0
+
+
+# OFFSET_MODE 'tip_only' (4 Dec 2026, iteration 2 after the tip_graph gate failed; user's specification): long-range
+# targets for real vessel ends only, in a thin tube; every other GT node gets local centring; everything else is told
+# not to move. Voxel classes (precedence local > tip > ignore > zero):
+#   tip     within TIP_TUBE_MM (lateral, mm) of the samples of a real tip's branch within TIP_REACH_MM of arc from the
+#           tip, the basin stopping TIP_STOP_VOX voxels of arc before the branch's other end: target = tip - voxel;
+#   ignore  within TIP_TUBE_MM + TIP_BUFFER_MM of those samples, not tip and not local: no loss;
+#   local   within LOCAL_VOX voxels of any other GT node (junction, degree 2, window exit): target = node - voxel;
+#   zero    every other voxel of the patch: target 0.
+# tip_only_loss: smooth L1 (beta 1 voxel), mean per present class (tip, local, zero), equal weights.
+TIP_TUBE_MM = 1.0
+TIP_BUFFER_MM = 1.0
+LOCAL_VOX = 2.0
+TIP_STOP_VOX = 2.0
+TIP_MODES = ('tip_graph', 'tip_only')
+
+
+def tip_only_field(nodes, edges, geometry, device):
+    """(B,3,S,S,S) targets (voxels) and (B,S,S,S) int8 class: -1 ignore, 0 zero, 1 local, 2 tip."""
+    from itertools import product
+    B = len(nodes)
+    target = torch.zeros(B, 3, SIZE, SIZE, SIZE, device=device)
+    cls = torch.zeros(B, SIZE ** 3, dtype=torch.int8, device=device)
+    for b in range(B):
+        e = edges[b].to(device).long().reshape(-1, 2)
+        v = nodes[b].to(device).float() * SIZE
+        if not len(v):
+            continue
+        mm = geometry[b]['metric'].to(device).float() / SIZE  # voxel vector -> mm vector
+        spacing = mm.norm(dim=0)
+        deg = torch.bincount(e.reshape(-1), minlength=len(v)) if len(e) else torch.zeros(len(v), dtype=torch.long, device=device)
+        exit_ = (deg == 1) & (torch.minimum(v + 0.5, SIZE - 0.5 - v).min(1).values < 1.5)
+        real_tip = (deg == 1) & ~exit_
+        tgt_b = torch.zeros(SIZE ** 3, 3, device=device)
+        # local centring around every node that is not a real tip
+        oth = (~real_tip).nonzero()[:, 0]
+        if len(oth):
+            r = int(np.ceil(LOCAL_VOX))
+            off = torch.tensor(list(product(range(-r, r + 1), repeat=3)), device=device)
+            off = off[off.float().norm(dim=1) <= LOCAL_VOX]
+            vox = (v[oth].round()[:, None].long() + off[None]).reshape(-1, 3)
+            src = oth.repeat_interleave(len(off))
+            ok = ((vox >= 0) & (vox < SIZE)).all(1)
+            vox, src = vox[ok], src[ok]
+            d = (vox.float() - v[src]).norm(dim=1)
+            flat = (vox[:, 0] * SIZE + vox[:, 1]) * SIZE + vox[:, 2]
+            best = torch.full((SIZE ** 3,), float('inf'), device=device).scatter_reduce(0, flat, d, 'amin')
+            win = d <= best[flat]
+            cls[b, flat[win]] = 1
+            tgt_b[flat[win]] = v[src[win]] - vox[win].float()
+        # tip basins
+        g = geometry[b]['guides'].to(device).float() * SIZE if len(e) else None
+        tips = real_tip.nonzero()[:, 0]
+        pts_l, own_l = [], []
+        for t in tips.tolist():
+            k = int(((e[:, 0] == t) | (e[:, 1] == t)).nonzero()[0, 0])
+            dense = F.interpolate(g[k:k + 1].transpose(1, 2), size=256, mode='linear', align_corners=True).transpose(1, 2)[0]
+            if (dense[-1] - v[t]).norm() < (dense[0] - v[t]).norm():
+                dense = dense.flip(0)  # from the tip
+            arc = torch.cat([torch.zeros(1, device=device), ((dense[1:] - dense[:-1]) @ mm.T).norm(dim=1).cumsum(0)])
+            reach = min(TIP_REACH_MM, float(arc[-1]) - TIP_STOP_VOX * float(spacing.mean()))
+            sel = arc <= reach
+            if sel.any():
+                pts_l.append(dense[sel])
+                own_l.append(torch.full((int(sel.sum()),), t, device=device))
+        if pts_l:
+            pts, own = torch.cat(pts_l), torch.cat(own_l)
+            R_mm = TIP_TUBE_MM + TIP_BUFFER_MM
+            rv = [int(np.ceil(R_mm / float(sp))) for sp in spacing]
+            off = torch.tensor(list(product(*[range(-x, x + 1) for x in rv])), device=device)
+            off = off[(off.float() @ mm.T).norm(dim=1) <= R_mm + float(spacing.max())]
+            vox = (pts.round()[:, None].long() + off[None]).reshape(-1, 3)
+            src = torch.arange(len(pts), device=device).repeat_interleave(len(off))
+            ok = ((vox >= 0) & (vox < SIZE)).all(1)
+            vox, src = vox[ok], src[ok]
+            d = ((vox.float() - pts[src]) @ mm.T).norm(dim=1)
+            flat = (vox[:, 0] * SIZE + vox[:, 1]) * SIZE + vox[:, 2]
+            best = torch.full((SIZE ** 3,), float('inf'), device=device).scatter_reduce(0, flat, d, 'amin')
+            win = (d <= best[flat]) & (d <= R_mm)
+            vox, src, flat, d = vox[win], src[win], flat[win], d[win]
+            loc = cls[b, flat] == 1  # local centring wins near other nodes (no tip pull at the parent junction)
+            tube = (d <= TIP_TUBE_MM) & ~loc
+            ign = ~tube & ~loc
+            cls[b, flat[ign]] = -1
+            tgt_b[flat[ign]] = 0.0
+            cls[b, flat[tube]] = 2
+            tgt_b[flat[tube]] = v[own[src[tube]]] - vox[tube].float()
+        target[b] = tgt_b.T.reshape(3, SIZE, SIZE, SIZE)
+    return target, cls.view(B, SIZE, SIZE, SIZE)
+
+
+def tip_only_loss(out, nodes, edges, geometry, device):
+    target, cls = tip_only_field(nodes, edges, geometry, device)
+    off = out[:, 1:4].float()
+    terms = []
+    for name, c in (('tip', 2), ('local', 1), ('zero', 0)):
+        m = cls == c
+        n = int(m.sum())
+        NODE_TERMS[f'offset_{name}_voxels'] = n
+        if n:
+            mm = m.unsqueeze(1).expand_as(target)
+            terms.append(F.smooth_l1_loss(off[mm], target[mm], beta=1.0))
+            NODE_TERMS[f'offset_{name}_l1'] = float((off[mm] - target[mm]).abs().mean())
+    return torch.stack(terms).mean() if terms else off.sum() * 0
+
+
+def tip_mode_loss(out, nodes, edges, geometry, device):
+    return (tip_only_loss if OFFSET_MODE == 'tip_only' else tip_offset_loss)(out, nodes, edges, geometry, device)
+
+
+def dedup_shifted(pos, score, anchors, vox_to_mm, radius_mm=None):
+    """Greedy, highest score first: drop a node whose (shifted) position lies within radius_mm of a kept node.
+    pos / anchors (N,3) voxels, vox_to_mm (3,3); returns the kept (pos, score, anchors), score order."""
+    r = DEDUP_MM if radius_mm is None else radius_mm
+    if len(pos) < 2:
+        return pos, score, anchors
+    order = score.argsort(descending=True)
+    pos, score, anchors = pos[order], score[order], anchors[order]
+    p = pos.float() @ vox_to_mm.to(pos.device).float().T
+    keep = torch.zeros(len(p), dtype=torch.bool, device=p.device)
+    kept = []
+    for i in range(len(p)):
+        if not kept or float((p[kept] - p[i]).norm(dim=1).min()) > r:
+            keep[i] = True
+            kept.append(i)
+    return pos[keep], score[keep], anchors[keep]
+
+
+def graph_offset_field(nodes, edges, geometry, device):
+    """(B,3,S,S,S) offset targets in voxels and (B,S,S,S) bool region for OFFSET_MODE 'graph' (see above)."""
+    from itertools import product
+    B = len(nodes)
+    target = torch.zeros(B, 3, SIZE, SIZE, SIZE, device=device)
+    region = torch.zeros(B, SIZE ** 3, dtype=torch.bool, device=device)
+    nb = torch.tensor(list(product((-1, 0, 1), repeat=3)), device=device)
+    for b in range(B):
+        e = edges[b].to(device).long().reshape(-1, 2)
+        g = geometry[b]['guides'].to(device).float() * SIZE  # (E,64,3) voxels
+        if not len(e) or not len(g):
+            continue
+        v = nodes[b].to(device).float() * SIZE
+        mm = geometry[b]['metric'].to(device).float() / SIZE  # voxel -> mm
+        dense = F.interpolate(g.transpose(1, 2), size=256, mode='linear', align_corners=True).transpose(1, 2)  # (E,256,3)
+        va, vb = v[e[:, 0]], v[e[:, 1]]
+        fwd = ((dense[:, 0] - va).norm(dim=1) + (dense[:, -1] - vb).norm(dim=1)) <= ((dense[:, 0] - vb).norm(dim=1) + (dense[:, -1] - va).norm(dim=1))
+        start = torch.where(fwd[:, None], va, vb)  # the node at the guide's first sample
+        end = torch.where(fwd[:, None], vb, va)
+        seg = ((dense[:, 1:] - dense[:, :-1]) @ mm.T).norm(dim=-1)  # (E,255) mm
+        arc = torch.cat([torch.zeros_like(seg[:, :1]), seg.cumsum(1)], 1)  # (E,256)
+        near_start = arc <= arc[:, -1:] / 2
+        owner = torch.where(near_start[..., None], start[:, None], end[:, None]).reshape(-1, 3)  # (E*256,3)
+        pts = dense.reshape(-1, 3)
+        vox = (pts.round().clamp(0, SIZE - 1)[:, None].long() + nb[None]).reshape(-1, 3)  # (E*256*27,3), clamped as targets()
+        src = torch.arange(len(pts), device=device).repeat_interleave(len(nb))
+        ok = ((vox >= 0) & (vox < SIZE)).all(1)
+        vox, src = vox[ok], src[ok]
+        d = (vox.float() - pts[src]).norm(dim=1)
+        flat = (vox[:, 0] * SIZE + vox[:, 1]) * SIZE + vox[:, 2]
+        best = torch.full((SIZE ** 3,), float('inf'), device=device).scatter_reduce(0, flat, d, 'amin')
+        win = d <= best[flat]
+        vox, src = vox[win], src[win]
+        target[b, :, vox[:, 0], vox[:, 1], vox[:, 2]] = (owner[src] - vox.float()).T
+        region[b, flat[win]] = True
+    return target, region.view(B, SIZE, SIZE, SIZE)
+
+
+def graph_offset_loss(out, nodes, edges, geometry, device, peak_threshold):
+    """Peak + OFFSET_DENSE_WEIGHT x dense L1 of OFFSET_MODE 'graph' (added to the stage's own offset term)."""
+    target, region = graph_offset_field(nodes, edges, geometry, device)
+    off = out[:, 1:4].float()
+    if not bool(region.any()):
+        return off.sum() * 0
+    m = region.unsqueeze(1).expand_as(target)
+    dense = F.l1_loss(off[m], target[m])
+    with torch.no_grad():
+        heat = out[:, :1].detach().float().sigmoid()
+        pk = ((heat == F.max_pool3d(heat, NMS, 1, NMS // 2)) & (heat >= peak_threshold))[:, 0] & region
+    pm = pk.unsqueeze(1).expand_as(target)
+    peak = F.l1_loss(off[pm], target[pm]) if bool(pk.any()) else off.sum() * 0
+    NODE_TERMS.update(offset_peaks=int(pk.sum()), offset_peak_l1=float(peak), offset_dense_l1=float(dense),
+                      offset_peak_target_vox=float(target.permute(0, 2, 3, 4, 1)[pk].norm(dim=1).mean()) if bool(pk.any()) else 0.0)
+    return peak + OFFSET_DENSE_WEIGHT * dense
+
+
+def exit_ignore_mask(nodes, edges, device):
+    """(B,1,S,S,S) bool mask of voxels near a window-exit GT node and not near any other GT node; number of exits."""
+    B = len(nodes)
+    ax = torch.arange(SIZE, device=device, dtype=torch.float32)
+    grid = torch.stack(torch.meshgrid(ax, ax, ax, indexing='ij'), -1).view(-1, 3)
+    mask = torch.zeros(B, SIZE ** 3, dtype=torch.bool, device=device)
+    n_exit = 0
+    for b in range(B):
+        v = nodes[b].to(device).float() * SIZE
+        e = edges[b].to(device).long().reshape(-1, 2)
+        if not len(v) or not len(e):
+            continue
+        deg = torch.bincount(e.reshape(-1), minlength=len(v))
+        face = torch.minimum(v + 0.5, SIZE - 0.5 - v).min(1).values < 1.5
+        ex = (deg == 1) & face
+        if not bool(ex.any()):
+            continue
+        n_exit += int(ex.sum())
+        near = torch.cdist(grid, v[ex]).min(1).values <= EXIT_RADIUS
+        if bool((~ex).any()):
+            near &= torch.cdist(grid, v[~ex]).min(1).values > EXIT_RADIUS
+        c = v[ex].round().clamp(0, SIZE - 1).long()  # the exit's own voxel always loses its positive
+        near[(c[:, 0] * SIZE + c[:, 1]) * SIZE + c[:, 2]] = True
+        mask[b] = near
+    return mask.view(B, 1, SIZE, SIZE, SIZE), n_exit
+
+
+class VoteHead(nn.Module):
+    def __init__(self, fc):
+        super().__init__()
+        self.net = nn.Sequential(nn.Conv3d(fc, 32, 3, padding=1), nn.GELU(), nn.Conv3d(32, 6, 1))
+        self.fuse = nn.Sequential(nn.Conv3d(1, 8, 3, padding=1), nn.GELU(), nn.Conv3d(8, 1, 1))
+        nn.init.zeros_(self.fuse[-1].weight)
+        nn.init.zeros_(self.fuse[-1].bias)
+
+
+def vote_density(votes, pline):
+    """votes (B,6,S,S,S) in voxels, pline (B,1,S,S,S): trilinear splat of both votes of every voxel with pline >= VOTE_TAU."""
+    from itertools import product
+    B = votes.shape[0]
+    dens = torch.zeros(B, SIZE ** 3, device=votes.device)
+    corners = torch.tensor(list(product((0, 1), repeat=3)), device=votes.device, dtype=torch.float32)
+    for b in range(B):
+        idx = (pline[b, 0] >= VOTE_TAU).nonzero()
+        if not len(idx):
+            continue
+        w = pline[b, 0][idx[:, 0], idx[:, 1], idx[:, 2]].repeat_interleave(2)
+        o = votes[b][:, idx[:, 0], idx[:, 1], idx[:, 2]].T.reshape(-1, 2, 3)
+        pts = (idx.float()[:, None] + o).reshape(-1, 3)
+        base = pts.floor()
+        frac = pts - base
+        for c in corners:
+            q = base + c
+            wt = w * torch.where(c.bool(), frac, 1 - frac).prod(1)
+            ok = ((q >= 0) & (q <= SIZE - 1)).all(1)
+            qi = q[ok].long()
+            dens[b].index_add_(0, (qi[:, 0] * SIZE + qi[:, 1]) * SIZE + qi[:, 2], wt[ok])
+    return dens.view(B, 1, SIZE, SIZE, SIZE)
+
+
+def fuse_votes(model, out):
+    """Idea 2 forward: store the votes on the model and add the learned vote-density term to the heat logit."""
+    votes = model.vote.net(out[:, 5:5 + model.fc]) * VOTE_SCALE
+    model.last_votes = votes
+    with torch.no_grad():
+        dens = vote_density(votes.detach().float(), out[:, 4:5].detach().float().sigmoid())
+    delta = model.vote.fuse(torch.log1p(dens).to(out.dtype))
+    return torch.cat([out[:, :1] + delta.to(out.dtype), out[:, 1:]], 1)
+
+
+def vote_loss(votes, nodes, edges, device):
+    """Order-free L1 (voxels / VOTE_SCALE, mean over coordinates) at GT centreline voxels of exactly one edge."""
+    terms = []
+    for b in range(len(nodes)):
+        e = edges[b].to(device).long().reshape(-1, 2)
+        if not len(e):
+            continue
+        v = nodes[b].to(device) * SIZE
+        ends = v[e]  # (E,2,3)
+        g = GUIDES_OF[b]
+        dense = F.interpolate(g.transpose(1, 2), size=256, mode='linear', align_corners=True).transpose(1, 2)  # (E,256,3)
+        j = dense.round().clamp(0, SIZE - 1).long()
+        flat = ((j[..., 0] * SIZE + j[..., 1]) * SIZE + j[..., 2]).reshape(-1)
+        eid = torch.arange(len(e), device=device)[:, None].expand(-1, dense.shape[1]).reshape(-1)
+        pair = torch.unique(flat * len(e) + eid)
+        vox, ed = pair // len(e), pair % len(e)
+        count = torch.bincount(vox, minlength=SIZE ** 3)
+        single = count[vox] == 1
+        vox, ed = vox[single], ed[single]
+        if not len(vox):
+            continue
+        xyz = torch.stack([vox // (SIZE * SIZE), (vox // SIZE) % SIZE, vox % SIZE], 1).float()
+        t = (ends[ed] - xyz[:, None]) / VOTE_SCALE  # (N,2,3)
+        o = votes[b][:, xyz[:, 0].long(), xyz[:, 1].long(), xyz[:, 2].long()].T.reshape(-1, 2, 3).float() / VOTE_SCALE
+        straight = (o - t).abs().mean((1, 2))
+        swapped = (o - t.flip(1)).abs().mean((1, 2))
+        terms.append(torch.minimum(straight, swapped))
+    return torch.cat(terms).mean() if terms else votes.sum() * 0
+
+
+GUIDES_OF = []  # per-patch guides in voxels, set by node_objective
+
+
+def terminal_bags(nodes, edges, geometry, device):
+    """Per patch: list of (terminal voxel flat index, LongTensor of bag voxel flat indices)."""
+    out = []
+    for b in range(len(nodes)):
+        bags = []
+        e = edges[b].to(device).long().reshape(-1, 2)
+        v = nodes[b].to(device) * SIZE
+        if len(e):
+            deg = torch.bincount(e.reshape(-1), minlength=len(v))
+            face = torch.minimum(v + 0.5, SIZE - 0.5 - v).min(1).values < 1.5
+            M = geometry[b]['metric'].to(device).float() / SIZE  # voxel -> mm
+            g = GUIDES_OF[b]
+            for t in torch.nonzero((deg == 1) & ~face).flatten().tolist():
+                k = int(torch.nonzero((e == t).any(1))[0])
+                curve = F.interpolate(g[k].T[None], size=256, mode='linear', align_corners=True)[0].T  # (256,3)
+                if (curve[0] - v[t]).norm() > (curve[-1] - v[t]).norm():
+                    curve = curve.flip(0)
+                curve = torch.cat([v[t][None], curve[1:]])
+                arc = torch.cat([curve.new_zeros(1), ((curve[1:] - curve[:-1]) @ M.T).norm(dim=1).cumsum(0)])
+                inward = curve[arc <= TERMINAL_BAG_MM]
+                ref = curve[int(torch.searchsorted(arc, torch.tensor(min(1.0, float(arc[-1])), device=device)).clamp(max=255))]
+                u = v[t] - ref
+                if float(u.norm()) > 1e-6:
+                    u = u / float((M @ u).norm())  # voxels per mm along the tangent
+                    steps = torch.arange(1, int(TERMINAL_BAG_MM / 0.25) + 1, device=device).float() * 0.25
+                    outward = v[t][None] + steps[:, None] * u[None]
+                    pts = torch.cat([inward, outward])
+                else:
+                    pts = inward
+                pts = pts[((pts >= -0.5) & (pts <= SIZE - 0.5)).all(1)]
+                q = pts.round().clamp(0, SIZE - 1).long()
+                c = v[t].round().clamp(0, SIZE - 1).long()
+                bags.append(((c[0] * SIZE + c[1]) * SIZE + c[2], torch.unique((q[:, 0] * SIZE + q[:, 1]) * SIZE + q[:, 2])))
+        out.append(bags)
+    return out
+
+
+def focal_bags(logits, heat, bags, neg_weight=None):
+    """focal() with terminal bags: the terminal's own positive is replaced by a positive on the bag maximum; bag voxels
+    carry no negative penalty (target 0.999; another node's exact positive inside a bag stays a positive)."""
+    B = logits.shape[0]
+    p = logits.sigmoid().clamp(1e-4, 1 - 1e-4).view(B, -1)
+    h = heat.view(B, -1).clone()
+    mil = []
+    for b in range(B):
+        for c, bag in bags[b]:
+            h[b, bag] = torch.where(h[b, bag] == 1, h[b, bag], torch.full_like(h[b, bag], 0.999))
+            h[b, c] = 0.999  # the terminal's own exact positive is removed
+            pm = p[b, bag].max()
+            mil.append((1 - pm) ** 2 * pm.log())
+    n = len(mil)
+    pos = h.eq(1).float()
+    neg = (1 - pos) * (1 - h) ** 4 * p ** 2 * (1 - p).log()
+    if neg_weight is not None:
+        neg = neg * neg_weight.view(B, -1)
+    total = (pos * (1 - p) ** 2 * p.log()).sum() + neg.sum() + (torch.stack(mil).sum() if mil else 0)
+    return -total / (pos.sum() + n).clamp_min(1)
+
+
+def node_objective(model, out, heat_t, images, line_t, nodes, edges, geometry, device):
+    """Node loss of both stages: focal (with PU, idea 1) or focal_bags (idea 3), + vote L1 (idea 2)."""
+    global GUIDES_OF
+    w = pu_negative_weight(images.to(device), line_t, geometry)
+    GUIDES_OF = [g['guides'].to(device).float() * SIZE for g in geometry]
+    NODE_TERMS.clear()
+    if EXIT_NODES == 'ignore':  # window exits: no positive, no loss around them (3 Dec 2026)
+        ign, n_exit = exit_ignore_mask(nodes, edges, device)
+        heat_t = torch.where(ign & heat_t.eq(1), torch.full_like(heat_t, 0.999), heat_t)
+        w = (~ign).float() if w is None else w * (~ign).float()
+        NODE_TERMS['exit_nodes_ignored'] = n_exit
+        NODE_TERMS['exit_ignored_voxels'] = int(ign.sum())
+    if TERMINAL_BAG_MM > 0:
+        bags = terminal_bags(nodes, edges, geometry, device)
+        loss = focal_bags(out[:, :1].float(), heat_t, bags, w)
+        NODE_TERMS['terminal_bags'] = sum(len(x) for x in bags)
+        NODE_TERMS['bag_voxels_mean'] = float(np.mean([len(q) for x in bags for _, q in x])) if NODE_TERMS['terminal_bags'] else 0.0
+    else:
+        loss = focal(out[:, :1].float(), heat_t, w)
+    if VOTE:
+        vl = vote_loss(model.last_votes, nodes, edges, device)
+        NODE_TERMS['vote'] = float(vl)
+        loss = loss + vl
+    return loss
+
+
+def add_node_idea_arguments(p):
+    p.add_argument('--vote', action='store_true', help='Idea 2 (27 Nov 2026): vote head + learned vote-density term on the heat')
+    p.add_argument('--terminal-bag-mm', type=float, default=0.0,
+                   help='Idea 3 (27 Nov 2026): terminal multiple-instance bag along the vessel, this many mm; 0 = off')
+    p.add_argument('--exit-nodes', choices=('keep', 'ignore'), default='keep',
+                   help='3 Dec 2026: ignore = window-exit GT nodes (degree 1, < 1.5 voxels from a face) get no heat positive and no '
+                        'node loss within EXIT_RADIUS voxels; keep = every earlier run')
+    p.add_argument('--offset-mode', choices=('ball', 'graph', 'tip_graph', 'tip_only'), default='ball',
+                   help='3 Dec 2026: graph = graph-partitioned long-range offsets (OFFSET_MODE); ball = every earlier run')
+    p.add_argument('--offset-dense-weight', type=float, default=OFFSET_DENSE_WEIGHT,
+                   help='weight of the dense term of --offset-mode graph (the peak term has weight 1)')
+    p.add_argument('--offset-head', action='store_true',
+                   help='3 Dec 2026: dedicated long-range offset head (OFFSET_HEAD); needs --offset-mode graph')
+    p.add_argument('--context-stream', action='store_true',
+                   help='10 Dec 2026 (T2), opt-in: context stream (CONTEXT_STREAM; needs a cache with <split>/context/<id>.npz, '
+                        'scripts/context_stream_20261210.py). A stage 2 warm-started from a context checkpoint inherits it')
+    p.add_argument('--context-weight', type=float, default=CONTEXT_WEIGHT,
+                   help='weight of the context stream\'s auxiliary centreline BCE (with --context-stream)')
+
+
+def configure_node_ideas(a, out_dir):
+    """Sets VOTE / TERMINAL_BAG_MM / EXIT_NODES / OFFSET_MODE before the model is built. --evaluate-only: VOTE and
+    OFFSET_MODE from the run's saved args (OFFSET_MODE decides how stage 2 traces, MODE['bridge']).
+    10 Dec 2026: also CONTEXT_STREAM (and the loader flag node_heatmap_probe_20261030.CONTEXT_STREAM): --evaluate-only
+    from the run's saved args; training from --context-stream or the --init-from checkpoint's args."""
+    global VOTE, TERMINAL_BAG_MM, EXIT_NODES, OFFSET_MODE, OFFSET_DENSE_WEIGHT, OFFSET_HEAD, CONTEXT_STREAM, CONTEXT_WEIGHT
+    if a.evaluate_only:
+        args = torch.load(out_dir / 'model.pt', map_location='cpu').get('args', {})
+        VOTE, TERMINAL_BAG_MM, EXIT_NODES = args.get('vote') == 'True', 0.0, 'keep'
+        OFFSET_MODE, OFFSET_HEAD = args.get('offset_mode', 'ball'), args.get('offset_head') == 'True'
+        CONTEXT_STREAM = args.get('context_stream') == 'True'
+    else:
+        VOTE, TERMINAL_BAG_MM, EXIT_NODES = bool(a.vote), float(a.terminal_bag_mm), str(a.exit_nodes)
+        OFFSET_MODE, OFFSET_DENSE_WEIGHT, OFFSET_HEAD = str(a.offset_mode), float(a.offset_dense_weight), bool(a.offset_head)
+        inherited = bool(getattr(a, 'init_from', None)) and \
+            torch.load(a.init_from, map_location='cpu').get('args', {}).get('context_stream') == 'True'
+        CONTEXT_STREAM = bool(getattr(a, 'context_stream', False)) or inherited
+        CONTEXT_WEIGHT = float(getattr(a, 'context_weight', CONTEXT_WEIGHT))
+        if hasattr(a, 'context_stream'):
+            a.context_stream = CONTEXT_STREAM  # recorded in model.pt args (evaluation, decoder and stage 2 rebuild from it)
+    import node_heatmap_probe_20261030 as _NHP
+    _NHP.CONTEXT_STREAM = CONTEXT_STREAM  # loader: context crop as input channel 1 + geometry['context_line']
+    assert not (EXIT_NODES == 'ignore' and TERMINAL_BAG_MM > 0), '--exit-nodes ignore and --terminal-bag-mm are not combined'
+    assert not (OFFSET_HEAD and OFFSET_MODE == 'ball'), '--offset-head needs --offset-mode graph or tip_graph'
+    assert not (CONTEXT_STREAM and (VOTE or OFFSET_HEAD or PU is not None)), '--context-stream is not combined with vote / offset head / PU'
+    print(f'node ideas: vote={VOTE} terminal_bag_mm={TERMINAL_BAG_MM} exit_nodes={EXIT_NODES} offset_mode={OFFSET_MODE} '
+          f'offset_dense_weight={OFFSET_DENSE_WEIGHT} offset_head={OFFSET_HEAD}', flush=True)
+    if CONTEXT_STREAM:
+        print(f'context stream: on (factor {CONTEXT_FACTOR}, auxiliary centreline weight {CONTEXT_WEIGHT})', flush=True)
+
+
 @torch.no_grad()
 def decoding_output(model, images, out, keep=None):
     """Network output from which nodes are decoded at evaluation (peaks). `out` = model.forward_image(images), returned
@@ -141,14 +834,23 @@ def decoding_output(model, images, out, keep=None):
         return out
     from itertools import combinations
     heat = out[:, :1].float().sigmoid()
+    equiv = OFFSET_MODE in TIP_MODES  # 4 Dec 2026: offsets averaged over the flips too (vectors mirrored back)
+    off = out[:, 1:4].float().clone() if equiv else None
     for n in (1, 2, 3):
         for dims in combinations((2, 3, 4), n):
             flipped = model.forward_image(images.flip(dims))
             if keep is not None:
                 keep.append((dims, flipped))
             heat = heat + flipped[:, :1].float().sigmoid().flip(dims)
+            if equiv:
+                f = flipped[:, 1:4].float().flip(dims)
+                for d in dims:
+                    f[:, d - 2] = -f[:, d - 2]
+                off = off + f
     out = out.float().clone()
     out[:, :1] = torch.logit((heat / 8).clamp(1e-7, 1 - 1e-7))
+    if equiv:
+        out[:, 1:4] = off / 8
     return out
 
 
@@ -165,8 +867,18 @@ class DenseGraph(nn.Module):
         elif backbone.startswith('dsc'):  # dynamic snake convolution blocks everywhere, dsc<K> = snake length K (models/dscnet3d.py)
             from models.dscnet3d import dscify_basic_unet
             dscify_basic_unet(self.unet, kernel_size=int(backbone[3:].split('_')[0]))
+        self.context_stream = bool(CONTEXT_STREAM)  # 10 Dec 2026 (T2), module flag; False = every earlier model
+        if self.context_stream:
+            assert backbone in ('unet', 'unet_wide'), f'--context-stream supports the plain BasicUNet backbones, not {backbone}'
+            widths = tuple(max(1, w // 2) for w in features)  # half the fine widths (unet_wide: 28, 28, 52, 104, 212, 28)
+            self.context_unet = BasicUNet(spatial_dims=3, in_channels=1, out_channels=1, features=widths)
+            self.unet.final_conv = nn.Conv3d(features[5] + widths[5], 5 + self.fc, kernel_size=1)  # fine u1 + context
         with torch.no_grad():
             self.unet.final_conv.bias[0] = -4.6
+        if VOTE:  # idea 2 (27 Nov 2026); module flag set by configure_node_ideas before the model is built
+            self.vote = VoteHead(self.fc)
+        if OFFSET_HEAD:  # 3 Dec 2026; module flag set by configure_node_ideas before the model is built
+            self.offset_head = OffsetHeadV2(self.fc) if OFFSET_MODE in TIP_MODES else OffsetHead(self.fc)
         self.corridor = nn.Sequential(
             nn.Conv3d(self.fc, 64, 3, padding=1), nn.GELU(),
             nn.Conv3d(64, 64, 3, stride=2, padding=1), nn.GELU(),
@@ -184,7 +896,20 @@ class DenseGraph(nn.Module):
             self.register_buffer('anchor', torch.arange(1, interior + 1) / (interior + 1))
 
     def forward_image(self, images):
-        return self.unet(images)
+        out = self.forward_context(images) if self.context_stream else self.unet(images)
+        out = fuse_votes(self, out) if hasattr(self, 'vote') else out
+        return add_long_offsets(self, out, images) if hasattr(self, 'offset_head') else out
+
+    def forward_context(self, images):
+        """10 Dec 2026 (T2): images (B, 2, S, S, S) = fine patch + context crop (same centre, same augmentation). Returns
+        the usual output; the context stream's auxiliary centreline logit (B, 1, S, S, S, context grid) is kept in
+        self.last_context_logit for the training loss."""
+        if images.shape[1] != 2:
+            raise ValueError(f'a context-stream model needs 2 input channels (fine patch, context crop), got {tuple(images.shape)}')
+        u = unet_features(self.unet, images[:, :1])
+        c = unet_features(self.context_unet, images[:, 1:2])
+        self.last_context_logit = self.context_unet.final_conv(c)
+        return self.unet.final_conv(torch.cat([u, context_to_fine(c)], 1))
 
     def pair_features(self, volume, heat, a, b):
         """Corridor + endpoint features for pairs a->b (voxels) of one patch."""
@@ -215,8 +940,9 @@ class DenseGraph(nn.Module):
 
 
 @torch.no_grad()
-def peaks(out, threshold, nms=None):
-    """Heatmap local maxima in an nms^3 window (None = module NMS) with score >= threshold, highest first."""
+def peaks(out, threshold, nms=None, anchors=False):
+    """Heatmap local maxima in an nms^3 window (None = module NMS) with score >= threshold, highest first.
+    anchors=True (3 Dec 2026, OFFSET_MODE 'graph'): (positions, scores, peak voxels) per patch, same order."""
     k = NMS if nms is None else int(nms)
     heat = out[:, :1].float().sigmoid()
     keep = (heat == F.max_pool3d(heat, k, 1, k // 2)) & (heat >= threshold)
@@ -226,7 +952,8 @@ def peaks(out, threshold, nms=None):
         off = out[b, 1:4].float()[:, idx[:, 0], idx[:, 1], idx[:, 2]].T
         score = heat[b, 0][keep[b, 0]]
         order = score.argsort(descending=True)
-        result.append(((idx.float() + off).clamp(-0.5, SIZE - 0.5)[order], score[order]))
+        pos = (idx.float() + off).clamp(-0.5, SIZE - 0.5)[order]
+        result.append((pos, score[order], idx.float()[order]) if anchors else (pos, score[order]))
     return result
 
 
@@ -430,10 +1157,34 @@ def log_curve(out_dir, step, start, point):
     print('CURVE ' + json.dumps(row), flush=True)
 
 
+SDF_BALANCE = False  # 9 Dec 2026 (radius v1b): set by --sdf-balance
+
+
+def sdf_loss(model, out, geometry, device):
+    """8 Dec 2026 (radius v1): Huber loss of the last feature channel against geometry['sdf'] (see --sdf-weight)."""
+    assert out.shape[1] == 5 + model.fc, (out.shape, model.fc)
+    target = torch.stack([g['sdf'] for g in geometry]).to(device)
+    if not SDF_BALANCE:
+        return F.smooth_l1_loss(out[:, 4 + model.fc].float(), target, beta=0.125)
+    # 9 Dec 2026 (radius v1b, --sdf-balance): mean per region (inside the vessel, shell 0..+8 voxels, background at the
+    # +8 clip) over the batch, then the mean of the regions present: the v1 voxel mean let 90-97% background voxels
+    # dominate and the channel never learned vessel interiors (docs/research/radius_20261208.md "Is the label the limit?").
+    per = F.smooth_l1_loss(out[:, 4 + model.fc].float(), target, beta=0.125, reduction='none')
+    regions = [target <= 0, (target > 0) & (target < 0.999), target >= 0.999]
+    return torch.stack([per[m].mean() for m in regions if m.any()]).mean()
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--dataset', choices=sorted(json.loads(PLAN.read_text())['datasets']), required=True)  # any plan entry
     p.add_argument('--mode', choices=['spline', 'polyline', 'chord'], default='spline')
+    p.add_argument('--sdf-weight', type=float, default=0.0,
+                   help='8 Dec 2026 (radius v1), opt-in: weight of a Huber loss (beta 1 voxel) training the LAST feature channel '
+                        '(output 4 + feature channels) to the truncated signed distance to the vessel wall (clip -32..+8 voxels, '
+                        '/8; data/loaders/synthetic_mri.sdf_target); use with --feature-channels 33. 0 = every earlier run')
+    p.add_argument('--sdf-balance', action='store_true',
+                   help='9 Dec 2026 (radius v1b), opt-in: SDF loss averaged per region (inside / shell / background) then '
+                        'over regions; default = the v1 voxel mean')
     p.add_argument('--interior', type=int, default=6)
     p.add_argument('--updates', type=int, default=15000)
     p.add_argument('--warmup-gt', type=int, default=2000, help='Updates with GT-node candidates only')
@@ -462,6 +1213,11 @@ def main():
     p.add_argument('--flip', action='store_true',
                    help='Add random axis flips (each axis with probability 1/2) to the training augmentation; default off '
                         '= quarter turns + image noise only, as every run before 13 Nov 2026')
+    p.add_argument('--jitter-per-axis', action='store_true',
+                   help='9 Dec 2026, opt-in: 0.5 mm GT-node jitter per voxel axis (default: first-row scalar, every earlier run)')
+    p.add_argument('--sigma-radius-scale', type=float, default=0.0,
+                   help='7 Dec 2026, opt-in: node-heatmap sigma = max(sigma, scale * GT radius / voxel) per node, read from '
+                        'geometry["node_radius_mm"] (thick-vessel pilot caches only); 0 = off (every run before)')
     p.add_argument('--sigma', type=float, default=None,
                    help='Width (voxels) of the Gaussian node-heatmap target. Default: the value recorded for the run '
                         '(--evaluate-only) or the --init-from checkpoint, else 1.5 (every run before 13 Nov 2026)')
@@ -477,15 +1233,25 @@ def main():
                    help='Evaluation decoding (threshold selection, final evaluations, curve points): node heat averaged '
                         'over the 8 axis flips of the input (decoding_output). Training stays single-pass. Default off = '
                         'every run before 13 Nov 2026. Outputs are named ...-flipavg.json (eval_name)')
+    add_pu_arguments(p)
+    add_node_idea_arguments(p)
     a = p.parse_args()
+    import node_heatmap_probe_20261030 as _NHP  # 7 Dec 2026: opt-in radius-scaled node target (default 0 = unchanged)
+    _NHP.RADIUS_SIGMA = float(a.sigma_radius_scale)
+    _NHP.SDF_TARGET = a.sdf_weight > 0 and not a.evaluate_only  # 8 Dec 2026 (radius v1): loader returns geometry['sdf']
+    global SDF_BALANCE
+    SDF_BALANCE = bool(a.sdf_balance)
     global FLIP_AVERAGE
     FLIP_AVERAGE = bool(a.flip_average)
+    if a.pu_teacher and not a.evaluate_only:
+        load_pu_teacher(a.pu_teacher, a.pu_c, a.pu_radius_mm, 'cuda' if torch.cuda.is_available() else 'cpu')
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
     out_dir = a.output / a.dataset / (a.run_name or (a.mode + (str(a.interior) if a.mode != 'chord' else '')))
     out_dir.mkdir(parents=True, exist_ok=True)
     a.backbone = resolve_backbone(a, out_dir)
     record = resolve_heat(a, out_dir)
+    configure_node_ideas(a, out_dir)
     trained_nms = record['nms'] if a.evaluate_only else a.nms  # window the model was trained with (output naming)
     plan = json.loads(PLAN.read_text())['datasets'][a.dataset]
     train_ids, val_ids, monitor = plan['train_ids'], plan['val_ids'], plan['monitor_train']
@@ -517,9 +1283,13 @@ def main():
         heat_t, offset_t, peak_t, line_t = targets(nodes, geometry, device, sigma=a.sigma)
         with torch.autocast(device, dtype=torch.bfloat16, enabled=device == 'cuda'):
             out = model.forward_image(images.to(device))
-        node_loss = focal(out[:, :1].float(), heat_t)
+        node_loss = node_objective(model, out, heat_t, images, line_t, nodes, edges, geometry, device)
         m = peak_t.unsqueeze(1).expand_as(offset_t)
         off_loss = F.l1_loss(out[:, 1:4].float()[m], offset_t[m]) if m.any() else out.sum() * 0
+        if OFFSET_MODE == 'graph':
+            off_loss = off_loss + graph_offset_loss(out, nodes, edges, geometry, device, a.train_peak_threshold)
+        elif OFFSET_MODE in TIP_MODES:  # 4 Dec 2026: replaces the offset term
+            off_loss = tip_mode_loss(out, nodes, edges, geometry, device)
         line_loss = F.binary_cross_entropy_with_logits(out[:, 4:5].float(), line_t, pos_weight=torch.tensor(5.0, device=device))
         feats, heat = out[:, 5:].float(), out[:, :1].float().sigmoid().detach()
         use_pred = step > a.warmup_gt
@@ -531,7 +1301,8 @@ def main():
             for pred_mode in ([False, True] if use_pred else [False]):
                 cand = predicted[b][0][:MAX_PEAKS] if pred_mode else None
                 res = patch_terms(model, feats[b], heat[b], cand, gt_vox, edges[b].to(device),
-                                  geometry[b]['guides'].to(device) * SIZE, metric, pred_mode, 0.5, float(metric[0].norm()))
+                                  geometry[b]['guides'].to(device) * SIZE, metric, pred_mode, 0.5,
+                                  metric.norm(dim=0) if a.jitter_per_axis else float(metric[0].norm()))  # 9 Dec: opt-in per axis
                 if res is None:
                     continue
                 edge_terms.append(res[0])
@@ -539,7 +1310,12 @@ def main():
                     geo_terms.append(res[1])
         edge_loss = torch.stack(edge_terms).mean() if edge_terms else out.sum() * 0
         geo_loss = torch.cat(geo_terms).mean() if geo_terms else out.sum() * 0
-        loss = node_loss + off_loss + line_loss + edge_loss + geo_loss
+        sdf_l = sdf_loss(model, out, geometry, device) if a.sdf_weight > 0 else out.sum() * 0
+        loss = node_loss + off_loss + line_loss + edge_loss + geo_loss + a.sdf_weight * sdf_l
+        if model.context_stream:  # 10 Dec 2026 (T2): auxiliary centreline BCE of the context stream (default path unchanged)
+            ctx_l = context_aux_loss(model, geometry, device)
+            loss = loss + CONTEXT_WEIGHT * ctx_l
+            NODE_TERMS['context_centreline'] = float(ctx_l)
         assert torch.isfinite(loss), 'nonfinite loss'
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -549,7 +1325,7 @@ def main():
         if step % 100 == 0 or a.smoke:
             row = dict(step=step, seconds=time.time() - start, node=float(node_loss), offset=float(off_loss), centerline=float(line_loss),
                        max_memory_gb=torch.cuda.max_memory_allocated() / 1e9 if device == 'cuda' else 0.0,
-                       edge=float(edge_loss), geometry_mm=float(geo_loss), predicted_candidates=use_pred)
+                       edge=float(edge_loss), geometry_mm=float(geo_loss), sdf=float(sdf_l), predicted_candidates=use_pred, **NODE_TERMS)
             log.write(json.dumps(row) + '\n')
             log.flush()
             print('STEP ' + json.dumps(row), flush=True)
@@ -584,6 +1360,8 @@ def final_evaluation(model, a, monitor, val_ids, device, out_dir, name='final.js
                   flip_average=FLIP_AVERAGE, thresholds=dict(node=node_t, edge=edge_t, policy='train monitor only; candidates = 16-NN over retained nodes'),
                   train_monitor=evaluate(train_rows, node_t, edge_t), validation=evaluate(val_rows, node_t, edge_t),
                   validation_fixed_0p5=evaluate(fixed, 0.5, 0.5))
+    if getattr(model, 'context_stream', False):  # 10 Dec 2026 (T2): recorded only when on (default output unchanged)
+        result.update(context_stream=True, context_factor=CONTEXT_FACTOR, context_weight=CONTEXT_WEIGHT)
     (out_dir / name).write_text(json.dumps(result, indent=1))
     print('FINAL ' + json.dumps(result), flush=True)
 

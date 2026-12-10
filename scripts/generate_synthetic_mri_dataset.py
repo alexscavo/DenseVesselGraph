@@ -363,6 +363,29 @@ def normalize_vessel_image(raw: np.ndarray) -> tuple[np.ndarray, float]:
     return np.minimum(finite, threshold) / threshold, threshold
 
 
+def normalize_vessel_image_nonzero(raw: np.ndarray) -> tuple[np.ndarray, float]:
+    """Opt-in nonzero-voxel MAD clip for skull-stripped / masked volumes (9-10 Dec 2026).
+
+    Computes median + 4 * normal-scaled MAD in float32 over strictly positive voxels so
+    skull-stripped zero backgrounds (>50% zeros) do not collapse MAD to zero and sub-unit
+    float MRAs are not truncated to zero by int32 casting. Identical to the int32 nonzero
+    rule on non-negative integer volumes.
+    """
+    from scipy.stats import median_abs_deviation
+
+    finite = np.asarray(raw, dtype=np.float32)
+    if not np.isfinite(finite).all():
+        raise ValueError("Cannot normalize an image containing non-finite intensities")
+    vals = finite[finite > 0.0]
+    if vals.size == 0:
+        raise ValueError("Nonzero normalization found no positive voxels")
+    threshold = float(median_abs_deviation(vals, scale="normal") * 4.0 + np.median(vals))
+    if not np.isfinite(threshold) or threshold <= 0.0:
+        raise ValueError(f"Nonzero normalization threshold is invalid: {threshold}")
+    print(f"legacy (nonzero voxels) threshold {threshold:.6g}", flush=True)
+    return np.clip(finite, 0.0, threshold) / threshold, threshold
+
+
 def normalize_window(raw: np.ndarray, window: Sequence[float]) -> tuple[np.ndarray, float]:
     """Opt-in fixed intensity window (e.g. CTA Hounsfield units): clip to [lo, hi], map to [0, 1]."""
 
@@ -525,8 +548,15 @@ def _generate_patient(task: Mapping[str, object]) -> dict[str, object]:
         raw = np.asanyarray(raw_image.dataobj)
         segmentation = np.asarray(segmentation_image.dataobj)
         window = task.get("intensity_window")
+        nonzero_mad = bool(task.get("nonzero_mad", False))
         normalized, threshold = (
-            normalize_window(raw, window) if window else normalize_vessel_image(raw)
+            normalize_window(raw, window)
+            if window
+            else (
+                normalize_vessel_image_nonzero(raw)
+                if nonzero_mad
+                else normalize_vessel_image(raw)
+            )
         )
     else:
         segmentation = None
@@ -756,6 +786,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-patients", type=int)
     parser.add_argument("--intensity-window", type=float, nargs=2, metavar=("LO", "HI"),
                         help="opt-in fixed window normalization instead of the legacy MAD clip")
+    parser.add_argument("--nonzero-mad", action="store_true",
+                        help="opt-in legacy_mad_clip_v1_nonzero (MAD over voxels > 0, float32) for skull-stripped volumes")
     # 23 Nov 2026 (PARSE): keep the exhaustive grid index but write patch files only where needed, so very large
     # volumes do not produce hundreds of thousands of files. Default (neither flag) = every earlier dataset.
     parser.add_argument("--index-only", action="store_true",
@@ -797,6 +829,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.index_only and args.selection:
         raise ValueError("--index-only and --selection are exclusive")
+    if args.intensity_window and args.nonzero_mad:
+        raise ValueError("--intensity-window and --nonzero-mad are exclusive")
     selected = None
     selection_filter = None
     if args.index_only:
@@ -875,7 +909,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "grid": "endpoint_distributed_v1",
         "normalization": (
             "window_{:g}_{:g}_v1".format(*args.intensity_window)
-            if args.intensity_window else "legacy_mad_clip_v1"
+            if args.intensity_window
+            else ("legacy_mad_clip_v1_nonzero" if args.nonzero_mad else "legacy_mad_clip_v1")
         ),
         "graph_crop": "voxel_cell_box_endpoint_aware_with_boundary_provenance_v4",
         "selection_filter": selection_filter,
@@ -1035,6 +1070,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "intensity_window": (
                     list(args.intensity_window) if args.intensity_window else None
                 ),
+                "nonzero_mad": bool(args.nonzero_mad),
                 "fingerprint": fingerprint,
                 "materialize": (
                     None if selected is None
