@@ -1189,7 +1189,7 @@ def main():
     train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip)
     if MODE['radius_k']:  # 10 Dec 2026: check dataset startup instead of step 1 (safe for mixed radius/no-radius batches)
         probe_n = min(len(train_ds), 32)
-        assert any('guide_radius_mm' in train_ds[i][3] for i in range(probe_n)), '--radius-controls needs a cache with guide_radius_mm'
+        assert any('guide_radius_mm' in (train_ds[i][4][0] or {}) for i in range(probe_n)), '--radius-controls needs a cache with guide_radius_mm'
     opt =torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.updates, pct_start=0.05)
     sampler = torch.utils.data.RandomSampler(train_ds, replacement=True, num_samples=a.updates * a.batch)
