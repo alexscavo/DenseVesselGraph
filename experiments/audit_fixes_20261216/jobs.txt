@@ -1,0 +1,3 @@
+2026-12-16T15:11:19+01:00 audit-fix CPU check 2031783 (cluster/jean_zay/check_audit_fixes_cpu.slurm)
+2026-12-16T15:12:03+01:00 decoder --traced-only GPU check 2031801 (cluster/jean_zay/check_audit_decoder_gpu.slurm)
+2026-12-16T15:16:14+01:00 audit-fix CPU check rerun 2031983 (2031783 failed: old-mode imports resolved to the new scripts; fixed with an import hook)

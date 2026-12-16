@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radius head v0: what it predicts, what it reads, how</title>
+<meta name="claude:search" content="Research figures for a vessel-radius prediction head added to a frozen vessel-graph model. Charts compare predicted and true radius along vessel edges, show which input features the head relies on through ablation and attribution maps, and walk through how six spline controls become a radius profile. Interactive charts with table views.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff; --page: #f9f9f9;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;  --s4: #f2a600; --s5: #ee7fac;
+  --ref: #666666;
+  --seq-0: #cce3fd; --seq-1: #9dc8f7; --seq-2: #6aabf1; --seq-3: #338ced; --seq-4: #2370cd; --seq-5: #1757ac; --seq-6: #0e3d7e;
+  --ord-0: #84b9f3; --ord-1: #519ced; --ord-2: #257de0; --ord-3: #2370cd; --ord-4: #1757ac; --ord-5: #0e3d7e;
+  --wash: rgba(37,125,224,0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --page: #0b0b0b;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --ref: #9c9c9c;
+    --seq-0: #0e3d7e; --seq-1: #0f4a96; --seq-2: #1b64be; --seq-3: #257de0; --seq-4: #519ced; --seq-5: #84b9f3; --seq-6: #cce3fd;
+    --ord-0: #1757ac; --ord-1: #2370cd; --ord-2: #338ced; --ord-3: #6aabf1; --ord-4: #9dc8f7; --ord-5: #cce3fd;
+    --wash: rgba(51,140,237,0.14);
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --page: #0b0b0b;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --ref: #9c9c9c;
+  --seq-0: #0e3d7e; --seq-1: #0f4a96; --seq-2: #1b64be; --seq-3: #257de0; --seq-4: #519ced; --seq-5: #84b9f3; --seq-6: #cce3fd;
+  --ord-0: #1757ac; --ord-1: #2370cd; --ord-2: #338ced; --ord-3: #6aabf1; --ord-4: #9dc8f7; --ord-5: #cce3fd;
+  --wash: rgba(51,140,237,0.14);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 19px; font-weight: 600; margin: 36px 0 4px; }
+h3 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+p { margin: 6px 0; }
+.sub { color: var(--text-secondary); }
+.small { font-size: 12.5px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+button, .seg button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--s1); box-shadow: inset 0 0 0 1px var(--s1); font-weight: 600; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+.caveat { border-left: 3px solid var(--axis); background: var(--surface-1); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+.caveat ul { margin: 4px 0; padding-left: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .label { color: var(--text-secondary); font-size: 12.5px; }
+.tile .value { font-size: 26px; font-weight: 600; }
+.tile .note { color: var(--text-secondary); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+.grid2 > .card { margin: 0; }
+.multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px 14px; }
+.multiples7 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 12px; }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px 12px; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg text.ttl { fill: var(--text-primary); font-size: 12px; font-weight: 600; font-variant-numeric: normal; }
+svg text.lab { fill: var(--text-primary); font-size: 11.5px; font-variant-numeric: normal; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.axisline { stroke: var(--axis); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--text-secondary); font-size: 12.5px; margin: 6px 0 4px; }
+.legend span.k { display: inline-flex; align-items: center; gap: 6px; }
+.legend i.line { display: inline-block; width: 18px; height: 2px; border-radius: 1px; }
+.legend i.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.legend i.rect { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.scale { display: inline-flex; align-items: center; gap: 6px; }
+.scale .bar { width: 140px; height: 10px; border-radius: 3px; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 12.5px; }
+table { border-collapse: collapse; font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 8px; border-bottom: 1px solid var(--grid); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: none; max-width: 320px; }
+.tip .t { color: var(--text-secondary); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; }
+.tip .r b { font-variant-numeric: tabular-nums; }
+.tip .r i { display: inline-block; width: 14px; height: 2px; }
+.tip .r span { color: var(--text-secondary); }
+.patchrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.patchrow figure { margin: 0; }
+.patchrow figcaption { color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
+canvas { display: block; border-radius: 6px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; margin: 8px 0; font-size: 12.5px; color: var(--text-secondary); }
+.sliders label { display: flex; flex-direction: column; gap: 2px; }
+.sliders input { width: 100%; accent-color: var(--s1); }
+.label-status { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; color: var(--text-secondary); margin-right: 6px; }
+code { font-size: 12.5px; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+<div class="top">
+  <div>
+    <h1>Radius head v0: what it predicts, what it reads, how</h1>
+    <p class="sub">PARSE model <code>traced_unet_wide_long_r1128</code> (frozen) + radius head <code>v0_k6_r1208</code> (6-control log-radius B-spline per edge). 8 Dec 2026.</p>
+  </div>
+  <button id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button>
+</div>
+
+<div class="caveat small">
+  <b>Read this first.</b>
+  <ul>
+    <li><b>Validation patches only, single seed, descriptive.</b> Nothing on this page was used to choose anything; the head was trained once (4,000 updates, head only) with settings fixed in advance.</li>
+    <li><b>Head-only probe on a frozen model.</b> The U-Net, the traced paths and the curves are the adopted PARSE model, unchanged. The head sees only the edge feature vector <code>x</code> the edge and geometry heads already use.</li>
+    <li><b>Corridor limit.</b> <code>x</code> is built from a tube of ±12 voxels (±6 mm at 0.5 mm voxels) around the traced path. A vessel with a radius above about 6 mm has its walls outside that tube.</li>
+    <li><b>Edges shown</b> are candidate pairs between the exact GT nodes that match a GT edge (source <code>gt</code>, 99.9% of the GT length). Errors are measured at the 64 GT guide points against the head at the nearest curve sample, weighted by length.</li>
+    <li>Example edges and patches are picked by fixed rules, stated next to each chart. The attribution and ablation data (Section 2) come from a rule-chosen subset of <span id="subsetN"></span> validation patches.</li>
+  </ul>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<h2>1 · What it predicts</h2>
+<p class="sub">The head gets the radius <i>level</i> of most edges right to about a quarter (half the error of a constant), but its profile along the edge is much flatter than the GT one, and thick vessels are underestimated.</p>
+
+<div class="card">
+  <h3>Radius along six validation edges, from thin to thick</h3>
+  <p class="sub small">Rule: per bin of the edge's median GT radius, among <code>gt</code> edges at least 4 mm long, the edge whose head error (mean over its 64 GT guide points) is the median of that bin. So each panel is a typical edge of its size, not a best or worst case. Each panel has its own y scale. x = position along the GT edge.</p>
+  <div class="legend"><span class="k"><i class="line" style="background:var(--ref)"></i>GT radius (guide points)</span><span class="k"><i class="line" style="background:var(--s1)"></i>Head r(t), at the nearest curve sample</span><span class="k"><i class="line" style="background:var(--s2)"></i>Head's own edge mean (geometric)</span></div>
+  <div class="multiples" id="mult"></div>
+  <details><summary>Table view</summary><div id="multTable"></div></details>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Head radius vs GT radius, all guide points</h3>
+    <p class="sub small">Share of validation GT length (<code>gt</code> edges, 8 patients) in each cell, log–log, both axes in mm. The line with dots is the length-weighted median of the head in each GT column, with its interquartile band; the hairline is identity.</p>
+    <div class="legend"><span class="scale"><span>less length</span><span class="bar" id="histScale"></span><span>more</span></span><span class="k"><i class="line" style="background:var(--text-primary)"></i>median head, IQR band</span></div>
+    <div id="hist"></div>
+    <p class="small sub" id="histNote"></p>
+    <details><summary>Table view</summary><div id="histTable"></div></details>
+  </div>
+  <div class="card">
+    <h3>Error by GT radius</h3>
+    <p class="sub small">Length-weighted error at the GT guide points, by bin of the GT radius at each point. Head and its own edge mean are the trained head; constant is the training median (1.0 mm); GT K1 and GT K6 are the GT itself fitted with one value per edge and with the head's 6-control spline (floors the head cannot beat with this representation).</p>
+    <div class="seg" role="group" aria-label="Error measure"><button type="button" data-m="mae" aria-pressed="true">MAE (mm)</button><button type="button" data-m="rel" aria-pressed="false">Relative error (%)</button></div>
+    <div class="legend" id="binLegend"></div>
+    <div id="bins"></div>
+    <details><summary>Table view</summary><div id="binsTable"></div></details>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Two validation patches: GT tubes vs head tubes</h3>
+  <p class="sub small">Rule: the patches that hold the 3–5 mm and the ≥ 8 mm example edges above. Background: maximum intensity projection of the 64³ patch image (32 mm cube) along the first axis. Each edge is drawn as the projected tube (union of discs of radius r along the centreline): left along the GT guide with the GT radius, right along the frozen model's curve with the head's r(t). Hover an edge for its numbers.</p>
+  <div id="patches"></div>
+</div>
+
+<h2>2 · What it uses</h2>
+<p class="sub">Data: <span id="subsetDesc"></span></p>
+<div class="caveat small"><b>What the subset shows</b> (descriptive; numbers from the charts below)<ul id="s2sum"></ul></div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Which part of x matters: mean-replacement ablation</h3>
+    <p class="sub small">Each block of the edge feature vector x replaced by its mean over the subset's edges; bar = increase of the head's MAE (mm) over all subset edges, whisker = patient-paired bootstrap 95% CI. <span id="ablFull"></span></p>
+    <div id="abl"></div>
+    <details><summary>Table view</summary><div id="ablTable"></div></details>
+  </div>
+  <div class="card">
+    <h3>How far from the path it looks: disc occlusion</h3>
+    <p class="sub small">The corridor input (U-Net features on the 24 × 11 × 11 tube) is kept only inside a disc of radius ρ around the path (blue), or only outside it (orange); the rest is replaced by the subset's mean cross-section. y = MAE relative to the intact head in that group (1 = no change). Grid spacing 2.4 voxels (1.2 mm); ρ = 0 is the centre cell alone; at ρ = 6 mm only the 40 of 121 corner cells beyond 6 mm are replaced (blue) or kept (orange).</p>
+    <div class="legend"><span class="k"><i class="line" style="background:var(--s1)"></i>keep inside ρ only</span><span class="k"><i class="line" style="background:var(--s2)"></i>remove inside ρ</span></div>
+    <div class="multiples7" id="disc"></div>
+    <details><summary>Table view</summary><div id="discTable"></div></details>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Where in the cross-section the attribution sits</h3>
+  <p class="sub small">Gradient × input of the head's mean log radius with respect to the corridor tensor, |·| summed over the 32 U-Net channels and the 24 positions along the path, normalised to 1 per edge, averaged per bin of the edge's median GT radius. Cross-section frame (u, w) is the path's moving frame (its rotation about the path is arbitrary, so only distance from the centre is meaningful). Ring = the bin's median GT radius; the square is the ±6 mm corridor.</p>
+  <div class="legend"><span class="scale"><span>0</span><span class="bar" id="mapScale"></span><span id="mapMax"></span></span><span class="k"><i class="line" style="background:var(--text-primary);height:1px"></i>median GT radius of the bin</span></div>
+  <div class="maps" id="maps"></div>
+  <h3 style="margin-top:14px">Cumulative share of attribution within a distance from the path</h3>
+  <p class="sub small">Same attribution, summed over the cells within distance d of the centre. Dot = the bin's median GT radius; gray hairline = the share of cells within d (attribution spread evenly). If the head measured the wall, thick bins would collect their attribution farther out than thin ones.</p>
+  <div id="cum"></div>
+  <details><summary>Table view</summary><div id="cumTable"></div></details>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Does each control read its own stretch of the path?</h3>
+    <p class="sub small">Gradient × input of control k with respect to the corridor, |·| summed over channels and the cross-section, normalised over the 24 positions per edge and control, averaged over all subset edges. Dot = where control k's B-spline peaks (Greville abscissa). A diagonal band would mean local readout.</p>
+    <div class="legend"><span class="scale"><span>0</span><span class="bar" id="ctrlScale"></span><span id="ctrlMax"></span></span></div>
+    <div id="ctrl"></div>
+    <details><summary>Table view</summary><div id="ctrlTable"></div></details>
+  </div>
+  <div class="card">
+    <h3>Simple width readouts of the inputs</h3>
+    <p class="sub small">Per subset edge, against its median GT radius: the head's edge mean; the ray-cast width of the centreline-probability map (16 rays, first drop below 0.5, median over rays and the 24 positions); the same on the image (first drop below half way between the centre and the outer ring). Spearman ρ in each title; the hairline is identity. <span class="label-status">HYPOTHESIS CHECK</span> The centreline target is a 3-voxel line whatever the radius, so its width is not expected to follow the radius.</p>
+    <div class="legend"><span class="k"><i class="dot" style="background:var(--s1)"></i>one edge</span></div>
+    <div class="multiples7" id="widths"></div>
+    <p class="small sub" id="widthNote"></p>
+    <details><summary>Table view</summary><div id="widthTable"></div></details>
+  </div>
+</div>
+
+<h2>3 · How it turns x into r(t): one worked edge</h2>
+<p class="sub">x (6,983 numbers) → MLP 6983 → 256 → 6 controls c<sub>k</sub> (log radius in voxels) → log r(t) = Σ<sub>k</sub> c<sub>k</sub> B<sub>k</sub>(t) over the 64 curve samples t → r(t) = exp(log r(t)) × voxel size. Move a control to see what it changes.</p>
+<div class="card">
+  <p class="sub small">Edges: the six example edges of Section 1 (default: the 1–2 mm one, the most common size after &lt; 1 mm).</p>
+  <div class="seg" id="wkPick" role="group" aria-label="Example edge"></div>
+  <div class="grid2" style="gap:10px">
+    <div>
+      <h3>1 · The six cubic B-spline basis functions B<sub>k</sub>(t)</h3>
+      <p class="sub small">Clamped, uniform knots; each control shapes a stretch of the edge, the end ones fix the end values. Hover a control below to highlight its basis function.</p>
+      <div id="wkBasis"></div>
+    </div>
+    <div>
+      <h3>2 · Controls and log r(t)</h3>
+      <p class="sub small">Dots = predicted controls c<sub>k</sub> at their Greville abscissae (log voxels); line = Σ c<sub>k</sub> B<sub>k</sub>(t).</p>
+      <div id="wkLog"></div>
+    </div>
+    <div>
+      <h3>3 · r(t) in mm vs GT</h3>
+      <p class="sub small">GT radius at each GT guide point, placed at the curve sample nearest to it (how the error is measured).</p>
+      <div class="legend"><span class="k"><i class="line" style="background:var(--s1)"></i>head r(t)</span><span class="k"><i class="dot" style="background:var(--ref)"></i>GT</span><span class="k" id="wkOrigKey"><i class="line" style="background:var(--axis)"></i>head as predicted (before your edits)</span></div>
+      <div id="wkR"></div>
+    </div>
+    <div>
+      <h3>4 · The tube it draws</h3>
+      <p class="sub small">Projection along the first axis: GT tube (gray) under the head tube (blue, translucent).</p>
+      <canvas id="wkTube" width="360" height="300" aria-label="Projected tubes of the worked edge"></canvas>
+    </div>
+  </div>
+  <div class="sliders" id="wkSliders"></div>
+  <button type="button" id="wkReset">Reset controls</button>
+  <details><summary>Table view</summary><div id="wkTable"></div></details>
+</div>
+
+<h2>Checks and provenance</h2>
+<div class="card small" id="checks"></div>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+const DATA = /*DATA*/null;
+const NS = 'http://www.w3.org/2000/svg';
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 2) => (v == null || !isFinite(v)) ? '–' : Number(v).toFixed(d);
+const pct = (v, d = 0) => (v == null) ? '–' : (100 * v).toFixed(d) + '%';
+function s(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, str, attrs = {}) { const t = s('text', Object.assign({x, y}, attrs), parent); t.textContent = str; return t; }
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const logs = (d0, d1, r0, r1) => v => r0 + (Math.log(v) - Math.log(d0)) / (Math.log(d1) - Math.log(d0)) * (r1 - r0);
+function path(pts) { return pts.filter(p => p && isFinite(p[0]) && isFinite(p[1])).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(''); }
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(st => span / st <= n) || mag * 10;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10)); return out;
+}
+// tooltip: rows = [{c: color|null, v: value string, l: label}]
+const tip = $('tip');
+function showTip(ev, title, rows) {
+  tip.replaceChildren();
+  if (title) { const t = document.createElement('div'); t.className = 't'; t.textContent = title; tip.appendChild(t); }
+  for (const r of rows) {
+    const d = document.createElement('div'); d.className = 'r';
+    if (r.c) { const i = document.createElement('i'); i.style.background = r.c; d.appendChild(i); }
+    const b = document.createElement('b'); b.textContent = r.v; d.appendChild(b);
+    const sp = document.createElement('span'); sp.textContent = r.l; d.appendChild(sp);
+    tip.appendChild(d);
+  }
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - 14;
+  if (y + h > window.innerHeight - 8) y = ev.clientY - h - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+function table(container, head, rows) {
+  const t = document.createElement('table'), tr = document.createElement('tr');
+  head.forEach(h => { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); });
+  t.appendChild(tr);
+  rows.forEach(r => { const tr2 = document.createElement('tr'); r.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr2.appendChild(td); }); t.appendChild(tr2); });
+  container.replaceChildren(t);
+}
+function frame(parent, W, H, m) {
+  const svg = s('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img'}, parent);
+  return {svg, x0: m.l, x1: W - m.r, y0: H - m.b, y1: m.t};
+}
+function yAxis(f, sc, ticks, fmtf, label) {
+  ticks.forEach(v => { const y = sc(v); s('line', {x1: f.x0, x2: f.x1, y1: y, y2: y, class: 'gridline'}, f.svg); text(f.svg, f.x0 - 6, y + 3.5, fmtf(v), {'text-anchor': 'end'}); });
+  if (label) text(f.svg, f.x0 - 6, f.y1 - 8, label, {'text-anchor': 'start', transform: ''}).setAttribute('x', 4);
+}
+function xAxis(f, sc, ticks, fmtf, label) {
+  s('line', {x1: f.x0, x2: f.x1, y1: f.y0, y2: f.y0, class: 'axisline'}, f.svg);
+  ticks.forEach(v => text(f.svg, sc(v), f.y0 + 14, fmtf(v), {'text-anchor': 'middle'}));
+  if (label) text(f.svg, f.x1, f.y0 + 28, label, {'text-anchor': 'end'});
+}
+function seqColor(t) { // t in [0,1] -> sequential ramp
+  const stops = [0, 1, 2, 3, 4, 5, 6].map(i => css('--seq-' + i));
+  const u = Math.max(0, Math.min(1, t)) * 6, i = Math.min(5, Math.floor(u)), f = u - i;
+  return mix(stops[i], stops[i + 1], f);
+}
+function hex2rgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function mix(a, b, f) { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(',') + ')'; }
+function scaleBar(id) { const stops = [0, 1, 2, 3, 4, 5, 6].map(i => css('--seq-' + i)); $(id).style.background = 'linear-gradient(90deg,' + stops.join(',') + ')'; }
+const BIN = DATA.bin_names;
+
+// ---------- KPIs
+function kpis() {
+  const h = DATA.headline, m = DATA.headline_meta, box = $('kpis'); box.replaceChildren();
+  const tiles = [
+    ['Head MAE', fmt(h.head.mae, 3) + ' mm', pct(h.head.rel) + ' relative'],
+    ["Head's own edge mean", fmt(h.head_edge_mean.mae, 3) + ' mm', pct(h.head_edge_mean.rel) + ' · head − mean ' + fmt(m.paired.head_minus_head_edge_mean_mae_mm.diff, 3) + ' mm [' + m.paired.head_minus_head_edge_mean_mae_mm.ci95.map(v => fmt(v, 3)).join(', ') + ']'],
+    ['Constant 1.0 mm', fmt(h.constant.mae, 3) + ' mm', pct(h.constant.rel) + ' · head − constant ' + fmt(m.paired.head_minus_constant_mae_mm.diff, 3) + ' mm [' + m.paired.head_minus_constant_mae_mm.ci95.map(v => fmt(v, 3)).join(', ') + ']'],
+    ['GT, one value per edge', fmt(h.gt_k1.mae, 3) + ' mm', pct(h.gt_k1.rel) + ' (floor for a constant-per-edge head)'],
+    ['GT, 6-control fit', fmt(h.gt_k6.mae, 3) + ' mm', pct(h.gt_k6.rel) + ' (floor of the representation)'],
+  ];
+  for (const [l, v, n] of tiles) {
+    const d = document.createElement('div'); d.className = 'tile';
+    [['label', l], ['value', v], ['note', n]].forEach(([c, t]) => { const e = document.createElement('div'); e.className = c; e.textContent = t; d.appendChild(e); });
+    box.appendChild(d);
+  }
+  const note = document.createElement('div'); note.className = 'tile';
+  [['label', 'Scope'], ['note', `Validation: ${m.patches} patches, ${m.patients} patients, ${m.edges.toLocaleString()} gt edges (${pct(m.coverage, 2)} of GT length). Paired CIs: patient bootstrap; head better than constant in ${m.paired.head_minus_constant_mae_mm.patients_better}/${m.patients} patients, better than its own edge mean in ${m.paired.head_minus_head_edge_mean_mae_mm.patients_better}/${m.patients}. Log bias +${fmt(m.log_bias, 2)} (slight overestimate). On the model's own detected edges (${pct(m.pred.cov, 0)} of GT length): head ${fmt(m.pred.head, 3)} mm vs constant ${fmt(m.pred.const, 3)} mm.`]].forEach(([c, t]) => { const e = document.createElement('div'); e.className = c; e.textContent = t; note.appendChild(e); });
+  box.appendChild(note);
+}
+
+// ---------- 1a small multiples
+function multiples() {
+  const box = $('mult'); box.replaceChildren();
+  const rows = [];
+  DATA.examples.forEach(e => {
+    const W = 340, H = 200, f = frame(box, W, H, {l: 44, r: 12, t: 30, b: 34});
+    const ymax = Math.max(...e.gt, ...e.head, e.mean) * 1.15;
+    const X = lin(0, e.length, f.x0, f.x1), Y = lin(0, ymax, f.y0, f.y1);
+    text(f.svg, 4, 13, `GT ${BIN[e.bin]} mm bin · median ${fmt(e.median_gt, 2)} mm`, {class: 'ttl'});
+    text(f.svg, 4, 26, `${fmt(e.length, 1)} mm long · head MAE ${fmt(e.mae, 2)} mm · 1 of ${e.candidates.toLocaleString()} edges`);
+    yAxis(f, Y, niceTicks(0, ymax, 4), v => fmt(v, v < 1 ? 1 : (v < 10 ? 1 : 0)));
+    xAxis(f, X, niceTicks(0, e.length, 4), v => fmt(v, 0), 'mm along the edge');
+    s('path', {d: path(e.s.map((x, i) => [X(x), Y(e.gt[i])])), fill: 'none', stroke: css('--ref'), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, f.svg);
+    s('path', {d: path([[X(0), Y(e.mean)], [X(e.length), Y(e.mean)]]), fill: 'none', stroke: css('--s2'), 'stroke-width': 2, 'stroke-linecap': 'round'}, f.svg);
+    s('path', {d: path(e.s.map((x, i) => [X(x), Y(e.head[i])])), fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, f.svg);
+    const cross = s('line', {y1: f.y1, y2: f.y0, stroke: css('--axis'), 'stroke-width': 1, visibility: 'hidden'}, f.svg);
+    const hit = s('rect', {x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: 'transparent', tabindex: 0}, f.svg);
+    const move = ev => {
+      const r = f.svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+      let i = Math.round((px - f.x0) / (f.x1 - f.x0) * 63); i = Math.max(0, Math.min(63, i));
+      cross.setAttribute('x1', X(e.s[i])); cross.setAttribute('x2', X(e.s[i])); cross.setAttribute('visibility', 'visible');
+      showTip(ev, `${fmt(e.s[i], 1)} mm along the edge`, [{c: css('--ref'), v: fmt(e.gt[i], 2) + ' mm', l: 'GT'}, {c: css('--s1'), v: fmt(e.head[i], 2) + ' mm', l: 'head r(t)'}, {c: css('--s2'), v: fmt(e.mean, 2) + ' mm', l: 'head edge mean'}]);
+    };
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+    hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); move({clientX: r.left + r.width / 2, clientY: r.top + r.height / 2}); });
+    hit.addEventListener('blur', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+    rows.push([BIN[e.bin], e.sample, e.edge, fmt(e.length, 1), fmt(e.median_gt, 2), fmt(Math.min(...e.gt), 2) + '–' + fmt(Math.max(...e.gt), 2), fmt(Math.min(...e.head), 2) + '–' + fmt(Math.max(...e.head), 2), fmt(e.mean, 2), fmt(e.mae, 3)]);
+  });
+  table($('multTable'), ['bin (mm)', 'patch', 'GT edge', 'length mm', 'GT median', 'GT range', 'head range', 'head mean', 'head MAE mm'], rows);
+}
+
+// ---------- 1b histogram
+function hist() {
+  const box = $('hist'); box.replaceChildren(); scaleBar('histScale');
+  const H = DATA.hist, E = H.edges, n = E.length - 1;
+  const W = 470, Hh = 430, f = frame(box, W, Hh, {l: 50, r: 16, t: 12, b: 40});
+  const lo = Math.pow(10, E[0]), hi = Math.pow(10, E[n]);
+  const X = logs(lo, hi, f.x0, f.x1), Y = logs(lo, hi, f.y0, f.y1);
+  const ticks = [0.5, 1, 2, 5, 10];
+  ticks.forEach(v => { s('line', {x1: X(v), x2: X(v), y1: f.y0, y2: f.y1, class: 'gridline'}, f.svg); });
+  yAxis(f, Y, ticks, v => String(v)); xAxis(f, X, ticks, v => String(v), 'GT radius (mm)');
+  text(f.svg, f.x0 + 4, f.y1 + 12, 'head radius (mm)');
+  let mx = 0; H.share.forEach(r => r.forEach(v => mx = Math.max(mx, v)));
+  const lmin = Math.log10(mx) - 4;
+  const g = s('g', {}, f.svg);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const v = H.share[i][j]; if (v <= 0) continue;
+    const x0 = X(Math.pow(10, E[i])), x1 = X(Math.pow(10, E[i + 1])), y0 = Y(Math.pow(10, E[j])), y1 = Y(Math.pow(10, E[j + 1]));
+    const t = (Math.log10(v) - lmin) / (Math.log10(mx) - lmin);
+    const r = s('rect', {x: x0, y: y1, width: Math.max(0.5, x1 - x0 - 0.5), height: Math.max(0.5, y0 - y1 - 0.5), fill: seqColor(Math.max(0.03, t))}, g);
+    r.addEventListener('pointermove', ev => showTip(ev, `GT ${fmt(Math.pow(10, E[i]), 2)}–${fmt(Math.pow(10, E[i + 1]), 2)} mm, head ${fmt(Math.pow(10, E[j]), 2)}–${fmt(Math.pow(10, E[j + 1]), 2)} mm`, [{c: null, v: pct(v, 2), l: 'of GT length'}]));
+    r.addEventListener('pointerleave', hideTip);
+  }
+  s('line', {x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi), stroke: css('--ref'), 'stroke-width': 1}, f.svg);
+  const q = H.quart.filter(d => d);
+  s('path', {d: path(q.map(d => [X(d.x), Y(d.q[0])])) + path(q.slice().reverse().map(d => [X(d.x), Y(d.q[2])])).replace('M', 'L') + 'Z', fill: css('--text-primary'), opacity: 0.08}, f.svg);
+  s('path', {d: path(q.map(d => [X(d.x), Y(d.q[1])])), fill: 'none', stroke: css('--text-primary'), 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+  q.forEach(d => s('circle', {cx: X(d.x), cy: Y(d.q[1]), r: 3, fill: css('--text-primary'), stroke: css('--surface-1'), 'stroke-width': 1.5}, f.svg));
+  $('histNote').textContent = `Total ${Math.round(H.total_mm).toLocaleString()} mm of GT length; ${pct(H.clipped, 2)} lies outside 0.3–20 mm and is drawn at the border. The GT radius has a 0.5 mm floor (stripe at 0.5).`;
+  table($('histTable'), ['GT bin centre (mm)', 'share of length', 'head p25', 'head median', 'head p75'], q.map(d => [fmt(d.x, 2), pct(d.share, 2), fmt(d.q[0], 2), fmt(d.q[1], 2), fmt(d.q[2], 2)]));
+}
+
+// ---------- 1c error by bin
+const PRED = [['head', 'Head r(t)', '--s1'], ['head_edge_mean', 'Head edge mean', '--s2'], ['constant', 'Constant 1.0 mm', '--s3'], ['gt_k1', 'GT K1 (one value/edge)', '--s4'], ['gt_k6', 'GT K6 floor', '--s5']];
+let binMode = 'mae';
+function bins() {
+  const box = $('bins'); box.replaceChildren();
+  const lg = $('binLegend'); lg.replaceChildren();
+  PRED.forEach(([k, l, c]) => { const sp = document.createElement('span'); sp.className = 'k'; const i = document.createElement('i'); i.className = 'line'; i.style.background = css(c); sp.appendChild(i); sp.appendChild(document.createTextNode(l)); lg.appendChild(sp); });
+  const h = DATA.headline, share = DATA.headline_meta.length_share;
+  const W = 470, H = 330, f = frame(box, W, H, {l: 50, r: 120, t: 14, b: 48});
+  const key = binMode === 'mae' ? 'mae_bin' : 'rel_bin';
+  const X = i => f.x0 + (i + 0.5) / 6 * (f.x1 - f.x0);
+  let Y, ticks, tf;
+  if (binMode === 'mae') { Y = logs(0.03, 12, f.y0, f.y1); ticks = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]; tf = v => String(v); }
+  else { Y = lin(0, 1, f.y0, f.y1); ticks = [0, 0.2, 0.4, 0.6, 0.8, 1]; tf = v => (100 * v).toFixed(0) + '%'; }
+  yAxis(f, Y, ticks, tf);
+  s('line', {x1: f.x0, x2: f.x1, y1: f.y0, y2: f.y0, class: 'axisline'}, f.svg);
+  BIN.forEach((b, i) => { text(f.svg, X(i), f.y0 + 14, b, {'text-anchor': 'middle'}); text(f.svg, X(i), f.y0 + 27, pct(share[i]), {'text-anchor': 'middle'}); });
+  text(f.svg, f.x0 - 6, f.y0 + 14, 'mm', {'text-anchor': 'end'}); text(f.svg, f.x0 - 6, f.y0 + 27, 'length', {'text-anchor': 'end'});
+  const ends = [];
+  PRED.forEach(([k, l, c]) => {
+    const v = h[k][key];
+    s('path', {d: path(v.map((y, i) => [X(i), Y(Math.max(y, 0.031))])), fill: 'none', stroke: css(c), 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+    v.forEach((y, i) => s('circle', {cx: X(i), cy: Y(Math.max(y, 0.031)), r: 4, fill: css(c), stroke: css('--surface-1'), 'stroke-width': 2}, f.svg));
+    ends.push({y: Y(Math.max(v[5], 0.031)), l, c});
+  });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].ly = (ends[i - 1].ly || ends[i - 1].y) + 13;
+  ends.forEach(e => { const ly = e.ly || e.y; if (e.ly) s('line', {x1: X(5) + 6, y1: e.y, x2: f.x1 + 6, y2: ly, stroke: css('--axis'), 'stroke-width': 1}, f.svg); text(f.svg, f.x1 + 8, ly + 4, e.l, {class: 'lab'}); });
+  for (let i = 0; i < 6; i++) {
+    const hit = s('rect', {x: X(i) - (f.x1 - f.x0) / 12, y: f.y1, width: (f.x1 - f.x0) / 6, height: f.y0 - f.y1, fill: 'transparent', tabindex: 0}, f.svg);
+    const show = ev => showTip(ev, `GT radius ${BIN[i]} mm · ${pct(share[i], 1)} of length`, PRED.map(([k, l, c]) => ({c: css(c), v: binMode === 'mae' ? fmt(h[k].mae_bin[i], 3) + ' mm' : pct(h[k].rel_bin[i], 1), l})));
+    hit.addEventListener('pointermove', show); hit.addEventListener('pointerleave', hideTip);
+    hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); show({clientX: r.left + r.width / 2, clientY: r.top + 20}); }); hit.addEventListener('blur', hideTip);
+  }
+  table($('binsTable'), ['GT bin (mm)', 'length share'].concat(PRED.map(p => p[1] + ' MAE mm')).concat(PRED.map(p => p[1] + ' rel')),
+    BIN.map((b, i) => [b, pct(share[i], 1)].concat(PRED.map(p => fmt(h[p[0]].mae_bin[i], 3))).concat(PRED.map(p => pct(h[p[0]].rel_bin[i], 1)))));
+}
+document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { binMode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); bins(); }));
+
+// ---------- tubes on canvas
+function drawTube(ctx, pts, rads, scale, color, ox = 0, oy = 0) {
+  // pts: [[d,h,w] voxels], rads: voxels; draw union of discs in the (w -> x, h -> y) projection
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i++) {
+    const sub = i < pts.length - 1 ? 4 : 1;
+    for (let k = 0; k < sub; k++) {
+      const f = k / sub, a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)];
+      const x = ox + (a[2] + (b[2] - a[2]) * f + 0.5) * scale, y = oy + (a[1] + (b[1] - a[1]) * f + 0.5) * scale;
+      const r = Math.max(0.6, (rads[i] + (rads[Math.min(i + 1, pts.length - 1)] - rads[i]) * f) * scale);
+      ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI);
+    }
+  }
+  ctx.fill('nonzero');
+}
+function drawLine(ctx, pts, scale, color, w = 1) {
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath();
+  pts.forEach((p, i) => { const x = (p[2] + 0.5) * scale, y = (p[1] + 0.5) * scale; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+}
+function mipCanvas(ctx, mip, scale) {
+  const n = mip.length, img = ctx.createImageData(n, n);
+  let lo = Infinity, hi = -Infinity; mip.forEach(r => r.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); }));
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const v = Math.round(255 * Math.pow((mip[i][j] - lo) / (hi - lo + 1e-9), 0.8)); const o = 4 * (i * n + j); img.data[o] = img.data[o + 1] = img.data[o + 2] = v; img.data[o + 3] = 255; }
+  const off = document.createElement('canvas'); off.width = n; off.height = n; off.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, 0, 0, n * scale, n * scale);
+}
+function layer(w, h, drawFn, alpha, ctx) {
+  const off = document.createElement('canvas'); off.width = w; off.height = h; drawFn(off.getContext('2d'));
+  ctx.globalAlpha = alpha; ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1;
+}
+function patches() {
+  const box = $('patches'); box.replaceChildren();
+  DATA.patch_rule.forEach(pr => {
+    const P = DATA.patches[pr.sample]; if (!P) return;
+    const row = document.createElement('div'); row.className = 'patchrow'; box.appendChild(row);
+    const sc = 5, N = 64 * sc, vox = P.vox;
+    const mk = (cap, which) => {
+      const fig = document.createElement('figure'); const cv = document.createElement('canvas'); cv.width = N; cv.height = N; cv.setAttribute('aria-label', cap);
+      fig.appendChild(cv); const fc = document.createElement('figcaption'); fc.textContent = cap; fig.appendChild(fc); row.appendChild(fig);
+      const ctx = cv.getContext('2d'); mipCanvas(ctx, P.mip, sc);
+      const col = which === 'gt' ? css('--s2') : css('--s1');
+      layer(N, N, c => P.edges.forEach(e => drawTube(c, which === 'gt' ? e.g : e.c, (which === 'gt' ? e.gr : e.r).map(r => r / vox), sc, col)), 0.55, ctx);
+      P.edges.forEach(e => drawLine(ctx, which === 'gt' ? e.g : e.c, sc, 'rgba(255,255,255,0.85)', 1));
+      cv.addEventListener('pointermove', ev => {
+        const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * N / r.width / sc - 0.5, y = (ev.clientY - r.top) * N / r.height / sc - 0.5;
+        let best = null, bd = 9;
+        P.edges.forEach(e => (which === 'gt' ? e.g : e.c).forEach(p => { const d = (p[2] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = e; } }));
+        if (!best) { hideTip(); return; }
+        const med = a => a.slice().sort((u, v) => u - v)[a.length >> 1];
+        const mae = best.gr.reduce((acc, g, i) => acc + Math.abs(best.hg[i] - g), 0) / best.gr.length;
+        showTip(ev, `GT edge ${best.edge}`, [{c: css('--s2'), v: fmt(med(best.gr), 2) + ' mm', l: 'GT median radius'}, {c: css('--s1'), v: fmt(med(best.hg), 2) + ' mm', l: 'head median (at GT points)'}, {c: null, v: fmt(mae, 2) + ' mm', l: 'head MAE on this edge (unweighted)'}]);
+      });
+      cv.addEventListener('pointerleave', hideTip);
+    };
+    mk(`${pr.sample} · GT radius (contains the ${BIN[pr.bin]} mm example)`, 'gt');
+    mk(`${pr.sample} · head r(t) on the model's curves`, 'head');
+  });
+  const lg = document.createElement('div'); lg.className = 'legend';
+  lg.innerHTML = '<span class="k"><i class="rect" style="background:var(--s2);opacity:.6"></i>GT tube</span><span class="k"><i class="rect" style="background:var(--s1);opacity:.6"></i>head tube</span><span class="k"><i class="line" style="background:#bbb"></i>centreline</span>';
+  box.prepend(lg);
+}
+
+// ---------- 2a ablation
+const ABL_NAMES = {mean_corridor: 'Corridor block (6,912)', mean_endpoint_features: 'Endpoint U-Net features (64)', mean_endpoint_heat: 'Endpoint node heat (2)', mean_chord: 'Chord length, direction (4)', mean_arc: 'Arc length (1)', keep_only_corridor: 'All 71 non-corridor values'};
+function ablation() {
+  const box = $('abl'); box.replaceChildren();
+  const rows = DATA.abl.rows, full = rows.find(r => r.name === 'full');
+  $('ablFull').textContent = `Intact head on these edges: MAE ${fmt(full.mae, 3)} mm.`;
+  const items = Object.keys(ABL_NAMES).map(k => rows.find(r => r.name === k)).filter(Boolean);
+  const W = 470, rowH = 34, H = items.length * rowH + 50, f = frame(box, W, H, {l: 196, r: 64, t: 8, b: 34});
+  const mx = Math.max(0.01, ...items.map(r => Math.max(r.ci[1], r.diff))) * 1.1, mn = Math.min(0, ...items.map(r => r.ci[0]));
+  const X = lin(mn, mx, f.x0, f.x1);
+  niceTicks(mn, mx, 4).forEach(v => { s('line', {x1: X(v), x2: X(v), y1: f.y1, y2: f.y0, class: 'gridline'}, f.svg); text(f.svg, X(v), f.y0 + 14, fmt(v, v === 0 ? 0 : 2), {'text-anchor': 'middle'}); });
+  text(f.svg, f.x1, f.y0 + 28, 'MAE increase (mm)', {'text-anchor': 'end'});
+  s('line', {x1: X(0), x2: X(0), y1: f.y1, y2: f.y0, class: 'axisline'}, f.svg);
+  items.forEach((r, i) => {
+    const y = f.y1 + i * rowH + rowH / 2, bh = 14;
+    text(f.svg, f.x0 - 8, y + 4, ABL_NAMES[r.name], {'text-anchor': 'end', class: 'lab'});
+    const x0 = X(Math.min(0, r.diff)), x1 = X(Math.max(0, r.diff)), w = Math.max(1, x1 - x0);
+    const rr = Math.min(4, w / 2);
+    const pos = r.diff >= 0;
+    const d = pos ? `M${x0},${y - bh / 2}H${x1 - rr}Q${x1},${y - bh / 2} ${x1},${y - bh / 2 + rr}V${y + bh / 2 - rr}Q${x1},${y + bh / 2} ${x1 - rr},${y + bh / 2}H${x0}Z`
+                  : `M${x1},${y - bh / 2}H${x0 + rr}Q${x0},${y - bh / 2} ${x0},${y - bh / 2 + rr}V${y + bh / 2 - rr}Q${x0},${y + bh / 2} ${x0 + rr},${y + bh / 2}H${x1}Z`;
+    s('path', {d, fill: css('--s1')}, f.svg);
+    s('line', {x1: X(r.ci[0]), x2: X(r.ci[1]), y1: y, y2: y, stroke: css('--text-primary'), 'stroke-width': 1}, f.svg);
+    [r.ci[0], r.ci[1]].forEach(v => s('line', {x1: X(v), x2: X(v), y1: y - 4, y2: y + 4, stroke: css('--text-primary'), 'stroke-width': 1}, f.svg));
+    text(f.svg, Math.max(X(r.ci[1]), x1) + 6, y + 4, (r.diff >= 0 ? '+' : '') + fmt(r.diff, 3), {class: 'lab'});
+    const hit = s('rect', {x: 0, y: y - rowH / 2, width: W, height: rowH, fill: 'transparent', tabindex: 0}, f.svg);
+    const show = ev => showTip(ev, ABL_NAMES[r.name] + ' → mean', [{c: css('--s1'), v: (r.diff >= 0 ? '+' : '') + fmt(r.diff, 3) + ' mm', l: `MAE change [${fmt(r.ci[0], 3)}, ${fmt(r.ci[1], 3)}]`}, {c: null, v: fmt(r.mae, 3) + ' mm', l: 'MAE with the block replaced'}, {c: null, v: `${r.patients_worse}/${r.patients}`, l: 'patients worse'}]);
+    hit.addEventListener('pointermove', show); hit.addEventListener('pointerleave', hideTip);
+    hit.addEventListener('focus', () => { const b = hit.getBoundingClientRect(); show({clientX: b.left + 200, clientY: b.top + 10}); }); hit.addEventListener('blur', hideTip);
+  });
+  table($('ablTable'), ['x block replaced by its mean', 'MAE mm', 'change mm', '95% CI', 'patients worse'].concat(BIN.map(b => 'MAE ' + b)),
+    [full].concat(items).map(r => [r.name === 'full' ? 'none (intact)' : ABL_NAMES[r.name], fmt(r.mae, 3), r.diff == null ? '' : fmt(r.diff, 3), r.ci ? r.ci.map(v => fmt(v, 3)).join(' – ') : '', r.patients ? `${r.patients_worse}/${r.patients}` : ''].concat(r.mae_bin.map(v => fmt(v, 3)))));
+}
+
+// ---------- 2b disc occlusion
+function disc() {
+  const box = $('disc'); box.replaceChildren();
+  const A = DATA.abl, rh = A.rhos_mm, full = A.rows.find(r => r.name === 'full');
+  const keep = A.rows.filter(r => r.name.startsWith('keep_disc_')), rem = A.rows.filter(r => r.name.startsWith('remove_disc_'));
+  const groups = [{name: 'All subset edges', f: r => r.mae, base: full.mae}].concat(BIN.map((b, j) => ({name: `GT radius ${b} mm`, f: r => r.mae_bin[j], base: full.mae_bin[j], w: full.w_bin[j], j})));
+  const allv = []; groups.forEach(g => { if (g.w === 0) return; keep.concat(rem).forEach(r => allv.push(g.f(r) / g.base)); });
+  const ymax = Math.min(6, Math.max(...allv.filter(isFinite))) * 1.05, ymin = Math.min(0.8, Math.min(...allv.filter(isFinite)) * 0.95);
+  const trows = [];
+  groups.forEach(g => {
+    if (g.w === 0) return;
+    const W = 250, H = 170, f = frame(box, W, H, {l: 34, r: 10, t: 22, b: 30});
+    text(f.svg, 4, 13, g.name, {class: 'ttl'});
+    const X = lin(0, rh[rh.length - 1], f.x0, f.x1), Y = lin(ymin, ymax, f.y0, f.y1);
+    yAxis(f, Y, niceTicks(ymin, ymax, 3).filter(v => v >= ymin), v => fmt(v, 1) + '×');
+    xAxis(f, X, rh, v => fmt(v, 1), 'ρ (mm)');
+    s('line', {x1: f.x0, x2: f.x1, y1: Y(1), y2: Y(1), stroke: css('--ref'), 'stroke-width': 1}, f.svg);
+    [[keep, '--s1'], [rem, '--s2']].forEach(([rs, c]) => {
+      const pts = rs.map((r, i) => [X(rh[i]), Y(Math.min(ymax, g.f(r) / g.base))]);
+      s('path', {d: path(pts), fill: 'none', stroke: css(c), 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+      pts.forEach(p => s('circle', {cx: p[0], cy: p[1], r: 3.5, fill: css(c), stroke: css('--surface-1'), 'stroke-width': 2}, f.svg));
+    });
+    rh.forEach((v, i) => {
+      const hit = s('rect', {x: X(v) - 14, y: f.y1, width: 28, height: f.y0 - f.y1, fill: 'transparent'}, f.svg);
+      hit.addEventListener('pointermove', ev => showTip(ev, `${g.name} · ρ = ${fmt(v, 1)} mm`, [{c: css('--s1'), v: fmt(g.f(keep[i]), 3) + ' mm', l: `keep inside ρ (${fmt(g.f(keep[i]) / g.base, 2)}×)`}, {c: css('--s2'), v: fmt(g.f(rem[i]), 3) + ' mm', l: `remove inside ρ (${fmt(g.f(rem[i]) / g.base, 2)}×)`}, {c: null, v: fmt(g.base, 3) + ' mm', l: 'intact'}]));
+      hit.addEventListener('pointerleave', hideTip);
+      trows.push([g.name, fmt(v, 1), fmt(g.base, 3), fmt(g.f(keep[i]), 3), fmt(g.f(rem[i]), 3)]);
+    });
+  });
+  table($('discTable'), ['group', 'ρ mm', 'intact MAE', 'keep inside ρ', 'remove inside ρ'], trows);
+}
+
+// ---------- 2c maps + cumulative
+function maps() {
+  const A = DATA.att, box = $('maps'); box.replaceChildren(); scaleBar('mapScale');
+  let mx = 0; A.per_bin.forEach(p => p && p.map.forEach(r => r.forEach(v => mx = Math.max(mx, v))));
+  $('mapMax').textContent = pct(mx, 1) + ' of an edge\'s attribution per cell';
+  const off = A.offsets_mm, n = off.length, step = off[1] - off[0];
+  A.per_bin.forEach((p, k) => {
+    if (!p) return;
+    const W = 170, H = 210, f = frame(box, W, H, {l: 8, r: 8, t: 48, b: 8});
+    text(f.svg, 4, 13, `GT ${BIN[k]} mm`, {class: 'ttl'});
+    text(f.svg, 4, 27, `${p.n} edges, ${p.patients} patients`);
+    const outside = p.gt_median > off[n - 1];
+    text(f.svg, 4, 41, outside ? `GT ${fmt(p.gt_median, 1)} mm: wall outside` : `median GT ${fmt(p.gt_median, 1)} mm`);
+    const size = Math.min(f.x1 - f.x0, f.y0 - f.y1), cell = size / n, ox = f.x0 + (f.x1 - f.x0 - size) / 2, oy = f.y1;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = p.map[i][j];
+      const r = s('rect', {x: ox + j * cell + 1, y: oy + i * cell + 1, width: cell - 2, height: cell - 2, rx: 2, fill: seqColor(v / mx)}, f.svg);
+      r.addEventListener('pointermove', ev => showTip(ev, `GT ${BIN[k]} mm · cell u = ${fmt(off[i], 1)} mm, w = ${fmt(off[j], 1)} mm`, [{c: null, v: pct(v, 2), l: 'of the edge\'s attribution (mean)'}, {c: null, v: fmt(Math.hypot(off[i], off[j]), 1) + ' mm', l: 'from the path'}]));
+      r.addEventListener('pointerleave', hideTip);
+    }
+    const cx = ox + size / 2, cy = oy + size / 2, rr = p.gt_median / step * cell;
+    if (!outside) s('circle', {cx, cy, r: rr, fill: 'none', stroke: css('--text-primary'), 'stroke-width': 1.2, 'pointer-events': 'none'}, f.svg);
+  });
+  // cumulative
+  const cb = $('cum'); cb.replaceChildren();
+  const rings = A.rings_mm, W = 700, H = 280, f = frame(cb, W, H, {l: 44, r: 150, t: 12, b: 36});
+  const X = lin(0, rings[rings.length - 1], f.x0, f.x1), Y = lin(0, 1, f.y0, f.y1);
+  yAxis(f, Y, [0, 0.25, 0.5, 0.75, 1], v => pct(v));
+  xAxis(f, X, niceTicks(0, rings[rings.length - 1], 8), v => fmt(v, 0), 'distance from the path d (mm)');
+  s('line', {x1: X(6), x2: X(6), y1: f.y1, y2: f.y0, stroke: css('--axis'), 'stroke-width': 1}, f.svg);
+  text(f.svg, X(6) - 4, f.y0 - 6, 'corridor edge ±6 mm; corners beyond', {'text-anchor': 'end'});
+  s('path', {d: path(A.uniform_cum.map((v, i) => [X(rings[i]), Y(v)])), fill: 'none', stroke: css('--ref'), 'stroke-width': 1}, f.svg);
+  const ends = [];
+  A.per_bin.forEach((p, k) => {
+    if (!p) return; const c = css('--ord-' + k);
+    s('path', {d: path(p.cum.map((v, i) => [X(rings[i]), Y(v)])), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+    // dot at GT median radius (interpolated)
+    let i = rings.findIndex(r => r >= p.gt_median); if (i < 0) i = rings.length - 1;
+    const i0 = Math.max(0, i - 1), t = rings[i] === rings[i0] ? 0 : (p.gt_median - rings[i0]) / (rings[i] - rings[i0]);
+    const yv = p.cum[i0] + (p.cum[i] - p.cum[i0]) * Math.max(0, Math.min(1, t));
+    s('circle', {cx: X(Math.min(p.gt_median, rings[rings.length - 1])), cy: Y(yv), r: 4.5, fill: c, stroke: css('--surface-1'), 'stroke-width': 2}, f.svg);
+    ends.push({y: Y(p.cum[Math.min(3, p.cum.length - 1)]), l: `GT ${BIN[k]} mm`, c, k});
+  });
+  // labels at right listing bins in order with line keys
+  { const y = f.y1 + 12 + 6 * 18; s('line', {x1: f.x1 + 14, x2: f.x1 + 32, y1: y - 4, y2: y - 4, stroke: css('--ref'), 'stroke-width': 1}, f.svg); text(f.svg, f.x1 + 38, y, 'uniform over cells', {class: 'lab'}); }
+  A.per_bin.forEach((p, k) => { if (!p) return; const y = f.y1 + 12 + k * 18; s('line', {x1: f.x1 + 14, x2: f.x1 + 32, y1: y - 4, y2: y - 4, stroke: css('--ord-' + k), 'stroke-width': 2}, f.svg); text(f.svg, f.x1 + 38, y, `GT ${BIN[k]} mm`, {class: 'lab'}); });
+  rings.forEach((r, i) => {
+    const hit = s('rect', {x: X(r) - 8, y: f.y1, width: 16, height: f.y0 - f.y1, fill: 'transparent'}, f.svg);
+    hit.addEventListener('pointermove', ev => showTip(ev, `within d = ${fmt(r, 2)} mm of the path`, A.per_bin.map((p, k) => p ? {c: css('--ord-' + k), v: pct(p.cum[i], 1), l: `GT ${BIN[k]} mm`} : null).filter(Boolean)));
+    hit.addEventListener('pointerleave', hideTip);
+  });
+  table($('cumTable'), ['d (mm)', 'uniform'].concat(A.per_bin.map((p, k) => p ? `GT ${BIN[k]} mm (n=${p.n})` : null).filter(Boolean)), rings.map((r, i) => [fmt(r, 2), pct(A.uniform_cum[i], 1)].concat(A.per_bin.filter(Boolean).map(p => pct(p.cum[i], 1)))));
+}
+
+// ---------- 2d control x position
+function ctrlMap() {
+  const A = DATA.att, box = $('ctrl'); box.replaceChildren(); scaleBar('ctrlScale');
+  const M = A.ctrl_all, K = M.length, L = M[0].length;
+  let mx = 0; M.forEach(r => r.forEach(v => mx = Math.max(mx, v)));
+  $('ctrlMax').textContent = pct(mx, 1) + ' per position';
+  const W = 470, H = 260, f = frame(box, W, H, {l: 70, r: 10, t: 10, b: 40});
+  const cw = (f.x1 - f.x0) / L, ch = (f.y0 - f.y1) / K;
+  for (let k = 0; k < K; k++) {
+    text(f.svg, f.x0 - 8, f.y1 + (k + 0.5) * ch + 4, `control ${k + 1}`, {'text-anchor': 'end', class: 'lab'});
+    for (let l = 0; l < L; l++) {
+      const v = M[k][l];
+      const r = s('rect', {x: f.x0 + l * cw + 1, y: f.y1 + k * ch + 1, width: cw - 2, height: ch - 2, rx: 2, fill: seqColor(v / mx)}, f.svg);
+      r.addEventListener('pointermove', ev => showTip(ev, `control ${k + 1} · position ${l + 1} of 24`, [{c: null, v: pct(v, 1), l: 'of the control\'s attribution'}]));
+      r.addEventListener('pointerleave', hideTip);
+    }
+    const gx = f.x0 + A.greville[k] * (f.x1 - f.x0);
+    s('circle', {cx: Math.min(f.x1 - 4, Math.max(f.x0 + 4, gx)), cy: f.y1 + (k + 0.5) * ch, r: 4, fill: css('--s2'), stroke: css('--surface-1'), 'stroke-width': 2, 'pointer-events': 'none'}, f.svg);
+  }
+  text(f.svg, f.x0, f.y0 + 16, 'start (node a)', {}); text(f.svg, f.x1, f.y0 + 16, 'end (node b)', {'text-anchor': 'end'});
+  text(f.svg, (f.x0 + f.x1) / 2, f.y0 + 30, '24 positions along the traced path', {'text-anchor': 'middle'});
+  table($('ctrlTable'), ['control', 'Greville t'].concat([...Array(L).keys()].map(i => 'p' + (i + 1))), M.map((r, k) => [String(k + 1), fmt(A.greville[k], 2)].concat(r.map(v => pct(v, 1)))));
+}
+
+// ---------- 2e widths
+function widths() {
+  const Wd = DATA.widths, box = $('widths'); box.replaceChildren();
+  const sets = [['head', "Head's edge mean", Wd.rho.head], ['prob', 'Centreline-prob. ray width', Wd.rho.prob], ['img', 'Image half-max ray width', Wd.rho.img]];
+  const lo = 0.2, hi = 20, n = Wd.gt.length;
+  sets.forEach(([k, name, rho]) => {
+    const W = 250, H = 230, f = frame(box, W, H, {l: 36, r: 10, t: 22, b: 32});
+    text(f.svg, 4, 13, `${name} · ρ = ${fmt(rho, 2)}`, {class: 'ttl'});
+    const X = logs(lo, hi, f.x0, f.x1), Y = logs(lo, hi, f.y0, f.y1), tk = [0.5, 1, 2, 5, 10];
+    tk.forEach(v => s('line', {x1: X(v), x2: X(v), y1: f.y0, y2: f.y1, class: 'gridline'}, f.svg));
+    yAxis(f, Y, tk, v => String(v)); xAxis(f, X, tk, v => String(v), 'GT median (mm)');
+    s('line', {x1: X(lo), y1: Y(lo), x2: X(hi), y2: Y(hi), stroke: css('--ref'), 'stroke-width': 1}, f.svg);
+    const g = s('g', {}, f.svg), col = css('--s1'), pts = [];
+    for (let i = 0; i < n; i++) {
+      const xv = Math.max(lo, Math.min(hi, Wd.gt[i])), yv = Math.max(lo, Math.min(hi, Wd[k][i]));
+      pts.push([X(xv), Y(yv)]);
+      s('circle', {cx: X(xv), cy: Y(yv), r: 2.5, fill: col, 'fill-opacity': 0.35}, g);
+    }
+    const hit = s('rect', {x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: 'transparent'}, f.svg);
+    hit.addEventListener('pointermove', ev => {
+      const r = f.svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width, py = (ev.clientY - r.top) * H / r.height;
+      let bi = -1, bd = 144; pts.forEach((p, i) => { const d = (p[0] - px) ** 2 + (p[1] - py) ** 2; if (d < bd) { bd = d; bi = i; } });
+      if (bi < 0) { hideTip(); return; }
+      showTip(ev, `edge ${bi} · ${fmt(Wd.length[bi], 1)} mm long`, [{c: null, v: fmt(Wd.gt[bi], 2) + ' mm', l: 'GT median'}, {c: col, v: fmt(Wd.head[bi], 2) + ' mm', l: 'head mean'}, {c: null, v: fmt(Wd.prob[bi], 2) + ' mm', l: 'prob width'}, {c: null, v: fmt(Wd.img[bi], 2) + ' mm', l: 'image width'}]);
+    });
+    hit.addEventListener('pointerleave', hideTip);
+  });
+  $('widthNote').textContent = `${n.toLocaleString()} edges. Spearman with GT: head ${fmt(Wd.rho.head, 2)}, centreline-probability width ${fmt(Wd.rho.prob, 2)}, image width ${fmt(Wd.rho.img, 2)}; head vs prob width ${fmt(Wd.rho.head_vs_prob, 2)}, head vs image width ${fmt(Wd.rho.head_vs_img, 2)}. Ray widths saturate at 6 mm (the 12-voxel ray): ${pct(Wd.ceil_prob, 1)} (prob) and ${pct(Wd.ceil_img, 1)} (image) of edges. Width 0 (the value at the path is already below the threshold): ${pct(Wd.zero_prob, 0)} (prob) and ${pct(Wd.zero_img, 0)} (image) of edges, drawn at the 0.2 mm border.`;
+  const bins = [0, 1, 2, 3, 5, 8, 1e9], rows = [];
+  for (let b = 0; b < 6; b++) {
+    const idx = [...Array(n).keys()].filter(i => Wd.gt[i] >= bins[b] && Wd.gt[i] < bins[b + 1]); if (!idx.length) continue;
+    const med = a => { const v = idx.map(i => a[i]).sort((x, y) => x - y); return v[v.length >> 1]; };
+    rows.push([BIN[b], idx.length, fmt(med(Wd.gt), 2), fmt(med(Wd.head), 2), fmt(med(Wd.prob), 2), fmt(med(Wd.img), 2)]);
+  }
+  table($('widthTable'), ['GT bin (mm)', 'edges', 'GT median', 'head mean (median)', 'prob width (median)', 'image width (median)'], rows);
+}
+
+// ---------- 3 worked example
+let WK = null, wkCtrl = null, wkHover = -1;
+function wkPick() {
+  const box = $('wkPick'); box.replaceChildren();
+  const keys = Object.keys(DATA.worked).sort();
+  keys.forEach(k => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = `GT ${BIN[+k]} mm`; b.setAttribute('aria-pressed', k === '1');
+    b.addEventListener('click', () => { box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); setWK(k); });
+    box.appendChild(b);
+  });
+  setWK(keys.includes('1') ? '1' : keys[0]);
+}
+function setWK(k) {
+  WK = DATA.worked[k]; wkCtrl = WK.controls.slice();
+  const sl = $('wkSliders'); sl.replaceChildren();
+  wkCtrl.forEach((c, i) => {
+    const lab = document.createElement('label');
+    const t = document.createElement('span'); lab.appendChild(t);
+    const inp = document.createElement('input'); inp.type = 'range'; inp.min = (WK.controls[i] - 1.5).toFixed(3); inp.max = (WK.controls[i] + 1.5).toFixed(3); inp.step = '0.01'; inp.value = c;
+    const upd = () => { t.textContent = `c${i + 1} = ${fmt(wkCtrl[i], 2)} (r = ${fmt(Math.exp(wkCtrl[i]) * WK.vox, 2)} mm)`; };
+    inp.addEventListener('input', () => { wkCtrl[i] = +inp.value; upd(); drawWK(); });
+    inp.addEventListener('pointerenter', () => { wkHover = i; drawWK(); }); inp.addEventListener('pointerleave', () => { wkHover = -1; drawWK(); });
+    inp.addEventListener('focus', () => { wkHover = i; drawWK(); }); inp.addEventListener('blur', () => { wkHover = -1; drawWK(); });
+    upd(); lab.appendChild(inp); sl.appendChild(lab);
+  });
+  drawWK();
+}
+$('wkReset').addEventListener('click', () => { const k = Object.keys(DATA.worked).find(x => DATA.worked[x] === WK); setWK(k); });
+function evalLog(ctrl) { return DATA.basis.map(row => row.reduce((a, b, k) => a + b * ctrl[k], 0)); }
+function drawWK() {
+  const B = DATA.basis, T = B.map((_, i) => i / 63), G = DATA.greville;
+  const lr = evalLog(wkCtrl), lr0 = evalLog(WK.controls);
+  const edited = wkCtrl.some((c, i) => Math.abs(c - WK.controls[i]) > 1e-9);
+  $('wkOrigKey').style.display = edited ? '' : 'none';
+  // basis
+  let box = $('wkBasis'); box.replaceChildren();
+  let f = frame(box, 470, 200, {l: 40, r: 12, t: 10, b: 32});
+  let X = lin(0, 1, f.x0, f.x1), Y = lin(0, 1, f.y0, f.y1);
+  yAxis(f, Y, [0, 0.5, 1], v => fmt(v, 1)); xAxis(f, X, [0, 0.25, 0.5, 0.75, 1], v => fmt(v, 2), 't (curve sample / 63)');
+  for (let k = 0; k < 6; k++) {
+    const on = k === wkHover;
+    s('path', {d: path(T.map((t, i) => [X(t), Y(B[i][k])])), fill: 'none', stroke: on ? css('--s1') : css('--axis'), 'stroke-width': on ? 2.5 : 2, 'stroke-linejoin': 'round'}, f.svg);
+    const peak = T.reduce((bi, t, i) => B[i][k] > B[bi][k] ? i : bi, 0);
+    text(f.svg, X(T[peak]), Y(B[peak][k]) - 6, `B${k + 1}`, {'text-anchor': 'middle', class: on ? 'ttl' : ''});
+  }
+  // log r
+  box = $('wkLog'); box.replaceChildren();
+  const lmin = Math.min(...lr, ...wkCtrl, ...lr0) - 0.2, lmax = Math.max(...lr, ...wkCtrl, ...lr0) + 0.2;
+  f = frame(box, 470, 200, {l: 40, r: 12, t: 10, b: 32});
+  X = lin(0, 1, f.x0, f.x1); Y = lin(lmin, lmax, f.y0, f.y1);
+  yAxis(f, Y, niceTicks(lmin, lmax, 4), v => fmt(v, 1)); xAxis(f, X, [0, 0.25, 0.5, 0.75, 1], v => fmt(v, 2), 't');
+  text(f.svg, f.x0 + 4, f.y1 + 10, 'log r (voxels)');
+  if (edited) s('path', {d: path(T.map((t, i) => [X(t), Y(lr0[i])])), fill: 'none', stroke: css('--axis'), 'stroke-width': 2}, f.svg);
+  s('path', {d: path(G.map((g, k) => [X(g), Y(wkCtrl[k])])), fill: 'none', stroke: css('--ref'), 'stroke-width': 1}, f.svg);
+  s('path', {d: path(T.map((t, i) => [X(t), Y(lr[i])])), fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+  G.forEach((g, k) => {
+    const c = s('circle', {cx: X(g), cy: Y(wkCtrl[k]), r: k === wkHover ? 6 : 4.5, fill: css('--s1'), stroke: css('--surface-1'), 'stroke-width': 2, tabindex: 0}, f.svg);
+    const show = ev => { wkHover = k; showTip(ev, `control ${k + 1} at t = ${fmt(g, 2)}`, [{c: css('--s1'), v: fmt(wkCtrl[k], 3), l: 'log voxels'}, {c: null, v: fmt(Math.exp(wkCtrl[k]) * WK.vox, 2) + ' mm', l: 'exp(c) × voxel'}]); };
+    c.addEventListener('pointerenter', ev => { show(ev); drawWKBasisOnly(); }); c.addEventListener('pointerleave', () => { wkHover = -1; hideTip(); drawWKBasisOnly(); });
+  });
+  // r in mm
+  box = $('wkR'); box.replaceChildren();
+  const r = lr.map(v => Math.exp(v) * WK.vox), r0 = lr0.map(v => Math.exp(v) * WK.vox);
+  const ymax = Math.max(...r, ...r0, ...WK.gt_r) * 1.15;
+  f = frame(box, 470, 200, {l: 40, r: 12, t: 10, b: 32});
+  X = lin(0, 1, f.x0, f.x1); Y = lin(0, ymax, f.y0, f.y1);
+  yAxis(f, Y, niceTicks(0, ymax, 4), v => fmt(v, 1)); xAxis(f, X, [0, 0.25, 0.5, 0.75, 1], v => fmt(v, 2), 't');
+  text(f.svg, f.x0 + 4, f.y1 + 10, 'radius (mm)');
+  WK.gt_t.forEach((t, i) => s('circle', {cx: X(t), cy: Y(WK.gt_r[i]), r: 3, fill: css('--ref')}, f.svg));
+  if (edited) s('path', {d: path(T.map((t, i) => [X(t), Y(r0[i])])), fill: 'none', stroke: css('--axis'), 'stroke-width': 2}, f.svg);
+  s('path', {d: path(T.map((t, i) => [X(t), Y(r[i])])), fill: 'none', stroke: css('--s1'), 'stroke-width': 2, 'stroke-linejoin': 'round'}, f.svg);
+  const cross = s('line', {y1: f.y1, y2: f.y0, stroke: css('--axis'), visibility: 'hidden'}, f.svg);
+  const hit = s('rect', {x: f.x0, y: f.y1, width: f.x1 - f.x0, height: f.y0 - f.y1, fill: 'transparent'}, f.svg);
+  hit.addEventListener('pointermove', ev => {
+    const bb = f.svg.getBoundingClientRect(), px = (ev.clientX - bb.left) * 470 / bb.width;
+    const i = Math.max(0, Math.min(63, Math.round((px - f.x0) / (f.x1 - f.x0) * 63)));
+    cross.setAttribute('x1', X(T[i])); cross.setAttribute('x2', X(T[i])); cross.setAttribute('visibility', 'visible');
+    const near = WK.gt_t.map((t, j) => [Math.abs(t - T[i]), j]).sort((a, b) => a[0] - b[0])[0];
+    showTip(ev, `t = ${fmt(T[i], 2)} (sample ${i})`, [{c: css('--s1'), v: fmt(r[i], 2) + ' mm', l: 'head r(t)'}, {c: css('--ref'), v: near[0] < 0.02 ? fmt(WK.gt_r[near[1]], 2) + ' mm' : '–', l: 'GT (nearest guide point)'}]);
+  });
+  hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+  // tube
+  const cv = $('wkTube'), ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = css('--surface-1'); ctx.fillRect(0, 0, cv.width, cv.height);
+  const all = WK.c.concat(WK.g), pad = Math.max(...WK.gt_r, ...r) / WK.vox + 2;
+  const minx = Math.min(...all.map(p => p[2])) - pad, maxx = Math.max(...all.map(p => p[2])) + pad, miny = Math.min(...all.map(p => p[1])) - pad, maxy = Math.max(...all.map(p => p[1])) + pad;
+  const sc = Math.min(cv.width / (maxx - minx), cv.height / (maxy - miny));
+  const ox = -minx * sc - 0.5 * sc + (cv.width - (maxx - minx) * sc) / 2, oy = -miny * sc - 0.5 * sc + (cv.height - (maxy - miny) * sc) / 2;
+  layer(cv.width, cv.height, c => drawTube(c, WK.g, WK.gt_r.map(v => v / WK.vox), sc, css('--ref'), ox, oy), 0.45, ctx);
+  layer(cv.width, cv.height, c => drawTube(c, WK.c, r.map(v => v / WK.vox), sc, css('--s1'), ox, oy), 0.5, ctx);
+  ctx.fillStyle = css('--text-secondary'); ctx.font = '11px system-ui, sans-serif';
+  ctx.fillText(`${WK.sample} · GT edge ${WK.edge} · ${fmt(WK.length, 1)} mm · voxel ${fmt(WK.vox, 2)} mm`, 6, cv.height - 6);
+  table($('wkTable'), ['control', 'Greville t', 'predicted c (log vox)', 'current c', 'exp(c) × voxel (mm)'], WK.controls.map((c, k) => [String(k + 1), fmt(G[k], 2), fmt(c, 3), fmt(wkCtrl[k], 3), fmt(Math.exp(wkCtrl[k]) * WK.vox, 2)]));
+}
+function drawWKBasisOnly() { // redraw basis highlighting without rebuilding the rest
+  const B = DATA.basis, T = B.map((_, i) => i / 63), box = $('wkBasis'); box.replaceChildren();
+  const f = frame(box, 470, 200, {l: 40, r: 12, t: 10, b: 32}), X = lin(0, 1, f.x0, f.x1), Y = lin(0, 1, f.y0, f.y1);
+  yAxis(f, Y, [0, 0.5, 1], v => fmt(v, 1)); xAxis(f, X, [0, 0.25, 0.5, 0.75, 1], v => fmt(v, 2), 't (curve sample / 63)');
+  for (let k = 0; k < 6; k++) {
+    const on = k === wkHover;
+    s('path', {d: path(T.map((t, i) => [X(t), Y(B[i][k])])), fill: 'none', stroke: on ? css('--s1') : css('--axis'), 'stroke-width': on ? 2.5 : 2}, f.svg);
+    const peak = T.reduce((bi, t, i) => B[i][k] > B[bi][k] ? i : bi, 0);
+    text(f.svg, X(T[peak]), Y(B[peak][k]) - 6, `B${k + 1}`, {'text-anchor': 'middle', class: on ? 'ttl' : ''});
+  }
+}
+
+// ---------- checks
+function checks() {
+  const c = DATA.checks, S = DATA.subset, box = $('checks'); box.replaceChildren();
+  const lines = [
+    `Corridor replica vs model.path_features: max |Δx| = ${c.max_abs_x_replica_vs_model} (the attribution is taken on exactly the tensor the model uses).`,
+    `model.path_features vs radius_head.positive_edges x: max |Δx| = ${c.max_abs_x_model_vs_positive_edges}.`,
+    `Head radius at the GT points vs the evaluation rows (rows_val.npz): max |Δ| = ${fmt(c.max_abs_head_vs_rows_val, 6)} mm over ${c.edges_checked_vs_rows} edges (${c['edges_head_diff_over_1e-3mm'] || 0} above 0.001 mm); ${c.missing_rows} edges not in the rows.`,
+    `Worked examples: max |basis @ controls − head log r| = ${Object.values(DATA.worked).map(w => w.check.toExponential(1)).join(', ')}.`,
+    `Subset: ${S.patches} validation patches (rule: six strata by the patch's max GT radius, ${S.n_per} evenly spaced patches per stratum in sample-id order, all if fewer; plus the example patches), ${S.edges.toLocaleString()} gt edges, ${S.patients} patients. Stratum sizes (patches with GT edges): ${Object.entries(S.strata).sort().map(([k, v]) => BIN[k] + ' mm: ' + v).join(', ')}.`,
+    `Corridor grid: 11 × 11 cells, spacing 2.4 voxels; voxel size ${fmt(DATA.att.vox_mm.min, 3)}–${fmt(DATA.att.vox_mm.max, 3)} mm (median ${fmt(DATA.att.vox_mm.median, 3)}); mm on the maps use the median.`,
+    `x-level gradient × input, |·| share per block (mean over edges): ${DATA.att.blocks.map((b, i) => b + ' ' + pct(DATA.att.x_block_abs_share[i], 1)).join(', ')}.`,
+    `Files: scripts/radius_viz_data_20261208.py (GPU dump), scripts/radius_viz_page_20261208.py (this page), experiments/radius_v0_20261208/viz/.`,
+  ];
+  lines.forEach(l => { const p = document.createElement('p'); p.textContent = l; box.appendChild(p); });
+}
+
+function s2summary() {
+  const A = DATA.abl.rows, g = n => A.find(r => r.name === n), box = $('s2sum'); box.replaceChildren();
+  const ci = r => `${r.diff >= 0 ? '+' : ''}${fmt(r.diff, 2)} mm [${fmt(r.ci[0], 2)}, ${fmt(r.ci[1], 2)}], ${r.patients_worse}/${r.patients} patients worse`;
+  const P = DATA.att.per_bin, U = DATA.att.uniform_cum, W = DATA.widths.rho;
+  const thin = P[0], thick = P[5] || P[4];
+  const items = [
+    `It reads mostly the corridor. Corridor block replaced by its mean: ${ci(g('mean_corridor'))}. Endpoint U-Net features: ${ci(g('mean_endpoint_features'))}. Node heat, chord and arc length: each under 0.01 mm. (Intact MAE on this thick-enriched subset: ${fmt(g('full').mae, 2)} mm.)`,
+    `It does not read only the centreline. Keeping just the disc of 2.4 mm around the path: ${ci(g('keep_disc_4.8'))}; removing that disc: ${ci(g('remove_disc_4.8'))}. Information sits across the whole ±6 mm tube.`,
+    `Attribution is centre-weighted but wide, and nearly the same at every radius: the 5 central cells (${pct(U[1], 0)} of the cross-section) hold ${pct(thin.cum[1], 0)} of it for < 1 mm edges and ${pct(thick.cum[1], 0)} for the thickest bin; within 6 mm: ${pct(thin.cum[13], 0)} vs ${pct(thick.cum[13], 0)} (uniform ${pct(U[13], 0)}). Thick vessels do not pull the attribution out towards their wall.`,
+    `Each control reads the whole path. The first leans towards the start (${pct(Math.max(...DATA.att.ctrl_all[0].slice(0, 3)), 1)} at one of the first three positions vs ${pct(1 / 24, 1)} if even), the last towards the end (${pct(Math.max(...DATA.att.ctrl_all[5].slice(-4)), 1)}); the four interior controls are nearly flat. This fits the flat r(t) profiles of Section 1.`,
+    `A one-line classical readout of the image (ray-cast half-max width) already ranks edges by radius with Spearman ${fmt(W.img, 2)} (head: ${fmt(W.head, 2)}); the centreline-probability map carries little width (${fmt(W.prob, 2)}), as its 3-voxel target predicts.`,
+    `Hypothesis, not tested here: the head recognises a vessel's size from the appearance of the U-Net features around it (context, texture, brightness), not by locating its wall. Gradient × input is a local linear attribution; mean-replacement can push x off its training distribution, so both are indications, not proofs.`,
+  ];
+  items.forEach(t => { const li = document.createElement('li'); li.textContent = t; box.appendChild(li); });
+}
+function render() { s2summary(); kpis(); multiples(); hist(); bins(); patches(); ablation(); disc(); maps(); ctrlMap(); widths(); if (WK) drawWK(); checks(); }
+$('subsetN').textContent = DATA.subset.patches;
+$('subsetDesc').textContent = `${DATA.subset.patches} validation patches chosen by a fixed rule (stratified by the patch's max GT radius; see Checks), ${DATA.subset.edges.toLocaleString()} gt edges, ${DATA.subset.patients} patients. Means, bins and CIs below are over this subset, not over all 1,024 validation patches.`;
+$('theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark'); render();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+wkPick(); render();
+</script>
+</body>
+</html>

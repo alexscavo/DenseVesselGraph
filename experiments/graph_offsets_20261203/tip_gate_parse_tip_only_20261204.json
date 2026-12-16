@@ -1,0 +1,76 @@
+{
+ "entry": "PARSE-simp2",
+ "mode": "tip_only",
+ "run": "spline6_unet_wide_long_r1128",
+ "held_subjects": [
+  "000005",
+  "000036",
+  "000053",
+  "000073",
+  "000090",
+  "000100",
+  "000116",
+  "000125",
+  "000137",
+  "000150",
+  "000174",
+  "000198",
+  "000209",
+  "000229",
+  "000237"
+ ],
+ "held_patches": 256,
+ "steps": 3000,
+ "thresholds": {
+  "vol": 0.2,
+  "patch": 0.3
+ },
+ "tip_basin_3_8": {
+  "l1_over_zero": 0.5458758658901747,
+  "l1_over_zero_before": 1.0004424909016365,
+  "cosine": 0.8362818956375122
+ },
+ "short_end_peaks": {
+  "n": 318,
+  "median_mm_before": 2.6195619106292725,
+  "median_mm_after": 2.1040560007095337,
+  "within_2mm_before": 0.39937106918238996,
+  "within_2mm_after": 0.46855345911949686,
+  "move_mm_quartiles": [
+   0.239,
+   0.769,
+   1.467
+  ],
+  "move_cos_quartiles": [
+   -0.061,
+   0.724,
+   0.953
+  ],
+  "in_tip_class": 0.5188679245283019
+ },
+ "matched_before_pushed_out": {
+  "n": 1508,
+  "share": 0.058355437665782495
+ },
+ "matching": {
+  "tips_before_vol": 213,
+  "tips_before_patch": 22,
+  "tips_after_vol": 183,
+  "tips_after_patch": 22,
+  "junc_before_vol": 217,
+  "junc_before_patch": 140,
+  "junc_after_vol": 214,
+  "junc_after_patch": 138,
+  "exit_before_vol": 753,
+  "exit_before_patch": 683,
+  "exit_after_vol": 747,
+  "exit_after_patch": 680,
+  "pred_before_vol": 2837,
+  "pred_before_patch": 1347,
+  "pred_after_vol": 2383,
+  "pred_after_patch": 1260,
+  "gt_tips": 361,
+  "gt_junc": 308
+ },
+ "gate": "FAIL"
+}

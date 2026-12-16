@@ -1,0 +1,227 @@
+{
+ "check": {
+  "node_recall": 0.70995670995671,
+  "node_recall_from_scorer": 0.70995670995671
+ },
+ "node_misses": {
+  "all/terminal": {
+   "n": 151,
+   "recall": 0.4503311258278146,
+   "missed": 83,
+   "M1a": 36,
+   "M1b": 11,
+   "M2": 5,
+   "M3_knn_only": 3,
+   "M3_no_pair": 1,
+   "M3_p_0.5_to_e": 19,
+   "M3_p_below_0.5": 8,
+   "M4": 0
+  },
+  "all/junction": {
+   "n": 274,
+   "recall": 0.8467153284671532,
+   "missed": 42,
+   "M1a": 14,
+   "M1b": 9,
+   "M2": 13,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 2,
+   "M3_p_below_0.5": 0,
+   "M4": 4
+  },
+  "all/border": {
+   "n": 37,
+   "recall": 0.7567567567567568,
+   "missed": 9,
+   "M1a": 2,
+   "M1b": 1,
+   "M2": 0,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 4,
+   "M3_p_below_0.5": 2,
+   "M4": 0
+  },
+  "all/any": {
+   "n": 462,
+   "recall": 0.70995670995671,
+   "missed": 134,
+   "M1a": 52,
+   "M1b": 21,
+   "M2": 18,
+   "M3_knn_only": 3,
+   "M3_no_pair": 1,
+   "M3_p_0.5_to_e": 25,
+   "M3_p_below_0.5": 10,
+   "M4": 4
+  },
+  "thin/terminal": {
+   "n": 149,
+   "recall": 0.44966442953020136,
+   "missed": 82,
+   "M1a": 35,
+   "M1b": 11,
+   "M2": 5,
+   "M3_knn_only": 3,
+   "M3_no_pair": 1,
+   "M3_p_0.5_to_e": 19,
+   "M3_p_below_0.5": 8,
+   "M4": 0
+  },
+  "thin/junction": {
+   "n": 237,
+   "recall": 0.8354430379746836,
+   "missed": 39,
+   "M1a": 14,
+   "M1b": 9,
+   "M2": 11,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 2,
+   "M3_p_below_0.5": 0,
+   "M4": 3
+  },
+  "thin/border": {
+   "n": 34,
+   "recall": 0.7647058823529411,
+   "missed": 8,
+   "M1a": 1,
+   "M1b": 1,
+   "M2": 0,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 4,
+   "M3_p_below_0.5": 2,
+   "M4": 0
+  },
+  "thin/any": {
+   "n": 420,
+   "recall": 0.6928571428571428,
+   "missed": 129,
+   "M1a": 50,
+   "M1b": 21,
+   "M2": 16,
+   "M3_knn_only": 3,
+   "M3_no_pair": 1,
+   "M3_p_0.5_to_e": 25,
+   "M3_p_below_0.5": 10,
+   "M4": 3
+  },
+  "thick/terminal": {
+   "n": 2,
+   "recall": 0.5,
+   "missed": 1,
+   "M1a": 1,
+   "M1b": 0,
+   "M2": 0,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 0,
+   "M3_p_below_0.5": 0,
+   "M4": 0
+  },
+  "thick/junction": {
+   "n": 37,
+   "recall": 0.918918918918919,
+   "missed": 3,
+   "M1a": 0,
+   "M1b": 0,
+   "M2": 2,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 0,
+   "M3_p_below_0.5": 0,
+   "M4": 1
+  },
+  "thick/border": {
+   "n": 3,
+   "recall": 0.6666666666666666,
+   "missed": 1,
+   "M1a": 1,
+   "M1b": 0,
+   "M2": 0,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 0,
+   "M3_p_below_0.5": 0,
+   "M4": 0
+  },
+  "thick/any": {
+   "n": 42,
+   "recall": 0.8809523809523809,
+   "missed": 5,
+   "M1a": 2,
+   "M1b": 0,
+   "M2": 2,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 0,
+   "M3_p_below_0.5": 0,
+   "M4": 1
+  }
+ },
+ "edge_misses": {
+  "gt_edges": 552,
+  "found": 272,
+  "edge_recall": 0.4927536231884058,
+  "edge_side": 75,
+  "endpoint_missing": 205,
+  "endpoint_missing_by_cause": {
+   "M1a": 64,
+   "M1b": 35,
+   "M3+M3": 4,
+   "M4": 9,
+   "M1a+M4": 2,
+   "M1a+M2": 5,
+   "M3": 28,
+   "M2": 39,
+   "M1b+M3": 2,
+   "M1b+M2": 2,
+   "M1b+M1b": 3,
+   "M1a+M1a": 4,
+   "M2+M3": 2,
+   "M1a+M3": 3,
+   "M1a+M1b": 2,
+   "M2+M4": 1
+  },
+  "endpoint_missing_by_missing_end_class": {
+   "terminal": 76,
+   "junction": 120,
+   "border": 9
+  },
+  "arc_mm_quartiles": {
+   "found": [
+    5.711754366371094,
+    9.626302924767348,
+    16.840139889876163
+   ],
+   "edge_side": [
+    6.469366719598655,
+    12.867861674496599,
+    25.35716646349178
+   ],
+   "endpoint_missing": [
+    3.292334239237631,
+    7.185040016882138,
+    16.189074929852193
+   ]
+  }
+ },
+ "cleaning_on_predictions": {
+  "nodes": 635,
+  "kept_edges": 481,
+  "graph_nodes": 458,
+  "graph_edges": 475,
+  "removed_isolated": 171,
+  "removed_isolated_correct": 42,
+  "removed_with_edge": 6,
+  "removed_with_edge_correct": 4
+ },
+ "config": {
+  "ds": "ixi",
+  "split": "val",
+  "t": 0.25,
+  "e": 0.85
+ }
+}

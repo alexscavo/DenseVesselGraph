@@ -1,0 +1,384 @@
+{
+ "definition": "Edge-threshold sensitivity of the frozen fuse-and-decode recipe (4 Dec 2026; descriptive only; user: \"keep maximize\nedge F1 and report the edge_t in [0.50, 0.90] sensitivity curve already planned in journal_plan_20261104.md:228-231\").\n\nAt each dataset's frozen node threshold (docs/research/frozen_model_20261203.md), for edge thresholds 0.50-0.90 (0.05):\npooled scores (stitch_volume_20261112.score / pooled) of the traced-only graph after 2 mm cleaning (graph_d1), on the\nvalidation volumes (computed here) and on the 24 training volumes (copied from the selection file's train_table, where\nthe operating point was chosen). Nothing is selected from these curves.\nusage: edge_threshold_sensitivity_20261204.py --out JSON\n",
+ "edge_thresholds": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9
+ ],
+ "results": {
+  "PARSE-simp2": {
+   "node_t": 0.2,
+   "chosen": [
+    0.2,
+    0.7
+   ],
+   "validation_volumes": 8,
+   "training_volumes": 24,
+   "validation": {
+    "0.5": {
+     "edge_f1": 0.3195,
+     "edge_precision": 0.3629,
+     "edge_recall": 0.2853,
+     "node_f1": 0.4903,
+     "centreline_precision": 0.9216,
+     "centreline_recall": 0.721,
+     "beta0_abs_error": 40.125,
+     "beta1_abs_error": 18.375
+    },
+    "0.55": {
+     "edge_f1": 0.3191,
+     "edge_precision": 0.3658,
+     "edge_recall": 0.283,
+     "node_f1": 0.4895,
+     "centreline_precision": 0.9228,
+     "centreline_recall": 0.7163,
+     "beta0_abs_error": 43.375,
+     "beta1_abs_error": 16.125
+    },
+    "0.6": {
+     "edge_f1": 0.3191,
+     "edge_precision": 0.3698,
+     "edge_recall": 0.2806,
+     "node_f1": 0.4891,
+     "centreline_precision": 0.9239,
+     "centreline_recall": 0.7061,
+     "beta0_abs_error": 47.625,
+     "beta1_abs_error": 14.0
+    },
+    "0.65": {
+     "edge_f1": 0.3177,
+     "edge_precision": 0.3749,
+     "edge_recall": 0.2756,
+     "node_f1": 0.4871,
+     "centreline_precision": 0.9249,
+     "centreline_recall": 0.6896,
+     "beta0_abs_error": 55.625,
+     "beta1_abs_error": 11.5
+    },
+    "0.7": {
+     "edge_f1": 0.3159,
+     "edge_precision": 0.3817,
+     "edge_recall": 0.2694,
+     "node_f1": 0.4837,
+     "centreline_precision": 0.9263,
+     "centreline_recall": 0.6721,
+     "beta0_abs_error": 65.5,
+     "beta1_abs_error": 9.375
+    },
+    "0.75": {
+     "edge_f1": 0.3133,
+     "edge_precision": 0.3909,
+     "edge_recall": 0.2614,
+     "node_f1": 0.4796,
+     "centreline_precision": 0.9276,
+     "centreline_recall": 0.6491,
+     "beta0_abs_error": 79.875,
+     "beta1_abs_error": 6.5
+    },
+    "0.8": {
+     "edge_f1": 0.3033,
+     "edge_precision": 0.4,
+     "edge_recall": 0.2442,
+     "node_f1": 0.4722,
+     "centreline_precision": 0.9293,
+     "centreline_recall": 0.6073,
+     "beta0_abs_error": 99.75,
+     "beta1_abs_error": 3.75
+    },
+    "0.85": {
+     "edge_f1": 0.2854,
+     "edge_precision": 0.4158,
+     "edge_recall": 0.2173,
+     "node_f1": 0.4594,
+     "centreline_precision": 0.9339,
+     "centreline_recall": 0.5407,
+     "beta0_abs_error": 123.0,
+     "beta1_abs_error": 1.75
+    },
+    "0.9": {
+     "edge_f1": 0.2482,
+     "edge_precision": 0.436,
+     "edge_recall": 0.1735,
+     "node_f1": 0.4267,
+     "centreline_precision": 0.9363,
+     "centreline_recall": 0.4399,
+     "beta0_abs_error": 141.125,
+     "beta1_abs_error": 0.25
+    }
+   },
+   "training": {
+    "0.5": {
+     "edge_f1": 0.3286,
+     "node_f1": 0.5224,
+     "edge_precision": 0.327,
+     "edge_recall": 0.3301,
+     "centreline_recall": 0.7676,
+     "beta0_abs_error": 33.9583,
+     "beta1_abs_error": 13.2917
+    },
+    "0.55": {
+     "edge_f1": 0.3295,
+     "node_f1": 0.5214,
+     "edge_precision": 0.3307,
+     "edge_recall": 0.3282,
+     "centreline_recall": 0.7603,
+     "beta0_abs_error": 36.0,
+     "beta1_abs_error": 11.9583
+    },
+    "0.6": {
+     "edge_f1": 0.33,
+     "node_f1": 0.5208,
+     "edge_precision": 0.3346,
+     "edge_recall": 0.3255,
+     "centreline_recall": 0.7507,
+     "beta0_abs_error": 38.7917,
+     "beta1_abs_error": 10.625
+    },
+    "0.65": {
+     "edge_f1": 0.3308,
+     "node_f1": 0.52,
+     "edge_precision": 0.3402,
+     "edge_recall": 0.3219,
+     "centreline_recall": 0.7383,
+     "beta0_abs_error": 43.2917,
+     "beta1_abs_error": 8.7917
+    },
+    "0.7": {
+     "edge_f1": 0.3313,
+     "node_f1": 0.5189,
+     "edge_precision": 0.3474,
+     "edge_recall": 0.3166,
+     "centreline_recall": 0.7194,
+     "beta0_abs_error": 50.875,
+     "beta1_abs_error": 7.0833
+    },
+    "0.75": {
+     "edge_f1": 0.3295,
+     "node_f1": 0.5161,
+     "edge_precision": 0.357,
+     "edge_recall": 0.3059,
+     "centreline_recall": 0.6894,
+     "beta0_abs_error": 61.3333,
+     "beta1_abs_error": 4.375
+    },
+    "0.8": {
+     "edge_f1": 0.3256,
+     "node_f1": 0.5104,
+     "edge_precision": 0.3698,
+     "edge_recall": 0.2908,
+     "centreline_recall": 0.6483,
+     "beta0_abs_error": 73.125,
+     "beta1_abs_error": 2.5833
+    },
+    "0.85": {
+     "edge_f1": 0.3122,
+     "node_f1": 0.4999,
+     "edge_precision": 0.3873,
+     "edge_recall": 0.2615,
+     "centreline_recall": 0.5773,
+     "beta0_abs_error": 91.625,
+     "beta1_abs_error": 1.0
+    },
+    "0.9": {
+     "edge_f1": 0.2775,
+     "node_f1": 0.4682,
+     "edge_precision": 0.418,
+     "edge_recall": 0.2076,
+     "centreline_recall": 0.4606,
+     "beta0_abs_error": 107.4583,
+     "beta1_abs_error": 0.1667
+    }
+   }
+  },
+  "IXI-simp2": {
+   "node_t": 0.3,
+   "chosen": [
+    0.3,
+    0.8
+   ],
+   "validation_volumes": 26,
+   "training_volumes": 24,
+   "validation": {
+    "0.5": {
+     "edge_f1": 0.4604,
+     "edge_precision": 0.507,
+     "edge_recall": 0.4217,
+     "node_f1": 0.6632,
+     "centreline_precision": 0.959,
+     "centreline_recall": 0.6877,
+     "beta0_abs_error": 6.0769,
+     "beta1_abs_error": 8.8462
+    },
+    "0.55": {
+     "edge_f1": 0.4613,
+     "edge_precision": 0.5114,
+     "edge_recall": 0.4202,
+     "node_f1": 0.662,
+     "centreline_precision": 0.9602,
+     "centreline_recall": 0.6825,
+     "beta0_abs_error": 6.0769,
+     "beta1_abs_error": 9.3077
+    },
+    "0.6": {
+     "edge_f1": 0.4635,
+     "edge_precision": 0.5186,
+     "edge_recall": 0.419,
+     "node_f1": 0.6602,
+     "centreline_precision": 0.9612,
+     "centreline_recall": 0.6729,
+     "beta0_abs_error": 6.1154,
+     "beta1_abs_error": 9.6923
+    },
+    "0.65": {
+     "edge_f1": 0.4658,
+     "edge_precision": 0.5258,
+     "edge_recall": 0.418,
+     "node_f1": 0.6602,
+     "centreline_precision": 0.9624,
+     "centreline_recall": 0.6642,
+     "beta0_abs_error": 6.1154,
+     "beta1_abs_error": 10.4615
+    },
+    "0.7": {
+     "edge_f1": 0.4676,
+     "edge_precision": 0.5339,
+     "edge_recall": 0.4159,
+     "node_f1": 0.6591,
+     "centreline_precision": 0.9635,
+     "centreline_recall": 0.6531,
+     "beta0_abs_error": 6.3077,
+     "beta1_abs_error": 11.6154
+    },
+    "0.75": {
+     "edge_f1": 0.4692,
+     "edge_precision": 0.5447,
+     "edge_recall": 0.4121,
+     "node_f1": 0.657,
+     "centreline_precision": 0.9647,
+     "centreline_recall": 0.6384,
+     "beta0_abs_error": 6.1923,
+     "beta1_abs_error": 13.4231
+    },
+    "0.8": {
+     "edge_f1": 0.4694,
+     "edge_precision": 0.558,
+     "edge_recall": 0.4051,
+     "node_f1": 0.6529,
+     "centreline_precision": 0.9658,
+     "centreline_recall": 0.62,
+     "beta0_abs_error": 6.0385,
+     "beta1_abs_error": 16.3462
+    },
+    "0.85": {
+     "edge_f1": 0.4669,
+     "edge_precision": 0.5765,
+     "edge_recall": 0.3923,
+     "node_f1": 0.6462,
+     "centreline_precision": 0.9678,
+     "centreline_recall": 0.589,
+     "beta0_abs_error": 6.2308,
+     "beta1_abs_error": 20.4615
+    },
+    "0.9": {
+     "edge_f1": 0.4581,
+     "edge_precision": 0.6057,
+     "edge_recall": 0.3683,
+     "node_f1": 0.6345,
+     "centreline_precision": 0.9702,
+     "centreline_recall": 0.5328,
+     "beta0_abs_error": 8.1154,
+     "beta1_abs_error": 25.5
+    }
+   },
+   "training": {
+    "0.5": {
+     "edge_f1": 0.5082,
+     "node_f1": 0.7099,
+     "edge_precision": 0.5501,
+     "edge_recall": 0.4722,
+     "centreline_recall": 0.7538,
+     "beta0_abs_error": 5.75,
+     "beta1_abs_error": 9.5
+    },
+    "0.55": {
+     "edge_f1": 0.5094,
+     "node_f1": 0.708,
+     "edge_precision": 0.5566,
+     "edge_recall": 0.4697,
+     "centreline_recall": 0.7437,
+     "beta0_abs_error": 5.5833,
+     "beta1_abs_error": 10.125
+    },
+    "0.6": {
+     "edge_f1": 0.5118,
+     "node_f1": 0.7064,
+     "edge_precision": 0.5645,
+     "edge_recall": 0.4682,
+     "centreline_recall": 0.7356,
+     "beta0_abs_error": 5.7083,
+     "beta1_abs_error": 11.25
+    },
+    "0.65": {
+     "edge_f1": 0.5137,
+     "node_f1": 0.7053,
+     "edge_precision": 0.5727,
+     "edge_recall": 0.4657,
+     "centreline_recall": 0.7216,
+     "beta0_abs_error": 5.875,
+     "beta1_abs_error": 12.2917
+    },
+    "0.7": {
+     "edge_f1": 0.5163,
+     "node_f1": 0.7037,
+     "edge_precision": 0.5834,
+     "edge_recall": 0.463,
+     "centreline_recall": 0.7072,
+     "beta0_abs_error": 6.0833,
+     "beta1_abs_error": 13.5417
+    },
+    "0.75": {
+     "edge_f1": 0.5178,
+     "node_f1": 0.7003,
+     "edge_precision": 0.5938,
+     "edge_recall": 0.459,
+     "centreline_recall": 0.6931,
+     "beta0_abs_error": 6.3333,
+     "beta1_abs_error": 14.75
+    },
+    "0.8": {
+     "edge_f1": 0.5201,
+     "node_f1": 0.697,
+     "edge_precision": 0.6101,
+     "edge_recall": 0.4533,
+     "centreline_recall": 0.6686,
+     "beta0_abs_error": 6.7917,
+     "beta1_abs_error": 17.1667
+    },
+    "0.85": {
+     "edge_f1": 0.5183,
+     "node_f1": 0.6875,
+     "edge_precision": 0.6304,
+     "edge_recall": 0.44,
+     "centreline_recall": 0.6313,
+     "beta0_abs_error": 7.5833,
+     "beta1_abs_error": 20.0417
+    },
+    "0.9": {
+     "edge_f1": 0.5085,
+     "node_f1": 0.6731,
+     "edge_precision": 0.6564,
+     "edge_recall": 0.415,
+     "centreline_recall": 0.5814,
+     "beta0_abs_error": 8.7917,
+     "beta1_abs_error": 23.6667
+    }
+   }
+  }
+ }
+}

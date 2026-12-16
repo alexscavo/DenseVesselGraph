@@ -347,7 +347,7 @@ def one(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('entry', choices=sorted(FROZEN))
+    ap.add_argument('entry', help=f'plan entry; {sorted(FROZEN)} default to their frozen thresholds, any other needs --node-t and --edge-t (14 Dec 2026)')
     ap.add_argument('--decode', type=Path, required=True, help='direction1_volume_decode_20261202.py --save-controls output')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--frozen', type=Path, help='frozen decode of the same volumes (check a)')
@@ -359,6 +359,8 @@ def main():
     ap.add_argument('--source-root', type=Path, help='7 Dec 2026: seg/<patient>.nii.gz from this folder (a resampled copy decoded with '
                     'the decoder\'s --source-root); default: the entry\'s source root')
     a = ap.parse_args()
+    if a.entry not in FROZEN and (a.node_t is None or a.edge_t is None):
+        ap.error(f'{a.entry} has no frozen operating point: give --node-t and --edge-t')
     a.node_t = round(a.node_t if a.node_t is not None else FROZEN[a.entry][0], 4)
     a.edge_t = a.edge_t if a.edge_t is not None else FROZEN[a.entry][1]
     patients = sorted(a.patients or [p.stem for p in a.decode.glob('*.pkl')])

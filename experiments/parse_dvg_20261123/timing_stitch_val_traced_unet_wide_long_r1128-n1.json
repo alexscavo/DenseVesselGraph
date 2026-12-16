@@ -1,0 +1,24 @@
+{
+ "entry": "PARSE-simp2",
+ "run": "traced_unet_wide_long_r1128",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8
+ },
+ "host": "r1i0n4",
+ "cores": 1,
+ "mean_stitch_seconds": 4.931839094031602,
+ "mean_read_rows_seconds": 0.16903452295809984,
+ "counts_equal_export": 1,
+ "volumes": [
+  {
+   "patient": "000239",
+   "read_rows_seconds": 0.16903452295809984,
+   "stitch_seconds": 4.931839094031602,
+   "nodes": 704,
+   "edges": 577,
+   "export_nodes": 704,
+   "export_edges": 577
+  }
+ ]
+}

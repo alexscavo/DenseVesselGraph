@@ -1,0 +1,193 @@
+{
+ "entry": "IXI-t1-iso0469",
+ "thresholds": [
+  0.25,
+  0.85
+ ],
+ "decode": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/graph_viz_20261214/decode/ixi",
+ "frozen": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stage1_ablations_20261214/decode/control/val",
+ "out": "experiments/graph_viz_20261214/ixi_000019",
+ "volumes": 1,
+ "all_ok": true,
+ "graph_identical": true,
+ "nodes": 192,
+ "edges": 209,
+ "rerouted_edges": 4,
+ "pieces": {
+  "whole": 213
+ },
+ "ops": {
+  "junction_to_boundary": 4,
+  "isolated_node": 73
+ },
+ "b_candidates_max_abs_mm": 2.16075960111084e-05,
+ "b_edges_max_abs_mm": 2.024283233481583e-05,
+ "b_end_controls_max_abs_mm": 0.0,
+ "file_roundtrip_max_abs_mm": 0.0,
+ "validate_errors": 0,
+ "validate_warnings": [],
+ "file_end_controls_max_abs_mm": 0.0,
+ "spline_vs_chain_hausdorff_mm": 0.05737506328418205,
+ "snap_mm_max": 0.0,
+ "controls_hist": {
+  "8": 671,
+  "16": 91,
+  "24": 6
+ },
+ "per_volume": [
+  {
+   "patient": "000019",
+   "a": {
+    "nodes": [
+     269,
+     269
+    ],
+    "candidates": [
+     768,
+     768
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.16075960111084e-05,
+   "controls_hist": {
+    "8": 671,
+    "16": 91,
+    "24": 6
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 4,
+    "isolated_node": 73
+   },
+   "nodes": 192,
+   "edges": 209,
+   "kept_candidates": 213,
+   "rerouted_edges": 4,
+   "rerouted": [
+    {
+     "u": 65,
+     "v": 93,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 65,
+     "v": 79,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 65,
+     "v": 74,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 93,
+     "v": 132,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 213,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.024283233481583e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.05737506328418205,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "experiments/graph_viz_20261214/ixi_000019/IXI-t1-iso0469-000019.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 142,
+     "nodes": 192,
+     "gt_nodes": 253,
+     "edge_tp": 113,
+     "edges": 209,
+     "gt_edges": 271,
+     "cl_pred": 26338,
+     "cl_pred_ok": 26124,
+     "cl_gt": 12477,
+     "cl_gt_ok": 8791,
+     "beta0": 10,
+     "beta1": 27,
+     "gt_beta0": 20,
+     "gt_beta1": 38
+    },
+    "graph_d1": {
+     "node_tp": 142,
+     "nodes": 192,
+     "gt_nodes": 253,
+     "edge_tp": 113,
+     "edges": 209,
+     "gt_edges": 271,
+     "cl_pred": 17873,
+     "cl_pred_ok": 17620,
+     "cl_gt": 12477,
+     "cl_gt_ok": 8792,
+     "beta0": 10,
+     "beta1": 27,
+     "gt_beta0": 20,
+     "gt_beta1": 38
+    }
+   },
+   "ok": true
+  }
+ ],
+ "a": {
+  "same_pairs": true,
+  "same_traced": true,
+  "same_node_counts": true,
+  "nodes_mm_max_abs": 0.0,
+  "node_scores_max_abs": 0.0,
+  "scores_max_abs": 0.0,
+  "curves_mm_max_abs": 0.0
+ },
+ "c": {
+  "export": {
+   "node_f1": 0.6382022471910113,
+   "node_precision": 0.7395833333333334,
+   "node_recall": 0.5612648221343873,
+   "edge_f1": 0.4708333333333333,
+   "edge_precision": 0.5406698564593302,
+   "edge_recall": 0.41697416974169743,
+   "centreline_precision": 0.9918748576201686,
+   "centreline_recall": 0.7045764206139297,
+   "beta0_abs_error": 10.0,
+   "beta1_abs_error": 11.0
+  },
+  "graph_d1": {
+   "node_f1": 0.6382022471910113,
+   "node_precision": 0.7395833333333334,
+   "node_recall": 0.5612648221343873,
+   "edge_f1": 0.4708333333333333,
+   "edge_precision": 0.5406698564593302,
+   "edge_recall": 0.41697416974169743,
+   "centreline_precision": 0.9858445700218206,
+   "centreline_recall": 0.7046565680852769,
+   "beta0_abs_error": 10.0,
+   "beta1_abs_error": 11.0
+  },
+  "same_counts": true
+ }
+}

@@ -150,6 +150,11 @@ def simplify(g, limit):
             pts = [g.pos[k] for k in path]
             if a in g.boundary or b in g.boundary:  # the junction moves to the boundary exit
                 keep, other = (a, b) if a in g.boundary else (b, a)
+                if a in g.boundary and b in g.boundary and len(g.adj[b]) > len(g.adj[a]):
+                    # 16 Dec 2026 (audit fix): both protected (every predicted node is, graph_d1 protect=True): keep the
+                    # node with more branches, so a < limit spur never pulls its junction onto the spur tip. Before, the
+                    # lower vertex id was kept whatever its degree; one-sided boundaries (GT patch exits) are unchanged.
+                    keep, other = b, a
                 trail = pts[1:] if keep == a else pts[-2::-1]  # from next to keep ... up to `other`
                 for n in [x for x in g.adj[other] if x not in path]:
                     g.adj[n].discard(other), g.adj[other].discard(n)
@@ -194,8 +199,10 @@ def betti(n, links):
     return b0, len(links) - n + b0
 
 
-def simplify_cache(z, limit):
-    """npz-like dict -> (new arrays dict | None, stats)."""
+def simplify_cache(z, limit, pre=None):
+    """npz-like dict -> (new arrays dict | None, stats).
+    pre (15 Dec 2026, opt-in; None = unchanged): callable(g, M) -> dict of counts, applied to the dense graph (mm) before
+    the simplification (scripts/degrade_graph_caches_20261215.py); its counts are stored as stats['pre']."""
     M = z['metric'].astype(np.float64)
     inverse = np.linalg.inv(M)
     nodes, edges = z['nodes'].astype(np.float64), z['edges'].reshape(-1, 2)
@@ -213,6 +220,8 @@ def simplify_cache(z, limit):
     inserted_before = z['inserted'].astype(bool) if 'inserted' in z else np.zeros(len(nodes), bool)
     stats = dict(nodes_before=int((~inserted_before).sum()), edges_before=int(len(edges) - inserted_before.sum()),
                  length_before=length, betti_before=betti(len(nodes), edges.tolist()))
+    if pre is not None:
+        stats['pre'] = pre(g, M)
     ops, moved = simplify(g, limit)
     stats['moved_mm'] = moved
     order = sorted(g.adj)

@@ -1,0 +1,2401 @@
+{
+ "entry": "IXI-simp2",
+ "thresholds": [
+  0.3,
+  0.8
+ ],
+ "decode": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/decode",
+ "frozen": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_ixi_20261203/train",
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export",
+ "volumes": 24,
+ "all_ok": true,
+ "graph_identical": true,
+ "nodes": 4401,
+ "edges": 4457,
+ "rerouted_edges": 27,
+ "pieces": {
+  "whole": 4484
+ },
+ "ops": {
+  "junction_to_boundary": 16,
+  "isolated_node": 898
+ },
+ "b_candidates_max_abs_mm": 3.8537959710538416e-05,
+ "b_edges_max_abs_mm": 3.6767689948646876e-05,
+ "b_end_controls_max_abs_mm": 0.0,
+ "file_roundtrip_max_abs_mm": 0.0,
+ "validate_errors": 0,
+ "validate_warnings": [],
+ "file_end_controls_max_abs_mm": 0.0,
+ "spline_vs_chain_hausdorff_mm": 0.09960154938333902,
+ "snap_mm_max": 0.0,
+ "controls_hist": {
+  "8": 12011,
+  "16": 2697,
+  "24": 127
+ },
+ "per_volume": [
+  {
+   "patient": "000000",
+   "a": {
+    "nodes": [
+     202,
+     202
+    ],
+    "candidates": [
+     723,
+     723
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.3560398776444345e-05,
+   "controls_hist": {
+    "8": 552,
+    "16": 162,
+    "24": 9
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 24
+   },
+   "nodes": 177,
+   "edges": 196,
+   "kept_candidates": 197,
+   "rerouted_edges": 2,
+   "rerouted": [
+    {
+     "u": 96,
+     "v": 125,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 96,
+     "v": 103,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 198,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.6767689948646876e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08987954621927974,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000000.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 134,
+     "nodes": 177,
+     "gt_nodes": 219,
+     "edge_tp": 123,
+     "edges": 196,
+     "gt_edges": 259,
+     "cl_pred": 29354,
+     "cl_pred_ok": 28304,
+     "cl_gt": 15524,
+     "cl_gt_ok": 9375,
+     "beta0": 8,
+     "beta1": 27,
+     "gt_beta0": 1,
+     "gt_beta1": 41
+    },
+    "graph_d1": {
+     "node_tp": 134,
+     "nodes": 177,
+     "gt_nodes": 219,
+     "edge_tp": 123,
+     "edges": 196,
+     "gt_edges": 259,
+     "cl_pred": 17432,
+     "cl_pred_ok": 16753,
+     "cl_gt": 15524,
+     "cl_gt_ok": 9374,
+     "beta0": 8,
+     "beta1": 27,
+     "gt_beta0": 1,
+     "gt_beta1": 41
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000002",
+   "a": {
+    "nodes": [
+     222,
+     222
+    ],
+    "candidates": [
+     585,
+     585
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.8537959710538416e-05,
+   "controls_hist": {
+    "8": 484,
+    "16": 99,
+    "24": 2
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 30
+   },
+   "nodes": 191,
+   "edges": 196,
+   "kept_candidates": 197,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 196,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.266033320414863e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08256844663266427,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000002.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 159,
+     "nodes": 191,
+     "gt_nodes": 244,
+     "edge_tp": 130,
+     "edges": 196,
+     "gt_edges": 275,
+     "cl_pred": 27456,
+     "cl_pred_ok": 26839,
+     "cl_gt": 14105,
+     "cl_gt_ok": 9054,
+     "beta0": 15,
+     "beta1": 20,
+     "gt_beta0": 7,
+     "gt_beta1": 38
+    },
+    "graph_d1": {
+     "node_tp": 159,
+     "nodes": 191,
+     "gt_nodes": 244,
+     "edge_tp": 130,
+     "edges": 196,
+     "gt_edges": 275,
+     "cl_pred": 16998,
+     "cl_pred_ok": 16472,
+     "cl_gt": 14105,
+     "cl_gt_ok": 9055,
+     "beta0": 15,
+     "beta1": 20,
+     "gt_beta0": 7,
+     "gt_beta1": 38
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000004",
+   "a": {
+    "nodes": [
+     243,
+     243
+    ],
+    "candidates": [
+     732,
+     732
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.2103700988272976e-05,
+   "controls_hist": {
+    "8": 590,
+    "16": 133,
+    "24": 9
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 2,
+    "isolated_node": 20
+   },
+   "nodes": 221,
+   "edges": 226,
+   "kept_candidates": 228,
+   "rerouted_edges": 3,
+   "rerouted": [
+    {
+     "u": 50,
+     "v": 54,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 174,
+     "v": 183,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 174,
+     "v": 175,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 229,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.189461824604223e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08523417065430146,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000004.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 174,
+     "nodes": 221,
+     "gt_nodes": 263,
+     "edge_tp": 136,
+     "edges": 226,
+     "gt_edges": 324,
+     "cl_pred": 35222,
+     "cl_pred_ok": 33965,
+     "cl_gt": 16077,
+     "cl_gt_ok": 11638,
+     "beta0": 19,
+     "beta1": 24,
+     "gt_beta0": 4,
+     "gt_beta1": 65
+    },
+    "graph_d1": {
+     "node_tp": 174,
+     "nodes": 221,
+     "gt_nodes": 263,
+     "edge_tp": 136,
+     "edges": 226,
+     "gt_edges": 324,
+     "cl_pred": 20378,
+     "cl_pred_ok": 19569,
+     "cl_gt": 16077,
+     "cl_gt_ok": 11638,
+     "beta0": 19,
+     "beta1": 24,
+     "gt_beta0": 4,
+     "gt_beta1": 65
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000005",
+   "a": {
+    "nodes": [
+     248,
+     248
+    ],
+    "candidates": [
+     675,
+     675
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6738552548977168e-05,
+   "controls_hist": {
+    "8": 562,
+    "16": 107,
+    "24": 6
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 50
+   },
+   "nodes": 198,
+   "edges": 206,
+   "kept_candidates": 206,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 206,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.6335869193871986e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07006180472688894,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000005.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 161,
+     "nodes": 198,
+     "gt_nodes": 223,
+     "edge_tp": 144,
+     "edges": 206,
+     "gt_edges": 240,
+     "cl_pred": 31338,
+     "cl_pred_ok": 30151,
+     "cl_gt": 13469,
+     "cl_gt_ok": 9734,
+     "beta0": 13,
+     "beta1": 21,
+     "gt_beta0": 9,
+     "gt_beta1": 26
+    },
+    "graph_d1": {
+     "node_tp": 161,
+     "nodes": 198,
+     "gt_nodes": 223,
+     "edge_tp": 144,
+     "edges": 206,
+     "gt_edges": 240,
+     "cl_pred": 18272,
+     "cl_pred_ok": 17535,
+     "cl_gt": 13469,
+     "cl_gt_ok": 9733,
+     "beta0": 13,
+     "beta1": 21,
+     "gt_beta0": 9,
+     "gt_beta1": 26
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000007",
+   "a": {
+    "nodes": [
+     243,
+     243
+    ],
+    "candidates": [
+     732,
+     732
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.8829655917661512e-05,
+   "controls_hist": {
+    "8": 598,
+    "16": 128,
+    "24": 6
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 2,
+    "isolated_node": 33
+   },
+   "nodes": 208,
+   "edges": 213,
+   "kept_candidates": 215,
+   "rerouted_edges": 5,
+   "rerouted": [
+    {
+     "u": 177,
+     "v": 180,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 180,
+     "v": 181,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 183,
+     "v": 186,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 186,
+     "v": 188,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 186,
+     "v": 199,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 218,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.8586681992237573e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09609424181823137,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000007.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 157,
+     "nodes": 208,
+     "gt_nodes": 216,
+     "edge_tp": 134,
+     "edges": 213,
+     "gt_edges": 250,
+     "cl_pred": 32139,
+     "cl_pred_ok": 30622,
+     "cl_gt": 13020,
+     "cl_gt_ok": 10123,
+     "beta0": 14,
+     "beta1": 19,
+     "gt_beta0": 8,
+     "gt_beta1": 42
+    },
+    "graph_d1": {
+     "node_tp": 157,
+     "nodes": 208,
+     "gt_nodes": 216,
+     "edge_tp": 134,
+     "edges": 213,
+     "gt_edges": 250,
+     "cl_pred": 19164,
+     "cl_pred_ok": 18104,
+     "cl_gt": 13020,
+     "cl_gt_ok": 10120,
+     "beta0": 14,
+     "beta1": 19,
+     "gt_beta0": 8,
+     "gt_beta1": 42
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000008",
+   "a": {
+    "nodes": [
+     224,
+     224
+    ],
+    "candidates": [
+     685,
+     685
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.272699734679918e-05,
+   "controls_hist": {
+    "8": 537,
+    "16": 144,
+    "24": 4
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 30
+   },
+   "nodes": 194,
+   "edges": 205,
+   "kept_candidates": 205,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 205,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.512251686288437e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07384741451004871,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000008.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 162,
+     "nodes": 194,
+     "gt_nodes": 245,
+     "edge_tp": 141,
+     "edges": 205,
+     "gt_edges": 281,
+     "cl_pred": 31785,
+     "cl_pred_ok": 31325,
+     "cl_gt": 15980,
+     "cl_gt_ok": 10500,
+     "beta0": 13,
+     "beta1": 24,
+     "gt_beta0": 10,
+     "gt_beta1": 46
+    },
+    "graph_d1": {
+     "node_tp": 162,
+     "nodes": 194,
+     "gt_nodes": 245,
+     "edge_tp": 141,
+     "edges": 205,
+     "gt_edges": 281,
+     "cl_pred": 18281,
+     "cl_pred_ok": 17904,
+     "cl_gt": 15980,
+     "cl_gt_ok": 10500,
+     "beta0": 13,
+     "beta1": 24,
+     "gt_beta0": 10,
+     "gt_beta1": 46
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000009",
+   "a": {
+    "nodes": [
+     186,
+     186
+    ],
+    "candidates": [
+     446,
+     446
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.520755805335284e-05,
+   "controls_hist": {
+    "8": 341,
+    "16": 98,
+    "24": 7
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 29
+   },
+   "nodes": 157,
+   "edges": 157,
+   "kept_candidates": 157,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 157,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.659822524719857e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07874967237203256,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000009.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 122,
+     "nodes": 157,
+     "gt_nodes": 200,
+     "edge_tp": 94,
+     "edges": 157,
+     "gt_edges": 221,
+     "cl_pred": 28735,
+     "cl_pred_ok": 28069,
+     "cl_gt": 13871,
+     "cl_gt_ok": 9486,
+     "beta0": 14,
+     "beta1": 14,
+     "gt_beta0": 10,
+     "gt_beta1": 31
+    },
+    "graph_d1": {
+     "node_tp": 122,
+     "nodes": 157,
+     "gt_nodes": 200,
+     "edge_tp": 94,
+     "edges": 157,
+     "gt_edges": 221,
+     "cl_pred": 14732,
+     "cl_pred_ok": 14192,
+     "cl_gt": 13871,
+     "cl_gt_ok": 9478,
+     "beta0": 14,
+     "beta1": 14,
+     "gt_beta0": 10,
+     "gt_beta1": 31
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000011",
+   "a": {
+    "nodes": [
+     194,
+     194
+    ],
+    "candidates": [
+     543,
+     543
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.5562772492548902e-05,
+   "controls_hist": {
+    "8": 441,
+    "16": 101,
+    "24": 1
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 33
+   },
+   "nodes": 160,
+   "edges": 160,
+   "kept_candidates": 161,
+   "rerouted_edges": 1,
+   "rerouted": [
+    {
+     "u": 24,
+     "v": 31,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 161,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.6415128786538844e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07143910147638945,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000011.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 134,
+     "nodes": 160,
+     "gt_nodes": 198,
+     "edge_tp": 106,
+     "edges": 160,
+     "gt_edges": 223,
+     "cl_pred": 25264,
+     "cl_pred_ok": 24235,
+     "cl_gt": 12680,
+     "cl_gt_ok": 8128,
+     "beta0": 12,
+     "beta1": 12,
+     "gt_beta0": 12,
+     "gt_beta1": 37
+    },
+    "graph_d1": {
+     "node_tp": 134,
+     "nodes": 160,
+     "gt_nodes": 198,
+     "edge_tp": 106,
+     "edges": 160,
+     "gt_edges": 223,
+     "cl_pred": 14405,
+     "cl_pred_ok": 13875,
+     "cl_gt": 12680,
+     "cl_gt_ok": 8125,
+     "beta0": 12,
+     "beta1": 12,
+     "gt_beta0": 12,
+     "gt_beta1": 37
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000013",
+   "a": {
+    "nodes": [
+     224,
+     224
+    ],
+    "candidates": [
+     631,
+     631
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.0930118725791544e-05,
+   "controls_hist": {
+    "8": 526,
+    "16": 100,
+    "24": 5
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 33
+   },
+   "nodes": 190,
+   "edges": 191,
+   "kept_candidates": 192,
+   "rerouted_edges": 1,
+   "rerouted": [
+    {
+     "u": 114,
+     "v": 120,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 192,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.0115971100030947e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08379280917969795,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000013.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 145,
+     "nodes": 190,
+     "gt_nodes": 216,
+     "edge_tp": 118,
+     "edges": 191,
+     "gt_edges": 250,
+     "cl_pred": 29804,
+     "cl_pred_ok": 27852,
+     "cl_gt": 12512,
+     "cl_gt_ok": 9306,
+     "beta0": 12,
+     "beta1": 13,
+     "gt_beta0": 7,
+     "gt_beta1": 41
+    },
+    "graph_d1": {
+     "node_tp": 145,
+     "nodes": 190,
+     "gt_nodes": 216,
+     "edge_tp": 118,
+     "edges": 191,
+     "gt_edges": 250,
+     "cl_pred": 17122,
+     "cl_pred_ok": 15893,
+     "cl_gt": 12512,
+     "cl_gt_ok": 9306,
+     "beta0": 12,
+     "beta1": 13,
+     "gt_beta0": 7,
+     "gt_beta1": 41
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000014",
+   "a": {
+    "nodes": [
+     217,
+     217
+    ],
+    "candidates": [
+     613,
+     613
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.76121120634798e-05,
+   "controls_hist": {
+    "8": 512,
+    "16": 91,
+    "24": 10
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 32
+   },
+   "nodes": 184,
+   "edges": 180,
+   "kept_candidates": 181,
+   "rerouted_edges": 1,
+   "rerouted": [
+    {
+     "u": 121,
+     "v": 122,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 181,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 3.1872100464624964e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07697699952420413,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000014.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 137,
+     "nodes": 184,
+     "gt_nodes": 225,
+     "edge_tp": 113,
+     "edges": 180,
+     "gt_edges": 261,
+     "cl_pred": 25588,
+     "cl_pred_ok": 24029,
+     "cl_gt": 13695,
+     "cl_gt_ok": 8381,
+     "beta0": 24,
+     "beta1": 20,
+     "gt_beta0": 13,
+     "gt_beta1": 49
+    },
+    "graph_d1": {
+     "node_tp": 137,
+     "nodes": 184,
+     "gt_nodes": 225,
+     "edge_tp": 113,
+     "edges": 180,
+     "gt_edges": 261,
+     "cl_pred": 15726,
+     "cl_pred_ok": 14667,
+     "cl_gt": 13695,
+     "cl_gt_ok": 8380,
+     "beta0": 24,
+     "beta1": 20,
+     "gt_beta0": 13,
+     "gt_beta1": 49
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000015",
+   "a": {
+    "nodes": [
+     198,
+     198
+    ],
+    "candidates": [
+     479,
+     479
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.7246583329088025e-05,
+   "controls_hist": {
+    "8": 376,
+    "16": 97,
+    "24": 6
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 44
+   },
+   "nodes": 154,
+   "edges": 145,
+   "kept_candidates": 145,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 145,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.7467349980270228e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.087649003466636,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000015.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 124,
+     "nodes": 154,
+     "gt_nodes": 197,
+     "edge_tp": 89,
+     "edges": 145,
+     "gt_edges": 211,
+     "cl_pred": 23003,
+     "cl_pred_ok": 22142,
+     "cl_gt": 11885,
+     "cl_gt_ok": 7695,
+     "beta0": 20,
+     "beta1": 11,
+     "gt_beta0": 15,
+     "gt_beta1": 29
+    },
+    "graph_d1": {
+     "node_tp": 124,
+     "nodes": 154,
+     "gt_nodes": 197,
+     "edge_tp": 89,
+     "edges": 145,
+     "gt_edges": 211,
+     "cl_pred": 13015,
+     "cl_pred_ok": 12356,
+     "cl_gt": 11885,
+     "cl_gt_ok": 7695,
+     "beta0": 20,
+     "beta1": 11,
+     "gt_beta0": 15,
+     "gt_beta1": 29
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000017",
+   "a": {
+    "nodes": [
+     189,
+     189
+    ],
+    "candidates": [
+     461,
+     461
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.7712324992990034e-05,
+   "controls_hist": {
+    "8": 387,
+    "16": 67,
+    "24": 7
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 46
+   },
+   "nodes": 143,
+   "edges": 132,
+   "kept_candidates": 132,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 132,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.9696031504045095e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09063503817116622,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000017.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 114,
+     "nodes": 143,
+     "gt_nodes": 188,
+     "edge_tp": 79,
+     "edges": 132,
+     "gt_edges": 201,
+     "cl_pred": 18554,
+     "cl_pred_ok": 18028,
+     "cl_gt": 11038,
+     "cl_gt_ok": 6247,
+     "beta0": 20,
+     "beta1": 9,
+     "gt_beta0": 20,
+     "gt_beta1": 33
+    },
+    "graph_d1": {
+     "node_tp": 114,
+     "nodes": 143,
+     "gt_nodes": 188,
+     "edge_tp": 79,
+     "edges": 132,
+     "gt_edges": 201,
+     "cl_pred": 11450,
+     "cl_pred_ok": 11058,
+     "cl_gt": 11038,
+     "cl_gt_ok": 6247,
+     "beta0": 20,
+     "beta1": 9,
+     "gt_beta0": 20,
+     "gt_beta1": 33
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000018",
+   "a": {
+    "nodes": [
+     280,
+     280
+    ],
+    "candidates": [
+     808,
+     808
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6476033895050932e-05,
+   "controls_hist": {
+    "8": 660,
+    "16": 145,
+    "24": 3
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 52
+   },
+   "nodes": 227,
+   "edges": 228,
+   "kept_candidates": 229,
+   "rerouted_edges": 3,
+   "rerouted": [
+    {
+     "u": 41,
+     "v": 53,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 41,
+     "v": 44,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 41,
+     "v": 55,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 231,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.6398891407097835e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07879395175153821,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000018.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 177,
+     "nodes": 227,
+     "gt_nodes": 290,
+     "edge_tp": 135,
+     "edges": 228,
+     "gt_edges": 298,
+     "cl_pred": 31526,
+     "cl_pred_ok": 30639,
+     "cl_gt": 15121,
+     "cl_gt_ok": 10306,
+     "beta0": 20,
+     "beta1": 21,
+     "gt_beta0": 27,
+     "gt_beta1": 35
+    },
+    "graph_d1": {
+     "node_tp": 177,
+     "nodes": 227,
+     "gt_nodes": 290,
+     "edge_tp": 135,
+     "edges": 228,
+     "gt_edges": 298,
+     "cl_pred": 19884,
+     "cl_pred_ok": 19225,
+     "cl_gt": 15121,
+     "cl_gt_ok": 10306,
+     "beta0": 20,
+     "beta1": 21,
+     "gt_beta0": 27,
+     "gt_beta1": 35
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000020",
+   "a": {
+    "nodes": [
+     261,
+     261
+    ],
+    "candidates": [
+     698,
+     698
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.583570767455967e-05,
+   "controls_hist": {
+    "8": 570,
+    "16": 125,
+    "24": 3
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 59
+   },
+   "nodes": 201,
+   "edges": 208,
+   "kept_candidates": 209,
+   "rerouted_edges": 2,
+   "rerouted": [
+    {
+     "u": 184,
+     "v": 187,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 184,
+     "v": 195,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 210,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.6298110753941728e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07801482566220719,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000020.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 159,
+     "nodes": 201,
+     "gt_nodes": 260,
+     "edge_tp": 132,
+     "edges": 208,
+     "gt_edges": 263,
+     "cl_pred": 32220,
+     "cl_pred_ok": 31483,
+     "cl_gt": 14363,
+     "cl_gt_ok": 10142,
+     "beta0": 17,
+     "beta1": 24,
+     "gt_beta0": 28,
+     "gt_beta1": 31
+    },
+    "graph_d1": {
+     "node_tp": 159,
+     "nodes": 201,
+     "gt_nodes": 260,
+     "edge_tp": 132,
+     "edges": 208,
+     "gt_edges": 263,
+     "cl_pred": 18667,
+     "cl_pred_ok": 18251,
+     "cl_gt": 14363,
+     "cl_gt_ok": 10139,
+     "beta0": 17,
+     "beta1": 24,
+     "gt_beta0": 28,
+     "gt_beta1": 31
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000021",
+   "a": {
+    "nodes": [
+     237,
+     237
+    ],
+    "candidates": [
+     687,
+     687
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.802908676358129e-05,
+   "controls_hist": {
+    "8": 567,
+    "16": 117,
+    "24": 3
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 45
+   },
+   "nodes": 191,
+   "edges": 195,
+   "kept_candidates": 196,
+   "rerouted_edges": 2,
+   "rerouted": [
+    {
+     "u": 56,
+     "v": 76,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 56,
+     "v": 65,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 197,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.6093132220239568e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09222106052216665,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000021.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 149,
+     "nodes": 191,
+     "gt_nodes": 245,
+     "edge_tp": 105,
+     "edges": 195,
+     "gt_edges": 249,
+     "cl_pred": 26769,
+     "cl_pred_ok": 26291,
+     "cl_gt": 13497,
+     "cl_gt_ok": 8753,
+     "beta0": 18,
+     "beta1": 22,
+     "gt_beta0": 21,
+     "gt_beta1": 25
+    },
+    "graph_d1": {
+     "node_tp": 149,
+     "nodes": 191,
+     "gt_nodes": 245,
+     "edge_tp": 105,
+     "edges": 195,
+     "gt_edges": 249,
+     "cl_pred": 16937,
+     "cl_pred_ok": 16571,
+     "cl_gt": 13497,
+     "cl_gt_ok": 8751,
+     "beta0": 18,
+     "beta1": 22,
+     "gt_beta0": 21,
+     "gt_beta1": 25
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000022",
+   "a": {
+    "nodes": [
+     178,
+     178
+    ],
+    "candidates": [
+     525,
+     525
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6124863893528527e-05,
+   "controls_hist": {
+    "8": 413,
+    "16": 108,
+    "24": 4
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 35
+   },
+   "nodes": 143,
+   "edges": 142,
+   "kept_candidates": 142,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 142,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.587265873899014e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09960154938333902,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000022.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 119,
+     "nodes": 143,
+     "gt_nodes": 218,
+     "edge_tp": 85,
+     "edges": 142,
+     "gt_edges": 230,
+     "cl_pred": 20283,
+     "cl_pred_ok": 19916,
+     "cl_gt": 11726,
+     "cl_gt_ok": 6719,
+     "beta0": 12,
+     "beta1": 11,
+     "gt_beta0": 18,
+     "gt_beta1": 30
+    },
+    "graph_d1": {
+     "node_tp": 119,
+     "nodes": 143,
+     "gt_nodes": 218,
+     "edge_tp": 85,
+     "edges": 142,
+     "gt_edges": 230,
+     "cl_pred": 12372,
+     "cl_pred_ok": 12087,
+     "cl_gt": 11726,
+     "cl_gt_ok": 6719,
+     "beta0": 12,
+     "beta1": 11,
+     "gt_beta0": 18,
+     "gt_beta1": 30
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000024",
+   "a": {
+    "nodes": [
+     187,
+     187
+    ],
+    "candidates": [
+     559,
+     559
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6728091143013444e-05,
+   "controls_hist": {
+    "8": 465,
+    "16": 90,
+    "24": 4
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 23
+   },
+   "nodes": 164,
+   "edges": 170,
+   "kept_candidates": 170,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 170,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.8056253938757436e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07604220842326474,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000024.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 114,
+     "nodes": 164,
+     "gt_nodes": 202,
+     "edge_tp": 80,
+     "edges": 170,
+     "gt_edges": 195,
+     "cl_pred": 23731,
+     "cl_pred_ok": 23547,
+     "cl_gt": 12042,
+     "cl_gt_ok": 7739,
+     "beta0": 9,
+     "beta1": 15,
+     "gt_beta0": 24,
+     "gt_beta1": 17
+    },
+    "graph_d1": {
+     "node_tp": 114,
+     "nodes": 164,
+     "gt_nodes": 202,
+     "edge_tp": 80,
+     "edges": 170,
+     "gt_edges": 195,
+     "cl_pred": 14720,
+     "cl_pred_ok": 14483,
+     "cl_gt": 12042,
+     "cl_gt_ok": 7739,
+     "beta0": 9,
+     "beta1": 15,
+     "gt_beta0": 24,
+     "gt_beta1": 17
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000025",
+   "a": {
+    "nodes": [
+     185,
+     185
+    ],
+    "candidates": [
+     486,
+     486
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 3.1047655909333116e-05,
+   "controls_hist": {
+    "8": 402,
+    "16": 80,
+    "24": 4
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 32
+   },
+   "nodes": 153,
+   "edges": 158,
+   "kept_candidates": 158,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 158,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.7879076782255652e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08889324527293377,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000025.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 116,
+     "nodes": 153,
+     "gt_nodes": 202,
+     "edge_tp": 99,
+     "edges": 158,
+     "gt_edges": 206,
+     "cl_pred": 23019,
+     "cl_pred_ok": 22623,
+     "cl_gt": 11489,
+     "cl_gt_ok": 7625,
+     "beta0": 14,
+     "beta1": 19,
+     "gt_beta0": 22,
+     "gt_beta1": 26
+    },
+    "graph_d1": {
+     "node_tp": 116,
+     "nodes": 153,
+     "gt_nodes": 202,
+     "edge_tp": 99,
+     "edges": 158,
+     "gt_edges": 206,
+     "cl_pred": 13845,
+     "cl_pred_ok": 13490,
+     "cl_gt": 11489,
+     "cl_gt_ok": 7625,
+     "beta0": 14,
+     "beta1": 19,
+     "gt_beta0": 22,
+     "gt_beta1": 26
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000026",
+   "a": {
+    "nodes": [
+     229,
+     229
+    ],
+    "candidates": [
+     601,
+     601
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6301891722368964e-05,
+   "controls_hist": {
+    "8": 478,
+    "16": 118,
+    "24": 5
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 33
+   },
+   "nodes": 196,
+   "edges": 180,
+   "kept_candidates": 180,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 180,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.7174807513574706e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08581437305812838,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000026.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 147,
+     "nodes": 196,
+     "gt_nodes": 259,
+     "edge_tp": 95,
+     "edges": 180,
+     "gt_edges": 264,
+     "cl_pred": 28752,
+     "cl_pred_ok": 27399,
+     "cl_gt": 14683,
+     "cl_gt_ok": 9388,
+     "beta0": 27,
+     "beta1": 11,
+     "gt_beta0": 22,
+     "gt_beta1": 27
+    },
+    "graph_d1": {
+     "node_tp": 147,
+     "nodes": 196,
+     "gt_nodes": 259,
+     "edge_tp": 95,
+     "edges": 180,
+     "gt_edges": 264,
+     "cl_pred": 16188,
+     "cl_pred_ok": 15442,
+     "cl_gt": 14683,
+     "cl_gt_ok": 9384,
+     "beta0": 27,
+     "beta1": 11,
+     "gt_beta0": 22,
+     "gt_beta1": 27
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000027",
+   "a": {
+    "nodes": [
+     208,
+     208
+    ],
+    "candidates": [
+     625,
+     625
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.8573131515940986e-05,
+   "controls_hist": {
+    "8": 503,
+    "16": 115,
+    "24": 7
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 2,
+    "isolated_node": 38
+   },
+   "nodes": 168,
+   "edges": 182,
+   "kept_candidates": 184,
+   "rerouted_edges": 4,
+   "rerouted": [
+    {
+     "u": 37,
+     "v": 39,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 39,
+     "v": 43,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 39,
+     "v": 40,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 151,
+     "v": 154,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 186,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.7596221826797773e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09456859568650511,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000027.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 129,
+     "nodes": 168,
+     "gt_nodes": 210,
+     "edge_tp": 95,
+     "edges": 182,
+     "gt_edges": 263,
+     "cl_pred": 29226,
+     "cl_pred_ok": 28880,
+     "cl_gt": 14202,
+     "cl_gt_ok": 9811,
+     "beta0": 10,
+     "beta1": 24,
+     "gt_beta0": 6,
+     "gt_beta1": 59
+    },
+    "graph_d1": {
+     "node_tp": 129,
+     "nodes": 168,
+     "gt_nodes": 210,
+     "edge_tp": 95,
+     "edges": 182,
+     "gt_edges": 263,
+     "cl_pred": 16650,
+     "cl_pred_ok": 16291,
+     "cl_gt": 14202,
+     "cl_gt_ok": 9809,
+     "beta0": 10,
+     "beta1": 24,
+     "gt_beta0": 6,
+     "gt_beta1": 59
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000029",
+   "a": {
+    "nodes": [
+     243,
+     243
+    ],
+    "candidates": [
+     620,
+     620
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.8104102426596e-05,
+   "controls_hist": {
+    "8": 516,
+    "16": 97,
+    "24": 7
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 43
+   },
+   "nodes": 200,
+   "edges": 196,
+   "kept_candidates": 196,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 196,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.4336733304153313e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.08684897988319007,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000029.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 155,
+     "nodes": 200,
+     "gt_nodes": 255,
+     "edge_tp": 112,
+     "edges": 196,
+     "gt_edges": 248,
+     "cl_pred": 31486,
+     "cl_pred_ok": 30374,
+     "cl_gt": 14197,
+     "cl_gt_ok": 9856,
+     "beta0": 18,
+     "beta1": 14,
+     "gt_beta0": 27,
+     "gt_beta1": 20
+    },
+    "graph_d1": {
+     "node_tp": 155,
+     "nodes": 200,
+     "gt_nodes": 255,
+     "edge_tp": 112,
+     "edges": 196,
+     "gt_edges": 248,
+     "cl_pred": 17653,
+     "cl_pred_ok": 16906,
+     "cl_gt": 14197,
+     "cl_gt_ok": 9856,
+     "beta0": 18,
+     "beta1": 14,
+     "gt_beta0": 27,
+     "gt_beta1": 20
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000030",
+   "a": {
+    "nodes": [
+     251,
+     251
+    ],
+    "candidates": [
+     617,
+     617
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.6642065250825908e-05,
+   "controls_hist": {
+    "8": 485,
+    "16": 126,
+    "24": 6
+   },
+   "graph_identical": true,
+   "ops": {
+    "isolated_node": 55
+   },
+   "nodes": 196,
+   "edges": 196,
+   "kept_candidates": 196,
+   "rerouted_edges": 0,
+   "rerouted": [],
+   "pieces": {
+    "whole": 196,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.4267257828114452e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.0907887318914406,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000030.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 166,
+     "nodes": 196,
+     "gt_nodes": 263,
+     "edge_tp": 129,
+     "edges": 196,
+     "gt_edges": 263,
+     "cl_pred": 32887,
+     "cl_pred_ok": 32513,
+     "cl_gt": 16019,
+     "cl_gt_ok": 10889,
+     "beta0": 21,
+     "beta1": 21,
+     "gt_beta0": 32,
+     "gt_beta1": 32
+    },
+    "graph_d1": {
+     "node_tp": 166,
+     "nodes": 196,
+     "gt_nodes": 263,
+     "edge_tp": 129,
+     "edges": 196,
+     "gt_edges": 263,
+     "cl_pred": 17894,
+     "cl_pred_ok": 17648,
+     "cl_gt": 16019,
+     "cl_gt_ok": 10889,
+     "beta0": 21,
+     "beta1": 21,
+     "gt_beta0": 32,
+     "gt_beta1": 32
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000032",
+   "a": {
+    "nodes": [
+     238,
+     238
+    ],
+    "candidates": [
+     579,
+     579
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.5992331018187542e-05,
+   "controls_hist": {
+    "8": 464,
+    "16": 108,
+    "24": 7
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 49
+   },
+   "nodes": 188,
+   "edges": 180,
+   "kept_candidates": 181,
+   "rerouted_edges": 2,
+   "rerouted": [
+    {
+     "u": 148,
+     "v": 155,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 155,
+     "v": 159,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 182,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.7507666317205803e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.09912318550072781,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000032.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 147,
+     "nodes": 188,
+     "gt_nodes": 251,
+     "edge_tp": 104,
+     "edges": 180,
+     "gt_edges": 237,
+     "cl_pred": 30323,
+     "cl_pred_ok": 29544,
+     "cl_gt": 14822,
+     "cl_gt_ok": 9727,
+     "beta0": 18,
+     "beta1": 10,
+     "gt_beta0": 31,
+     "gt_beta1": 17
+    },
+    "graph_d1": {
+     "node_tp": 147,
+     "nodes": 188,
+     "gt_nodes": 251,
+     "edge_tp": 104,
+     "edges": 180,
+     "gt_edges": 237,
+     "cl_pred": 16577,
+     "cl_pred_ok": 16015,
+     "cl_gt": 14822,
+     "cl_gt_ok": 9725,
+     "beta0": 18,
+     "beta1": 10,
+     "gt_beta0": 31,
+     "gt_beta1": 17
+    }
+   },
+   "ok": true
+  },
+  {
+   "patient": "000033",
+   "a": {
+    "nodes": [
+     228,
+     228
+    ],
+    "candidates": [
+     725,
+     725
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 2.8770023305924042e-05,
+   "controls_hist": {
+    "8": 582,
+    "16": 141,
+    "24": 2
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 1,
+    "isolated_node": 30
+   },
+   "nodes": 197,
+   "edges": 215,
+   "kept_candidates": 216,
+   "rerouted_edges": 1,
+   "rerouted": [
+    {
+     "u": 144,
+     "v": 146,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 216,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 2.539783345412161e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07773137058353488,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/IXI-simp2/train/export/IXI-simp2-000033.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 161,
+     "nodes": 197,
+     "gt_nodes": 244,
+     "edge_tp": 141,
+     "edges": 215,
+     "gt_edges": 286,
+     "cl_pred": 33042,
+     "cl_pred_ok": 32628,
+     "cl_gt": 15415,
+     "cl_gt_ok": 10996,
+     "beta0": 7,
+     "beta1": 25,
+     "gt_beta0": 4,
+     "gt_beta1": 46
+    },
+    "graph_d1": {
+     "node_tp": 161,
+     "nodes": 197,
+     "gt_nodes": 244,
+     "edge_tp": 141,
+     "edges": 215,
+     "gt_edges": 286,
+     "cl_pred": 19186,
+     "cl_pred_ok": 18937,
+     "cl_gt": 15415,
+     "cl_gt_ok": 10993,
+     "beta0": 7,
+     "beta1": 25,
+     "gt_beta0": 4,
+     "gt_beta1": 46
+    }
+   },
+   "ok": true
+  }
+ ],
+ "a": {
+  "same_pairs": true,
+  "same_traced": true,
+  "same_node_counts": true,
+  "nodes_mm_max_abs": 0.0,
+  "node_scores_max_abs": 0.0,
+  "scores_max_abs": 0.0,
+  "curves_mm_max_abs": 0.0
+ },
+ "c": {
+  "export": {
+   "node_f1": 0.6970002013287698,
+   "node_precision": 0.7866394001363326,
+   "node_recall": 0.6257003433941803,
+   "edge_f1": 0.5201339072214252,
+   "edge_precision": 0.6100516042180839,
+   "edge_recall": 0.45331777259086364,
+   "centreline_precision": 0.9704947571994964,
+   "centreline_recall": 0.6686680827439716,
+   "beta0_abs_error": 6.791666666666667,
+   "beta1_abs_error": 17.166666666666668
+  },
+  "graph_d1": {
+   "node_f1": 0.6970002013287698,
+   "node_precision": 0.7866394001363326,
+   "node_recall": 0.6257003433941803,
+   "edge_f1": 0.5201339072214252,
+   "edge_precision": 0.6100516042180839,
+   "edge_recall": 0.45331777259086364,
+   "centreline_precision": 0.965226840532464,
+   "centreline_recall": 0.6685715320186343,
+   "beta0_abs_error": 6.791666666666667,
+   "beta1_abs_error": 17.166666666666668
+  },
+  "same_counts": true
+ }
+}

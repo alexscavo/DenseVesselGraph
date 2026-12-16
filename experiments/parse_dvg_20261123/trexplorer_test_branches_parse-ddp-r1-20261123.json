@@ -1,0 +1,235 @@
+{
+ "mode": "test",
+ "pred_dir": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/graph-competitors/trexplorer-super/parse-ddp-r1-20261123/test_result",
+ "mean_over_volumes": {
+  "precision": 0.35559536655585455,
+  "recall": 0.13060015475093154,
+  "f1": 0.16403728328716485,
+  "pred_branches": 356.0,
+  "gt_branches": 835.3
+ },
+ "paper_branch_f1": "23.46 +/- 1.09",
+ "volumes": [
+  {
+   "id": "282",
+   "tp": 34,
+   "fp": 39,
+   "fn": 800,
+   "precision": 0.4657534246575342,
+   "recall": 0.0407673860911271,
+   "f1": 0.07497243660418965,
+   "pred_branches": 73,
+   "gt_branches": 834
+  },
+  {
+   "id": "284",
+   "tp": 63,
+   "fp": 1348,
+   "fn": 479,
+   "precision": 0.0446491849751949,
+   "recall": 0.11623616236162361,
+   "f1": 0.06451612903225808,
+   "pred_branches": 1411,
+   "gt_branches": 542
+  },
+  {
+   "id": "285",
+   "tp": 56,
+   "fp": 101,
+   "fn": 720,
+   "precision": 0.35668789808917195,
+   "recall": 0.07216494845360824,
+   "f1": 0.120042872454448,
+   "pred_branches": 157,
+   "gt_branches": 776
+  },
+  {
+   "id": "286",
+   "tp": 39,
+   "fp": 94,
+   "fn": 542,
+   "precision": 0.2932330827067669,
+   "recall": 0.06712564543889846,
+   "f1": 0.1092436974789916,
+   "pred_branches": 133,
+   "gt_branches": 581
+  },
+  {
+   "id": "292",
+   "tp": 96,
+   "fp": 105,
+   "fn": 773,
+   "precision": 0.47761194029850745,
+   "recall": 0.11047180667433831,
+   "f1": 0.17943925233644858,
+   "pred_branches": 201,
+   "gt_branches": 869
+  },
+  {
+   "id": "296",
+   "tp": 60,
+   "fp": 143,
+   "fn": 1038,
+   "precision": 0.2955665024630542,
+   "recall": 0.0546448087431694,
+   "f1": 0.09223674096848578,
+   "pred_branches": 203,
+   "gt_branches": 1098
+  },
+  {
+   "id": "297",
+   "tp": 140,
+   "fp": 151,
+   "fn": 653,
+   "precision": 0.48109965635738833,
+   "recall": 0.17654476670870115,
+   "f1": 0.25830258302583026,
+   "pred_branches": 291,
+   "gt_branches": 793
+  },
+  {
+   "id": "298",
+   "tp": 136,
+   "fp": 71,
+   "fn": 2181,
+   "precision": 0.6570048309178744,
+   "recall": 0.0586965904186448,
+   "f1": 0.10776545166402536,
+   "pred_branches": 207,
+   "gt_branches": 2317
+  },
+  {
+   "id": "300",
+   "tp": 144,
+   "fp": 55,
+   "fn": 1315,
+   "precision": 0.7236180904522613,
+   "recall": 0.09869773817683344,
+   "f1": 0.17370325693606753,
+   "pred_branches": 199,
+   "gt_branches": 1459
+  },
+  {
+   "id": "301",
+   "tp": 13,
+   "fp": 26,
+   "fn": 530,
+   "precision": 0.3333333333333333,
+   "recall": 0.02394106813996317,
+   "f1": 0.04467353951890035,
+   "pred_branches": 39,
+   "gt_branches": 543
+  },
+  {
+   "id": "302",
+   "tp": 119,
+   "fp": 460,
+   "fn": 460,
+   "precision": 0.20552677029360966,
+   "recall": 0.20552677029360966,
+   "f1": 0.20552677029360963,
+   "pred_branches": 579,
+   "gt_branches": 579
+  },
+  {
+   "id": "303",
+   "tp": 75,
+   "fp": 340,
+   "fn": 414,
+   "precision": 0.18072289156626506,
+   "recall": 0.15337423312883436,
+   "f1": 0.165929203539823,
+   "pred_branches": 415,
+   "gt_branches": 489
+  },
+  {
+   "id": "305",
+   "tp": 87,
+   "fp": 184,
+   "fn": 506,
+   "precision": 0.3210332103321033,
+   "recall": 0.1467116357504216,
+   "f1": 0.2013888888888889,
+   "pred_branches": 271,
+   "gt_branches": 593
+  },
+  {
+   "id": "307",
+   "tp": 152,
+   "fp": 293,
+   "fn": 599,
+   "precision": 0.3415730337078652,
+   "recall": 0.20239680426098536,
+   "f1": 0.25418060200668896,
+   "pred_branches": 445,
+   "gt_branches": 751
+  },
+  {
+   "id": "309",
+   "tp": 116,
+   "fp": 735,
+   "fn": 227,
+   "precision": 0.136310223266745,
+   "recall": 0.33819241982507287,
+   "f1": 0.1943048576214405,
+   "pred_branches": 851,
+   "gt_branches": 343
+  },
+  {
+   "id": "310",
+   "tp": 94,
+   "fp": 153,
+   "fn": 405,
+   "precision": 0.3805668016194332,
+   "recall": 0.18837675350701402,
+   "f1": 0.25201072386058976,
+   "pred_branches": 247,
+   "gt_branches": 499
+  },
+  {
+   "id": "313",
+   "tp": 95,
+   "fp": 202,
+   "fn": 739,
+   "precision": 0.31986531986531985,
+   "recall": 0.11390887290167866,
+   "f1": 0.16799292661361626,
+   "pred_branches": 297,
+   "gt_branches": 834
+  },
+  {
+   "id": "314",
+   "tp": 194,
+   "fp": 267,
+   "fn": 724,
+   "precision": 0.420824295010846,
+   "recall": 0.2113289760348584,
+   "f1": 0.28136330674401744,
+   "pred_branches": 461,
+   "gt_branches": 918
+  },
+  {
+   "id": "315",
+   "tp": 73,
+   "fp": 262,
+   "fn": 507,
+   "precision": 0.21791044776119403,
+   "recall": 0.12586206896551724,
+   "f1": 0.15956284153005465,
+   "pred_branches": 335,
+   "gt_branches": 580
+  },
+  {
+   "id": "317",
+   "tp": 140,
+   "fp": 165,
+   "fn": 1168,
+   "precision": 0.45901639344262296,
+   "recall": 0.10703363914373089,
+   "f1": 0.1735895846249225,
+   "pred_branches": 305,
+   "gt_branches": 1308
+  }
+ ],
+ "definition": "reconstructed: branches = chains between nodes of degree != 2; scoring = Trexplorer calculate_scores_branch (80% of GT branch points within 1.5 voxels by one predicted branch)"
+}

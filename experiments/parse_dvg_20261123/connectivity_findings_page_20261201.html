@@ -1,0 +1,199 @@
+<title>Volume Connectivity Findings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a findings brief for a professor, main results only
+   IDEA a federation-style report: one colour band carrying the finding and its figures, then the evidence
+   PICTURE the annotated vessel tree as one bar (kept / dropped at stitching / never predicted), then a forest of the five fixes
+   COLOUR white ground, ink #10223a, sky band #4fb3e8, marks blue #257de0, amber #f2a600 only for what stitching drops
+   TYPE Outfit 600 + Inter
+   LAYOUT laptop: band with title left and four figures right, tree bar full width, forest full width; phone: everything stacks, forest rows become cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef5);--muted:light-dark(#4b5b70,#a3b3c6);--rule:light-dark(#d8e0e9,#22344a);--band:light-dark(#4fb3e8,#123352);--bandink:light-dark(#0b1a2c,#eef3f8);--blue:light-dark(#257de0,#338ced);--amber:light-dark(#f2a600,#d28e05);--rest:light-dark(#d3dbe4,#2c3d53);--grey:light-dark(#8a97a8,#6f7f94);--panel:light-dark(#f3f7fb,#0f2033)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.lede{font-size:17px;margin:14px 0 0;max-width:62ch}
+.ctx{font-size:14px;margin:10px 0 0;opacity:.85}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.fig1 b{display:block;font:600 clamp(36px,4vw,48px)/1 Outfit,Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fig1 span{display:block;font-size:14px;margin-top:6px;line-height:1.35}
+.lead{color:var(--muted);margin:0 0 22px;max-width:75ch}
+section+section{border-top:1px solid var(--rule)}
+.tree{display:flex;gap:2px;height:64px;margin-top:8px}
+.seg{border-radius:4px;display:flex;align-items:center;padding:0 14px;font:600 22px Outfit,Inter,sans-serif;white-space:nowrap;cursor:default}
+.seg.k{background:var(--blue);color:#fff}
+.seg.d{background:var(--amber);color:#10223a}
+.seg.n{background:var(--rest);color:var(--ink)}
+.treelab{display:grid;gap:2px;margin-top:10px;font-size:14px;line-height:1.4}
+.treelab div{padding-right:14px}
+.treelab i{display:none;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px}
+h3{font:600 18px/1.3 Outfit,Inter,sans-serif;margin:0 0 12px}
+.brow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.btrk{height:14px}
+.btrk i{display:block;height:100%;background:var(--blue);border-radius:0 4px 4px 0}
+.btrk i.g{background:var(--grey)}
+.bval{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+p.say{margin:0 0 12px}
+.fhead,.frow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:24px}
+.fhead{font-size:14px;color:var(--muted);padding-bottom:6px}
+.fhead b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.axis{position:relative;height:20px;margin-top:6px}
+.axis span{position:absolute;transform:translateX(-50%);font-size:13px;font-variant-numeric:tabular-nums}
+.frow{padding:14px 0;border-top:1px solid var(--rule);align-items:center}
+.fname{font-weight:600;font-size:15px;line-height:1.35}
+.fname small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.cell .lab{display:none;font-size:13px;color:var(--muted)}
+.trk{position:relative;height:24px;cursor:default}
+.trk .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--grey)}
+.trk .ci{position:absolute;top:11px;height:2px;background:var(--blue);border-radius:1px}
+.trk .dot{position:absolute;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--bg)}
+.trk .dot.clip{width:0;height:0;border-radius:0;background:none;box-shadow:none;border-left:11px solid var(--blue);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:-11px;top:6px}
+.val{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.val b{color:var(--ink);font-weight:600}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.panel .brow{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) max-content}
+.scale{font-size:13px;color:var(--muted);margin-top:4px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:10px}
+.tag{font-size:13px;font-weight:600;border:1px solid var(--rule);border-radius:3px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+footer{font-size:13px;color:var(--muted)}
+footer p{margin:0 0 8px;max-width:110ch}
+#tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 9px;border-radius:4px;max-width:270px}
+@media(max-width:900px){.top .wrap{grid-template-columns:1fr}.panels{grid-template-columns:1fr}}
+@media(max-width:760px){.fhead{display:none}.frow{grid-template-columns:1fr;gap:10px}.cell .lab{display:block}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.tree{height:52px}.seg{font-size:18px;padding:0 8px}.treelab{display:block!important}.treelab div{padding:3px 0}.treelab i{display:inline-block}.brow{grid-template-columns:minmax(0,9em) minmax(0,1fr) max-content}}
+</style>
+
+<div class="band top"><div class="wrap">
+  <div>
+    <h1>Our patches see 62% of the vessel tree; the stitched graph keeps 38%</h1>
+    <p class="lede">The vessels are lost when patches are put together, not only in the patches. Of six fixes tried without retraining the patch model, only joining pieces along the model's own predicted curves helped, and only slightly.</p>
+    <p class="ctx">PARSE 2022, 8 validation volumes, our adopted model. 30 Nov – 1 Dec 2026.</p>
+  </div>
+  <div class="figs">
+    <div class="fig1"><b>62.5%</b><span>of the annotated tree is predicted by at least one overlapping patch</span></div>
+    <div class="fig1"><b>38%</b><span>is in the final stitched graph</span></div>
+    <div class="fig1"><b>5.5%</b><span>of our on-tree length is in the largest connected piece (113 pieces per volume)</span></div>
+    <div class="fig1"><b>+0.005</b><span>best edge F1 gain of six fixes, from joining pieces (current 0.165)</span></div>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2>Where the tree is lost</h2>
+  <p class="lead">Annotated vessel length, sampled every 0.5 mm, mean of 8 volumes; covered = within 1.5 mm of our graph.</p>
+  <div class="tree" id="tree"></div>
+  <div class="treelab" id="treelab"></div>
+  <div class="two">
+    <div>
+      <h3>Joins needed to reconnect our on-tree pieces (8 volumes, 845 in all)</h3>
+      <div id="breaks"></div>
+      <p class="note">71% of the side-by-side pairs sit on a patch seam, against 28% expected by chance.</p>
+    </div>
+    <div>
+      <h3>Why it happens</h3>
+      <p class="say">The stitcher takes each region from the one patch whose core contains it and joins neighbours at the seam. When that patch misses a vessel a neighbour saw in its overlap, the vessel is dropped: 24% of the tree goes this way.</p>
+      <p class="say">The same rule leaves pieces that touch across a seam unjoined, which is why the largest piece holds only 5.5% of our on-tree length.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Six fixes, measured against the current stitcher</h2>
+  <p class="lead">Most fixes buy vessel recall with extra loops and leave edge F1 flat. Joining pieces adds no loops, but gains little. Dot = difference, line = 95% CI, paired over the 8 volumes.</p>
+  <div class="scroll" id="forest"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The learned network ranks edges better, but the graph comes out the same</h2>
+  <p class="lead">A small graph network re-scores every candidate edge of every patch, seeing what overlapping patches predicted nearby. The patch model stays frozen.</p>
+  <div class="panels">
+    <div class="panel"><h3>Ranking of candidate edges</h3><div id="ap"></div><div class="scale">Average precision, 0 to 1, mean over volumes</div></div>
+    <div class="panel"><h3>Edge F1 of the stitched volume</h3><div id="ef"></div><div class="scale">Pooled over volumes, axis 0 to 0.2</div></div>
+    <div class="panel"><h3>Why nothing changes</h3>
+      <p class="say">About 4,700 candidate edges per volume, 46% of them correct. The current threshold already keeps most of the correct ones and drops only about 300 per volume.</p>
+      <p class="say" style="margin:0">The loss happens later, when one patch is chosen per region, and the network doesn't change that step. Knowing where an edge sits in its patch adds nothing.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two" style="margin-top:0">
+  <div>
+    <h2>What this means</h2>
+    <ul class="pts">
+      <li>The missing vessels are in the patch predictions: 62.5% of the tree is seen, 38% kept.</li>
+      <li>Joining by distance alone, as in Vesselformer, and choosing better edges inside each patch both fail. Neither decides which of the overlapping copies is the same vessel.</li>
+      <li>Averaging the patch outputs recovers recall (+10.5 points) but breaks at the window crossings: loops rise ×2.7.</li>
+      <li>Joining cut vessels to the next piece along the patches' own curves is the only fix that adds no loops: 43% fewer extra pieces, edge F1 +0.005. 93% of the joins are right, so the classifier adds nothing over accepting them all.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Where the limit is now</h2>
+    <ul class="pts">
+      <li>62% of the cut vessels still find no piece to join. 93% of them are real vessels, but beyond them the patches' predicted curves reach only about 9 mm on average. Past that, no patch predicts the vessel.</li>
+      <li>Further gains need a patch model that predicts more of the tree, which means retraining (not done).</li>
+      <li><span class="tag">Waiting</span>The locked test run and the comparison with Trexplorer on the 20 test volumes need your go-ahead.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>All results: PARSE 2022 validation, 8 volumes, single seed. Model traced_unet_wide_long_r1128, never retrained. Every threshold and epoch was chosen on training volumes; the network was trained on 18 training volumes and its epoch picked on 6 others. Differences are paired over volumes, with 95% bootstrap CIs (2,000 resamples). Scores use the 2 mm simplified ground truth and the same 2 mm cleaning for every arm.</p>
+  <p>Edge F1 is our volume edge F1 between anchor nodes. Loop error is |β1 − β1 of the ground truth| per volume. The averaged-output fix is compared with the current stitcher on the same single-pass decoding (edge F1 0.148). The others use the adopted 8-flip decoding (edge F1 0.164). Of the two face matchers on the no-overlap grid, the better one (greedy) is shown. Joins: each cut point left without a partner follows the shortest route (up to 40 mm) along any patch's kept curves to another piece. A gradient-boosted classifier, fitted on 18 training volumes with its threshold set on 6 others, decides which joins to keep.</p>
+</div></footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const tree=[['k',38.1,'In our final stitched graph'],['d',24.4,'Seen by an overlapping patch, dropped at stitching'],['n',37.5,'Predicted by no patch']];
+$('tree').innerHTML=tree.map(([c,v,t])=>`<div class="seg ${c}" style="flex:${v} 1 0" data-tip="${esc(t)}: ${v}% of the annotated tree">${Math.round(v)}%</div>`).join('');
+$('treelab').style.gridTemplateColumns=tree.map(t=>`minmax(0,${t[1]}fr)`).join(' ');
+$('treelab').innerHTML=tree.map(([c,v,t])=>`<div><i style="background:var(--${c==='k'?'blue':c==='d'?'amber':'rest'})"></i>${esc(t)}</div>`).join('');
+const brk=[['Side by side, never joined',181,'181 joins; 71% of these touches sit on a patch seam (28% by chance)'],['Gaps up to 20 mm',181,'181 joins; 169 of the 180 gaps are covered by some patch’s kept edge'],['Longer gaps',483,'483 joins; mostly one large missed network per volume, thicker vessels']];
+const bmax=500;
+$('breaks').innerHTML=brk.map(([l,v,t])=>`<div class="brow" data-tip="${esc(t)}"><span>${esc(l)}</span><div class="btrk"><i style="width:${v/bmax*100}%"></i></div><span class="bval">${v}</span></div>`).join('');
+const fixes=[
+ {n:'Average the overlapping patch outputs, decode once',s:'Option 1',f1:[.003,-.004,.010,5],rec:[.105,.089,.118,8],lp:[55.0,39.9,69.0,8]},
+ {n:'Keep every patch whole, merge nodes within 2 mm',s:'Closeness stitching, union',f1:[-.048,-.071,-.025,0],rec:[.244,.231,.256,8],lp:[1609,1327,1902,8]},
+ {n:'Tile without overlap, match face nodes within 2 mm',s:'Closeness stitching, Vesselformer-style',f1:[-.030,-.043,-.018,0],rec:[.084,.070,.097,8],lp:[37.6,27.6,47.5,8]},
+ {n:'Learned edge re-scoring, with patch position',s:'Option 2, graph network',f1:[.000,-.003,.004,5],rec:[-.020,-.027,-.014,0],lp:[21.6,16.0,27.5,8]},
+ {n:'Learned edge re-scoring, without patch position',s:'Option 2, graph network',f1:[.001,-.001,.003,6],rec:[-.041,-.050,-.035,0],lp:[14.8,9.4,20.3,8]},
+ {n:'Join pieces along the patches’ predicted curves',s:'Option 3, learned joins',f1:[.005,.003,.009,8],rec:[.021,.018,.024,8],lp:[0,0,0,0]}];
+const sg=v=>v>0?'+':v<0?'−':'';
+const cols=[
+ {k:'f1',h:'Edge F1',d:'higher is better',lo:-.075,hi:.015,t:[-.06,-.04,-.02,0],f:v=>sg(v)+Math.abs(v).toFixed(3),tf:v=>v===0?'0':sg(v)+Math.abs(v).toFixed(2)},
+ {k:'rec',h:'Vessel recall',d:'tree within 1.5 mm, points',lo:-.06,hi:.27,t:[0,.1,.2],f:v=>sg(v)+Math.abs(v*100).toFixed(1),tf:v=>v===0?'0':sg(v)+Math.round(v*100)},
+ {k:'lp',h:'Loop error per volume',d:'lower is better',lo:-5,hi:80,t:[0,25,50,75],f:v=>sg(v)+Math.round(Math.abs(v)).toLocaleString('en'),tf:v=>v===0?'0':sg(v)+v}];
+const X=(c,v)=>Math.max(0,Math.min(100,(v-c.lo)/(c.hi-c.lo)*100));
+const cell=(c,r)=>{const [p,l,h,n]=r[c.k];const clip=p>c.hi;
+ const tip=`${c.h}: ${c.f(p)} (95% CI ${c.f(l)} to ${c.f(h)}); higher than the current stitcher on ${n} of 8 volumes${clip?'; off the axis':''}`;
+ return `<div class="cell"><span class="lab">${esc(c.h)}, ${esc(c.d)}</span><div class="trk" data-tip="${esc(tip)}"><i class="zero" style="left:${X(c,0)}%"></i><i class="ci" style="left:${X(c,l)}%;width:${X(c,h)-X(c,l)}%"></i><i class="dot${clip?' clip':''}" style="left:${X(c,p)}%"></i></div><div class="val"><b>${c.f(p)}</b> [${c.f(l)}, ${c.f(h)}]${clip?' off axis':''} · ${n}/8 higher</div></div>`};
+$('forest').innerHTML=`<div class="fhead"><div></div>${cols.map(c=>`<div><b>${esc(c.h)}</b>${esc(c.d)}<div class="axis">${c.t.map(v=>`<span style="left:${X(c,v)}%">${c.tf(v)}</span>`).join('')}</div></div>`).join('')}</div>`+
+ fixes.map(r=>`<div class="frow"><div class="fname">${esc(r.n)}<small>${esc(r.s)}</small></div>${cols.map(c=>cell(c,r)).join('')}</div>`).join('');
+const arms=[['Raw edge score',.735,.165,'g','current pipeline, threshold 0.80'],['Network, no position',.820,.166,'','threshold 0.35, chosen on training volumes'],['Network, with position',.822,.165,'','threshold 0.25, chosen on training volumes']];
+const bars=(i,mx,dg)=>arms.map(a=>`<div class="brow" data-tip="${esc(a[0])}: ${a[i].toFixed(dg)} (${esc(a[4])})"><span>${esc(a[0])}</span><div class="btrk"><i class="${a[3]}" style="width:${a[i]/mx*100}%"></i></div><span class="bval">${a[i].toFixed(dg)}</span></div>`).join('');
+$('ap').innerHTML=bars(1,1,3);
+$('ef').innerHTML=bars(2,.2,3);
+const tip=$('tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');
+ if(!t){tip.hidden=true;return}
+ tip.textContent=t.dataset.tip;tip.hidden=false;
+ const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+16;
+ if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-12;
+ tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'});
+document.addEventListener('pointerleave',()=>{tip.hidden=true});
+}
+</script>

@@ -1,0 +1,56 @@
+{
+ "definition": "T2 context stream + radius-scaled node target, 2 x 2 pilot: shared context helpers and the pilot cache (10 Dec 2026;\ndocs/research/scale_normalisation_20261209.md, \"T2 + thick-vessel follow-up: 2 x 2 pilot\").\n\nContext crop (one rule for training caches and whole-volume decoding, so both see identical values):\n  for a fine 64^3 window starting at voxel s (per axis), the context crop is the 256^3 fine-voxel block starting at\n  s - 96 (centred on the fine window; the fine window is its central 64^3), padded with the normalised background 0.0\n  (window -1000..700 HU -> -1000 HU) outside the volume, then block-averaged 4 x 4 x 4 (anti-aliased downsampling) to\n  64^3 voxels of 4x the spacing (PARSE: 2 mm voxels, 128 mm field), rounded through float16 (the cache's storage type).\n  The fine window is exactly the central 16^3 of the context grid (context voxels 24..39). Patch starts are not\n  multiples of 4 (endpoint-distributed grid), so the block phase follows each window (computed per window, not from one\n  downsampled volume); values equal a once-downsampled volume wherever the phases coincide.\nContext target: the raw GT centreline (Trexplorer trees, sources/graphs/adaptive/<patient>, every edge sampled every\n  0.5 mm, world -> voxel with the inverse affine of the segmentation) rasterised on the same context grid: a context voxel\n  is 1 when a GT sample falls in its 4^3 fine-voxel cell. No dilation (the context voxel is 2 mm wide).\n\nbuild  New cache (nothing existing is modified): for the plan entry's ids (PARSE-thickpilot-ctl training ids = PARSE-simp2\n       training patches of the 57 non-gate patients; PARSE-simp2 validation ids):\n         <split>/{raw,seg,vtp}/   symlinks to the radius cache's files (resolved: the PARSE-simp2 patches);\n         <split>/spline/<id>.npz  the radius cache npz (PARSE-simp2 targets + guide_radius_mm, radius head labels) plus\n                                  node_radius_mm (per node: radius of the nearest raw GT sample, mm; as\n                                  thick_pilot_data_20261207.radius_npz) for --sigma-radius-scale;\n         <split>/context/<id>.npz image (64^3 float16, normalised [0, 1] like the patch) and line (64^3 uint8).\n       Checks per patch (the build stops on failure): the stored fine patch equals the crop of the normalised volume at\n       its start (< 1e-5, as predict_volume_grid's check 1); the central 16^3 of the context crop equals the 4^3 block\n       average of the stored fine patch (<= 1e-3: float16 rounding); node_radius_mm equals the thick pilot cache's value\n       where that cache has the sample. Recorded: the share of the patch's own GT guide points whose context voxel has a\n       line voxel within one context voxel (expected ~1; the patch GT is simplified at 2 mm).\nplan   Plan entry PARSE-t2pilot: PARSE-thickpilot-ctl's training ids and monitor_train (non-gate), PARSE-simp2's\n       validation ids and monitor_val, root = the new cache; plan.json backed up first.\nusage: context_stream_20261210.py build|plan --work DIR --out-cache DIR [--workers N] [--limit N]\n",
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/t2pilot_cache_20261210",
+ "entry": "PARSE-t2pilot",
+ "gate_patients": [
+  "000005",
+  "000036",
+  "000053",
+  "000073",
+  "000090",
+  "000100",
+  "000116",
+  "000125",
+  "000137",
+  "000150",
+  "000174",
+  "000198",
+  "000209",
+  "000229",
+  "000237"
+ ],
+ "patients": 65,
+ "patches": 4250,
+ "train": 3226,
+ "val": 1024,
+ "limit": 0,
+ "fine_patch_max_abs_diff": 0.0,
+ "context_centre_vs_block_average_max_abs_diff": 0.00024357996881008148,
+ "node_to_gt_max_mm": 0.25,
+ "node_radius_equal_to_thick_pilot": [
+  3226,
+  3226
+ ],
+ "patch_guide_points_near_context_line": [
+  1354560,
+  1354560
+ ],
+ "context_line_voxels_per_patch": {
+  "median": 1063.0,
+  "p90": 2088.0,
+  "zero": 339
+ },
+ "context_pad_fraction": {
+  "median": 0.0,
+  "p90": 0.375,
+  "max": 0.755859375
+ },
+ "node_radius_mm": {
+  "p50": 0.8486936986446381,
+  "p90": 2.023155093193054,
+  "p99": 7.530744838714586,
+  "max": 15.733156204223633,
+  "ge5": 564,
+  "n": 28634
+ }
+}

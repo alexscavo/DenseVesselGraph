@@ -1,0 +1,87 @@
+{
+ "entry": "PARSE-simp2",
+ "run": "traced_unet_wide_long_r1128",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8
+ },
+ "host": "r1i0n4",
+ "cores": 1,
+ "mean_stitch_seconds": 3.8659449290425982,
+ "mean_read_rows_seconds": 0.10155366387334652,
+ "counts_equal_export": 8,
+ "volumes": [
+  {
+   "patient": "000239",
+   "read_rows_seconds": 0.12011630996130407,
+   "stitch_seconds": 4.739951702998951,
+   "nodes": 704,
+   "edges": 577,
+   "export_nodes": 704,
+   "export_edges": 577
+  },
+  {
+   "patient": "000242",
+   "read_rows_seconds": 0.06739454111084342,
+   "stitch_seconds": 2.665554314851761,
+   "nodes": 432,
+   "edges": 339,
+   "export_nodes": 432,
+   "export_edges": 339
+  },
+  {
+   "patient": "000245",
+   "read_rows_seconds": 0.07942180009558797,
+   "stitch_seconds": 6.330599098931998,
+   "nodes": 804,
+   "edges": 670,
+   "export_nodes": 804,
+   "export_edges": 670
+  },
+  {
+   "patient": "000247",
+   "read_rows_seconds": 0.061969218077138066,
+   "stitch_seconds": 2.3860276280902326,
+   "nodes": 448,
+   "edges": 359,
+   "export_nodes": 448,
+   "export_edges": 359
+  },
+  {
+   "patient": "000255",
+   "read_rows_seconds": 0.13452554703690112,
+   "stitch_seconds": 3.9716389100067317,
+   "nodes": 588,
+   "edges": 478,
+   "export_nodes": 588,
+   "export_edges": 478
+  },
+  {
+   "patient": "000261",
+   "read_rows_seconds": 0.13835879089310765,
+   "stitch_seconds": 3.7304557492025197,
+   "nodes": 589,
+   "edges": 476,
+   "export_nodes": 589,
+   "export_edges": 476
+  },
+  {
+   "patient": "000263",
+   "read_rows_seconds": 0.13903636392205954,
+   "stitch_seconds": 2.7323135430924594,
+   "nodes": 485,
+   "edges": 379,
+   "export_nodes": 485,
+   "export_edges": 379
+  },
+  {
+   "patient": "000273",
+   "read_rows_seconds": 0.07160673988983035,
+   "stitch_seconds": 4.3710184851661325,
+   "nodes": 569,
+   "edges": 496,
+   "export_nodes": 569,
+   "export_edges": 496
+  }
+ ]
+}

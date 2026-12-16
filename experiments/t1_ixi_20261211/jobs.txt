@@ -1,0 +1,5 @@
+2026-12-11T17:52:16+01:00 smoke iso_sig: stage1 1723766 (IXI-t1-iso0469/spline6_unet_wide_t1_iso_sig_smoke_r1211) -> stage2 1723767 (IXI-t1-iso0469/traced_unet_wide_t1_iso_sig_smoke_r1211) -> decode 1723768 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t1_ixi_20261211/decode_smoke/iso_sig)
+2026-12-11T18:08:38+01:00 full native_sig: stage1 1724545 (IXI-t1-native/spline6_unet_wide_t1_native_sig_r1211) -> stage2 1724546 (IXI-t1-native/traced_unet_wide_t1_native_sig_r1211) -> decode 1724547 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t1_ixi_20261211/decode/native_sig)
+2026-12-11T18:08:38+01:00 full iso_sig: stage1 1724548 (IXI-t1-iso0469/spline6_unet_wide_t1_iso_sig_r1211) -> stage2 1724549 (IXI-t1-iso0469/traced_unet_wide_t1_iso_sig_r1211) -> decode 1724550 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t1_ixi_20261211/decode/iso_sig)
+2026-12-11T18:08:38+01:00 full r1209: decode 1724551 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t1_ixi_20261211/decode/r1209)
+2026-12-11T18:08:38+01:00 eval: 1724552 (afterok:1724547:1724550:1724551)

@@ -1,0 +1,105 @@
+{
+ "1_carry_heads_k24": {
+  "passed": true,
+  "carried": {
+   "edge_head.0.weight": "edge_head.0.weight (+ zero arc-length column)",
+   "heads.22.0.weight": "geometry_head.0.weight (+ zero arc-length column)",
+   "heads.22.0.bias": "geometry_head.0.bias",
+   "heads.22.2.weight": "geometry_head.2.weight",
+   "heads.22.2.bias": "geometry_head.2.bias"
+  },
+  "fresh": [
+   "anchor",
+   "basis",
+   "basis22",
+   "greville22",
+   "radius_basis",
+   "radius_head.0.bias",
+   "radius_head.0.weight",
+   "radius_head.2.bias",
+   "radius_head.2.weight"
+  ],
+  "loaded": 96,
+  "first_layer_columns_match": true,
+  "max_abs_diff_geometry": 8.940696716308594e-08,
+  "max_abs_diff_edge": 1.1920928955078125e-07,
+  "stage1_width": 6982,
+  "stage2_width": 6983
+ },
+ "2_carry_refuses_k8": {
+  "passed": true,
+  "message": "the checkpoint geometry head has 6 interior controls; model heads [22]"
+ },
+ "3_default_warm_start_as_control": {
+  "passed": true,
+  "loaded": 93,
+  "fresh": [
+   "basis22",
+   "edge_head.0.weight",
+   "greville22",
+   "heads.22.0.bias",
+   "heads.22.0.weight",
+   "heads.22.2.bias",
+   "heads.22.2.weight",
+   "radius_basis",
+   "radius_head.0.bias",
+   "radius_head.0.weight",
+   "radius_head.2.bias",
+   "radius_head.2.weight"
+  ],
+  "recorded": {
+   "source": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/dense_graph_20261030/IXI-t1-iso0469/spline6_unet_wide_t1_iso_sig_r1211/model.pt",
+   "loaded": 93,
+   "fresh": [
+    "basis22",
+    "edge_head.0.weight",
+    "greville22",
+    "heads.22.0.bias",
+    "heads.22.0.weight",
+    "heads.22.2.bias",
+    "heads.22.2.weight",
+    "radius_basis",
+    "radius_head.0.bias",
+    "radius_head.0.weight",
+    "radius_head.2.bias",
+    "radius_head.2.weight"
+   ]
+  }
+ },
+ "4_warmup_candidates_knn_only": {
+  "passed": true,
+  "pairs": 281,
+  "knn_pairs": 281,
+  "traced": 0
+ },
+ "all_passed": true,
+ "compare_old_new": {
+  "training_jsonl_identical": true,
+  "model_tensors_identical": true,
+  "model_tensor_differences": [],
+  "n_tensors": 105,
+  "warm_start_json_identical": true,
+  "final_json_identical": true,
+  "traced_fraction_default": [
+   0.5994897931814194,
+   0.20603014528751373,
+   0.30075758323073387,
+   0.5050869807600975
+  ],
+  "traced_fraction_warmup_knn_only": [
+   0.0,
+   0.0,
+   0.30075758323073387,
+   0.5077848210930824
+  ],
+  "default_warmup_traces": true,
+  "knn_only_warmup_untraced_then_traced": true,
+  "knn_only_predicted_candidates": [
+   false,
+   false,
+   true,
+   true
+  ],
+  "all_passed": true
+ }
+}

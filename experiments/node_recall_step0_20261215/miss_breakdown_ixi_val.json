@@ -1,0 +1,243 @@
+{
+ "check": {
+  "node_recall": 0.5881967213114754,
+  "node_recall_from_scorer": 0.5881967213114754
+ },
+ "node_misses": {
+  "all/terminal": {
+   "n": 2584,
+   "recall": 0.29373065015479877,
+   "missed": 1825,
+   "M1a": 971,
+   "M1b": 325,
+   "M2": 73,
+   "M3_knn_only": 69,
+   "M3_no_pair": 20,
+   "M3_p_0.5_to_e": 250,
+   "M3_p_below_0.5": 115,
+   "M4": 1,
+   "M5": 1
+  },
+  "all/junction": {
+   "n": 3199,
+   "recall": 0.8255704907783682,
+   "missed": 558,
+   "M1a": 224,
+   "M1b": 133,
+   "M2": 138,
+   "M3_knn_only": 2,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 38,
+   "M3_p_below_0.5": 5,
+   "M4": 18,
+   "M5": 0
+  },
+  "all/border": {
+   "n": 317,
+   "recall": 0.5930599369085173,
+   "missed": 129,
+   "M1a": 58,
+   "M1b": 12,
+   "M2": 2,
+   "M3_knn_only": 14,
+   "M3_no_pair": 5,
+   "M3_p_0.5_to_e": 30,
+   "M3_p_below_0.5": 8,
+   "M4": 0,
+   "M5": 0
+  },
+  "all/any": {
+   "n": 6100,
+   "recall": 0.5881967213114754,
+   "missed": 2512,
+   "M1a": 1253,
+   "M1b": 470,
+   "M2": 213,
+   "M3_knn_only": 85,
+   "M3_no_pair": 25,
+   "M3_p_0.5_to_e": 318,
+   "M3_p_below_0.5": 128,
+   "M4": 19,
+   "M5": 1
+  },
+  "thin/terminal": {
+   "n": 2538,
+   "recall": 0.2911741528762805,
+   "missed": 1799,
+   "M1a": 962,
+   "M1b": 318,
+   "M2": 70,
+   "M3_knn_only": 68,
+   "M3_no_pair": 20,
+   "M3_p_0.5_to_e": 245,
+   "M3_p_below_0.5": 114,
+   "M4": 1,
+   "M5": 1
+  },
+  "thin/junction": {
+   "n": 2757,
+   "recall": 0.8280739934711643,
+   "missed": 474,
+   "M1a": 201,
+   "M1b": 105,
+   "M2": 112,
+   "M3_knn_only": 2,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 35,
+   "M3_p_below_0.5": 5,
+   "M4": 14,
+   "M5": 0
+  },
+  "thin/border": {
+   "n": 293,
+   "recall": 0.590443686006826,
+   "missed": 120,
+   "M1a": 54,
+   "M1b": 11,
+   "M2": 1,
+   "M3_knn_only": 14,
+   "M3_no_pair": 5,
+   "M3_p_0.5_to_e": 27,
+   "M3_p_below_0.5": 8,
+   "M4": 0,
+   "M5": 0
+  },
+  "thin/any": {
+   "n": 5588,
+   "recall": 0.5717609162491052,
+   "missed": 2393,
+   "M1a": 1217,
+   "M1b": 434,
+   "M2": 183,
+   "M3_knn_only": 84,
+   "M3_no_pair": 25,
+   "M3_p_0.5_to_e": 307,
+   "M3_p_below_0.5": 127,
+   "M4": 15,
+   "M5": 1
+  },
+  "thick/terminal": {
+   "n": 46,
+   "recall": 0.43478260869565216,
+   "missed": 26,
+   "M1a": 9,
+   "M1b": 7,
+   "M2": 3,
+   "M3_knn_only": 1,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 5,
+   "M3_p_below_0.5": 1,
+   "M4": 0,
+   "M5": 0
+  },
+  "thick/junction": {
+   "n": 442,
+   "recall": 0.8099547511312217,
+   "missed": 84,
+   "M1a": 23,
+   "M1b": 28,
+   "M2": 26,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 3,
+   "M3_p_below_0.5": 0,
+   "M4": 4,
+   "M5": 0
+  },
+  "thick/border": {
+   "n": 24,
+   "recall": 0.625,
+   "missed": 9,
+   "M1a": 4,
+   "M1b": 1,
+   "M2": 1,
+   "M3_knn_only": 0,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 3,
+   "M3_p_below_0.5": 0,
+   "M4": 0,
+   "M5": 0
+  },
+  "thick/any": {
+   "n": 512,
+   "recall": 0.767578125,
+   "missed": 119,
+   "M1a": 36,
+   "M1b": 36,
+   "M2": 30,
+   "M3_knn_only": 1,
+   "M3_no_pair": 0,
+   "M3_p_0.5_to_e": 11,
+   "M3_p_below_0.5": 1,
+   "M4": 4,
+   "M5": 0
+  }
+ },
+ "edge_misses": {
+  "gt_edges": 6744,
+  "found": 2790,
+  "edge_recall": 0.41370106761565834,
+  "edge_side": 922,
+  "endpoint_missing": 3032,
+  "endpoint_missing_by_cause": {
+   "M3": 316,
+   "M1a": 1028,
+   "M1a+M3": 133,
+   "M1b": 502,
+   "M1b+M3": 41,
+   "M1a+M1a": 204,
+   "M3+M3": 71,
+   "M1b+M1b": 32,
+   "M1a+M1b": 122,
+   "M1a+M2": 51,
+   "M2": 406,
+   "M4": 47,
+   "M1a+M4": 5,
+   "M2+M3": 24,
+   "M1b+M2": 29,
+   "M5": 1,
+   "M2+M2": 14,
+   "M3+M4": 1,
+   "M2+M4": 2,
+   "M1b+M4": 3
+  },
+  "endpoint_missing_by_missing_end_class": {
+   "terminal": 1502,
+   "junction": 1428,
+   "border": 102
+  },
+  "arc_mm_quartiles": {
+   "found": [
+    5.133572980643752,
+    9.120449658979172,
+    15.51837999221184
+   ],
+   "edge_side": [
+    8.760794576667024,
+    15.35528223680361,
+    25.30435501566112
+   ],
+   "endpoint_missing": [
+    4.245648914226942,
+    10.360470725298642,
+    20.483237126313917
+   ]
+  }
+ },
+ "cleaning_on_predictions": {
+  "nodes": 6689,
+  "kept_edges": 5201,
+  "graph_nodes": 4975,
+  "graph_edges": 5166,
+  "removed_isolated": 1679,
+  "removed_isolated_correct": 585,
+  "removed_with_edge": 35,
+  "removed_with_edge_correct": 25
+ },
+ "config": {
+  "ds": "ixi",
+  "split": "val",
+  "t": 0.25,
+  "e": 0.85
+ }
+}

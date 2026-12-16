@@ -1,0 +1,493 @@
+{
+ "definition": "Vessel-radius distribution of every dataset's TRAINING GT (9 Dec 2026, CPU; user: \"running the radius-distribution\nmeasurements on all datasets\"), the input of the vessel-size normalisation rule (docs/research/scale_normalisation_20261209.md).\n\nPer dataset, up to N training patients (plan entry train_ids, spread over the sorted list): the raw GT centreline\n(vessel_graph_tool.import_source, no simplification) sampled every 0.5 mm; at each sample the radius by ONE estimator\nfor every dataset -- the Euclidean distance transform (EDT, mm, true voxel spacing) of the dataset's own segmentation\nmask, read at the nearest voxel ('direct') and as the 3x3x3 maximum ('ridge', the IXI label recipe; measured on PARSE:\ndirect -0.04 mm on ridge points, ridge +0.13 mm, label_bias_parse_20261209.json) -- plus the source graph's own radius\nwhere it has one ('native': PARSE in mm per its provenance; other sources read as voxels x mean voxel edge, unit\nassumed, stated per dataset).\nReported (length-weighted): percentiles p10/p25/p50/p75/p90/p99/max, length share by radius bin, native voxel spacing\nper axis, and the spacing the rule would give: s_fine = max(finest native axis, r_ref / k) for r_ref = p25 / p50 of the\n'direct' estimator and k = 2 voxels per radius, with the 64^3 window extent at s_fine and at 4 x s_fine.\nusage: radius_distribution_20261209.py --out JSON [--patients N] [--datasets ...]\n",
+ "errors": [
+  "IXI-simp2 000041: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000041/nodes.csv'",
+  "IXI-simp2 000050: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000050/nodes.csv'",
+  "IXI-simp2 000062: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000062/nodes.csv'",
+  "IXI-simp2 000070: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000070/nodes.csv'",
+  "IXI-simp2 000079: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000079/nodes.csv'",
+  "IXI-simp2 000091: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000091/nodes.csv'",
+  "IXI-simp2 000099: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000099/nodes.csv'",
+  "IXI-simp2 000108: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000108/nodes.csv'",
+  "IXI-simp2 000116: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000116/nodes.csv'",
+  "IXI-simp2 000128: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000128/nodes.csv'",
+  "IXI-simp2 000136: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000136/nodes.csv'",
+  "IXI-simp2 000146: import failed: [Errno 2] No such file or directory: '/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original_trainval_20261105/graphs/adaptive/000146/nodes.csv'",
+  "BRAVA-simp2 000010: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000010 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000010.nii.gz",
+  "BRAVA-simp2 000012: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000012 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000012.nii.gz",
+  "BRAVA-simp2 000014: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000014 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000014.nii.gz",
+  "BRAVA-simp2 000019: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000019 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000019.nii.gz",
+  "BRAVA-simp2 000021: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000021 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000021.nii.gz",
+  "BRAVA-simp2 000024: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000024 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000024.nii.gz",
+  "BRAVA-simp2 000026: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000026 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000026.nii.gz",
+  "BRAVA-simp2 000028: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000028 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000028.nii.gz",
+  "BRAVA-simp2 000030: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000030 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000030.nii.gz",
+  "BRAVA-simp2 000032: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000032 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000032.nii.gz",
+  "BRAVA-simp2 000036: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000036 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000036.nii.gz",
+  "BRAVA-simp2 000038: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000038 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000038.nii.gz",
+  "BRAVA-simp2 000040: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/graphs/adaptive/000040 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava/prepared_swc_20261020-132057/sources/seg/000040.nii.gz",
+  "TopBrainCTA-simp2 000032: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000032 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000032.nii.gz",
+  "TopBrainCTA-simp2 000034: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000034 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000034.nii.gz",
+  "TopBrainCTA-simp2 000035: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000035 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000035.nii.gz",
+  "TopBrainCTA-simp2 000040: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000040 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000040.nii.gz",
+  "TopBrainCTA-simp2 000041: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000041 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000041.nii.gz",
+  "TopBrainCTA-simp2 000042: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000042 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000042.nii.gz",
+  "TopBrainCTA-simp2 000045: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000045 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000045.nii.gz",
+  "TopBrainCTA-simp2 000046: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000046 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000046.nii.gz",
+  "TopBrainCTA-simp2 000047: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000047 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000047.nii.gz",
+  "TopBrainCTA-simp2 000049: missing graph /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/graphs/adaptive/000049 or seg /lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_20261105/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct/seg/000049.nii.gz"
+ ],
+ "datasets": {
+  "PARSE-simp2": {
+   "patients": 16,
+   "voxel_mm_median": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "native_unit": "mm",
+   "estimators": {
+    "direct": {
+     "points": 297692,
+     "length_mm": 148846.0,
+     "p10": 0.5,
+     "p25": 0.5,
+     "p50": 1.0,
+     "p75": 1.414,
+     "p90": 2.121,
+     "p99": 8.322,
+     "p100": 13.019,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.4731,
+      "1-2": 0.4025,
+      "2-3": 0.0726,
+      "3-5": 0.027,
+      "5-8": 0.0138,
+      "8-100": 0.0109
+     }
+    },
+    "ridge": {
+     "points": 302021,
+     "length_mm": 151010.5,
+     "p10": 0.5,
+     "p25": 0.707,
+     "p50": 1.118,
+     "p75": 1.5,
+     "p90": 2.291,
+     "p99": 8.382,
+     "p100": 13.124,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.3404,
+      "1-2": 0.5128,
+      "2-3": 0.09,
+      "3-5": 0.0311,
+      "5-8": 0.0145,
+      "8-100": 0.0113
+     }
+    },
+    "native": {
+     "points": 302021,
+     "length_mm": 151010.5,
+     "p10": 0.5,
+     "p25": 0.585,
+     "p50": 0.979,
+     "p75": 1.452,
+     "p90": 2.147,
+     "p99": 8.266,
+     "p100": 13.01,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.5249,
+      "1-2": 0.3533,
+      "2-3": 0.0704,
+      "3-5": 0.0269,
+      "5-8": 0.0137,
+      "8-100": 0.0108
+     }
+    }
+   },
+   "inside_mask_share": 0.9856665596100933,
+   "rule_estimator": "direct",
+   "rule_k2": {
+    "finest_native_axis_mm": 0.5,
+    "p25": {
+     "r_ref_mm": 0.5,
+     "s_fine_mm": 0.5,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 32.0,
+     "window_coarse_mm": 128.0
+    },
+    "p50": {
+     "r_ref_mm": 1.0,
+     "s_fine_mm": 0.5,
+     "fine_limited_by_native": false,
+     "window_fine_mm": 32.0,
+     "window_coarse_mm": 128.0
+    }
+   }
+  },
+  "IXI-simp2": {
+   "patients": 4,
+   "voxel_mm_median": [
+    0.4688,
+    0.4688,
+    0.8
+   ],
+   "native_unit": "voxel",
+   "estimators": {
+    "direct": {
+     "points": 39167,
+     "length_mm": 19583.5,
+     "p10": 0.469,
+     "p25": 0.469,
+     "p50": 0.663,
+     "p75": 0.8,
+     "p90": 0.938,
+     "p99": 1.87,
+     "p100": 3.2,
+     "share_by_bin": {
+      "0-0.5": 0.3274,
+      "0.5-1": 0.592,
+      "1-2": 0.0741,
+      "2-3": 0.0061,
+      "3-5": 0.0003,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    },
+    "ridge": {
+     "points": 39253,
+     "length_mm": 19626.5,
+     "p10": 0.663,
+     "p25": 0.8,
+     "p50": 0.927,
+     "p75": 0.937,
+     "p90": 1.057,
+     "p99": 2.092,
+     "p100": 3.315,
+     "share_by_bin": {
+      "0-0.5": 0.0441,
+      "0.5-1": 0.7912,
+      "1-2": 0.1524,
+      "2-3": 0.0114,
+      "3-5": 0.0009,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    },
+    "native": {
+     "points": 5519,
+     "length_mm": 2759.5,
+     "p10": 0.263,
+     "p25": 0.263,
+     "p50": 0.371,
+     "p75": 0.448,
+     "p90": 0.525,
+     "p99": 1.047,
+     "p100": 1.706,
+     "share_by_bin": {
+      "0-0.5": 0.802,
+      "0.5-1": 0.1866,
+      "1-2": 0.0114,
+      "2-3": 0.0,
+      "3-5": 0.0,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    }
+   },
+   "inside_mask_share": 0.9978090846559499,
+   "rule_estimator": "direct",
+   "rule_k2": {
+    "finest_native_axis_mm": 0.469,
+    "p25": {
+     "r_ref_mm": 0.469,
+     "s_fine_mm": 0.469,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 30.0,
+     "window_coarse_mm": 120.0
+    },
+    "p50": {
+     "r_ref_mm": 0.663,
+     "s_fine_mm": 0.469,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 30.0,
+     "window_coarse_mm": 120.0
+    }
+   }
+  },
+  "BRAVA-simp2": {
+   "patients": 3,
+   "voxel_mm_median": [
+    0.6187,
+    0.6187,
+    0.62
+   ],
+   "native_unit": "voxel",
+   "estimators": {
+    "direct": {
+     "points": 50353,
+     "length_mm": 25176.5,
+     "p10": 2.231,
+     "p25": 5.705,
+     "p50": 15.533,
+     "p75": 25.188,
+     "p90": 34.1,
+     "p99": 47.106,
+     "p100": 53.026,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.005,
+      "1-2": 0.0794,
+      "2-3": 0.07,
+      "3-5": 0.0751,
+      "5-8": 0.0832,
+      "8-100": 0.6873
+     }
+    },
+    "ridge": {
+     "points": 50370,
+     "length_mm": 25185.0,
+     "p10": 3.074,
+     "p25": 6.578,
+     "p50": 16.372,
+     "p75": 26.023,
+     "p90": 34.899,
+     "p99": 47.907,
+     "p100": 53.849,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.0003,
+      "1-2": 0.0123,
+      "2-3": 0.0813,
+      "3-5": 0.1088,
+      "5-8": 0.0869,
+      "8-100": 0.7104
+     }
+    },
+    "native": {
+     "points": 7334,
+     "length_mm": 3667.0,
+     "p10": 0.291,
+     "p25": 0.31,
+     "p50": 0.581,
+     "p75": 0.619,
+     "p90": 0.693,
+     "p99": 1.238,
+     "p100": 3.096,
+     "share_by_bin": {
+      "0-0.5": 0.4363,
+      "0.5-1": 0.5457,
+      "1-2": 0.0165,
+      "2-3": 0.0014,
+      "3-5": 0.0001,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    },
+    "direct_invalid_reason": "seg is not a vessel mask"
+   },
+   "inside_mask_share": 0.9968324985647259,
+   "rule_estimator": "native",
+   "rule_k2": {
+    "finest_native_axis_mm": 0.619,
+    "p25": {
+     "r_ref_mm": 0.31,
+     "s_fine_mm": 0.619,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 39.6,
+     "window_coarse_mm": 158.4
+    },
+    "p50": {
+     "r_ref_mm": 0.581,
+     "s_fine_mm": 0.619,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 39.6,
+     "window_coarse_mm": 158.4
+    }
+   }
+  },
+  "TopBrainCTA-simp2": {
+   "patients": 5,
+   "voxel_mm_median": [
+    0.4844,
+    0.4844,
+    0.75
+   ],
+   "native_unit": "voxel",
+   "estimators": {
+    "direct": {
+     "points": 23410,
+     "length_mm": 11705.0,
+     "p10": 0.484,
+     "p25": 0.545,
+     "p50": 0.771,
+     "p75": 1.016,
+     "p90": 1.323,
+     "p99": 1.904,
+     "p100": 2.646,
+     "share_by_bin": {
+      "0-0.5": 0.1333,
+      "0.5-1": 0.5987,
+      "1-2": 0.2634,
+      "2-3": 0.0046,
+      "3-5": 0.0,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    },
+    "ridge": {
+     "points": 23457,
+     "length_mm": 11728.5,
+     "p10": 0.685,
+     "p25": 0.771,
+     "p50": 0.938,
+     "p75": 1.218,
+     "p90": 1.5,
+     "p99": 2.044,
+     "p100": 2.646,
+     "share_by_bin": {
+      "0-0.5": 0.02,
+      "0.5-1": 0.5441,
+      "1-2": 0.4228,
+      "2-3": 0.0131,
+      "3-5": 0.0,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    },
+    "native": {
+     "points": 3238,
+     "length_mm": 1619.0,
+     "p10": 0.241,
+     "p25": 0.276,
+     "p50": 0.384,
+     "p75": 0.518,
+     "p90": 0.68,
+     "p99": 1.031,
+     "p100": 1.275,
+     "share_by_bin": {
+      "0-0.5": 0.7217,
+      "0.5-1": 0.2647,
+      "1-2": 0.0136,
+      "2-3": 0.0,
+      "3-5": 0.0,
+      "5-8": 0.0,
+      "8-100": 0.0
+     }
+    }
+   },
+   "inside_mask_share": 0.9979963337170141,
+   "rule_estimator": "direct",
+   "rule_k2": {
+    "finest_native_axis_mm": 0.484,
+    "p25": {
+     "r_ref_mm": 0.545,
+     "s_fine_mm": 0.484,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 31.0,
+     "window_coarse_mm": 124.0
+    },
+    "p50": {
+     "r_ref_mm": 0.771,
+     "s_fine_mm": 0.484,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 31.0,
+     "window_coarse_mm": 124.0
+    }
+   }
+  },
+  "SyntheticMRI-simp2": {
+   "patients": 16,
+   "voxel_mm_median": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "native_unit": "voxel",
+   "estimators": {
+    "direct": {
+     "points": 2574569,
+     "length_mm": 1287284.5,
+     "p10": 1.0,
+     "p25": 1.414,
+     "p50": 1.732,
+     "p75": 2.0,
+     "p90": 3.0,
+     "p99": 5.196,
+     "p100": 6.633,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.0,
+      "1-2": 0.6275,
+      "2-3": 0.2608,
+      "3-5": 0.0902,
+      "5-8": 0.0215,
+      "8-100": 0.0
+     }
+    },
+    "ridge": {
+     "points": 2577190,
+     "length_mm": 1288595.0,
+     "p10": 1.414,
+     "p25": 1.414,
+     "p50": 1.732,
+     "p75": 2.236,
+     "p90": 3.162,
+     "p99": 5.385,
+     "p100": 6.633,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.0,
+      "1-2": 0.5461,
+      "2-3": 0.3213,
+      "3-5": 0.1018,
+      "5-8": 0.0308,
+      "8-100": 0.0
+     }
+    },
+    "native": {
+     "points": 101899,
+     "length_mm": 50949.5,
+     "p10": 2.449,
+     "p25": 2.867,
+     "p50": 3.317,
+     "p75": 3.944,
+     "p90": 5.354,
+     "p99": 8.602,
+     "p100": 16.377,
+     "share_by_bin": {
+      "0-0.5": 0.0,
+      "0.5-1": 0.0,
+      "1-2": 0.0028,
+      "2-3": 0.3017,
+      "3-5": 0.573,
+      "5-8": 0.1055,
+      "8-100": 0.0169
+     }
+    }
+   },
+   "inside_mask_share": 0.9989830008652835,
+   "rule_estimator": "direct",
+   "rule_k2": {
+    "finest_native_axis_mm": 1.0,
+    "p25": {
+     "r_ref_mm": 1.414,
+     "s_fine_mm": 1.0,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 64.0,
+     "window_coarse_mm": 256.0
+    },
+    "p50": {
+     "r_ref_mm": 1.732,
+     "s_fine_mm": 1.0,
+     "fine_limited_by_native": true,
+     "window_fine_mm": 64.0,
+     "window_coarse_mm": 256.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "definition": "T4 readout (9 Dec 2026; docs/research/scale_normalisation_20261209.md). The frozen IXI model (traced_unet_wide_long_r1111,\nfuse-and-decode at its frozen point 0.30 / 0.80, chosen on IXI training volumes) decoded on TopBrain MRA TRAINING volumes\nat three voxel sizes (arms): native (0.30 x 0.30 x 0.6 mm), IXI's own spacing (0.469 x 0.469 x 0.8) and 0.469 isotropic.\nEach arm is scored against the same GT graph (world coordinates; stitch_select_20261202.gt_of on that arm's source root,\n2 mm cleaning) with the frozen scorer (graph_d1 traced-only + stitch_volume_20261112.score): pooled node / edge F1,\ncentreline precision / recall; paired differences between arms over volumes (bootstrap 2000, seed 261209).\nDescriptive: the question is whether matching the training scale helps a model applied to another dataset of the same\nmodality (the premise of the vessel-scale normalisation); nothing is selected or tuned here.\nusage: t4_score_20261209.py --arm name=DECODE_DIR=SOURCE_ROOT ... --out JSON\n",
+ "volumes": [
+  "000000",
+  "000001",
+  "000004",
+  "000005",
+  "000006",
+  "000007",
+  "000009",
+  "000010",
+  "000015",
+  "000016",
+  "000017",
+  "000020",
+  "000021",
+  "000022",
+  "000024"
+ ],
+ "pooled": {
+  "native_p995_v1": {
+   "edge_f1": 0.045871559633027525,
+   "edge_precision": 0.5434782608695652,
+   "edge_recall": 0.023946360153256706,
+   "node_f1": 0.06503298774740811,
+   "node_precision": 0.6272727272727273,
+   "node_recall": 0.03429423459244533,
+   "centreline_precision": 0.8074698795180723,
+   "centreline_recall": 0.03644222348980887
+  },
+  "native": {
+   "edge_f1": 0.11991786447638604,
+   "edge_precision": 0.4207492795389049,
+   "edge_recall": 0.06992337164750957,
+   "node_f1": 0.1924512650352551,
+   "node_precision": 0.581453634085213,
+   "node_recall": 0.11530815109343936,
+   "centreline_precision": 0.8022793175534426,
+   "centreline_recall": 0.12526612624627423
+  },
+  "ixi_spacing": {
+   "edge_f1": 0.246367656348705,
+   "edge_precision": 0.36178107606679033,
+   "edge_recall": 0.1867816091954023,
+   "node_f1": 0.3423076923076923,
+   "node_precision": 0.48194945848375453,
+   "node_recall": 0.2654075546719682,
+   "centreline_precision": 0.6656504169011203,
+   "centreline_recall": 0.3614737569393674
+  },
+  "iso0469": {
+   "edge_f1": 0.14921964217738864,
+   "edge_precision": 0.36363636363636365,
+   "edge_recall": 0.09386973180076628,
+   "node_f1": 0.23155505107832008,
+   "node_precision": 0.4849445324881141,
+   "node_recall": 0.15208747514910537,
+   "centreline_precision": 0.6568919198181442,
+   "centreline_recall": 0.18714399337998408
+  }
+ },
+ "paired": {
+  "native_p995_v1-native": {
+   "edge_f1": {
+    "diff": -0.07404630484335852,
+    "ci95": [
+     -0.12568263718029463,
+     -0.008431247044715772
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.127418277287847,
+    "ci95": [
+     -0.18343879535428972,
+     -0.05032089929061254
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.08882390275646536,
+    "ci95": [
+     -0.12863869878360015,
+     -0.04103791479598552
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.005190561964629636,
+    "ci95": [
+     -0.7177625172670125,
+     0.07514720225664821
+    ],
+    "better": 1,
+    "n": 15
+   }
+  },
+  "native_p995_v1-ixi_spacing": {
+   "edge_f1": {
+    "diff": -0.20049609671567747,
+    "ci95": [
+     -0.25513800318695745,
+     -0.13843780946265113
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.2772747045602842,
+    "ci95": [
+     -0.33563727915987385,
+     -0.20636300889558365
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.32503153344955854,
+    "ci95": [
+     -0.3534987202312,
+     -0.2959449451059593
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.141819462616952,
+    "ci95": [
+     -0.6240363955003596,
+     0.23320151339638623
+    ],
+    "better": 2,
+    "n": 15
+   }
+  },
+  "native_p995_v1-iso0469": {
+   "edge_f1": {
+    "diff": -0.10334808254436112,
+    "ci95": [
+     -0.1458557972465382,
+     -0.05907372258444808
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.16652206333091196,
+    "ci95": [
+     -0.22011113589863998,
+     -0.1031136529569188
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.1507017698901752,
+    "ci95": [
+     -0.19275049468507227,
+     -0.10780399814398203
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.15057795969992804,
+    "ci95": [
+     -0.5705280997077724,
+     0.24363826240498762
+    ],
+    "better": 2,
+    "n": 15
+   }
+  },
+  "native-ixi_spacing": {
+   "edge_f1": {
+    "diff": -0.12644979187231897,
+    "ci95": [
+     -0.16655264942032913,
+     -0.09390226683815397
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.14985642727243723,
+    "ci95": [
+     -0.18328566335098165,
+     -0.11804893965193325
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.23620763069309317,
+    "ci95": [
+     -0.2747614257135439,
+     -0.20438652724013048
+    ],
+    "better": 0,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.13662890065232236,
+    "ci95": [
+     0.05845249654003085,
+     0.19819635547524356
+    ],
+    "better": 11,
+    "n": 15
+   }
+  },
+  "native-iso0469": {
+   "edge_f1": {
+    "diff": -0.029301777701002604,
+    "ci95": [
+     -0.059260249677353084,
+     -0.0012367446925817035
+    ],
+    "better": 4,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.039103786043065,
+    "ci95": [
+     -0.06775597669415122,
+     -0.011626626140616155
+    ],
+    "better": 4,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.06187786713370985,
+    "ci95": [
+     -0.09301367586021544,
+     -0.032286138809438786
+    ],
+    "better": 2,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.1453873977352984,
+    "ci95": [
+     0.09183397136071501,
+     0.20395742521777643
+    ],
+    "better": 13,
+    "n": 15
+   }
+  },
+  "ixi_spacing-iso0469": {
+   "edge_f1": {
+    "diff": 0.09714801417131635,
+    "ci95": [
+     0.05762986449543557,
+     0.1405308930668911
+    ],
+    "better": 14,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": 0.11075264122937223,
+    "ci95": [
+     0.0765144419483882,
+     0.15175142079166723
+    ],
+    "better": 14,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": 0.17432976355938332,
+    "ci95": [
+     0.1416013294322909,
+     0.2120454347302798
+    ],
+    "better": 15,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.008758497082976047,
+    "ci95": [
+     -0.030813394425892485,
+     0.06419051659432524
+    ],
+    "better": 10,
+    "n": 15
+   }
+  }
+ }
+}

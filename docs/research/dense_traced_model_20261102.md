@@ -78,8 +78,11 @@ The new model replaces this with two simple, image-grounded stages:
      It decides whether the edge exists, and draws its curved shape as a B-spline whose
      number of control points depends on how long and tortuous the path is.
 
-No Hungarian matching is involved. Training builds its edge candidates from the model's *own*
-predicted nodes, exactly as inference does.
+No set-prediction (DETR-style) Hungarian loss is involved. Training builds its edge candidates from the model's *own*
+predicted nodes, exactly as inference does. (Correction 16 Dec 2026: a one-to-one Hungarian assignment is still used
+to label those candidates: stage 2 matches predicted peaks to GT nodes within 2 mm with
+`scipy.optimize.linear_sum_assignment`, `dense_graph_20261030.match`, the same rule as the node F1 evaluation. The
+earlier wording "no Hungarian matching" was wrong.)
 
 ### 2.2 Overview
 

@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 from models.spline import cubic_basis  # noqa: E402
-from node_heatmap_probe_20261030 import PLAN, SIGMA, collate, make_dataset, targets, focal  # noqa: E402
+from node_heatmap_probe_20261030 import PLAN, SIGMA, collate, make_dataset, targets, focal, node_types  # noqa: E402
 from oracle_geometry_20261030 import frame, polyline, chamfer, to_mm  # noqa: E402
 
 SIZE = 64
@@ -243,6 +243,190 @@ OFFSET_SCALE = 8.0
 CONTEXT_STREAM = False
 CONTEXT_FACTOR = 4
 CONTEXT_WEIGHT = 0.5
+
+
+# 15 Dec 2026 (docs/research/end_fixes_20261215.md; user: "we can try both in parallel"), two opt-in objective changes;
+# the defaults (NODE_CLASSES False, CENTRELINE_LOSS 'bce') are every earlier run, bit for bit.
+#   A --node-classes: the node heat becomes three class channels (junction = degree >= 3, end = free degree-1 node,
+#     other = patch exits / degree-2 / inserted anchors), each GT node a positive of exactly one channel; one
+#     multi-class CenterNet focal (positives of all channels / their total count, as the single-channel loss). Channel 0
+#     of the output is no longer trained: it is derived, logit(max_c sigmoid(z_c) * class_scale_c), so peaks, decoding,
+#     the volume decoder and stage 2 read one heat as before; class_scale = CLASS_T_REF / t_c sets a per-class operating
+#     point t_c chosen on the training monitor (calibrate_node_classes), the global threshold then scales all of them.
+#   B --centreline-loss tversky_ds: the centreline objective becomes BCE (pos_weight 5, as before) + Tversky (FN 0.75,
+#     FP 0.25, batch sums) at full, 1/2, 1/4, 1/8 resolution (side heads on the decoder levels; targets max-pooled;
+#     weights 1, 1/2, 1/4, 1/8 normalised to sum 1, as nnU-Net deep supervision). Side heads are used only by the loss.
+# Loss scale (both): each new objective replaces the baseline objective of the same output and is rescaled online so
+# that its gradient norm on the shared U-Net trunk equals that of the baseline objective on the same batch (NormMatch):
+# the change is in the direction of the supervision, not in its weight relative to the other tasks.
+NODE_CLASSES = False
+NODE_CLASS_NAMES = ('junction', 'end', 'other')
+CLASS_T_REF = 0.3
+CLASS_GRID = tuple(round(t, 2) for t in np.arange(0.05, 0.71, 0.05))
+CENTRELINE_LOSS = 'bce'
+# Tuning flags (16 Dec 2026, docs/research/hyperparameters_inventory_20261210.md sections 6-7). Defaults = every earlier
+# run, bit for bit. NODE_WEIGHT (--node-weight) multiplies the node loss in both stages; CENTRELINE_POS_WEIGHT
+# (--centreline-pos-weight) is the BCE pos_weight of the centreline channel (both stages, every deep-supervision level);
+# WEIGHT_DECAY (--weight-decay) is the AdamW decay of both stages; --save-every N (opt-in) also keeps
+# checkpoints/model-<step>.pt every N updates (save_checkpoint). Set by configure_node_ideas; recorded in model.pt args.
+NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY = 1.0, 5.0, 1e-4
+DS_WEIGHTS = (1.0, 0.5, 0.25, 0.125)
+TVERSKY_FN, TVERSKY_FP = 0.75, 0.25
+NORM_MATCH_EVERY = 25
+NORM_MATCH_EMA = 0.9
+NORM_MATCH_CLAMP = (0.05, 20.0)
+TARGET_SIGMA = None  # the run's --sigma (set by configure_node_ideas), for the class heat targets
+
+
+def unet_decoder(unet, x):
+    """MONAI BasicUNet decoder levels (u4 1/8, u3 1/4, u2 1/2, u1 full resolution); final_conv(u1) == unet(x)."""
+    x0 = unet.conv_0(x)
+    x1 = unet.down_1(x0)
+    x2 = unet.down_2(x1)
+    x3 = unet.down_3(x2)
+    x4 = unet.down_4(x3)
+    u4 = unet.upcat_4(x4, x3)
+    u3 = unet.upcat_3(u4, x2)
+    u2 = unet.upcat_2(u3, x1)
+    return u4, u3, u2, unet.upcat_1(u2, x0)
+
+
+def trunk_parameters(model):
+    """The shared U-Net trunk: every BasicUNet parameter except the output convolution."""
+    return [q for n, q in model.unet.named_parameters() if not n.startswith('final_conv') and q.requires_grad]
+
+
+def grad_norm(loss, params):
+    g = torch.autograd.grad(loss, params, retain_graph=True, allow_unused=True)
+    return float(torch.sqrt(sum((x.float() ** 2).sum() for x in g if x is not None)))
+
+
+class NormMatch:
+    """Online scale of a new objective: lambda = EMA of ||grad_trunk L_ref|| / ||grad_trunk L_new||, measured on the
+    first call and every NORM_MATCH_EVERY calls after (one call per training update); returns lambda * L_new with
+    lambda a constant (no gradient through it)."""
+
+    def __init__(self, name):
+        self.name, self.lam, self.calls, self.last = name, None, 0, {}
+
+    def __call__(self, model, new, ref):
+        if torch.is_grad_enabled() and new.requires_grad and self.calls % NORM_MATCH_EVERY == 0:
+            trunk = trunk_parameters(model)
+            gn, gr = grad_norm(new, trunk), grad_norm(ref, trunk)
+            raw = gr / max(gn, 1e-12)
+            r = float(np.clip(raw, *NORM_MATCH_CLAMP))
+            self.lam = r if self.lam is None else NORM_MATCH_EMA * self.lam + (1 - NORM_MATCH_EMA) * r
+            self.clamped = getattr(self, 'clamped', 0) + int(r != raw)
+            self.last = dict(grad_new=gn, grad_ref=gr, ratio=float(raw), clamped_total=self.clamped)
+        if torch.is_grad_enabled():
+            self.calls += 1
+        lam = 1.0 if self.lam is None else self.lam
+        NODE_TERMS[f'{self.name}_lambda'] = lam
+        for k, v in self.last.items():
+            NODE_TERMS[f'{self.name}_{k}'] = v
+        return lam * new
+
+
+NORM = {'node': NormMatch('node'), 'centreline': NormMatch('centreline')}
+
+
+def node_class_ids(nodes_b, edges_b):
+    """0 junction (degree >= 3), 1 end (degree 1, not at a patch face), 2 other (face exits, degree 2, inserted anchors)."""
+    t = node_types(nodes_b, edges_b)
+    return np.where(t == 'junction', 0, np.where(t == 'terminal', 1, 2))
+
+
+def class_heat_targets(nodes, edges, geometry, device, sigma=None):
+    """(B, 3, S, S, S) heat targets, channel c from the GT nodes of class c only (same Gaussians as targets())."""
+    heats = []
+    cls = [node_class_ids(n, e) for n, e in zip(nodes, edges)]
+    for c in range(3):
+        sub_n, sub_g = [], []
+        for n, g, k in zip(nodes, geometry, cls):
+            m = torch.from_numpy(k == c)
+            sub_n.append(n[m])
+            if isinstance(g, dict) and 'node_radius_mm' in g:
+                g = dict(g, node_radius_mm=g['node_radius_mm'][m])
+            sub_g.append(g)
+        heats.append(targets(sub_n, sub_g, device, sigma=sigma)[0])
+    return torch.cat(heats, 1)
+
+
+def class_focal(logits, heat):
+    """Multi-class CenterNet focal: (B, C, ...) logits and targets; summed over channels, divided by the number of
+    positive voxels of all channels (the single-channel focal() of one channel is the C = 1 case)."""
+    p = logits.float().sigmoid().clamp(1e-4, 1 - 1e-4)
+    pos = heat.eq(1).float()
+    neg = (1 - pos) * (1 - heat) ** 4 * p ** 2 * (1 - p).log()
+    return -(pos * (1 - p) ** 2 * p.log() + neg).sum() / pos.sum().clamp_min(1)
+
+
+def tversky(logits, y):
+    p = logits.float().sigmoid()
+    tp, fn, fp = (p * y).sum(), ((1 - p) * y).sum(), (p * (1 - y)).sum()
+    return 1 - (tp + 1) / (tp + TVERSKY_FN * fn + TVERSKY_FP * fp + 1)
+
+
+def centreline_objective(model, out, line_t):
+    """Centreline loss of both stages. Default (CENTRELINE_LOSS 'bce'): BCE with pos_weight 5 on channel 4, the
+    expression of every earlier run. 'tversky_ds' (B): sum over levels w_k (BCE + Tversky), norm-matched to the default."""
+    bce = F.binary_cross_entropy_with_logits(out[:, 4:5].float(), line_t, pos_weight=torch.tensor(CENTRELINE_POS_WEIGHT, device=line_t.device))
+    if CENTRELINE_LOSS == 'bce':
+        return bce
+    w = np.asarray(DS_WEIGHTS) / sum(DS_WEIGHTS)
+    levels = [out[:, 4:5]] + list(model.last_ds_logits)  # full, 1/2, 1/4, 1/8
+    total = 0.
+    for k, (z, wk) in enumerate(zip(levels, w)):
+        y = line_t if k == 0 else F.max_pool3d(line_t, 2 ** k)
+        assert z.shape[-3:] == y.shape[-3:], (z.shape, y.shape)
+        b_k = F.binary_cross_entropy_with_logits(z.float(), y, pos_weight=torch.tensor(CENTRELINE_POS_WEIGHT, device=y.device))
+        t_k = tversky(z, y)
+        NODE_TERMS[f'centreline_bce_l{k}'], NODE_TERMS[f'centreline_tversky_l{k}'] = float(b_k), float(t_k)
+        total = total + float(wk) * (b_k + t_k)
+    NODE_TERMS['centreline_ref_bce'], NODE_TERMS['centreline_new'] = float(bce), float(total)
+    return NORM['centreline'](model, total, bce)
+
+
+@torch.no_grad()
+def calibrate_node_classes(model, ds, device, workers, batch=8):
+    """A: per-class operating point on the given (training-monitor) patches. Class-c peaks = NMS peaks (module NMS) of
+    sigmoid(z_c) with the predicted offsets, matched one-to-one within 2 mm to the GT nodes of class c; t_c = the
+    CLASS_GRID value with the highest class-c F1 (lowest on ties); class_scale_c = CLASS_T_REF / t_c."""
+    model.eval()
+    model.class_scale.fill_(1.0)
+    counts = np.zeros((3, len(CLASS_GRID), 3))  # tp, predicted, gt
+    loader = torch.utils.data.DataLoader(ds, batch_size=batch, num_workers=workers, collate_fn=collate)
+    for images, nodes, edges, geometry in loader:
+        with torch.autocast('cuda', dtype=torch.bfloat16, enabled=str(device).startswith('cuda')):
+            out = model.forward_image(images.to(device))
+        h = model.last_class_logits.float().sigmoid()
+        keep = (h == F.max_pool3d(h, NMS, 1, NMS // 2)) & (h >= CLASS_GRID[0])
+        for b in range(len(images)):
+            metric = geometry[b]['metric'].to(device).float() / SIZE
+            cls = node_class_ids(nodes[b], edges[b])
+            gt_mm = (nodes[b].to(device).float() * SIZE) @ metric.T
+            off = out[b, 1:4].float()
+            for c in range(3):
+                idx = keep[b, c].nonzero()
+                pos = (idx.float() + off[:, idx[:, 0], idx[:, 1], idx[:, 2]].T).clamp(-0.5, SIZE - 0.5)
+                sc = h[b, c][keep[b, c]]
+                g = gt_mm[torch.from_numpy(cls == c).to(device)]
+                for i, t in enumerate(CLASS_GRID):
+                    sel = sc >= t
+                    counts[c, i] += (len(match(pos[sel] @ metric.T, g)) if sel.any() and len(g) else 0, int(sel.sum()), len(g))
+    out = {}
+    scale = []
+    for c, name in enumerate(NODE_CLASS_NAMES):
+        tp, pr, gt = counts[c].T
+        f1 = 2 * tp / np.maximum(pr + gt, 1)
+        i = int(np.argmax(f1)) if gt.max() > 0 else CLASS_GRID.index(CLASS_T_REF) if CLASS_T_REF in CLASS_GRID else 0
+        t_c = float(CLASS_GRID[i])
+        scale.append(CLASS_T_REF / t_c)
+        out[name] = dict(threshold=t_c, f1=float(f1[i]), precision=float(tp[i] / max(pr[i], 1)), recall=float(tp[i] / max(gt[i], 1)),
+                         gt_nodes=int(gt[i]), curve=[dict(t=float(t), f1=float(x)) for t, x in zip(CLASS_GRID, f1)])
+    model.class_scale.copy_(torch.tensor(scale, dtype=model.class_scale.dtype, device=model.class_scale.device))
+    model.train()
+    return dict(t_ref=CLASS_T_REF, class_scale=scale, classes=out)
 
 
 def unet_features(unet, x):
@@ -745,8 +929,16 @@ def focal_bags(logits, heat, bags, neg_weight=None):
 
 
 def node_objective(model, out, heat_t, images, line_t, nodes, edges, geometry, device):
-    """Node loss of both stages: focal (with PU, idea 1) or focal_bags (idea 3), + vote L1 (idea 2)."""
+    """Node loss of both stages: focal (with PU, idea 1) or focal_bags (idea 3), + vote L1 (idea 2).
+    15 Dec 2026, A (NODE_CLASSES): multi-class focal on the class channels, norm-matched to focal() on the derived
+    channel 0 with the single-channel targets (what the default run would optimise on the same batch)."""
     global GUIDES_OF
+    if NODE_CLASSES:
+        NODE_TERMS.clear()
+        new = class_focal(model.last_class_logits, class_heat_targets(nodes, edges, geometry, device, TARGET_SIGMA))
+        ref = focal(out[:, :1].float(), heat_t)
+        NODE_TERMS['node_class_focal'], NODE_TERMS['node_ref_focal'] = float(new), float(ref)
+        return NORM['node'](model, new, ref)
     w = pu_negative_weight(images.to(device), line_t, geometry)
     GUIDES_OF = [g['guides'].to(device).float() * SIZE for g in geometry]
     NODE_TERMS.clear()
@@ -788,6 +980,22 @@ def add_node_idea_arguments(p):
                         'scripts/context_stream_20261210.py). A stage 2 warm-started from a context checkpoint inherits it')
     p.add_argument('--context-weight', type=float, default=CONTEXT_WEIGHT,
                    help='weight of the context stream\'s auxiliary centreline BCE (with --context-stream)')
+    p.add_argument('--node-classes', action='store_true',
+                   help='15 Dec 2026 (A), opt-in: junction / end / other heat channels (NODE_CLASSES); a stage 2 warm-started from such a '
+                        'checkpoint inherits it')
+    p.add_argument('--centreline-loss', choices=('bce', 'tversky_ds'), default='bce',
+                   help='15 Dec 2026 (B), opt-in: tversky_ds = BCE + Tversky (FN 0.75) with deep supervision (CENTRELINE_LOSS); '
+                        'bce = every earlier run; inherited by a stage 2 warm-started from a tversky_ds checkpoint')
+    p.add_argument('--norm-match-every', type=int, default=NORM_MATCH_EVERY,
+                   help='with --node-classes / --centreline-loss tversky_ds: updates between gradient-norm measurements (NormMatch)')
+    p.add_argument('--node-weight', type=float, default=NODE_WEIGHT,
+                   help='16 Dec 2026 (tuning): weight of the node loss in the total loss (NODE_WEIGHT; 1 = every earlier run)')
+    p.add_argument('--centreline-pos-weight', type=float, default=CENTRELINE_POS_WEIGHT,
+                   help='16 Dec 2026 (tuning): BCE pos_weight of the centreline channel (CENTRELINE_POS_WEIGHT; 5 = every earlier run)')
+    p.add_argument('--weight-decay', type=float, default=WEIGHT_DECAY,
+                   help='16 Dec 2026 (tuning): AdamW weight decay (WEIGHT_DECAY; 1e-4 = every earlier run)')
+    p.add_argument('--save-every', type=int, default=0,
+                   help='16 Dec 2026 (tuning), opt-in: also save checkpoints/model-<step>.pt every N updates (0 = final only)')
 
 
 def configure_node_ideas(a, out_dir):
@@ -796,8 +1004,11 @@ def configure_node_ideas(a, out_dir):
     10 Dec 2026: also CONTEXT_STREAM (and the loader flag node_heatmap_probe_20261030.CONTEXT_STREAM): --evaluate-only
     from the run's saved args; training from --context-stream or the --init-from checkpoint's args."""
     global VOTE, TERMINAL_BAG_MM, EXIT_NODES, OFFSET_MODE, OFFSET_DENSE_WEIGHT, OFFSET_HEAD, CONTEXT_STREAM, CONTEXT_WEIGHT
+    global NODE_CLASSES, CENTRELINE_LOSS, NORM_MATCH_EVERY, TARGET_SIGMA, NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY
+    TARGET_SIGMA = getattr(a, 'sigma', None)
     if a.evaluate_only:
         args = torch.load(out_dir / 'model.pt', map_location='cpu').get('args', {})
+        NODE_CLASSES, CENTRELINE_LOSS = args.get('node_classes') == 'True', args.get('centreline_loss', 'bce')
         VOTE, TERMINAL_BAG_MM, EXIT_NODES = args.get('vote') == 'True', 0.0, 'keep'
         OFFSET_MODE, OFFSET_HEAD = args.get('offset_mode', 'ball'), args.get('offset_head') == 'True'
         CONTEXT_STREAM = args.get('context_stream') == 'True'
@@ -808,6 +1019,19 @@ def configure_node_ideas(a, out_dir):
             torch.load(a.init_from, map_location='cpu').get('args', {}).get('context_stream') == 'True'
         CONTEXT_STREAM = bool(getattr(a, 'context_stream', False)) or inherited
         CONTEXT_WEIGHT = float(getattr(a, 'context_weight', CONTEXT_WEIGHT))
+        parent = torch.load(a.init_from, map_location='cpu').get('args', {}) if getattr(a, 'init_from', None) else {}
+        NODE_CLASSES = bool(getattr(a, 'node_classes', False)) or parent.get('node_classes') == 'True'
+        own = getattr(a, 'centreline_loss', 'bce')
+        CENTRELINE_LOSS = own if own != 'bce' else parent.get('centreline_loss', 'bce')
+        NORM_MATCH_EVERY = int(getattr(a, 'norm_match_every', NORM_MATCH_EVERY))
+        NODE_WEIGHT = float(getattr(a, 'node_weight', NODE_WEIGHT))
+        CENTRELINE_POS_WEIGHT = float(getattr(a, 'centreline_pos_weight', CENTRELINE_POS_WEIGHT))
+        WEIGHT_DECAY = float(getattr(a, 'weight_decay', WEIGHT_DECAY))
+        if (NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY) != (1.0, 5.0, 1e-4):
+            print(f'tuning (16 Dec 2026): node_weight={NODE_WEIGHT} centreline_pos_weight={CENTRELINE_POS_WEIGHT} '
+                  f'weight_decay={WEIGHT_DECAY}', flush=True)
+        if hasattr(a, 'node_classes'):
+            a.node_classes, a.centreline_loss = NODE_CLASSES, CENTRELINE_LOSS  # recorded in model.pt args
         if hasattr(a, 'context_stream'):
             a.context_stream = CONTEXT_STREAM  # recorded in model.pt args (evaluation, decoder and stage 2 rebuild from it)
     import node_heatmap_probe_20261030 as _NHP
@@ -815,10 +1039,15 @@ def configure_node_ideas(a, out_dir):
     assert not (EXIT_NODES == 'ignore' and TERMINAL_BAG_MM > 0), '--exit-nodes ignore and --terminal-bag-mm are not combined'
     assert not (OFFSET_HEAD and OFFSET_MODE == 'ball'), '--offset-head needs --offset-mode graph or tip_graph'
     assert not (CONTEXT_STREAM and (VOTE or OFFSET_HEAD or PU is not None)), '--context-stream is not combined with vote / offset head / PU'
+    assert not ((NODE_CLASSES or CENTRELINE_LOSS != 'bce') and (CONTEXT_STREAM or VOTE or OFFSET_HEAD or PU is not None or TERMINAL_BAG_MM > 0
+                                                                or EXIT_NODES != 'keep' or OFFSET_MODE in TIP_MODES)), \
+        '--node-classes / --centreline-loss tversky_ds are not combined with the context stream, vote, offset heads, PU, bags or exit-ignore'
     print(f'node ideas: vote={VOTE} terminal_bag_mm={TERMINAL_BAG_MM} exit_nodes={EXIT_NODES} offset_mode={OFFSET_MODE} '
           f'offset_dense_weight={OFFSET_DENSE_WEIGHT} offset_head={OFFSET_HEAD}', flush=True)
     if CONTEXT_STREAM:
         print(f'context stream: on (factor {CONTEXT_FACTOR}, auxiliary centreline weight {CONTEXT_WEIGHT})', flush=True)
+    if NODE_CLASSES or CENTRELINE_LOSS != 'bce':
+        print(f'end fixes (15 Dec 2026): node_classes={NODE_CLASSES} centreline_loss={CENTRELINE_LOSS} norm_match_every={NORM_MATCH_EVERY}', flush=True)
 
 
 @torch.no_grad()
@@ -875,6 +1104,16 @@ class DenseGraph(nn.Module):
             self.unet.final_conv = nn.Conv3d(features[5] + widths[5], 5 + self.fc, kernel_size=1)  # fine u1 + context
         with torch.no_grad():
             self.unet.final_conv.bias[0] = -4.6
+        self.node_classes, self.centreline_ds = bool(NODE_CLASSES), CENTRELINE_LOSS == 'tversky_ds'  # 15 Dec 2026, module flags
+        if self.node_classes or self.centreline_ds:
+            assert backbone in ('unet', 'unet_wide') and not self.context_stream, 'A / B need the plain BasicUNet backbones'
+        if self.node_classes:  # A: junction / end / other heat logits from the last decoder features
+            self.class_head = nn.Conv3d(features[5], len(NODE_CLASS_NAMES), kernel_size=1)
+            with torch.no_grad():
+                self.class_head.bias.fill_(-4.6)
+            self.register_buffer('class_scale', torch.ones(len(NODE_CLASS_NAMES)))
+        if self.centreline_ds:  # B: centreline side heads at 1/2, 1/4, 1/8 resolution (decoder u2, u3, u4)
+            self.ds_heads = nn.ModuleList([nn.Conv3d(features[1], 1, 1), nn.Conv3d(features[2], 1, 1), nn.Conv3d(features[3], 1, 1)])
         if VOTE:  # idea 2 (27 Nov 2026); module flag set by configure_node_ideas before the model is built
             self.vote = VoteHead(self.fc)
         if OFFSET_HEAD:  # 3 Dec 2026; module flag set by configure_node_ideas before the model is built
@@ -896,9 +1135,25 @@ class DenseGraph(nn.Module):
             self.register_buffer('anchor', torch.arange(1, interior + 1) / (interior + 1))
 
     def forward_image(self, images):
+        if getattr(self, 'node_classes', False) or getattr(self, 'centreline_ds', False):
+            return self.forward_heads(images)
         out = self.forward_context(images) if self.context_stream else self.unet(images)
         out = fuse_votes(self, out) if hasattr(self, 'vote') else out
         return add_long_offsets(self, out, images) if hasattr(self, 'offset_head') else out
+
+    def forward_heads(self, images):
+        """15 Dec 2026 (A / B): the U-Net output plus the class logits (self.last_class_logits; channel 0 becomes
+        logit(max_c sigmoid(z_c) * class_scale_c)) and / or the centreline side logits (self.last_ds_logits, 1/2, 1/4, 1/8)."""
+        u4, u3, u2, u1 = unet_decoder(self.unet, images)
+        out = self.unet.final_conv(u1)
+        if self.centreline_ds:
+            self.last_ds_logits = [h(u) for h, u in zip(self.ds_heads, (u2, u3, u4))]
+        if self.node_classes:
+            z = self.class_head(u1)
+            self.last_class_logits = z
+            s = (z.float().sigmoid() * self.class_scale.view(1, -1, 1, 1, 1)).amax(1, keepdim=True).clamp(1e-6, 1 - 1e-6)
+            out = torch.cat([torch.logit(s).to(out.dtype), out[:, 1:]], 1)
+        return out
 
     def forward_context(self, images):
         """10 Dec 2026 (T2): images (B, 2, S, S, S) = fine patch + context crop (same centre, same augmentation). Returns
@@ -1150,6 +1405,16 @@ def curve_sets(a, plan):
     return make_dataset(a.dataset, monitor, augment=False), make_dataset(a.dataset, val, augment=False)
 
 
+def save_checkpoint(model, a, out_dir, step):
+    """--save-every (16 Dec 2026, opt-in): intermediate checkpoint checkpoints/model-<step>.pt, same format as model.pt
+    plus the step. The final model.pt is written as before."""
+    every = int(getattr(a, 'save_every', 0) or 0)
+    if every and step % every == 0 and step < a.updates:
+        (out_dir / 'checkpoints').mkdir(exist_ok=True)
+        torch.save(dict(model=model.state_dict(), args={k: str(v) for k, v in vars(a).items()}, step=step),
+                   out_dir / 'checkpoints' / f'model-{step:06d}.pt')
+
+
 def log_curve(out_dir, step, start, point):
     row = dict(step=step, seconds=time.time() - start, **point)
     with (out_dir / 'learning-curve.jsonl').open('a') as f:
@@ -1213,6 +1478,9 @@ def main():
     p.add_argument('--flip', action='store_true',
                    help='Add random axis flips (each axis with probability 1/2) to the training augmentation; default off '
                         '= quarter turns + image noise only, as every run before 13 Nov 2026')
+    p.add_argument('--intensity-aug', action='store_true',
+                   help='12 Dec 2026, opt-in: mild gamma [0.85, 1.15] (p=0.5) + contrast [0.90, 1.10] (p=0.5) '
+                        'on [0, 1]-clamped normalized image before subtracting foreground_mean (training only); default off')
     p.add_argument('--jitter-per-axis', action='store_true',
                    help='9 Dec 2026, opt-in: 0.5 mm GT-node jitter per voxel axis (default: first-row scalar, every earlier run)')
     p.add_argument('--sigma-radius-scale', type=float, default=0.0,
@@ -1258,7 +1526,7 @@ def main():
     if a.smoke:
         train_ids, val_ids, monitor = train_ids[:8], val_ids[:4], train_ids[:4]
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip)
+    train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip, intensity_aug=a.intensity_aug)
     model = DenseGraph(a.mode, a.interior, backbone=a.backbone, feature_channels=a.feature_channels).to(device)
     if a.init_from and not a.evaluate_only:
         (out_dir / 'warm-start.json').write_text(json.dumps(warm_start(model, a.init_from, device), indent=1))
@@ -1266,9 +1534,10 @@ def main():
         state = torch.load(out_dir / 'model.pt', map_location=device)
         model.load_state_dict(state['model'])
         a.flip = a.flip or state.get('args', {}).get('flip') == 'True'  # record the run's training augmentation
+        a.intensity_aug = a.intensity_aug or state.get('args', {}).get('intensity_aug') == 'True'
         final_evaluations(model, a, monitor, val_ids, device, out_dir, 'final-v2.json', trained_nms)
         return
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=WEIGHT_DECAY)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.updates, pct_start=0.05)
     sampler = torch.utils.data.RandomSampler(train_ds, replacement=True, num_samples=a.updates * a.batch)
     loader = torch.utils.data.DataLoader(train_ds, batch_size=a.batch, sampler=sampler, num_workers=a.workers,
@@ -1290,7 +1559,7 @@ def main():
             off_loss = off_loss + graph_offset_loss(out, nodes, edges, geometry, device, a.train_peak_threshold)
         elif OFFSET_MODE in TIP_MODES:  # 4 Dec 2026: replaces the offset term
             off_loss = tip_mode_loss(out, nodes, edges, geometry, device)
-        line_loss = F.binary_cross_entropy_with_logits(out[:, 4:5].float(), line_t, pos_weight=torch.tensor(5.0, device=device))
+        line_loss = centreline_objective(model, out, line_t)  # default: the BCE of every earlier run (15 Dec 2026)
         feats, heat = out[:, 5:].float(), out[:, :1].float().sigmoid().detach()
         use_pred = step > a.warmup_gt
         predicted = peaks(out.detach(), a.train_peak_threshold) if use_pred else [(None, None)] * len(images)
@@ -1311,7 +1580,7 @@ def main():
         edge_loss = torch.stack(edge_terms).mean() if edge_terms else out.sum() * 0
         geo_loss = torch.cat(geo_terms).mean() if geo_terms else out.sum() * 0
         sdf_l = sdf_loss(model, out, geometry, device) if a.sdf_weight > 0 else out.sum() * 0
-        loss = node_loss + off_loss + line_loss + edge_loss + geo_loss + a.sdf_weight * sdf_l
+        loss = NODE_WEIGHT * node_loss + off_loss + line_loss + edge_loss + geo_loss + a.sdf_weight * sdf_l
         if model.context_stream:  # 10 Dec 2026 (T2): auxiliary centreline BCE of the context stream (default path unchanged)
             ctx_l = context_aux_loss(model, geometry, device)
             loss = loss + CONTEXT_WEIGHT * ctx_l
@@ -1331,8 +1600,25 @@ def main():
             print('STEP ' + json.dumps(row), flush=True)
         if a.eval_every and (step % a.eval_every == 0 or step == a.updates):
             log_curve(out_dir, step, start, curve_point(predict, model, a, *curve_ds, device))
+        save_checkpoint(model, a, out_dir, step)
+    record_end_fixes(model, a, monitor, device, out_dir)
     torch.save(dict(model=model.state_dict(), args={k: str(v) for k, v in vars(a).items()}), out_dir / 'model.pt')
     final_evaluations(model, a, monitor, val_ids, device, out_dir, 'final.json', trained_nms)
+
+
+def record_end_fixes(model, a, monitor, device, out_dir):
+    """15 Dec 2026 (A / B), end of training of either stage: A calibrates the class operating points on the training
+    monitor; both record the last NormMatch state. Writes end-fixes.json; no-op for default runs."""
+    if not (getattr(model, 'node_classes', False) or getattr(model, 'centreline_ds', False)):
+        return
+    rec = dict(node_classes=bool(getattr(model, 'node_classes', False)), centreline_loss=CENTRELINE_LOSS,
+               norm_match={k: dict(lam=v.lam, calls=v.calls, last=v.last) for k, v in NORM.items() if v.lam is not None})
+    if getattr(model, 'node_classes', False):
+        rec['calibration'] = calibrate_node_classes(model, make_dataset(a.dataset, monitor, augment=False), device, a.workers, a.eval_batch)
+    (out_dir / 'end-fixes.json').write_text(json.dumps(rec, indent=1))
+    print('END-FIXES ' + json.dumps({k: v for k, v in rec.items() if k != 'calibration'}), flush=True)
+    if 'calibration' in rec:
+        print('CLASS-CALIBRATION ' + json.dumps({k: v['threshold'] for k, v in rec['calibration']['classes'].items()}), flush=True)
 
 
 def final_evaluations(model, a, monitor, val_ids, device, out_dir, base, trained_nms):
@@ -1362,6 +1648,8 @@ def final_evaluation(model, a, monitor, val_ids, device, out_dir, name='final.js
                   validation_fixed_0p5=evaluate(fixed, 0.5, 0.5))
     if getattr(model, 'context_stream', False):  # 10 Dec 2026 (T2): recorded only when on (default output unchanged)
         result.update(context_stream=True, context_factor=CONTEXT_FACTOR, context_weight=CONTEXT_WEIGHT)
+    if getattr(a, 'intensity_aug', False):
+        result['intensity_aug'] = True
     (out_dir / name).write_text(json.dumps(result, indent=1))
     print('FINAL ' + json.dumps(result), flush=True)
 

@@ -90,6 +90,11 @@ RADIUS_MIN = 0.25  # voxels, log floor of the radius loss
 #     batch) instead of one vote per edge; evaluation is length-weighted.
 JITTER_PER_AXIS = False
 RADIUS_LENGTH_WEIGHT = False
+# 14 Dec 2026 (docs/research/stage1_ablations_20261214.md, arm A1), opt-in, default = every earlier run:
+#   WARMUP_KNN_ONLY (--warmup-knn-only): during the first --warmup-gt updates (GT-node candidates) the candidates are the
+#     16 nearest neighbours only, scored along straight chords, with no geodesic tracing, as in the warm-up of
+#     dense_graph_20261030. Afterwards: traced contacts + 16-NN fallback as usual. False: the warm-up traces too.
+WARMUP_KNN_ONLY = False
 # k_rule 'fixed24' = every pair (traced and fallback) uses the K24 head: one head learns from every edge, no rule.
 # compress_tol (evaluation only, voxels): replace each predicted curve by the fewest-control (K8 / K16) endpoint-pinned
 # least-squares spline that reproduces it within this Hausdorff tolerance; curves needing more keep their K24 shape.
@@ -968,6 +973,8 @@ def final_evaluation(model, a, monitor, val_ids, device, out_dir, name='final.js
         result.update(context_stream=True, context_factor=D.CONTEXT_FACTOR, context_weight=D.CONTEXT_WEIGHT)
     if getattr(a, 'r_ref_mm', None) is not None:  # 10 Dec 2026: recorded when set for zero-shot scale normalisation
         result['r_ref_mm'] = float(a.r_ref_mm)
+    if getattr(a, 'intensity_aug', False):
+        result['intensity_aug'] = True
     (out_dir / name).write_text(json.dumps(result, indent=1))
     print('FINAL ' + json.dumps(result), flush=True)
     # 17 Nov 2026: the final graph of every validation patch as B-splines (scripts/graph_export_20261117.py), next to the
@@ -1009,13 +1016,48 @@ def neighbourhood_offsets(nodes, device, radius):
     return offset, mask
 
 
-def warm_start(model, path, device):
-    """Load every tensor whose name and shape match (U-Net, corridor CNN, ...); report the rest."""
+def carry_stage1_heads(model, source, own, loaded):
+    """14 Dec 2026, opt-in (--warm-start-carry-heads, arm A2 of docs/research/stage1_ablations_20261214.md).
+    A dense_graph_20261030 checkpoint names its geometry head `geometry_head` (3 M outputs for --interior M) and its
+    heads read W = 64*12*3*3 + 4 + 2F + 2 features; the stage-2 heads are `heads.<M>` and read W + 1 (path_features
+    appends the path arc length as the LAST entry; no gap / two-hop features). So by name and shape match alone the
+    geometry head and edge_head.0.weight start fresh. Here geometry_head.* fills heads.<M>.* (M from the checkpoint; the
+    model must have that head, e.g. --interior 22 for the fixed24 head) and the stage-1 first-layer weights fill the
+    first W columns of edge_head.0.weight and heads.<M>.0.weight; the arc-length column starts at 0, so at the start of
+    stage 2 each head computes its stage-1 function of the other W inputs. Returns (loaded, carried)."""
+    assert not (model.gap_features or model.two_hop), 'carry_heads: stage-2 features must be the stage-1 layout + arc length'
+    assert 'geometry_head.2.bias' in source, 'carry_heads needs a dense_graph_20261030 checkpoint (geometry_head)'
+    m = source['geometry_head.2.bias'].numel() // 3
+    assert f'heads.{m}.0.weight' in own, f'the checkpoint geometry head has {m} interior controls; model heads {list(model.interiors)}'
+    loaded, carried = dict(loaded), {}
+    for dst, src in (('edge_head.0.weight', 'edge_head.0.weight'), (f'heads.{m}.0.weight', 'geometry_head.0.weight')):
+        w = source[src]
+        assert own[dst].shape == (w.shape[0], w.shape[1] + 1), (dst, tuple(own[dst].shape), src, tuple(w.shape))
+        loaded[dst] = torch.cat([w, torch.zeros_like(w[:, :1])], 1)
+        carried[dst] = f'{src} (+ zero arc-length column)'
+    for k in ('0.bias', '2.weight', '2.bias'):
+        dst, src = f'heads.{m}.{k}', f'geometry_head.{k}'
+        assert own[dst].shape == source[src].shape, (dst, src)
+        loaded[dst] = source[src]
+        carried[dst] = src
+    return loaded, carried
+
+
+def warm_start(model, path, device, carry_heads=False):
+    """Load every tensor whose name and shape match (U-Net, corridor CNN, ...); report the rest.
+    carry_heads (14 Dec 2026, opt-in): also carry the stage-1 geometry and edge heads (carry_stage1_heads); the report
+    then lists them under 'carried' and every loaded name under 'loaded_names'. Off: unchanged."""
     source = torch.load(path, map_location=device)['model']
     own = model.state_dict()
     loaded = {k: v for k, v in source.items() if k in own and own[k].shape == v.shape}
+    carried = None
+    if carry_heads:
+        loaded, carried = carry_stage1_heads(model, source, own, loaded)
     model.load_state_dict(loaded, strict=False)
-    return dict(source=str(path), loaded=len(loaded), fresh=sorted(set(own) - set(loaded)))
+    report = dict(source=str(path), loaded=len(loaded), fresh=sorted(set(own) - set(loaded)))
+    if carry_heads:
+        report.update(carried=carried, loaded_names=sorted(loaded))
+    return report
 
 
 def main():
@@ -1088,6 +1130,9 @@ def main():
     p.add_argument('--flip', action='store_true',
                    help='Add random axis flips (each axis with probability 1/2) to the training augmentation; default off '
                         '= quarter turns + image noise only, as every run before 13 Nov 2026')
+    p.add_argument('--intensity-aug', action='store_true',
+                   help='12 Dec 2026, opt-in: mild gamma [0.85, 1.15] (p=0.5) + contrast [0.90, 1.10] (p=0.5) '
+                        'on [0, 1]-clamped normalized image before subtracting foreground_mean (training only); default off')
     p.add_argument('--flip-average', action='store_true',
                    help='Evaluation node decoding from the heat averaged over the 8 axis flips of the input '
                         '(D.decoding_output); tracing, features and training stay single-pass. Default off = every run '
@@ -1115,6 +1160,15 @@ def main():
                    help='9 Dec 2026 (radius v1b), opt-in: region-balanced SDF loss (see dense_graph_20261030.sdf_loss)')
     p.add_argument('--radius-init-vox', type=float, default=2.0,
                    help='Initial constant radius (voxels) of the head: PARSE training median 1.0 mm / 0.5 mm voxels')
+    p.add_argument('--warmup-knn-only', action='store_true',
+                   help='14 Dec 2026, opt-in (arm A1: a traced model trained from scratch): during the first --warmup-gt '
+                        'updates the candidates are the 16 nearest neighbours only, along straight chords, no tracing (as '
+                        'the dense_graph_20261030 warm-up); afterwards traced contacts + 16-NN fallback. Default off = the '
+                        'warm-up traces too (every earlier run)')
+    p.add_argument('--warm-start-carry-heads', action='store_true',
+                   help='14 Dec 2026, opt-in (arm A2), with --init-from a dense_graph_20261030 checkpoint: its geometry head '
+                        'fills heads.<M> and its edge head fills edge_head.0 (zero arc-length column; carry_stage1_heads). '
+                        'Default off = matching names and shapes only')
     p.add_argument('--breakdown-rows', type=Path, help='Only compute the arc-length breakdown for saved rows (CPU)')
     p.add_argument('--breakdown-thresholds', type=float, nargs=2)
     D.add_pu_arguments(p)
@@ -1122,8 +1176,11 @@ def main():
     a = p.parse_args()
     import node_heatmap_probe_20261030 as _NHP  # 7 Dec 2026: opt-in radius-scaled node target (default 0 = unchanged)
     _NHP.RADIUS_SIGMA = float(a.sigma_radius_scale)
-    global JITTER_PER_AXIS, RADIUS_LENGTH_WEIGHT
+    global JITTER_PER_AXIS, RADIUS_LENGTH_WEIGHT, WARMUP_KNN_ONLY
     JITTER_PER_AXIS, RADIUS_LENGTH_WEIGHT = bool(a.jitter_per_axis), bool(a.radius_length_weight)
+    WARMUP_KNN_ONLY = bool(a.warmup_knn_only)  # 14 Dec 2026, opt-in
+    assert not (a.warmup_knn_only and a.no_knn_fallback), '--warmup-knn-only needs the 16-NN candidates'
+    assert not (a.warm_start_carry_heads and not a.init_from), '--warm-start-carry-heads needs --init-from'
     _NHP.SDF_TARGET = a.sdf_weight > 0 and not a.evaluate_only  # 8 Dec 2026 (radius v1): loader returns geometry['sdf']
     D.SDF_BALANCE = bool(a.sdf_balance)
     if a.pu_teacher and not a.evaluate_only:
@@ -1179,18 +1236,19 @@ def main():
         state = torch.load(out_dir / 'model.pt', map_location=device)
         model.load_state_dict(state['model'])
         a.flip = a.flip or state.get('args', {}).get('flip') == 'True'  # record the run's training augmentation
+        a.intensity_aug = a.intensity_aug or state.get('args', {}).get('intensity_aug') == 'True'
         name = D.eval_name('final-v2.json', a.nms, heat_record['nms'], D.FLIP_AVERAGE, FLIP_AVERAGE_EDGES)
         if FLIP_AVERAGE_EDGES and ((out_dir / name).exists() or (out_dir / name.replace('.json', '-validation-rows.pkl')).exists()):
             raise SystemExit(f'{out_dir / name} (or its validation rows) exists; not overwriting')
         final_evaluation(model, a, monitor, val_ids, device, out_dir, name=name)
         return
     if a.init_from:
-        (out_dir / 'warm-start.json').write_text(json.dumps(warm_start(model, a.init_from, device), indent=1))
-    train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip)
+        (out_dir / 'warm-start.json').write_text(json.dumps(warm_start(model, a.init_from, device, carry_heads=a.warm_start_carry_heads), indent=1))
+    train_ds = make_dataset(a.dataset, train_ids, augment=not a.no_augment, flip=a.flip, intensity_aug=a.intensity_aug)
     if MODE['radius_k']:  # 10 Dec 2026: check dataset startup instead of step 1 (safe for mixed radius/no-radius batches)
         probe_n = min(len(train_ds), 32)
         assert any('guide_radius_mm' in (train_ds[i][4][0] or {}) for i in range(probe_n)), '--radius-controls needs a cache with guide_radius_mm'
-    opt =torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
+    opt =torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=D.WEIGHT_DECAY)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=a.updates, pct_start=0.05)
     sampler = torch.utils.data.RandomSampler(train_ds, replacement=True, num_samples=a.updates * a.batch)
     loader = torch.utils.data.DataLoader(train_ds, batch_size=a.batch, sampler=sampler, num_workers=a.workers,
@@ -1213,7 +1271,7 @@ def main():
             off_loss = off_loss + D.graph_offset_loss(out, nodes, edges, geometry, device, a.train_peak_threshold)
         elif D.OFFSET_MODE in D.TIP_MODES:  # 4 Dec 2026: replaces the offset term (ball included)
             off_loss = D.tip_mode_loss(out, nodes, edges, geometry, device)
-        line_loss = F.binary_cross_entropy_with_logits(out[:, 4:5].float(), line_t, pos_weight=torch.tensor(5.0, device=device))
+        line_loss = D.centreline_objective(model, out, line_t)  # default: the BCE of every earlier run (15 Dec 2026)
         feats, heat, prob = out[:, 5:].float(), out[:, :1].float().sigmoid().detach(), out[:, 4].float().sigmoid().detach()
         sources = [('gt', None)] + ([('pred', D.peaks(out.detach(), a.train_peak_threshold, anchors=MODE['bridge']))] if step > a.warmup_gt else [])
         edge_terms, geo_terms, traced_counts, pass_terms, role_terms, role_hits, rad_terms = [], [], [], [], [], [], []
@@ -1249,7 +1307,10 @@ def main():
                             mp = D.match(c @ metric.T, gt_vox @ metric.T)
                 cands.append(c)
                 maps.append(mp)
-            contacts, dist, label = traced_pairs(prob, cands, anchors)
+            if WARMUP_KNN_ONLY and step <= a.warmup_gt:  # 14 Dec 2026, opt-in: 16-NN chords only, no tracing, in the warm-up
+                contacts, dist, label = [dict() for _ in cands], [None] * len(cands), [None] * len(cands)
+            else:
+                contacts, dist, label = traced_pairs(prob, cands, anchors)
             for b in range(len(images)):
                 metric = geometry[b]['metric'].to(device) / SIZE
                 res = patch_terms(model, feats[b], heat[b], cands[b], nodes[b].to(device) * SIZE, edges[b].to(device),
@@ -1276,7 +1337,7 @@ def main():
         else:
             rad_loss = torch.cat(rad_terms).mean() if rad_terms else out.sum() * 0
         sdf_l = D.sdf_loss(model, out, geometry, device) if a.sdf_weight > 0 else out.sum() * 0
-        loss = (node_loss + off_loss + line_loss + edge_loss + geo_loss + pass_loss + role_loss + a.radius_weight * rad_loss
+        loss = (D.NODE_WEIGHT * node_loss + off_loss + line_loss + edge_loss + geo_loss + pass_loss + role_loss + a.radius_weight * rad_loss
                 + a.sdf_weight * sdf_l)
         if model.context_stream:  # 10 Dec 2026 (T2): auxiliary centreline BCE of the context stream (default path unchanged)
             ctx_l = D.context_aux_loss(model, geometry, device)
@@ -1300,6 +1361,8 @@ def main():
             print('STEP ' + json.dumps(row), flush=True)
         if a.eval_every and (step % a.eval_every == 0 or step == a.updates):
             D.log_curve(out_dir, step, start, D.curve_point(predict, model, a, *curve_ds, device, plain))
+        D.save_checkpoint(model, a, out_dir, step)  # 16 Dec 2026: --save-every, opt-in
+    D.record_end_fixes(model, a, monitor, device, out_dir)  # 15 Dec 2026: no-op for default runs
     torch.save(dict(model=model.state_dict(), args={k: str(v) for k, v in vars(a).items()}), out_dir / 'model.pt')
     final_evaluation(model, a, monitor, val_ids, device, out_dir, name=D.eval_name('final.json', a.nms, a.nms, D.FLIP_AVERAGE, FLIP_AVERAGE_EDGES))
 

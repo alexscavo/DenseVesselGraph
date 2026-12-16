@@ -50,10 +50,12 @@ SDF_TARGET = False  # 8 Dec 2026 (radius v1, opt-in): datasets also return geome
 CONTEXT_STREAM = False
 
 
-def make_dataset(dataset, ids, augment, flip=False):
-    """flip: also random axis flips in the training augmentation (13 Nov 2026; default off = every earlier run)."""
+def make_dataset(dataset, ids, augment, flip=False, intensity_aug=False):
+    """flip: also random axis flips in the training augmentation (13 Nov 2026; default off = every earlier run).
+    intensity_aug: opt-in mild gamma + contrast jitter before foreground_mean subtraction (12 Dec 2026; default off)."""
     ds = SyntheticMRIDataset(records(dataset, ids), augment=augment, zoom_range=None,
-                             spline_controls=8, foreground_mean=0.33335259556770325, flip=flip)
+                             spline_controls=8, foreground_mean=0.33335259556770325,
+                             flip=flip, intensity_aug=intensity_aug)
     ds.sdf_target = SDF_TARGET
     ds.context_stream = CONTEXT_STREAM
     return ds

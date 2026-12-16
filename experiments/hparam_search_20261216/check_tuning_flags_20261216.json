@@ -1,0 +1,107 @@
+{
+ "1_defaults": {
+  "passed": true
+ },
+ "2_configure": {
+  "passed": true,
+  "values": {
+   "default": [
+    1.0,
+    5.0,
+    0.0001
+   ],
+   "--node-weight 2 --centreline-pos-weight 3 --weight-decay 1e-3": [
+    2.0,
+    3.0,
+    0.001
+   ]
+  }
+ },
+ "3_centreline_pos_weight": {
+  "passed": true,
+  "pw3": 1.101224422454834,
+  "pw5": 1.411940097808838
+ },
+ "units_passed": true,
+ "default_stage1_bit_identical": {
+  "passed": true,
+  "log_equal": true,
+  "tensors_equal": true,
+  "differing": [],
+  "final_equal": true,
+  "no_checkpoints": true,
+  "steps": 4
+ },
+ "T_stage1": {
+  "passed": true,
+  "args_recorded": true,
+  "checkpoint_at_2_only": true,
+  "checkpoint_differs_from_final": true,
+  "first_step_node_loss_equal": true,
+  "first_T": {
+   "step": 1,
+   "node": 3.3766095638275146,
+   "offset": 0.7007104158401489,
+   "centerline": 0.7248317003250122,
+   "edge": 1.0416738986968994,
+   "geometry_mm": 1.3619921207427979,
+   "sdf": -0.0,
+   "predicted_candidates": false
+  },
+  "first_default": {
+   "step": 1,
+   "node": 3.3766095638275146,
+   "offset": 0.7007104158401489,
+   "centerline": 0.7311954498291016,
+   "edge": 1.0416738986968994,
+   "geometry_mm": 1.3619921207427979,
+   "sdf": -0.0,
+   "predicted_candidates": false
+  }
+ },
+ "default_stage2_bit_identical": {
+  "passed": true,
+  "log_equal": true,
+  "tensors_equal": true,
+  "differing": [],
+  "final_equal": true,
+  "no_checkpoints": true,
+  "steps": 4
+ },
+ "T_stage2": {
+  "passed": true,
+  "args_recorded": true,
+  "checkpoint_at_2_only": true,
+  "checkpoint_differs_from_final": true,
+  "first_step_node_loss_equal": true,
+  "first_T": {
+   "step": 1,
+   "node": 0.9069280624389648,
+   "centerline": 0.018520528450608253,
+   "edge": 0.8802914023399353,
+   "passthrough": -0.0,
+   "role": -0.0,
+   "role_accuracy": 0.0,
+   "geometry_mm": 0.7012984156608582,
+   "radius_l1_log": 0.22123759984970093,
+   "sdf": -0.0,
+   "traced_pair_fraction": 0.5994897931814194,
+   "predicted_candidates": false
+  },
+  "first_default": {
+   "step": 1,
+   "node": 0.9069280624389648,
+   "centerline": 0.02032528817653656,
+   "edge": 0.8802914023399353,
+   "passthrough": -0.0,
+   "role": -0.0,
+   "role_accuracy": 0.0,
+   "geometry_mm": 0.7012984156608582,
+   "radius_l1_log": 0.22123759984970093,
+   "sdf": -0.0,
+   "traced_pair_fraction": 0.5994897931814194,
+   "predicted_candidates": false
+  }
+ },
+ "all_passed": true
+}

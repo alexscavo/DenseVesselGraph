@@ -1,0 +1,389 @@
+{
+ "edge_threshold": 0.7,
+ "gt|all": {
+  "mae_mm": {
+   "a": 0.2307,
+   "b": 0.2281,
+   "diff": 0.0026,
+   "ci95": [
+    -0.0058,
+    0.0095
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2061,
+   "b": 0.2019,
+   "diff": 0.0043,
+   "ci95": [
+    0.0016,
+    0.007
+   ],
+   "boot_kept": 2000,
+   "a_better": 1,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|0-1mm": {
+  "mae_mm": {
+   "a": 0.1471,
+   "b": 0.1438,
+   "diff": 0.0033,
+   "ci95": [
+    0.0019,
+    0.0045
+   ],
+   "boot_kept": 2000,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.226,
+   "b": 0.2213,
+   "diff": 0.0047,
+   "ci95": [
+    0.0024,
+    0.0068
+   ],
+   "boot_kept": 2000,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|1-2mm": {
+  "mae_mm": {
+   "a": 0.2305,
+   "b": 0.2266,
+   "diff": 0.0039,
+   "ci95": [
+    -0.0024,
+    0.0127
+   ],
+   "boot_kept": 2000,
+   "a_better": 5,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1775,
+   "b": 0.1741,
+   "diff": 0.0034,
+   "ci95": [
+    -0.001,
+    0.0095
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|2-3mm": {
+  "mae_mm": {
+   "a": 0.4028,
+   "b": 0.3766,
+   "diff": 0.0261,
+   "ci95": [
+    0.0091,
+    0.046
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.172,
+   "b": 0.162,
+   "diff": 0.01,
+   "ci95": [
+    0.0026,
+    0.0185
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|3-5mm": {
+  "mae_mm": {
+   "a": 0.6114,
+   "b": 0.6195,
+   "diff": -0.0081,
+   "ci95": [
+    -0.1364,
+    0.0845
+   ],
+   "boot_kept": 2000,
+   "a_better": 5,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1625,
+   "b": 0.1616,
+   "diff": 0.0009,
+   "ci95": [
+    -0.0306,
+    0.0237
+   ],
+   "boot_kept": 2000,
+   "a_better": 5,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|5-8mm": {
+  "mae_mm": {
+   "a": 1.2234,
+   "b": 1.2609,
+   "diff": -0.0374,
+   "ci95": [
+    -0.3687,
+    0.297
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1872,
+   "b": 0.194,
+   "diff": -0.0068,
+   "ci95": [
+    -0.0571,
+    0.0428
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|8-1000000000.0mm": {
+  "mae_mm": {
+   "a": 2.5793,
+   "b": 2.711,
+   "diff": -0.1316,
+   "ci95": [
+    -0.5208,
+    0.8292
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 7
+  },
+  "rel": {
+   "a": 0.2267,
+   "b": 0.2266,
+   "diff": 0.0001,
+   "ci95": [
+    -0.0308,
+    0.0807
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 7
+  }
+ },
+ "pred_accepted|all": {
+  "mae_mm": {
+   "a": 0.1832,
+   "b": 0.1837,
+   "diff": -0.0006,
+   "ci95": [
+    -0.0027,
+    0.0011
+   ],
+   "boot_kept": 2000,
+   "a_better": 4,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2037,
+   "b": 0.1997,
+   "diff": 0.004,
+   "ci95": [
+    0.0017,
+    0.0066
+   ],
+   "boot_kept": 2000,
+   "a_better": 1,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|0-1mm": {
+  "mae_mm": {
+   "a": 0.1638,
+   "b": 0.1612,
+   "diff": 0.0026,
+   "ci95": [
+    0.0002,
+    0.0043
+   ],
+   "boot_kept": 2000,
+   "a_better": 1,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2474,
+   "b": 0.2432,
+   "diff": 0.0041,
+   "ci95": [
+    -0.0003,
+    0.0076
+   ],
+   "boot_kept": 2000,
+   "a_better": 1,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|1-2mm": {
+  "mae_mm": {
+   "a": 0.1951,
+   "b": 0.1949,
+   "diff": 0.0001,
+   "ci95": [
+    -0.0046,
+    0.0044
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1532,
+   "b": 0.1514,
+   "diff": 0.0018,
+   "ci95": [
+    -0.0027,
+    0.0055
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|2-3mm": {
+  "mae_mm": {
+   "a": 0.2922,
+   "b": 0.2824,
+   "diff": 0.0097,
+   "ci95": [
+    -0.0186,
+    0.0345
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1282,
+   "b": 0.1233,
+   "diff": 0.0049,
+   "ci95": [
+    -0.0056,
+    0.0168
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|3-5mm": {
+  "mae_mm": {
+   "a": 0.4152,
+   "b": 0.6137,
+   "diff": -0.1985,
+   "ci95": [
+    -0.3534,
+    -0.0435
+   ],
+   "boot_kept": 2000,
+   "a_better": 4,
+   "patients": 8,
+   "patients_with_weight": 5
+  },
+  "rel": {
+   "a": 0.1213,
+   "b": 0.1748,
+   "diff": -0.0535,
+   "ci95": [
+    -0.0845,
+    -0.0142
+   ],
+   "boot_kept": 2000,
+   "a_better": 4,
+   "patients": 8,
+   "patients_with_weight": 5
+  }
+ },
+ "pred_accepted|5-8mm": {
+  "mae_mm": {
+   "a": 0.5307,
+   "b": 0.6901,
+   "diff": -0.1594,
+   "ci95": [
+    -0.1623,
+    -0.1583
+   ],
+   "boot_kept": 1173,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 0
+  },
+  "rel": {
+   "a": 0.0928,
+   "b": 0.1224,
+   "diff": -0.0295,
+   "ci95": [
+    -0.0324,
+    -0.0224
+   ],
+   "boot_kept": 1173,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 0
+  }
+ },
+ "pred_accepted|8-1000000000.0mm": {
+  "mae_mm": {
+   "a": null,
+   "b": null,
+   "diff": null,
+   "ci95": null,
+   "boot_kept": 0,
+   "a_better": null,
+   "patients": 8,
+   "note": "no GT length in this bin for at least one run"
+  },
+  "rel": {
+   "a": null,
+   "b": null,
+   "diff": null,
+   "ci95": null,
+   "boot_kept": 0,
+   "a_better": null,
+   "patients": 8,
+   "note": "no GT length in this bin for at least one run"
+  }
+ }
+}

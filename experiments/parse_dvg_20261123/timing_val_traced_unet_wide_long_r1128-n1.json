@@ -1,0 +1,99 @@
+{
+ "model": "DenseVesselGraph (ours)",
+ "entry": "PARSE-simp2",
+ "run": "traced_unet_wide_long_r1128",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8
+ },
+ "decodings": {
+  "flipavg": {
+   "nms": 5,
+   "flip_average": true,
+   "flip_average_edges": true
+  },
+  "single": {
+   "nms": 5,
+   "flip_average": false,
+   "flip_average_edges": false
+  }
+ },
+ "host": "jzxh002",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.3.1",
+ "workers": 8,
+ "batch": 8,
+ "parameters": 19437440,
+ "parameters_by_module": {
+  "unet": 15567741,
+  "corridor": 276672,
+  "edge_head": 1788161,
+  "heads": 1804866
+ },
+ "weights_gb": 0.07316255569458008,
+ "mean_load_normalise_seconds": 5.376926266937517,
+ "summary": {
+  "flipavg": {
+   "mean_seconds": 178.5948442670051,
+   "mean_ms_per_position": 34.45116594656734,
+   "max_peak_allocated_gb": 3.566895008087158,
+   "max_peak_reserved_gb": 4.365234375,
+   "counts_equal_saved": 1
+  },
+  "single": {
+   "mean_seconds": 41.87096833996475,
+   "mean_ms_per_position": 8.076961485332706,
+   "max_peak_allocated_gb": 2.3953299522399902,
+   "max_peak_reserved_gb": 4.365234375
+  }
+ },
+ "warm_up": {
+  "flipavg": {
+   "positions": 64,
+   "seconds": 3.9321810810361058,
+   "peak_allocated_gb": 3.531498432159424,
+   "peak_reserved_gb": 4.36328125
+  },
+  "single": {
+   "positions": 64,
+   "seconds": 0.9440544780809432,
+   "peak_allocated_gb": 2.357903480529785,
+   "peak_reserved_gb": 4.36328125
+  }
+ },
+ "volumes": [
+  {
+   "patient": "000239",
+   "shape": [
+    714,
+    714,
+    658
+   ],
+   "positions": 5184,
+   "load_normalise_seconds": 5.376926266937517,
+   "flipavg": {
+    "seconds": 178.5948442670051,
+    "ms_per_position": 34.45116594656734,
+    "peak_allocated_gb": 3.566895008087158,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 6858,
+    "edges": 3641,
+    "saved_nodes": 6858,
+    "saved_edges": 3641
+   },
+   "single": {
+    "seconds": 41.87096833996475,
+    "ms_per_position": 8.076961485332706,
+    "peak_allocated_gb": 2.3953299522399902,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 7492,
+    "edges": 4225
+   },
+   "order": [
+    "flipavg",
+    "single"
+   ]
+  }
+ ],
+ "note": "every grid position of the volume (no empty-patch skipping); stitching timed separately on CPU"
+}

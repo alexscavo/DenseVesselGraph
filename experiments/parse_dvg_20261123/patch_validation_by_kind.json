@@ -1,0 +1,52 @@
+{
+ "run": "PARSE-simp2/traced_unet_wide_long_r1128",
+ "decoding": "final-v2-nms5-flipavg-edges",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8
+ },
+ "by_kind": {
+  "artery": {
+   "patches": 768,
+   "node_p": 0.7721061093247589,
+   "node_r": 0.46205652435357786,
+   "node_f1": 0.5781355804679859,
+   "edge_p": 0.5351693338295497,
+   "edge_r": 0.22876232898504614,
+   "edge_f1": 0.3205171068761841,
+   "pred_nodes_per_patch": 6.479166666666667,
+   "pred_edges_per_patch": 3.4986979166666665,
+   "patches_with_any_node": 0.9075520833333334,
+   "patches_with_any_edge": 0.65234375,
+   "gt_nodes_per_patch": 10.826822916666666
+  },
+  "empty": {
+   "patches": 256,
+   "node_p": 0.0,
+   "node_r": 0.0,
+   "node_f1": 0.0,
+   "edge_p": 0.0,
+   "edge_r": 0.0,
+   "edge_f1": 0.0,
+   "pred_nodes_per_patch": 0.02734375,
+   "pred_edges_per_patch": 0.00390625,
+   "patches_with_any_node": 0.01171875,
+   "patches_with_any_edge": 0.00390625,
+   "gt_nodes_per_patch": 0.0
+  },
+  "all": {
+   "patches": 1024,
+   "node_p": 0.771021473008228,
+   "node_r": 0.46205652435357786,
+   "node_f1": 0.5778312528199729,
+   "edge_p": 0.5349702380952381,
+   "edge_r": 0.22876232898504614,
+   "edge_f1": 0.3204813906841988,
+   "pred_nodes_per_patch": 4.8662109375,
+   "pred_edges_per_patch": 2.625,
+   "patches_with_any_node": 0.68359375,
+   "patches_with_any_edge": 0.490234375,
+   "gt_nodes_per_patch": 8.1201171875
+  }
+ }
+}

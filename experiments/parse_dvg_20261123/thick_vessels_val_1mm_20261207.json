@@ -1,0 +1,84 @@
+{
+ "definition": "Does fuse-and-decode miss the thick PARSE vessels? (7 Dec 2026, CPU, validation only, diagnostic: nothing chosen.)\n\nUser question: the big central vessel joining the two lungs is never predicted; is it because it is bigger than the\npatch (64^3 voxels at 0.5 mm = 32 mm)?\nPer validation volume: the raw GT tree (Trexplorer's centrelines, per-point radius in mm, vessel_graph_tool\nimport_source, no simplification) sampled every 0.5 mm; the frozen fuse-and-decode prediction (densevesselgraph/2\nexport, the model's own splines) sampled every 0.25 mm. For each GT sample: distance to the nearest predicted sample,\nand the averaged centreline probability the decoder saved (<subject>-centreline.npz, p*255) at its voxel.\nPooled over volumes, by GT radius bin: GT length, share covered within 1.5 mm (the scorer's tolerance) and within\nmax(1.5 mm, radius) (inside the vessel), share where the map >= 0.5 (the decoder's TAU), and the map median.\nusage: parse_thick_vessels_20261207.py --out JSON [--fd DIR --map-root DIR]  (test 2: the 1 mm decode and its resampled seg grid)\n",
+ "patch_mm": 32.0,
+ "bins": [
+  {
+   "radius_mm": [
+    0,
+    1
+   ],
+   "gt_length_mm": 66509.0,
+   "share_of_gt_length": 0.5934938673162984,
+   "covered_1p5mm": 0.03122133846547084,
+   "covered_within_radius": 0.03122133846547084,
+   "map_ge_0p5": 0.11190966636094363,
+   "map_median": 0.03137254901960784,
+   "volumes_with_any": 8
+  },
+  {
+   "radius_mm": [
+    1,
+    2
+   ],
+   "gt_length_mm": 36448.0,
+   "share_of_gt_length": 0.32524416960027125,
+   "covered_1p5mm": 0.2800153643546971,
+   "covered_within_radius": 0.2829922080772608,
+   "map_ge_0p5": 0.6524637840210711,
+   "map_median": 0.7176470588235294,
+   "volumes_with_any": 8
+  },
+  {
+   "radius_mm": [
+    2,
+    3
+   ],
+   "gt_length_mm": 5336.5,
+   "share_of_gt_length": 0.04762032240649275,
+   "covered_1p5mm": 0.5376182891408227,
+   "covered_within_radius": 0.5966457415909304,
+   "map_ge_0p5": 0.874355851213342,
+   "map_median": 0.9490196078431372,
+   "volumes_with_any": 8
+  },
+  {
+   "radius_mm": [
+    3,
+    5
+   ],
+   "gt_length_mm": 1886.0,
+   "share_of_gt_length": 0.01682974385058471,
+   "covered_1p5mm": 0.24019088016967127,
+   "covered_within_radius": 0.3465005302226935,
+   "map_ge_0p5": 0.6675503711558854,
+   "map_median": 0.7019607843137254,
+   "volumes_with_any": 8
+  },
+  {
+   "radius_mm": [
+    5,
+    8
+   ],
+   "gt_length_mm": 995.5,
+   "share_of_gt_length": 0.008883356311377032,
+   "covered_1p5mm": 0.0873932697137117,
+   "covered_within_radius": 0.1496735308890005,
+   "map_ge_0p5": 0.5158211953792065,
+   "map_median": 0.5215686274509804,
+   "volumes_with_any": 8
+  },
+  {
+   "radius_mm": [
+    8,
+    100
+   ],
+   "gt_length_mm": 888.5,
+   "share_of_gt_length": 0.007928540514975884,
+   "covered_1p5mm": 0.0005627462014631402,
+   "covered_within_radius": 0.028137310073157007,
+   "map_ge_0p5": 0.4845244794597636,
+   "map_median": 0.4745098039215686,
+   "volumes_with_any": 8
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "definition": "Test 1 (7 Dec 2026, CPU, training data only): did the model see thick PARSE vessels during training?\n\nFor every patch of the PARSE-simp2 training list (plan train_ids; 64^3 voxels at 0.5 mm = 32 mm, start from\npatch_index.csv of the original cache), the raw GT tree of its volume (Trexplorer centrelines, per-point radius in mm,\nvessel_graph_tool.import_source) sampled every 0.5 mm; a sample belongs to the patch when its voxel lies in\n[start, start + 64). Reported by radius bin: training patches containing any such GT, GT length inside training patches\n(a sample counted once per patch that contains it, i.e. what the model saw), and the same for the whole training\nvolumes (each sample once). Also, for samples of radius >= 8 mm: the share whose patch also contains a vessel wall,\ni.e. the patch is not entirely inside that vessel (any voxel outside the artery mask within the patch).\nusage: parse_thick_training_patches_20261207.py --out JSON\n",
+ "training_patches": 4096,
+ "training_volumes": 72,
+ "bins": [
+  {
+   "radius_mm": [
+    0,
+    1
+   ],
+   "training_patches_with": 2964,
+   "share_of_training_patches": 0.7236328125,
+   "gt_mm_seen_in_patches": 90115.0,
+   "gt_mm_in_training_volumes": 355917.0,
+   "share_of_training_volume_gt": 0.49341874055995294
+  },
+  {
+   "radius_mm": [
+    1,
+    2
+   ],
+   "training_patches_with": 2181,
+   "share_of_training_patches": 0.532470703125,
+   "gt_mm_seen_in_patches": 69096.5,
+   "gt_mm_in_training_volumes": 273885.5,
+   "share_of_training_volume_gt": 0.3796959360402369
+  },
+  {
+   "radius_mm": [
+    2,
+    3
+   ],
+   "training_patches_with": 668,
+   "share_of_training_patches": 0.1630859375,
+   "gt_mm_seen_in_patches": 14524.5,
+   "gt_mm_in_training_volumes": 53469.0,
+   "share_of_training_volume_gt": 0.07412572773708512
+  },
+  {
+   "radius_mm": [
+    3,
+    5
+   ],
+   "training_patches_with": 283,
+   "share_of_training_patches": 0.069091796875,
+   "gt_mm_seen_in_patches": 5607.5,
+   "gt_mm_in_training_volumes": 20339.0,
+   "share_of_training_volume_gt": 0.028196584496522736
+  },
+  {
+   "radius_mm": [
+    5,
+    8
+   ],
+   "training_patches_with": 143,
+   "share_of_training_patches": 0.034912109375,
+   "gt_mm_seen_in_patches": 2657.0,
+   "gt_mm_in_training_volumes": 9760.5,
+   "share_of_training_volume_gt": 0.01353128290369783
+  },
+  {
+   "radius_mm": [
+    8,
+    100
+   ],
+   "training_patches_with": 101,
+   "share_of_training_patches": 0.024658203125,
+   "gt_mm_seen_in_patches": 2048.5,
+   "gt_mm_in_training_volumes": 7957.5,
+   "share_of_training_volume_gt": 0.011031728262504531
+  }
+ ],
+ "radius_ge_8mm_samples_in_patches_with_a_wall": [
+  4097,
+  4097
+ ]
+}

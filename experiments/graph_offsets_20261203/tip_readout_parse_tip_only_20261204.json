@@ -1,0 +1,72 @@
+{
+ "entry": "PARSE-simp2",
+ "mode": "tip_only",
+ "run": "spline6_unet_wide_long_r1128",
+ "held_patches": 256,
+ "thresholds": {
+  "vol": 0.2,
+  "patch": 0.3
+ },
+ "matching": {
+  "tips_before_vol": 213,
+  "tips_before_patch": 22,
+  "tips_dedup_vol": 183,
+  "tips_dedup_patch": 21,
+  "tips_nodedup_vol": 192,
+  "tips_nodedup_patch": 22,
+  "junc_before_vol": 217,
+  "junc_before_patch": 140,
+  "junc_dedup_vol": 215,
+  "junc_dedup_patch": 138,
+  "junc_nodedup_vol": 220,
+  "junc_nodedup_patch": 142,
+  "exit_before_vol": 753,
+  "exit_before_patch": 683,
+  "exit_dedup_vol": 747,
+  "exit_dedup_patch": 680,
+  "exit_nodedup_vol": 753,
+  "exit_nodedup_patch": 683,
+  "pred_before_vol": 2837,
+  "pred_before_patch": 1347,
+  "pred_dedup_vol": 2385,
+  "pred_dedup_patch": 1261,
+  "pred_nodedup_vol": 2837,
+  "pred_nodedup_patch": 1347,
+  "rescued_dedup_vol": 13,
+  "rescued_dedup_patch": 2,
+  "lost_dedup_vol": 43,
+  "lost_dedup_patch": 3,
+  "rescued_nodedup_vol": 15,
+  "rescued_nodedup_patch": 2,
+  "lost_nodedup_vol": 36,
+  "lost_nodedup_patch": 2
+ },
+ "lost_tip_buckets": {
+  "dedup_vol": {
+   "a": 6,
+   "b": 36,
+   "c": 1,
+   "d": 0
+  },
+  "dedup_patch": {
+   "a": 1,
+   "b": 2,
+   "c": 0,
+   "d": 0
+  },
+  "nodedup_vol": {
+   "a": 0,
+   "b": 35,
+   "c": 1,
+   "d": 0
+  },
+  "nodedup_patch": {
+   "a": 0,
+   "b": 2,
+   "c": 0,
+   "d": 0
+  }
+ },
+ "parse_go": false,
+ "ixi_hold": false
+}

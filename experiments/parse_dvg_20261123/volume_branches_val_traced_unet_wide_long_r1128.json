@@ -1,0 +1,237 @@
+{
+ "mode": "val",
+ "export": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/spline_export_20261128/PARSE-simp2-traced_unet_wide_long_r1128",
+ "trexplorer_dump": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/graph-competitors/trexplorer-super/parse-ddp-r2-cache72-20261126/val_compare_L500.pkl",
+ "mean_over_volumes": {
+  "ours": {
+   "precision": 0.6697430340808354,
+   "recall": 0.1891283853416206,
+   "f1": 0.2893761947564017,
+   "pred_branches": 360.625,
+   "gt_branches": 1287.625
+  },
+  "trexplorer": {
+   "precision": 0.6353278296277401,
+   "recall": 0.1270266538557729,
+   "f1": 0.19013810310426388,
+   "pred_branches": 258.75,
+   "gt_branches": 1287.625
+  }
+ },
+ "ours_minus_trexplorer": {
+  "precision": {
+   "point": 0.03441520445309516,
+   "ci95": [
+    -0.03658138222711591,
+    0.10758585176162558
+   ],
+   "ours_better": 5,
+   "volumes": 8
+  },
+  "recall": {
+   "point": 0.062101731485847744,
+   "ci95": [
+    0.014920123033614145,
+    0.10408746306705806
+   ],
+   "ours_better": 6,
+   "volumes": 8
+  },
+  "f1": {
+   "point": 0.0992380916521378,
+   "ci95": [
+    0.044784003273668126,
+    0.14729976451593796
+   ],
+   "ours_better": 6,
+   "volumes": 8
+  }
+ },
+ "volumes": [
+  {
+   "patient": "000239",
+   "ours": {
+    "tp": 257,
+    "fp": 169,
+    "fn": 1001,
+    "precision": 0.6032863849765259,
+    "recall": 0.20429252782193957,
+    "f1": 0.30522565320665085,
+    "pred_branches": 426,
+    "gt_branches": 1258
+   },
+   "trexplorer": {
+    "tp": 77,
+    "fp": 64,
+    "fn": 1181,
+    "precision": 0.5460992907801419,
+    "recall": 0.06120826709062003,
+    "f1": 0.11007862759113654,
+    "pred_branches": 141,
+    "gt_branches": 1258
+   }
+  },
+  {
+   "patient": "000242",
+   "ours": {
+    "tp": 208,
+    "fp": 64,
+    "fn": 986,
+    "precision": 0.7647058823529411,
+    "recall": 0.17420435510887772,
+    "f1": 0.2837653478854025,
+    "pred_branches": 272,
+    "gt_branches": 1194
+   },
+   "trexplorer": {
+    "tp": 133,
+    "fp": 110,
+    "fn": 1061,
+    "precision": 0.5473251028806584,
+    "recall": 0.11139028475711893,
+    "f1": 0.18510786360473205,
+    "pred_branches": 243,
+    "gt_branches": 1194
+   }
+  },
+  {
+   "patient": "000245",
+   "ours": {
+    "tp": 320,
+    "fp": 177,
+    "fn": 1112,
+    "precision": 0.6438631790744467,
+    "recall": 0.22346368715083798,
+    "f1": 0.33177812337998963,
+    "pred_branches": 497,
+    "gt_branches": 1432
+   },
+   "trexplorer": {
+    "tp": 124,
+    "fp": 91,
+    "fn": 1308,
+    "precision": 0.5767441860465117,
+    "recall": 0.08659217877094973,
+    "f1": 0.15057680631451123,
+    "pred_branches": 215,
+    "gt_branches": 1432
+   }
+  },
+  {
+   "patient": "000247",
+   "ours": {
+    "tp": 216,
+    "fp": 42,
+    "fn": 1163,
+    "precision": 0.8372093023255814,
+    "recall": 0.15663524292965916,
+    "f1": 0.2638973732437385,
+    "pred_branches": 258,
+    "gt_branches": 1379
+   },
+   "trexplorer": {
+    "tp": 134,
+    "fp": 19,
+    "fn": 1245,
+    "precision": 0.8758169934640523,
+    "recall": 0.09717186366932559,
+    "f1": 0.17493472584856395,
+    "pred_branches": 153,
+    "gt_branches": 1379
+   }
+  },
+  {
+   "patient": "000255",
+   "ours": {
+    "tp": 181,
+    "fp": 183,
+    "fn": 606,
+    "precision": 0.49725274725274726,
+    "recall": 0.22998729351969505,
+    "f1": 0.31450912250217206,
+    "pred_branches": 364,
+    "gt_branches": 787
+   },
+   "trexplorer": {
+    "tp": 214,
+    "fp": 347,
+    "fn": 573,
+    "precision": 0.38146167557932265,
+    "recall": 0.2719186785260483,
+    "f1": 0.31750741839762614,
+    "pred_branches": 561,
+    "gt_branches": 787
+   }
+  },
+  {
+   "patient": "000261",
+   "ours": {
+    "tp": 189,
+    "fp": 184,
+    "fn": 697,
+    "precision": 0.5067024128686327,
+    "recall": 0.21331828442437922,
+    "f1": 0.3002382843526608,
+    "pred_branches": 373,
+    "gt_branches": 886
+   },
+   "trexplorer": {
+    "tp": 217,
+    "fp": 256,
+    "fn": 669,
+    "precision": 0.4587737843551797,
+    "recall": 0.24492099322799096,
+    "f1": 0.31935246504782927,
+    "pred_branches": 473,
+    "gt_branches": 886
+   }
+  },
+  {
+   "patient": "000263",
+   "ours": {
+    "tp": 194,
+    "fp": 107,
+    "fn": 1308,
+    "precision": 0.6445182724252492,
+    "recall": 0.12916111850865514,
+    "f1": 0.21519689406544648,
+    "pred_branches": 301,
+    "gt_branches": 1502
+   },
+   "trexplorer": {
+    "tp": 85,
+    "fp": 26,
+    "fn": 1417,
+    "precision": 0.7657657657657657,
+    "recall": 0.05659121171770972,
+    "f1": 0.10539367637941723,
+    "pred_branches": 111,
+    "gt_branches": 1502
+   }
+  },
+  {
+   "patient": "000273",
+   "ours": {
+    "tp": 339,
+    "fp": 55,
+    "fn": 1524,
+    "precision": 0.8604060913705583,
+    "recall": 0.1819645732689211,
+    "f1": 0.3003987594151528,
+    "pred_branches": 394,
+    "gt_branches": 1863
+   },
+   "trexplorer": {
+    "tp": 161,
+    "fp": 12,
+    "fn": 1702,
+    "precision": 0.930635838150289,
+    "recall": 0.08641975308641975,
+    "f1": 0.1581532416502947,
+    "pred_branches": 173,
+    "gt_branches": 1863
+   }
+  }
+ ],
+ "definition": "reconstructed: branches = chains between nodes of degree != 2; scoring = Trexplorer calculate_scores_branch (80% of GT branch points within 1.5 voxels by one predicted branch)"
+}

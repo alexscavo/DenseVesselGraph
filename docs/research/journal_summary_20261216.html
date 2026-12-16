@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dense vessel graph: journal notes</title>
+<meta name="claude:search" content="A research summary page for a journal paper on 3D vessel graph extraction. It shows the current two-stage detect-and-trace architecture as a diagram, the locked training recipe, validation results on six datasets, a comparison with competitor methods, what was tried and not adopted, open decisions and a draft paper outline. White page with dark ink and an arterial red accent, like a lab notebook or a methods brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#4b5560,#a7b1bb);
+--red:light-dark(#b3122e,#ff5a6e);--slate:light-dark(#46566a,#9fb2c8);--pale:light-dark(#c9d2dc,#4a5662);
+--band:light-dark(#f3f1ec,#171d23);--line:light-dark(#dfe3e8,#2a333c);--yel:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--band)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;margin:0 0 10px;font-weight:800}
+h3{font-size:18px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:78ch}
+.small{font-size:13.5px;color:var(--mut)}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:6px 18px;white-space:nowrap;padding:12px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 0;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+a{color:var(--red)}
+code{font-size:.9em;overflow-wrap:anywhere;background:var(--band);padding:1px 4px;border-radius:3px}
+.alt code{background:var(--bg)}
+html{scroll-padding-top:72px}
+figure{margin:18px 0 0}
+figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;max-width:90ch}
+svg.dia{width:100%;min-width:900px;height:auto;display:block;color:var(--ink)}
+svg text{font-family:Manrope,system-ui,sans-serif;fill:currentColor}
+.r{stroke:var(--red)}.rf{fill:var(--red)}.s{stroke:var(--slate)}.sf{fill:var(--slate)}.pf{fill:var(--pale)}.bf{fill:var(--band)}.bgf{fill:var(--bg)}
+.mt{fill:var(--mut)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
+.verdict div{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.verdict b{display:block;font-size:15px}
+.verdict span{font-size:14.5px;color:var(--mut)}
+.key{background:var(--yel);color:#101418;padding:0 6px;border-radius:3px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:14px;color:var(--mut)}
+td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px 40px}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:18px;background:var(--slate);border-radius:2px}
+.bar.us i{background:var(--red)}
+.bar.lt i{background:var(--pale)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.grp{margin-top:16px}
+.grp h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
+.div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,3fr) 4.6em;gap:0 10px;align-items:center;font-size:14.5px}
+.div .n{display:flex;justify-content:flex-end;border-right:2px solid var(--ink);height:20px;align-items:center}
+.div .p{display:flex;height:20px;align-items:center}
+.div i{display:block;height:16px;background:var(--slate)}
+.div .p i{background:var(--red)}
+.div b{text-align:right;font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.steps time{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px;margin-top:8px}
+.ev div{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ev b{display:block}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:10px;margin-left:6px;vertical-align:1px}
+.tg-a{background:var(--red);color:var(--bg)}
+.tg-o{border:1px solid var(--slate);color:var(--slate)}
+.tg-n{background:var(--line);color:var(--ink)}
+ol.outline{padding-left:1.3em;margin:10px 0 0}
+ol.outline>li{margin:0 0 12px;font-weight:700}
+ol.outline>li>span{display:block;font-weight:400;font-size:15px;color:var(--mut)}
+ul.tight{margin:6px 0 0;padding-left:1.15em}
+ul.tight li{margin:0 0 7px;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}
+.bar,.div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.8em}.div{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,2fr) 3.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" id="summary">
+<div class="in">
+<p class="small">Journal notes · state on 16 Dec 2026 · validation numbers only, single seed · the test splits are still unused</p>
+<h1>Dense detect-and-trace vessel graphs: the method is frozen, the paper is not yet</h1>
+<p class="lede">The architecture was frozen on 15 Dec and the within-dataset training recipe was locked on 12 Dec. It has been trained on six 3D datasets. Still to do for the Medical Image Analysis submission (early Feb 2027):</p>
+<ul class="lede">
+<li>the competitor runs;</li>
+<li>seeds;</li>
+<li>a single freeze record pointing at the 12 Dec checkpoints;</li>
+<li>the locked test evaluation;</li>
+<li>a decision on the MICCAI pretraining pillar, which did not carry over cleanly to the new model.</li>
+</ul>
+
+<figure>
+<div class="scroll">
+<svg class="dia" viewBox="0 0 1200 450" role="img" aria-label="Two-stage pipeline. Stage 1: a 64 cubed window goes through a wide U-Net that outputs node heat, sub-voxel offsets, a centreline probability and 32 feature channels. Stage 2: nodes are traced along the predicted centreline with geodesic regions, the features are sampled in a corridor along each traced path, and three heads predict edge probability, a 24-control B-spline and a radius profile. Whole volumes are decoded once from Gaussian-fused window maps.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<radialGradient id="hg"><stop offset="0" stop-color="#b3122e"/><stop offset="1" stop-color="#b3122e" stop-opacity="0"/></radialGradient></defs>
+<!-- stage labels -->
+<text x="20" y="26" font-size="15" font-weight="800">Stage 1: where are the nodes and the vessels?</text>
+<line x1="20" y1="36" x2="525" y2="36" stroke="currentColor" stroke-width="1.5"/>
+<text x="560" y="26" font-size="15" font-weight="800">Stage 2: which nodes connect, and along what curve?</text>
+<line x1="560" y1="36" x2="1180" y2="36" stroke="currentColor" stroke-width="1.5"/>
+<!-- cube -->
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="28" y="125" width="100" height="100" class="bgf"/>
+<path d="M28 125l24-24h100l-24 24M128 225l24-24V101"/>
+</g>
+<path d="M36 214C66 196 58 170 88 160S120 132 146 112M88 160C104 176 112 196 126 208" fill="none" class="r" stroke-width="4" stroke-linecap="round"/>
+<text x="28" y="252" font-size="13" font-weight="700">input window 64³</text>
+<text x="28" y="268" font-size="12" class="mt">isotropic, per-dataset</text>
+<text x="28" y="283" font-size="12" class="mt">spacing 0.33–1.0 mm</text>
+<line x1="152" y1="175" x2="182" y2="175" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<!-- unet -->
+<g class="sf">
+<rect x="190" y="110" width="13" height="120"/><rect x="208" y="128" width="13" height="84"/><rect x="226" y="144" width="13" height="56"/><rect x="244" y="156" width="13" height="34"/>
+<rect x="262" y="162" width="13" height="22"/>
+<rect x="280" y="156" width="13" height="34"/><rect x="298" y="144" width="13" height="56"/><rect x="316" y="128" width="13" height="84"/><rect x="334" y="110" width="13" height="120"/>
+</g>
+<g stroke="currentColor" stroke-dasharray="3 3" fill="none"><path d="M203 104h131M221 122h95M239 138h59"/></g>
+<text x="190" y="252" font-size="13" font-weight="700">U-Net wide</text>
+<text x="190" y="268" font-size="12" class="mt">MONAI BasicUNet</text>
+<text x="190" y="283" font-size="12" class="mt">15.6 M parameters</text>
+<line x1="352" y1="175" x2="372" y2="175" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<!-- maps -->
+<g stroke="currentColor" stroke-width="1" class="bf">
+<rect x="378" y="78" width="158" height="46" rx="4"/><rect x="378" y="132" width="158" height="46" rx="4"/><rect x="378" y="186" width="158" height="46" rx="4"/><rect x="378" y="240" width="158" height="46" rx="4"/>
+</g>
+<circle cx="398" cy="101" r="12" fill="url(#hg)"/><circle cx="410" cy="96" r="7" fill="url(#hg)"/>
+<g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M390 160l12-9M404 162l8-12M396 150l5 4" marker-end="url(#ah)"/></g>
+<path d="M388 222c10-14 18-18 30-26" class="r" stroke-width="3" fill="none"/>
+<g class="sf"><rect x="388" y="250" width="26" height="4"/><rect x="388" y="258" width="26" height="4"/><rect x="388" y="266" width="26" height="4"/><rect x="388" y="274" width="26" height="4"/></g>
+<text x="426" y="98" font-size="12.5" font-weight="700">node heat</text><text x="426" y="113" font-size="11.5" class="mt">σ grows with radius</text>
+<text x="426" y="152" font-size="12.5" font-weight="700">sub-voxel offsets</text><text x="426" y="167" font-size="11.5" class="mt">refine each peak</text>
+<text x="426" y="206" font-size="12.5" font-weight="700">centreline prob.</text><text x="426" y="221" font-size="11.5" class="mt">tracing domain</text>
+<text x="426" y="260" font-size="12.5" font-weight="700">32 feature ch. F</text><text x="426" y="275" font-size="11.5" class="mt">read by stage 2</text>
+<!-- arrows to stage 2 -->
+<path d="M536 101C552 101 552 150 564 158" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M536 209C552 209 554 196 564 192" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<!-- tracing -->
+<text x="570" y="70" font-size="13" font-weight="700">trace on the centreline</text>
+<ellipse cx="612" cy="222" rx="44" ry="30" class="pf" opacity=".55"/>
+<ellipse cx="672" cy="180" rx="34" ry="34" class="sf" opacity=".22"/>
+<ellipse cx="740" cy="122" rx="38" ry="28" class="pf" opacity=".55"/>
+<ellipse cx="736" cy="236" rx="40" ry="28" class="pf" opacity=".35"/>
+<path d="M580 248C620 232 642 202 668 184M668 184C694 160 720 134 756 112M668 184C700 200 728 226 760 248" fill="none" class="r" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<g stroke="currentColor" stroke-width="2" class="bgf"><circle cx="582" cy="247" r="6"/><circle cx="668" cy="184" r="7"/><circle cx="754" cy="113" r="6"/><circle cx="758" cy="247" r="6"/></g>
+<g class="rf"><path d="M626 222l5-5 5 5-5 5z"/><path d="M706 148l5-5 5 5-5 5z"/><path d="M708 213l5-5 5 5-5 5z"/></g>
+<text x="570" y="290" font-size="12" class="mt">regions touch → candidate pair</text>
+<text x="570" y="305" font-size="12" class="mt">any length, no skip pairs</text>
+<line x1="778" y1="180" x2="800" y2="180" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<!-- corridor -->
+<text x="808" y="70" font-size="13" font-weight="700">corridor along the path</text>
+<path d="M812 230C850 172 900 256 948 170" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" opacity=".10"/>
+<path d="M812 230C850 172 900 256 948 170" fill="none" class="r" stroke-width="2.5"/>
+<g stroke="currentColor" stroke-width="1.5"><line x1="820" y1="200" x2="838" y2="226"/><line x1="850" y1="190" x2="854" y2="222"/><line x1="880" y1="196" x2="880" y2="228"/><line x1="908" y1="202" x2="918" y2="230"/><line x1="928" y1="176" x2="948" y2="198"/></g>
+<text x="808" y="268" font-size="12" class="mt">F sampled 24 × 11 × 11</text>
+<text x="808" y="283" font-size="12" class="mt">±12 voxels across</text>
+<text x="808" y="298" font-size="12" class="mt">→ 3D CNN, 6,983-d pair</text>
+<!-- heads -->
+<path d="M958 180C975 180 972 104 990 104M958 180H990M958 180C975 180 972 256 990 256" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ah)"/>
+<g stroke="currentColor" stroke-width="1.2" class="bgf"><rect x="994" y="80" width="186" height="50" rx="4"/><rect x="994" y="155" width="186" height="50" rx="4"/><rect x="994" y="231" width="186" height="50" rx="4"/></g>
+<rect x="994" y="80" width="5" height="50" class="rf"/><rect x="994" y="155" width="5" height="50" class="rf"/><rect x="994" y="231" width="5" height="50" class="rf"/>
+<text x="1008" y="101" font-size="12.5" font-weight="700">edge head</text><text x="1008" y="118" font-size="11.5" class="mt">P(a–b is one vessel)</text>
+<text x="1008" y="176" font-size="12.5" font-weight="700">geometry head</text><text x="1008" y="193" font-size="11.5" class="mt">K24 B-spline → 8–24 ctrl</text>
+<text x="1008" y="252" font-size="12.5" font-weight="700">radius head</text><text x="1008" y="269" font-size="11.5" class="mt">r(t), 6 log-radius ctrl</text>
+<text x="994" y="306" font-size="12.5" font-weight="700">→ graph: nodes in mm,</text>
+<text x="994" y="321" font-size="12.5" font-weight="700">curved edges with radius</text>
+<!-- volume band -->
+<rect x="20" y="360" width="1160" height="76" rx="6" class="bf" stroke="currentColor" stroke-width="1"/>
+<text x="36" y="384" font-size="13" font-weight="800">Whole volume (fuse-and-decode)</text>
+<g font-size="12.5">
+<text x="36" y="414">overlapping 64³ windows</text>
+<text x="258" y="414">Gaussian-fused maps, 8-flip node heat</text>
+<text x="560" y="414">decode once: NMS-5 peaks, traced pairs, edge scores</text>
+<text x="958" y="414">edge threshold, 2 mm cleaning</text>
+</g>
+<g stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"><line x1="214" y1="410" x2="248" y2="410"/><line x1="516" y1="410" x2="550" y2="410"/><line x1="918" y1="410" x2="950" y2="410"/></g>
+</svg>
+</div>
+<figcaption>The locked model (12 Dec 2026). Tracing, peaks and offsets carry no gradient. The edge, geometry and radius losses reach the U-Net through the sampled feature channels F. Thresholds are the argmax of Edge F1 on held-out training volumes.</figcaption>
+</figure>
+
+<div class="verdict">
+<div><b>Frozen</b><span>Architecture since 15 Dec; within-dataset recipe since 12 Dec. Missed thin vessel ends are a documented limitation.</span></div>
+<div><b>Trained</b><span>IXI, PARSE, BRAVA, TopBrain CTA, TopBrain MRA, SyntheticMRI: whole-volume validation numbers exist for all six.</span></div>
+<div><b>Compared</b><span>PARSE only so far: ours vs nnU-Net centreline vs Trexplorer Super, on 8 validation volumes.</span></div>
+<div><b>At risk</b><span>The "plants beat roads" claim of MICCAI did not replicate on the dense model in 3D (BRAVA pilot).</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#from-miccai">From MICCAI</a><a href="#method">Method</a><a href="#recipe">Locked recipe</a><a href="#history">How we got here</a><a href="#results">Results</a><a href="#pretraining">Pretraining pillar</a><a href="#evidence">Ablation bank</a><a href="#limits">Limitations</a><a href="#open">Open decisions</a><a href="#outline">Draft outline</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="from-miccai">
+<div class="in">
+<h2>From MICCAI to journal, the paper changes its main contribution</h2>
+<p>The MICCAI paper kept RelationFormer and changed the data (plant pretraining). The journal keeps the vessel-graph task and replaces the model. The two papers share the boundary-node clipping rule and the concern for curvature. MICCAI kept curvature by retaining degree-2 nodes; the journal model puts it in a learned B-spline on each edge instead.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>MICCAI 2026 (<i>Structural Congruence Matters</i>)</th><th>Journal model (now)</th></tr></thead>
+<tbody>
+<tr><td>Model</td><td>RelationFormer: learned object queries, a relation token, Hungarian matching. Berger et al.'s transfer framework with adversarial domain adaptation</td><td>Two-stage detect-and-trace. Nodes are heatmap peaks; candidate edges come from tracing the predicted centreline; evidence is sampled along each path. No matching: training labels come from the model's own peaks, matched to GT by the evaluation rule</td></tr>
+<tr><td>What the decisions see</td><td>2×2×2 feature grid (stride 32)</td><td>Full 64³ resolution</td></tr>
+<tr><td>Edge geometry</td><td>Straight segments; curvature kept through degree-2 nodes</td><td>One clamped cubic B-spline per edge (K24, compressed to 8–24 controls within 0.5 voxel), plus a radius profile r(t)</td></tr>
+<tr><td>Ground truth</td><td>Original graphs, border-aware clipping</td><td>The same clipping; graphs simplified at 2 mm, equal to the node-matching tolerance</td></tr>
+<tr><td>Output scale</td><td>Patch graphs</td><td>Whole-volume graphs (fuse-and-decode)</td></tr>
+<tr><td>Pretraining</td><td>Plants (grapevine) vs roads, mixed then target-only training</td><td>None: trained from scratch. It already beats the pretrained RelationFormer</td></tr>
+<tr><td>Metrics</td><td>SMD, node / edge mAP and mAR, TOPO P / R</td><td>Node / edge F1 at 2 mm, Curve F1, centreline P / R, β₀ / β₁ errors, radius MAE; Trexplorer's point and branch F1 on PARSE</td></tr>
+<tr><td>Data</td><td>OctaSynth (2D), syntheticMRI, IXI label budgets; zero-shot on SMILE-UHURA and 3D OCTA</td><td>SyntheticMRI, IXI, BRAVA, TopBrain CTA / MRA, PARSE (TubeTK, SMILE-UHURA planned); a 2D twin of the pipeline</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small" style="margin-top:12px">First evidence for the switch (2 Nov, IXI validation): edge F1 0.31 vs 0.16, Curve F1 0.77 vs 0.34, SMD 0.023 vs 0.039 against the best RelationFormer, with 8–20× fewer patch exposures and no pretraining.</p>
+</div>
+</section>
+
+<section class="band alt" id="method">
+<div class="in">
+<h2>Method: every edge decision looks at the image between its two nodes</h2>
+<p>RelationFormer failed on real data for three reasons the diagnostics showed:</p>
+<ul class="tight">
+<li>nodes were not localised;</li>
+<li>the training-time matching did not match inference;</li>
+<li>edges were scored without looking at the image between their nodes.</li>
+</ul>
+<p>Each component below removes one of these causes.</p>
+<div class="two">
+<div>
+<h3>Stage 1: dense maps</h3>
+<ul class="tight">
+<li>Node heat: one Gaussian blob per GT node, σ = max(1.5 voxels, 0.5 × radius), with the CenterNet penalty-reduced focal loss (α 2, β 4). Output bias −4.6.</li>
+<li>Sub-voxel offsets (L1): in stage 2 they are supervised within 1.75 voxels of each node.</li>
+<li>Centreline map: GT paths rasterised and dilated by one voxel; BCE with positive weight 5. It shapes the features and defines where tracing may go.</li>
+<li>32 shared feature channels F, with no target of their own. They are shaped by the stage-2 losses through the sampling.</li>
+</ul>
+<h3>Traced candidates</h3>
+<ul class="tight">
+<li>Domain: centreline probability ≥ 0.5, plus a 2-voxel ball around each node.</li>
+<li>Geodesic distance from all nodes at once (GPU Bellman–Ford on 26 neighbours). The cost is 1/(p + 0.05), cheap where the vessel is confident.</li>
+<li>Two nodes become a candidate when their regions touch. There is no distance limit, and a node lying between two others separates their regions, so "skip" pairs are never proposed.</li>
+<li>The path is read back by steepest descent, resampled to 64 points and pinned to the nodes.</li>
+</ul>
+</div>
+<div>
+<h3>Corridor and heads</h3>
+<ul class="tight">
+<li>F is sampled on 24 cross-sections of 11 × 11 points (±12 voxels) in a moving frame that follows the path. A 3D CNN encodes the tube, and pair geometry, node features, node heat and arc length are appended (6,983-d).</li>
+<li>Edge head: an MLP outputs P(edge).</li>
+<li>Geometry head: residuals of 22 interior controls in the local frame (scale 4 voxels), zero-initialised, so the curve starts on the traced path. Loss: chamfer to the GT path in mm, plus an arc-length penalty (λ 0.1) that removes sub-millimetre coils.</li>
+<li>Radius head: 6 log-radius controls on the same parameter t (adopted 10 Dec).</li>
+</ul>
+<h3>Training without Hungarian matching</h3>
+<ul class="tight">
+<li>Candidates come from the model's own peaks (≥ 0.2) matched one-to-one to GT within 2 mm, the evaluation rule, and from GT nodes jittered by 0.5 mm. Every pair touching an unmatched peak is a negative.</li>
+<li>Stage 1 trains on 16-NN pairs along straight chords (60k updates, lr 1e-3, the first 2k updates on GT nodes only). Stage 2 adds tracing (7.5k updates, lr 3e-4); its edge and geometry heads start fresh.</li>
+<li>The 16-NN fallback stays in stage-2 training: removing it costs Curve F1 −0.034 (A4, 14 Dec).</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="recipe">
+<div class="in">
+<h2>Locked recipe (12 Dec), one recipe for every dataset</h2>
+<p>About 4–6 GPU-hours per dataset on one H100, end to end (IXI 5.6 h, PARSE 4.2 h). Inference is one network pass per window with 8 axis flips for the node heat.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Component</th><th>Setting</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Resampling</td><td>Isotropic s = max(finest native axis, median radius / 2): SyntheticMRI 1.0, BRAVA 0.619, PARSE 0.5, TopBrain CTA 0.484, IXI 0.469, TopBrain MRA 0.332 mm</td><td>T1: IXI iso vs native Edge F1 +0.003 [−0.009, +0.014]</td></tr>
+<tr><td>Intensity</td><td>CT: fixed HU windows. Skull-stripped MRA: nonzero-voxel MAD clip. Then a constant −0.333 shift</td><td>BRAVA audit: 47/47 volumes hit the old fallback</td></tr>
+<tr><td>Ground truth</td><td>Loop-subdivided graphs, simplified at 2 mm; radius per guide point</td><td>2 mm GT: IXI +0.082, TopBrain CTA +0.052 edge F1</td></tr>
+<tr><td>Augmentation</td><td>Quarter turns + Gaussian noise; no flips, no zoom. Multi-scale {0.71, 1, 1.41} only for cross-domain transfer</td><td>Multi-scale: PARSE −0.038 in-domain; TopBrain MRA zero-shot +0.043 to +0.064</td></tr>
+<tr><td>Backbone</td><td>BasicUNet widths (56, 56, 104, 208, 424, 56), F = 32 channels, single stream</td><td>vs U-Net: IXI +0.017, BRAVA +0.060 edge F1</td></tr>
+<tr><td>Stage 1</td><td>60k updates, batch 8, AdamW 1e-3, wd 1e-4, OneCycle, GT warm-up 2k, σ 1.5 radius-scaled ×0.5, NMS 3</td><td>Radius-scaled σ: PARSE thick-node recall +0.454, Edge F1 +0.008</td></tr>
+<tr><td>Stage 2</td><td>7.5k updates, lr 3e-4, offsets within 1.75 voxels, K24 + 0.5-voxel compression, arc penalty 0.1, radius head (6 controls, weight 1)</td><td>Radius MAE: PARSE 0.225 vs 0.283 mm, IXI 0.097 vs 0.127 mm, graph F1 unchanged</td></tr>
+<tr><td>Decoding</td><td>Overlap grid, Gaussian σ 8 voxels, 8-flip node heat, NMS 5, τ 0.5, seed ball 2, traced pairs only, bidirectional edge scores, 2 mm cleaning with every predicted node protected</td><td>Flip averaging: edge F1 +0.036 / +0.070 / +0.047 (IXI / BRAVA / CTA, patches)</td></tr>
+<tr><td>Operating point</td><td>Argmax Edge F1 on held-out training volumes, ties by Node F1, no topology tie-breaker</td><td>Edge threshold sensitivity curve 0.5–0.9 is reported, not a second point</td></tr>
+<tr><td>Optional</td><td><code>--centreline-loss tversky_ds</code>: BCE + Tversky, deep-supervised, gradient-norm matched. Off by default</td><td>PARSE Edge F1 +0.017 [+0.006, +0.029]; IXI thin recall +0.009</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="history">
+<div class="in">
+<h2>How we got here, from one failing transformer to a frozen pipeline in seven weeks</h2>
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="in">
+<h2>Results: strong on synthetic data, mid-range on real data, ahead of the tracker on PARSE</h2>
+<p>Whole-volume graphs against the 2 mm GT, at each dataset's operating point chosen on training volumes, validation volumes only, one seed. Recipe of 12 Dec on every row.</p>
+<div class="two">
+<div>
+<div class="grp"><h4>Edge F1, whole volume</h4><div class="bars" id="ds"></div></div>
+<p class="small" style="margin-top:10px">Node F1 / Curve F1: SyntheticMRI 0.946 / 0.976 · IXI 0.648 / 0.756 · PARSE node P / R 0.554 / 0.555 · TopBrain MRA 0.464 / 0.673 · TopBrain CTA 0.411 / 0.620 · BRAVA 0.430 / 0.451. Validation volumes: 13, 26, 15, 5, 5, 8. PARSE is scored on its 15 held-out training ("gate") volumes with thresholds chosen on its 8 validation volumes. The PARSE row is therefore not on the same protocol as the others.</p>
+</div>
+<div>
+<div class="grp"><h4>PARSE, 8 validation volumes: three families</h4><div id="cmp"></div></div>
+<p class="small" style="margin-top:10px">This comparison uses the 3 Dec model (<code>r1128</code>), before the radius head and radius-scaled σ. nnU-Net = Sobisch's centreline recipe (skeleton → graph). Trexplorer Super is given the GT roots and outputs a tree by construction (β errors 0). Its test F1 is 31.2 against 39.5 in its paper. Two caveats: under the GT's 2 mm rule applied to predictions, ours drops to 0.242 and nnU-Net rises to 0.312; and under the GT's degree ≠ 2 node convention ours loses 0.044 edge F1.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="pretraining">
+<div class="in">
+<h2>Pretraining pillar: any source helps at 5% labels, plants help least</h2>
+<p>E4 pilot (16–19 Nov). Sources were pretrained once on the same renderer (a bent, textured 5-voxel slab), then the model was fine-tuned on BRAVA with 5% of its training subjects (2 of 39). The table shows the BRAVA validation edge F1 gain over training from scratch, one seed.</p>
+<div class="two">
+<div>
+<div class="grp"><h4>Gain over scratch at 5% labels</h4><div id="pre"></div></div>
+</div>
+<div>
+<ul class="tight">
+<li>The pre-registered go / no-go, "plants beat scratch <i>and</i> roads and the procedural control", <b>fails</b>: leaves and roads beat plants. The procedural control was never run.</li>
+<li>At 25% labels, scratch with the same extra updates (+0.022) beats every source. At 100% every source is at −0.003 to −0.026.</li>
+<li>The gain follows junction content per patch after simplification: leaves 3.36, roads 1.67, plants 0.67 (BRAVA 2.05). The sources were not density-matched.</li>
+<li>In 2D the order reverses: plants are best on AV-WIDE and AV-DRIVE.</li>
+<li>Decision needed: the pillar becomes "structure density matters" (a new congruence measure), shrinks to a 5% / 2D result, or goes to the discussion.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="evidence">
+<div class="in">
+<h2>Ablation bank: 30 comparisons already run, most of them single seed</h2>
+<p>This is ready material for the ablation section and the supplement. "Adopted" items are in the recipe; "optional" items are kept but off by default; "not adopted" items failed a pre-registered rule or showed no gain.</p>
+<div class="ev" id="ev"></div>
+</div>
+</section>
+
+<section class="band alt" id="limits">
+<div class="in">
+<h2>Limitations: thin vessel ends and false nodes bound the scores, not the edges</h2>
+<div class="two">
+<ul class="tight">
+<li><b>Vessel ends.</b> Most missed GT nodes are ends with no peak above threshold: 69% of IXI misses and 81–88% of PARSE misses. Thin terminal recall is 0.29 on IXI. At the operating point the heat ranks true ends against false peaks at an AUC of 0.49–0.62.</li>
+<li><b>Lowering the threshold does not fix ends.</b> More ends then get a candidate (IXI 0.47 → 0.72), but even a perfect node decision leaves thin-end recall at 0.25. The edges of short terminal branches are what is missing.</li>
+<li><b>Precision ceiling.</b> Perfect removal of false nodes would add +0.08 (IXI) and +0.12 (PARSE) Edge F1. No candidate feature tested separates them better than heat.</li>
+</ul>
+<ul class="tight">
+<li><b>Labels.</b> The GT ends where annotation stops. 40–59% of IXI and TopBrain CTA false detections lie outside the vessel mask, so precision is bounded by label coverage for every method.</li>
+<li><b>Thick vessels.</b> The 64³ window is 32 mm on PARSE. Most ≥ 8 mm vessel length gets no traced candidate. A context stream was tried and closed.</li>
+<li><b>Recipe.</b> One seed, and only the last step of a fixed horizon is saved. Validation edge F1 peaks early on some datasets (PARSE at 40–50k of 60k) and is still rising on BRAVA.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="open">
+<div class="in">
+<h2>Open decisions before writing results</h2>
+<div class="two">
+<div>
+<h3>Yours to decide</h3>
+<ul class="tight">
+<li><b>Which checkpoints are frozen.</b> <code>frozen_model_20261203.md</code> names <code>r1111</code> / <code>r1128</code>, which predate the 12 Dec recipe. The current runs are <code>iso_sig_r1211</code> (IXI), <code>t2_sig_r1210</code> (PARSE) and <code>optA_r1213</code> (four datasets). One updated freeze record is needed before any test run.</li>
+<li><b>Node convention.</b> Keep every predicted node (now) or contract degree-2 nodes as the GT and the trackers do: under contract, edge F1 is −0.044 (PARSE) and −0.089 (IXI).</li>
+<li><b>2 mm cleaning on predictions.</b> It changes edge F1 by at most 0.007. Keep or drop it.</li>
+<li><b>APLS snap tolerance</b> (1.0 mm now vs 2 mm node matching), and whether to disclose or control the single-pass edge scores in fuse-and-decode.</li>
+<li><b>Pretraining pillar framing</b> (see above), and the MICCAI meta-review's "missing ablation".</li>
+</ul>
+</div>
+<div>
+<h3>Still to run</h3>
+<ul class="tight">
+<li>Competitors beyond PARSE: RelationFormer on the 2 mm GT, Sobisch (reimplementation handoff written 15 Dec, nothing run), Vesselpose, segment-then-skeletonise rows, Trexplorer on other datasets.</li>
+<li>TubeTK and SMILE-UHURA: prepared or planned, not trained.</li>
+<li>Seeds: the plan asks for 3 seeds of the final model; every number on this page is one seed.</li>
+<li>Low-threshold training candidates (16 Dec): no difference on IXI; the PARSE readout is not in the doc yet.</li>
+<li>Add a test split to the decoder, then run the single locked evaluation with your go-ahead.</li>
+<li>IXI mask provenance, needed for publication.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="outline">
+<div class="in">
+<h2>Draft outline (PROPOSED), mapped to what the evidence supports</h2>
+<ol class="outline">
+<li>Introduction<span>Vessel graphs need topology and geometry. Set prediction fails on real 3D data, and we show why. The contribution: a detect-and-trace extractor with learned curved edges and radius that trains on its own detections and decodes whole volumes.</span></li>
+<li>Related work<span>Seven families, F1–F7 (set prediction, dense detection + pairwise links, dense maps + rule tracing, trace-then-classify, tree tracking, segment-skeletonise, continuous curves). Place ours in F4 as a deep 3D descendant of path classification (Türetken). State the novelty caveat: Mathys and Sobisch already link dense detections.</span></li>
+<li>Method<span>Graph representation: junction, end and boundary nodes; B-spline edges with r(t); the 2 mm GT. Stage 1. Traced candidates. Corridor, edge, geometry and radius heads. Training labels from own peaks. Fuse-and-decode.</span></li>
+<li>Experimental setup<span>Each dataset as a triplet (image, dense centrelines, sparse graph), with a graph track and a centreline track. Thresholds chosen on training volumes. Subject-paired bootstrap. Baselines and the fairness protocol.</span></li>
+<li>Results<span>Main comparison on six or more datasets; PARSE three-family comparison; curved vs straight edges; ablations from the bank above; radius; cost table.</span></li>
+<li>Limited labels (pillar 2, if kept)<span>Label-budget curves and the source comparison, reframed by what the pilot showed.</span></li>
+<li>Discussion<span>Vessel ends and label coverage; the precision ceiling; thick vessels and the window; loops (a tracker cannot output them).</span></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="in">
+<h2>Sources</h2>
+<p class="small">All in <code>DenseVesselGraph/docs/research/</code> unless noted: <code>dense_traced_model_20261102.md</code> (method, §4 ablations) · <code>frozen_model_20261203.md</code> · <code>hyperparameters_inventory_20261210.md</code> · <code>scale_normalisation_20261209.md</code> (locked recipe) · <code>radius_20261208.md</code> · <code>stage1_ablations_20261214.md</code> · <code>end_fixes_20261215.md</code> · <code>node_recall_step0_20261215.md</code> · <code>train_candidates_20261216.md</code> · <code>parse_dvg_20261128.md</code> · <code>competitor_selection_20261117.md</code> · <code>journal_plan_20261104.md</code> · <code>experiments/option_a_20261213/option_a_eval_20261213.json</code> · <code>experiments/pretraining_pilot_20261116/full_summary.md</code> · <code>experiments/parse_dvg_20261123/volume_v2_compare_val_20261208.json</code> · MICCAI PDF in <code>papers/</code>.</p>
+</div>
+</section>
+
+<script>
+{
+const steps=[
+['30 Oct','Diagnostics show why RelationFormer fails on real data. The dense two-stage model is built, first with 16-NN candidates.'],
+['2 Nov','Traced candidates, a path-following corridor and adaptive-K splines: the model beats every RelationFormer variant on IXI, BRAVA and SyntheticMRI.'],
+['5 Nov','Loop subdivision in the GT adopted.'],
+['9 Nov','Arc-length penalty λ 0.1 removes coiled short edges. 32 feature channels kept.'],
+['11 Nov','GT simplified at 2 mm; one K24 head with 0.5-voxel compression; stage 1 at 60k updates.'],
+['12 Nov','U-Net wide becomes the backbone. First stitching of patch graphs into volumes.'],
+['13–16 Nov','8-flip averaging of node heat (and edges) with NMS 5, at test time only.'],
+['16–19 Nov','Competitor set and fairness protocol decided; E4 pretraining pilot run.'],
+['28 Nov','Trained on PARSE, Trexplorer Super\'s benchmark; Trexplorer reproduced at test F1 31.2.'],
+['2–3 Dec','Fuse-and-decode for whole volumes, traced pairs only; PARSE and IXI models frozen.'],
+['7–8 Dec','Graph file format densevesselgraph/2; nnU-Net centreline baseline on PARSE.'],
+['10 Dec','Joint radius head adopted (6 log-radius controls per edge).'],
+['11 Dec','Radius-scaled node heat σ adopted; context stream closed.'],
+['12 Dec','Isotropic resampling, bidirectional edge scoring: within-dataset recipe locked.'],
+['13 Dec','Recipe trained on BRAVA, TopBrain CTA / MRA and SyntheticMRI.'],
+['15 Dec','Architecture frozen. Vessel ends become a documented limitation; recall-oriented centreline loss kept as optional.']
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<li><time>${s[0]}</time><span>${s[1]}</span></li>`).join('');
+
+const ds=[['SyntheticMRI',0.907],['IXI',0.469],['PARSE',0.366],['TopBrain MRA',0.301],['TopBrain CTA',0.279],['BRAVA',0.218]];
+document.getElementById('ds').innerHTML=ds.map(d=>`<div class="bar ${d[0]==='SyntheticMRI'?'lt':'us'}"><span>${d[0]}</span><i style="width:${d[1]*100}%"></i><b>${d[1].toFixed(3)}</b></div>`).join('');
+
+const cmp=[['Edge F1',[.316,.298,.077],1],['Node F1',[.484,.447,.152],1],['Curve F1',[.750,.828,.324],1],['Branch F1 (Trexplorer\'s)',[46.6,38.5,19.0],100],['Point F1 (Trexplorer\'s)',[66.6,68.5,26.4],100]];
+const who=['ours','nnU-Net','Trexplorer'],cls=['us','','lt'];
+document.getElementById('cmp').innerHTML=cmp.map(m=>`<div class="grp"><h4>${m[0]}</h4><div class="bars">${m[1].map((v,i)=>`<div class="bar ${cls[i]}"><span>${who[i]}</span><i style="width:${v/m[2]*100}%"></i><b>${m[2]===1?v.toFixed(3):v.toFixed(1)}</b></div>`).join('')}</div></div>`).join('')+'<p class="small" style="margin-top:10px">|β₀| / |β₁| error per volume: ours 66 / 9.4, nnU-Net 68 / 4.6, Trexplorer 0 / 0.</p>';
+
+const pre=[['leaves',0.078],['roads',0.063],['SyntheticMRI',0.046],['plants',0.029],['plants, MICCAI projection',-0.002]];
+const mx=0.08;
+document.getElementById('pre').innerHTML='<div class="bars">'+pre.map(p=>`<div class="div"><span>${p[0]}</span><span class="n">${p[1]<0?`<i style="width:${-p[1]/0.02*100}%"></i>`:''}</span><span class="p">${p[1]>0?`<i style="width:${p[1]/mx*100}%"></i>`:''}</span><b>${p[1]>0?'+':'−'}${Math.abs(p[1]).toFixed(3)}</b></div>`).join('')+'</div><p class="small" style="margin-top:8px">Plants vs scratch: +0.029 [+0.018, +0.040]. Same-update scratch at 5% memorises its 414 patches and is no fair control there.</p>';
+
+const ev=[
+['a','Traced vs 16-NN candidates','Curve F1 +0.10 on IXI and BRAVA, fewer spurious components (β₀ error 4.0 → 1.7).'],
+['a','Curved vs straight edges','Given the true graph, curves are 2–3× closer to the centreline.'],
+['a','2 mm GT simplification','Edge F1 +0.082 IXI, +0.052 TopBrain CTA; BRAVA unchanged.'],
+['a','U-Net wide backbone','+0.017 IXI, +0.060 BRAVA edge F1; no gain on TopBrain CTA.'],
+['a','Flip-averaged heat, NMS 5','Edge F1 +0.036 / +0.070 / +0.047 with no retraining; edges averaged too: +0.009.'],
+['a','Arc-length penalty','Removes coils (arc/chord 2–4 on short edges) at no metric cost.'],
+['a','Single K24 head + compression','About 13 → 8 controls per edge, ≤ 0.001 Curve F1. K32 gave no gain.'],
+['a','Fuse-and-decode, traced only','PARSE edge F1 0.316 with 9.4 loops error vs 0.325 with 124 using 16-NN.'],
+['a','Joint radius head','Radius MAE PARSE 0.225 vs 0.283 mm, IXI 0.097 vs 0.127 mm (26/26); graph F1 within noise.'],
+['a','Radius-scaled heat σ','PARSE thick-node recall +0.454, drawn ≥ 5 mm +0.238, Edge F1 +0.008.'],
+['a','Isotropic resampling','IXI Edge F1 +0.003 [−0.009, +0.014]; radius MAE −0.003 mm.'],
+['a','Bidirectional edge scores','Edge F1 +0.001–0.002, centreline recall +0.005, radius MAE better on 15/15 PARSE volumes.'],
+['o','Tversky + deep-supervised centreline','PARSE Edge F1 +0.017; IXI thin recall +0.009; +2–9% training time.'],
+['n','U-KAN backbone','No gain over the U-Net or its MLP control.'],
+['n','DSCNet (DSC3)','Ties on IXI, loses on BRAVA, leads TopBrain CTA at twice the cost.'],
+['n','Soft tracing, gap features, pass-through','At most +0.010 edge F1, no long-edge gain.'],
+['n','Node-role head, two-hop candidates','No edge F1 gain against an oracle ceiling of +0.08.'],
+['n','Global selection / greedy pruning','Lowers edge F1 (IXI −0.032); duplicate pairs usually hold one correct edge.'],
+['n','Wider heat target, flips in training','Node F1 unchanged or lower; flips −0.001 to +0.010.'],
+['n','PU loss, vote, terminal bags','None adopted (27 Nov).'],
+['n','Long-range offsets, window-exit rules','Negative on PARSE and IXI (3 Dec).'],
+['n','Stage-1 SDF channel for radius','Radius no better; the balanced variant failed its gate.'],
+['n','Context stream (T2)','Fails the thick-vessel gate.'],
+['n','Multi-scale training in-domain','PARSE Edge F1 −0.038; kept for transfer only.'],
+['n','Traced stage 1 / K24 carried (A1, A2)','No Edge F1 difference; thin recall −0.09; A1 costs 3× time.'],
+['n','No stage-1 geometry head (A3)','No difference, 18% faster stage 1: a simplification candidate.'],
+['n','Per-class node heat (A)','PARSE Edge F1 −0.036 and component error +24.8.'],
+['n','Hysteresis or second node head','Oracle: no thin-end gain even with perfect node decisions.'],
+['n','Low-threshold training candidates','IXI +0.001 [−0.005, +0.007]: no difference.'],
+['n','Topology tie-breaker in selection','Plain argmax Edge F1 kept.']
+];
+const lab={a:['adopted','tg-a'],o:['optional','tg-o'],n:['not adopted','tg-n']};
+document.getElementById('ev').innerHTML=ev.map(e=>`<div><b>${e[1]}<span class="tag ${lab[e[0]][1]}">${lab[e[0]][0]}</span></b>${e[2]}</div>`).join('');
+}
+</script>
+</body>
+</html>

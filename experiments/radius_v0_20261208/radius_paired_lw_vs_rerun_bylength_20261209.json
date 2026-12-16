@@ -1,0 +1,228 @@
+{
+ "edge_threshold": 0.7,
+ "binned_by": "edge length mm",
+ "gt|all": {
+  "mae_mm": {
+   "a": 0.2267,
+   "b": 0.2259,
+   "diff": 0.0009,
+   "ci95": [
+    -0.0042,
+    0.0055
+   ],
+   "boot_kept": 2000,
+   "a_better": 4,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2082,
+   "b": 0.2021,
+   "diff": 0.0061,
+   "ci95": [
+    0.0033,
+    0.009
+   ],
+   "boot_kept": 2000,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|0-5mm": {
+  "mae_mm": {
+   "a": 0.2181,
+   "b": 0.2121,
+   "diff": 0.006,
+   "ci95": [
+    -0.0007,
+    0.0118
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2187,
+   "b": 0.206,
+   "diff": 0.0127,
+   "ci95": [
+    0.0076,
+    0.0176
+   ],
+   "boot_kept": 2000,
+   "a_better": 0,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|5-20mm": {
+  "mae_mm": {
+   "a": 0.2188,
+   "b": 0.2212,
+   "diff": -0.0024,
+   "ci95": [
+    -0.0083,
+    0.0028
+   ],
+   "boot_kept": 2000,
+   "a_better": 6,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2027,
+   "b": 0.1984,
+   "diff": 0.0043,
+   "ci95": [
+    0.0013,
+    0.0073
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "gt|20-1000000000.0mm": {
+  "mae_mm": {
+   "a": 0.2989,
+   "b": 0.2802,
+   "diff": 0.0187,
+   "ci95": [
+    -0.0008,
+    0.0376
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.236,
+   "b": 0.225,
+   "diff": 0.011,
+   "ci95": [
+    0.0032,
+    0.018
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|all": {
+  "mae_mm": {
+   "a": 0.1877,
+   "b": 0.1863,
+   "diff": 0.0014,
+   "ci95": [
+    -0.0019,
+    0.0062
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2084,
+   "b": 0.205,
+   "diff": 0.0034,
+   "ci95": [
+    0.0002,
+    0.0084
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|0-5mm": {
+  "mae_mm": {
+   "a": 0.2112,
+   "b": 0.2075,
+   "diff": 0.0037,
+   "ci95": [
+    -0.003,
+    0.0113
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.2385,
+   "b": 0.2288,
+   "diff": 0.0097,
+   "ci95": [
+    0.0001,
+    0.0207
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|5-20mm": {
+  "mae_mm": {
+   "a": 0.1859,
+   "b": 0.1845,
+   "diff": 0.0014,
+   "ci95": [
+    -0.0012,
+    0.0052
+   ],
+   "boot_kept": 2000,
+   "a_better": 2,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.205,
+   "b": 0.2026,
+   "diff": 0.0023,
+   "ci95": [
+    0.0001,
+    0.0062
+   ],
+   "boot_kept": 2000,
+   "a_better": 1,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ },
+ "pred_accepted|20-1000000000.0mm": {
+  "mae_mm": {
+   "a": 0.17,
+   "b": 0.1701,
+   "diff": -0.0001,
+   "ci95": [
+    -0.0119,
+    0.0092
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  },
+  "rel": {
+   "a": 0.1976,
+   "b": 0.1916,
+   "diff": 0.006,
+   "ci95": [
+    -0.0027,
+    0.0139
+   ],
+   "boot_kept": 2000,
+   "a_better": 3,
+   "patients": 8,
+   "patients_with_weight": 8
+  }
+ }
+}

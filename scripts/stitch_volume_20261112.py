@@ -361,8 +361,22 @@ def stitch_union(patches, A, tol, greedy):
 
 
 # ------------------------------------------------------------------------------------------------ evaluation
+def arc_samples(p, step):
+    """Points at uniform arc-length spacing <= step along polyline p, both ends included (16 Dec 2026). Unlike
+    densify, the polyline's own vertices are NOT kept, so every mm of curve gets the same number of points."""
+    seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+    cum = np.r_[0., np.cumsum(seg)]
+    if cum[-1] <= 0:
+        return p[:1]
+    t = np.linspace(0, cum[-1], max(2, int(np.ceil(cum[-1] / step)) + 1))
+    return np.stack([np.interp(t, cum, p[:, k]) for k in range(3)], 1)
+
+
 def sample(edges, step=0.5):
-    pts = [densify(p, step) for _, _, p in edges if len(p) > 1]
+    """Centreline samples for centreline precision / recall. 16 Dec 2026 (audit fix): uniform arc-length samples
+    (arc_samples); before, densify also kept every polyline vertex, so short 64-sample predicted edges were counted
+    up to ~10x per mm more than long ones (copy before: experiments/audit_fixes_20261216/code_before/)."""
+    pts = [arc_samples(np.asarray(p, float), step) for _, _, p in edges if len(p) > 1]
     return np.concatenate(pts) if pts else np.zeros((0, 3))
 
 

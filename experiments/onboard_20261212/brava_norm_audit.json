@@ -1,0 +1,1310 @@
+{
+ "patients": 47,
+ "used_p995_fallback_count": 47,
+ "thr_ratio_nz_over_leg": {
+  "p0": 1.1994125346569193,
+  "p10": 1.225810952671198,
+  "p25": 1.2464723517424798,
+  "p50": 1.2630603788401595,
+  "p75": 1.2828643697528481,
+  "p90": 1.293222689778709,
+  "p100": 1.3195525643522878
+ },
+ "legacy_nz_median": {
+  "p0": 0.6143497824668884,
+  "p10": 0.6380708456039429,
+  "p50": 0.6580086350440979,
+  "p90": 0.684037184715271,
+  "p100": 0.7089201807975769
+ },
+ "nonzero_nz_median": {
+  "p0": 0.4762634038925171,
+  "p10": 0.5037055373191833,
+  "p50": 0.524649441242218,
+  "p90": 0.5402912855148315,
+  "p100": 0.5500587821006775
+ },
+ "legacy_clip_frac": {
+  "p0": 0.011686067783534296,
+  "p50": 0.014695195688099908,
+  "p90": 0.01613592228428965,
+  "p100": 0.018008178263608135
+ },
+ "nonzero_clip_frac": {
+  "p0": 0.0017405385410237918,
+  "p50": 0.0030455965060931477,
+  "p90": 0.003921689394570698,
+  "p100": 0.004811946394178836
+ },
+ "per_patient": [
+  {
+   "patient_id": "000000",
+   "subject": "BG0001",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6663853119765494,
+   "used_p995_fallback": true,
+   "thr_legacy": 200.0,
+   "thr_nonzero_mad": 250.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2530408874022407,
+   "legacy_nz_median": 0.6600000262260437,
+   "legacy_nz_mean": 0.6264820098876953,
+   "legacy_clip_frac": 0.014995652486581548,
+   "nonzero_nz_median": 0.5267186164855957,
+   "nonzero_nz_mean": 0.5013346672058105,
+   "nonzero_clip_frac": 0.004115264675309392
+  },
+  {
+   "patient_id": "000001",
+   "subject": "BG0002",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6423153293040701,
+   "used_p995_fallback": true,
+   "thr_legacy": 214.0,
+   "thr_nonzero_mad": 263.53858635447057,
+   "thr_ratio_nz_over_leg": 1.2314887212825727,
+   "legacy_nz_median": 0.6495327353477478,
+   "legacy_nz_mean": 0.6157273650169373,
+   "legacy_clip_frac": 0.014087223726130537,
+   "nonzero_nz_median": 0.5274370312690735,
+   "nonzero_nz_mean": 0.5012158155441284,
+   "nonzero_clip_frac": 0.003792639207411569
+  },
+  {
+   "patient_id": "000002",
+   "subject": "BG0003",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6414033435639881,
+   "used_p995_fallback": true,
+   "thr_legacy": 218.0,
+   "thr_nonzero_mad": 280.3994041025154,
+   "thr_ratio_nz_over_leg": 1.2862357986353918,
+   "legacy_nz_median": 0.6605504751205444,
+   "legacy_nz_mean": 0.6251434087753296,
+   "legacy_clip_frac": 0.014243506386492051,
+   "nonzero_nz_median": 0.5135531425476074,
+   "nonzero_nz_mean": 0.4872101843357086,
+   "nonzero_clip_frac": 0.002864587132565301
+  },
+  {
+   "patient_id": "000004",
+   "subject": "BG0005",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6750154525514633,
+   "used_p995_fallback": true,
+   "thr_legacy": 223.0,
+   "thr_nonzero_mad": 294.2602218505602,
+   "thr_ratio_nz_over_leg": 1.3195525643522878,
+   "legacy_nz_median": 0.6547085046768188,
+   "legacy_nz_mean": 0.6177225708961487,
+   "legacy_clip_frac": 0.016120903947560036,
+   "nonzero_nz_median": 0.49615949392318726,
+   "nonzero_nz_mean": 0.46944460272789,
+   "nonzero_clip_frac": 0.002827276902170227
+  },
+  {
+   "patient_id": "000005",
+   "subject": "BG0006",
+   "split": "train",
+   "shape": [
+    256,
+    320,
+    199
+   ],
+   "zooms": [
+    0.5625,
+    0.5625,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.5676121697353957,
+   "used_p995_fallback": true,
+   "thr_legacy": 223.0,
+   "thr_nonzero_mad": 267.468995228493,
+   "thr_ratio_nz_over_leg": 1.1994125346569193,
+   "legacy_nz_median": 0.6143497824668884,
+   "legacy_nz_mean": 0.5951505303382874,
+   "legacy_clip_frac": 0.011686067783534296,
+   "nonzero_nz_median": 0.512208878993988,
+   "nonzero_nz_mean": 0.4973439574241638,
+   "nonzero_clip_frac": 0.0047965468267671995
+  },
+  {
+   "patient_id": "000006",
+   "subject": "BG0007",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6863463912444165,
+   "used_p995_fallback": true,
+   "thr_legacy": 204.0,
+   "thr_nonzero_mad": 260.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2774910660806282,
+   "legacy_nz_median": 0.6960784196853638,
+   "legacy_nz_mean": 0.6563555598258972,
+   "legacy_clip_frac": 0.01603794757522873,
+   "nonzero_nz_median": 0.5448792576789856,
+   "nonzero_nz_mean": 0.5150492787361145,
+   "nonzero_clip_frac": 0.003455974655258705
+  },
+  {
+   "patient_id": "000007",
+   "subject": "BG0008",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.61999
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.7111426943824405,
+   "used_p995_fallback": true,
+   "thr_legacy": 214.0,
+   "thr_nonzero_mad": 274.468995228493,
+   "thr_ratio_nz_over_leg": 1.282565398263986,
+   "legacy_nz_median": 0.672897219657898,
+   "legacy_nz_mean": 0.6424014568328857,
+   "legacy_clip_frac": 0.018008178263608135,
+   "nonzero_nz_median": 0.524649441242218,
+   "nonzero_nz_mean": 0.5021315813064575,
+   "nonzero_clip_frac": 0.0030260984007711394
+  },
+  {
+   "patient_id": "000008",
+   "subject": "BG0009",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6627743675595238,
+   "used_p995_fallback": true,
+   "thr_legacy": 212.0,
+   "thr_nonzero_mad": 257.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2151329126436234,
+   "legacy_nz_median": 0.6556603908538818,
+   "legacy_nz_mean": 0.6288973689079285,
+   "legacy_clip_frac": 0.015335484553047332,
+   "nonzero_nz_median": 0.5395791530609131,
+   "nonzero_nz_mean": 0.5189021825790405,
+   "nonzero_clip_frac": 0.004811946394178836
+  },
+  {
+   "patient_id": "000009",
+   "subject": "BG0010",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6673383440290178,
+   "used_p995_fallback": true,
+   "thr_legacy": 231.0,
+   "thr_nonzero_mad": 288.3994041025154,
+   "thr_ratio_nz_over_leg": 1.248482268842058,
+   "legacy_nz_median": 0.6580086350440979,
+   "legacy_nz_mean": 0.6251464486122131,
+   "legacy_clip_frac": 0.015732850822740556,
+   "nonzero_nz_median": 0.5270468592643738,
+   "nonzero_nz_mean": 0.501961350440979,
+   "nonzero_clip_frac": 0.0032272701194365158
+  },
+  {
+   "patient_id": "000010",
+   "subject": "BG0011",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6881442599826388,
+   "used_p995_fallback": true,
+   "thr_legacy": 204.0,
+   "thr_nonzero_mad": 263.53858635447057,
+   "thr_ratio_nz_over_leg": 1.291855815463091,
+   "legacy_nz_median": 0.6813725233078003,
+   "legacy_nz_mean": 0.6394456028938293,
+   "legacy_clip_frac": 0.016355177930691685,
+   "nonzero_nz_median": 0.5274370312690735,
+   "nonzero_nz_mean": 0.4967026114463806,
+   "nonzero_clip_frac": 0.004751083427825844
+  },
+  {
+   "patient_id": "000011",
+   "subject": "BG0012",
+   "split": "train",
+   "shape": [
+    256,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6845389229910714,
+   "used_p995_fallback": true,
+   "thr_legacy": 199.0,
+   "thr_nonzero_mad": 253.46899522849296,
+   "thr_ratio_nz_over_leg": 1.2737135438617737,
+   "legacy_nz_median": 0.6180904507637024,
+   "legacy_nz_mean": 0.5909852981567383,
+   "legacy_clip_frac": 0.016158449789384074,
+   "nonzero_nz_median": 0.48526644706726074,
+   "nonzero_nz_mean": 0.4653032720088959,
+   "nonzero_clip_frac": 0.0030934214308615906
+  },
+  {
+   "patient_id": "000012",
+   "subject": "BG0014",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6271072157663317,
+   "used_p995_fallback": true,
+   "thr_legacy": 210.0,
+   "thr_nonzero_mad": 263.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2552770356211818,
+   "legacy_nz_median": 0.6904761791229248,
+   "legacy_nz_mean": 0.6505730152130127,
+   "legacy_clip_frac": 0.01350837589200669,
+   "nonzero_nz_median": 0.5500587821006775,
+   "nonzero_nz_mean": 0.5195516347885132,
+   "nonzero_clip_frac": 0.0035118765092207777
+  },
+  {
+   "patient_id": "000013",
+   "subject": "BG0015",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.625,
+    0.625,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6477038671099951,
+   "used_p995_fallback": true,
+   "thr_legacy": 217.0,
+   "thr_nonzero_mad": 265.53858635447057,
+   "thr_ratio_nz_over_leg": 1.223680121449173,
+   "legacy_nz_median": 0.6497696042060852,
+   "legacy_nz_mean": 0.6256555914878845,
+   "legacy_clip_frac": 0.01465003929052923,
+   "nonzero_nz_median": 0.5309963226318359,
+   "nonzero_nz_mean": 0.5124711990356445,
+   "nonzero_clip_frac": 0.003472829034979227
+  },
+  {
+   "patient_id": "000014",
+   "subject": "BG0017",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6282812693762401,
+   "used_p995_fallback": true,
+   "thr_legacy": 221.0,
+   "thr_nonzero_mad": 276.468995228493,
+   "thr_ratio_nz_over_leg": 1.2509909286357148,
+   "legacy_nz_median": 0.6606335043907166,
+   "legacy_nz_mean": 0.6282323598861694,
+   "legacy_clip_frac": 0.013516031766675329,
+   "nonzero_nz_median": 0.5280881524085999,
+   "nonzero_nz_mean": 0.5032996535301208,
+   "nonzero_clip_frac": 0.0030455965060931477
+  },
+  {
+   "patient_id": "000017",
+   "subject": "BG0020",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6469699435763889,
+   "used_p995_fallback": true,
+   "thr_legacy": 222.0,
+   "thr_nonzero_mad": 280.3994041025154,
+   "thr_ratio_nz_over_leg": 1.2630603788401595,
+   "legacy_nz_median": 0.6486486196517944,
+   "legacy_nz_mean": 0.6148707270622253,
+   "legacy_clip_frac": 0.014353799779799272,
+   "nonzero_nz_median": 0.5135531425476074,
+   "nonzero_nz_mean": 0.4880119264125824,
+   "nonzero_clip_frac": 0.003012117626266895
+  },
+  {
+   "patient_id": "000019",
+   "subject": "BG0022",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6235955616784474,
+   "used_p995_fallback": true,
+   "thr_legacy": 232.0,
+   "thr_nonzero_mad": 286.3994041025154,
+   "thr_ratio_nz_over_leg": 1.2344801900970492,
+   "legacy_nz_median": 0.6465517282485962,
+   "legacy_nz_mean": 0.6200517416000366,
+   "legacy_clip_frac": 0.013379691968259683,
+   "nonzero_nz_median": 0.5237441062927246,
+   "nonzero_nz_mean": 0.5034475326538086,
+   "nonzero_clip_frac": 0.0036164007848726062
+  },
+  {
+   "patient_id": "000020",
+   "subject": "BH0003",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6368083987856507,
+   "used_p995_fallback": true,
+   "thr_legacy": 188.0,
+   "thr_nonzero_mad": 242.60817748044815,
+   "thr_ratio_nz_over_leg": 1.29046902915132,
+   "legacy_nz_median": 0.6595744490623474,
+   "legacy_nz_mean": 0.6252400279045105,
+   "legacy_clip_frac": 0.014858572520675515,
+   "nonzero_nz_median": 0.5111122131347656,
+   "nonzero_nz_mean": 0.48566964268684387,
+   "nonzero_clip_frac": 0.0028077003266384045
+  },
+  {
+   "patient_id": "000021",
+   "subject": "BH0004",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6182766892268271,
+   "used_p995_fallback": true,
+   "thr_legacy": 193.0,
+   "thr_nonzero_mad": 242.67776860642573,
+   "thr_ratio_nz_over_leg": 1.2573977648001333,
+   "legacy_nz_median": 0.6735751032829285,
+   "legacy_nz_mean": 0.6471976041793823,
+   "legacy_clip_frac": 0.013838377804115745,
+   "nonzero_nz_median": 0.5356897711753845,
+   "nonzero_nz_mean": 0.5156316757202148,
+   "nonzero_clip_frac": 0.002331807018191895
+  },
+  {
+   "patient_id": "000022",
+   "subject": "BH0005",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6622609365715983,
+   "used_p995_fallback": true,
+   "thr_legacy": 194.0,
+   "thr_nonzero_mad": 246.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2711761725796296,
+   "legacy_nz_median": 0.6597937941551208,
+   "legacy_nz_mean": 0.6202270984649658,
+   "legacy_clip_frac": 0.015111240002693895,
+   "nonzero_nz_median": 0.5190419554710388,
+   "nonzero_nz_mean": 0.4894345700740814,
+   "nonzero_clip_frac": 0.004341328887490018
+  },
+  {
+   "patient_id": "000023",
+   "subject": "BH0006",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6459750466743439,
+   "used_p995_fallback": true,
+   "thr_legacy": 198.0,
+   "thr_nonzero_mad": 238.67776860642573,
+   "thr_ratio_nz_over_leg": 1.2054432757900289,
+   "legacy_nz_median": 0.6363636255264282,
+   "legacy_nz_mean": 0.6126837730407715,
+   "legacy_clip_frac": 0.014788777840428749,
+   "nonzero_nz_median": 0.5279083847999573,
+   "nonzero_nz_mean": 0.5093910694122314,
+   "nonzero_clip_frac": 0.003606478045318471
+  },
+  {
+   "patient_id": "000024",
+   "subject": "BH0008",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.5762745214089424,
+   "used_p995_fallback": true,
+   "thr_legacy": 206.0,
+   "thr_nonzero_mad": 254.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2359620266041171,
+   "legacy_nz_median": 0.6601941585540771,
+   "legacy_nz_mean": 0.6376853585243225,
+   "legacy_clip_frac": 0.011870261094528399,
+   "nonzero_nz_median": 0.5341540575027466,
+   "nonzero_nz_mean": 0.516765832901001,
+   "nonzero_clip_frac": 0.0022785500375148014
+  },
+  {
+   "patient_id": "000025",
+   "subject": "BH0009",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6551522259736181,
+   "used_p995_fallback": true,
+   "thr_legacy": 191.0,
+   "thr_nonzero_mad": 240.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2597286779081054,
+   "legacy_nz_median": 0.6387434601783752,
+   "legacy_nz_mean": 0.6085371971130371,
+   "legacy_clip_frac": 0.014932991042861731,
+   "nonzero_nz_median": 0.5070484280586243,
+   "nonzero_nz_mean": 0.4842042326927185,
+   "nonzero_clip_frac": 0.0028007165204642992
+  },
+  {
+   "patient_id": "000026",
+   "subject": "BH0010",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6652644081721231,
+   "used_p995_fallback": true,
+   "thr_legacy": 204.0,
+   "thr_nonzero_mad": 254.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2480793013747458,
+   "legacy_nz_median": 0.6666666865348816,
+   "legacy_nz_mean": 0.6364838480949402,
+   "legacy_clip_frac": 0.015278945933477159,
+   "nonzero_nz_median": 0.5341540575027466,
+   "nonzero_nz_mean": 0.5111817121505737,
+   "nonzero_clip_frac": 0.0033777467255783743
+  },
+  {
+   "patient_id": "000027",
+   "subject": "BH0011",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6193373551786712,
+   "used_p995_fallback": true,
+   "thr_legacy": 204.0,
+   "thr_nonzero_mad": 249.60817748044815,
+   "thr_ratio_nz_over_leg": 1.2235694974531772,
+   "legacy_nz_median": 0.6421568393707275,
+   "legacy_nz_mean": 0.6158869862556458,
+   "legacy_clip_frac": 0.013355121086469381,
+   "nonzero_nz_median": 0.5248225331306458,
+   "nonzero_nz_mean": 0.5043930411338806,
+   "nonzero_clip_frac": 0.003071924222622403
+  },
+  {
+   "patient_id": "000028",
+   "subject": "BH0012",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6603824242741485,
+   "used_p995_fallback": true,
+   "thr_legacy": 195.0,
+   "thr_nonzero_mad": 252.53858635447057,
+   "thr_ratio_nz_over_leg": 1.2950696736126697,
+   "legacy_nz_median": 0.656410276889801,
+   "legacy_nz_mean": 0.6212126612663269,
+   "legacy_clip_frac": 0.014833350779926955,
+   "nonzero_nz_median": 0.5068532228469849,
+   "nonzero_nz_mean": 0.48061642050743103,
+   "nonzero_clip_frac": 0.0017405385410237918
+  },
+  {
+   "patient_id": "000029",
+   "subject": "BH0013",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.64863799247976,
+   "used_p995_fallback": true,
+   "thr_legacy": 194.0,
+   "thr_nonzero_mad": 242.67776860642573,
+   "thr_ratio_nz_over_leg": 1.250916333022813,
+   "legacy_nz_median": 0.6701030731201172,
+   "legacy_nz_mean": 0.6377596259117126,
+   "legacy_clip_frac": 0.014619510506255273,
+   "nonzero_nz_median": 0.5356897711753845,
+   "nonzero_nz_mean": 0.5108155608177185,
+   "nonzero_clip_frac": 0.0023459311975018945
+  },
+  {
+   "patient_id": "000030",
+   "subject": "BH0014",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6501953125,
+   "used_p995_fallback": true,
+   "thr_legacy": 254.0,
+   "thr_nonzero_mad": 317.2602218505602,
+   "thr_ratio_nz_over_leg": 1.2490559915376385,
+   "legacy_nz_median": 0.665354311466217,
+   "legacy_nz_mean": 0.6286635398864746,
+   "legacy_clip_frac": 0.014695195688099908,
+   "nonzero_nz_median": 0.5326857566833496,
+   "nonzero_nz_mean": 0.5044687390327454,
+   "nonzero_clip_frac": 0.003117361109162663
+  },
+  {
+   "patient_id": "000031",
+   "subject": "BH0015",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6203930968694296,
+   "used_p995_fallback": true,
+   "thr_legacy": 250.0,
+   "thr_nonzero_mad": 315.2602218505602,
+   "thr_ratio_nz_over_leg": 1.2610408874022407,
+   "legacy_nz_median": 0.6679999828338623,
+   "legacy_nz_mean": 0.633206307888031,
+   "legacy_clip_frac": 0.013649867053697466,
+   "nonzero_nz_median": 0.5297211408615112,
+   "nonzero_nz_mean": 0.5032526850700378,
+   "nonzero_clip_frac": 0.00293926352563353
+  },
+  {
+   "patient_id": "000032",
+   "subject": "BH0016",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6465264691513121,
+   "used_p995_fallback": true,
+   "thr_legacy": 227.0,
+   "thr_nonzero_mad": 287.3994041025154,
+   "thr_ratio_nz_over_leg": 1.266076670055134,
+   "legacy_nz_median": 0.6651982665061951,
+   "legacy_nz_mean": 0.6279261112213135,
+   "legacy_clip_frac": 0.014279350043377336,
+   "nonzero_nz_median": 0.52540123462677,
+   "nonzero_nz_mean": 0.4970516264438629,
+   "nonzero_clip_frac": 0.0026461408979787274
+  },
+  {
+   "patient_id": "000033",
+   "subject": "BH0017",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6441537966986037,
+   "used_p995_fallback": true,
+   "thr_legacy": 246.0,
+   "thr_nonzero_mad": 305.2602218505602,
+   "thr_ratio_nz_over_leg": 1.240895210774635,
+   "legacy_nz_median": 0.6382113695144653,
+   "legacy_nz_mean": 0.6156378388404846,
+   "legacy_clip_frac": 0.014067711624304438,
+   "nonzero_nz_median": 0.5143153071403503,
+   "nonzero_nz_mean": 0.49732208251953125,
+   "nonzero_clip_frac": 0.0035444854364974215
+  },
+  {
+   "patient_id": "000034",
+   "subject": "BH0018",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6393053592615857,
+   "used_p995_fallback": true,
+   "thr_legacy": 235.0,
+   "thr_nonzero_mad": 298.3298129765378,
+   "thr_ratio_nz_over_leg": 1.2694885658576078,
+   "legacy_nz_median": 0.6638298034667969,
+   "legacy_nz_mean": 0.6253865957260132,
+   "legacy_clip_frac": 0.014366412993822299,
+   "nonzero_nz_median": 0.5229111909866333,
+   "nonzero_nz_mean": 0.4937625229358673,
+   "nonzero_clip_frac": 0.0028017793279055347
+  },
+  {
+   "patient_id": "000036",
+   "subject": "BH0020",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6433486878838638,
+   "used_p995_fallback": true,
+   "thr_legacy": 233.0,
+   "thr_nonzero_mad": 288.3994041025154,
+   "thr_ratio_nz_over_leg": 1.2377656828434138,
+   "legacy_nz_median": 0.6523604989051819,
+   "legacy_nz_mean": 0.626214861869812,
+   "legacy_clip_frac": 0.014410493434570753,
+   "nonzero_nz_median": 0.5270468592643738,
+   "nonzero_nz_mean": 0.5070276856422424,
+   "nonzero_clip_frac": 0.003010734868202188
+  },
+  {
+   "patient_id": "000037",
+   "subject": "BH0021",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6520160822378194,
+   "used_p995_fallback": true,
+   "thr_legacy": 229.0,
+   "thr_nonzero_mad": 291.3298129765378,
+   "thr_ratio_nz_over_leg": 1.2721825894171956,
+   "legacy_nz_median": 0.6506550312042236,
+   "legacy_nz_mean": 0.621740460395813,
+   "legacy_clip_frac": 0.014893131327717421,
+   "nonzero_nz_median": 0.5114478468894958,
+   "nonzero_nz_mean": 0.4899744391441345,
+   "nonzero_clip_frac": 0.0032128717634293887
+  },
+  {
+   "patient_id": "000038",
+   "subject": "BH0022",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6217366681521094,
+   "used_p995_fallback": true,
+   "thr_legacy": 248.0,
+   "thr_nonzero_mad": 314.1906307245826,
+   "thr_ratio_nz_over_leg": 1.2668977045346073,
+   "legacy_nz_median": 0.6451612710952759,
+   "legacy_nz_mean": 0.6135802268981934,
+   "legacy_clip_frac": 0.013228337035355333,
+   "nonzero_nz_median": 0.509244978427887,
+   "nonzero_nz_mean": 0.48531463742256165,
+   "nonzero_clip_frac": 0.0026389178641991976
+  },
+  {
+   "patient_id": "000039",
+   "subject": "BH0023",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6454148562834224,
+   "used_p995_fallback": true,
+   "thr_legacy": 234.0,
+   "thr_nonzero_mad": 297.3994041025154,
+   "thr_ratio_nz_over_leg": 1.270937624369724,
+   "legacy_nz_median": 0.688034176826477,
+   "legacy_nz_mean": 0.651337206363678,
+   "legacy_clip_frac": 0.014117742548878298,
+   "nonzero_nz_median": 0.5413594841957092,
+   "nonzero_nz_mean": 0.5137494802474976,
+   "nonzero_clip_frac": 0.003633675738337382
+  },
+  {
+   "patient_id": "000040",
+   "subject": "BH0024",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6631722586495535,
+   "used_p995_fallback": true,
+   "thr_legacy": 234.0,
+   "thr_nonzero_mad": 300.2602218505602,
+   "thr_ratio_nz_over_leg": 1.2831633412417103,
+   "legacy_nz_median": 0.6495726704597473,
+   "legacy_nz_mean": 0.6236121654510498,
+   "legacy_clip_frac": 0.015624258458214363,
+   "nonzero_nz_median": 0.5062275528907776,
+   "nonzero_nz_mean": 0.4872846007347107,
+   "nonzero_clip_frac": 0.003163911618717586
+  },
+  {
+   "patient_id": "000041",
+   "subject": "BH0025",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6207133459666418,
+   "used_p995_fallback": true,
+   "thr_legacy": 242.0,
+   "thr_nonzero_mad": 308.2602218505602,
+   "thr_ratio_nz_over_leg": 1.273802569630414,
+   "legacy_nz_median": 0.6611570119857788,
+   "legacy_nz_mean": 0.6290730237960815,
+   "legacy_clip_frac": 0.013415695894204969,
+   "nonzero_nz_median": 0.5190420150756836,
+   "nonzero_nz_mean": 0.4949922561645508,
+   "nonzero_clip_frac": 0.002949322810297355
+  },
+  {
+   "patient_id": "000042",
+   "subject": "BH0026",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6406468649671971,
+   "used_p995_fallback": true,
+   "thr_legacy": 235.0,
+   "thr_nonzero_mad": 288.3994041025154,
+   "thr_ratio_nz_over_leg": 1.2272315068192146,
+   "legacy_nz_median": 0.6468085050582886,
+   "legacy_nz_mean": 0.6180337071418762,
+   "legacy_clip_frac": 0.014700600669541621,
+   "nonzero_nz_median": 0.5270468592643738,
+   "nonzero_nz_mean": 0.5047317743301392,
+   "nonzero_clip_frac": 0.003333596844781692
+  },
+  {
+   "patient_id": "000043",
+   "subject": "BH0027",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6650254846256685,
+   "used_p995_fallback": true,
+   "thr_legacy": 239.0,
+   "thr_nonzero_mad": 307.1906307245826,
+   "thr_ratio_nz_over_leg": 1.2853164465463707,
+   "legacy_nz_median": 0.6401673555374146,
+   "legacy_nz_mean": 0.6136245727539062,
+   "legacy_clip_frac": 0.01524894490209814,
+   "nonzero_nz_median": 0.49806204438209534,
+   "nonzero_nz_mean": 0.47846129536628723,
+   "nonzero_clip_frac": 0.0019908455403189096
+  },
+  {
+   "patient_id": "000045",
+   "subject": "BH0030",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6232996903780451,
+   "used_p995_fallback": true,
+   "thr_legacy": 246.0,
+   "thr_nonzero_mad": 306.2602218505602,
+   "thr_ratio_nz_over_leg": 1.2449602514250413,
+   "legacy_nz_median": 0.642276406288147,
+   "legacy_nz_mean": 0.6154659986495972,
+   "legacy_clip_frac": 0.013513661304034197,
+   "nonzero_nz_median": 0.5159011483192444,
+   "nonzero_nz_mean": 0.4954555332660675,
+   "nonzero_clip_frac": 0.0028735264801125937
+  },
+  {
+   "patient_id": "000047",
+   "subject": "BH0032",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    187
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.652902299650921,
+   "used_p995_fallback": true,
+   "thr_legacy": 243.0,
+   "thr_nonzero_mad": 314.1906307245826,
+   "thr_ratio_nz_over_leg": 1.292965558537377,
+   "legacy_nz_median": 0.6584362387657166,
+   "legacy_nz_mean": 0.627731204032898,
+   "legacy_clip_frac": 0.014838209023490041,
+   "nonzero_nz_median": 0.509244978427887,
+   "nonzero_nz_mean": 0.48651978373527527,
+   "nonzero_clip_frac": 0.002044683805388764
+  },
+  {
+   "patient_id": "000048",
+   "subject": "BH0033",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    224
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.5929786803230407,
+   "used_p995_fallback": true,
+   "thr_legacy": 254.0,
+   "thr_nonzero_mad": 332.0514484726274,
+   "thr_ratio_nz_over_leg": 1.3072891672150684,
+   "legacy_nz_median": 0.6535432934761047,
+   "legacy_nz_mean": 0.6201886534690857,
+   "legacy_clip_frac": 0.012467029091281709,
+   "nonzero_nz_median": 0.499922513961792,
+   "nonzero_nz_mean": 0.4753482937812805,
+   "nonzero_clip_frac": 0.0018376710788941793
+  },
+  {
+   "patient_id": "000049",
+   "subject": "BH0034",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6719120232237576,
+   "used_p995_fallback": true,
+   "thr_legacy": 244.0,
+   "thr_nonzero_mad": 313.3298129765378,
+   "thr_ratio_nz_over_leg": 1.284138577772696,
+   "legacy_nz_median": 0.7008196711540222,
+   "legacy_nz_mean": 0.6589417457580566,
+   "legacy_clip_frac": 0.015375395478305843,
+   "nonzero_nz_median": 0.5457508563995361,
+   "nonzero_nz_mean": 0.5143710970878601,
+   "nonzero_clip_frac": 0.003175792381721303
+  },
+  {
+   "patient_id": "000052",
+   "subject": "BH0037",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6873163015598828,
+   "used_p995_fallback": true,
+   "thr_legacy": 253.0,
+   "thr_nonzero_mad": 323.1906307245826,
+   "thr_ratio_nz_over_leg": 1.2774333230220656,
+   "legacy_nz_median": 0.6679841876029968,
+   "legacy_nz_mean": 0.6321945786476135,
+   "legacy_clip_frac": 0.01683439505218265,
+   "nonzero_nz_median": 0.5229111909866333,
+   "nonzero_nz_mean": 0.49612805247306824,
+   "nonzero_clip_frac": 0.0026249575164236406
+  },
+  {
+   "patient_id": "000053",
+   "subject": "BH0038",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6782473020484366,
+   "used_p995_fallback": true,
+   "thr_legacy": 243.0,
+   "thr_nonzero_mad": 303.2602218505602,
+   "thr_ratio_nz_over_leg": 1.2479844520599184,
+   "legacy_nz_median": 0.6378600597381592,
+   "legacy_nz_mean": 0.6094772219657898,
+   "legacy_clip_frac": 0.016183313271398075,
+   "nonzero_nz_median": 0.5111122131347656,
+   "nonzero_nz_mean": 0.4897192716598511,
+   "nonzero_clip_frac": 0.003619960572069346
+  },
+  {
+   "patient_id": "000054",
+   "subject": "BH0039",
+   "split": "val",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6434769332774986,
+   "used_p995_fallback": true,
+   "thr_legacy": 213.0,
+   "thr_nonzero_mad": 275.53858635447057,
+   "thr_ratio_nz_over_leg": 1.2936083866407069,
+   "legacy_nz_median": 0.7089201807975769,
+   "legacy_nz_mean": 0.6659795045852661,
+   "legacy_clip_frac": 0.014136564291674517,
+   "nonzero_nz_median": 0.5480176210403442,
+   "nonzero_nz_mean": 0.516007661819458,
+   "nonzero_clip_frac": 0.0027738455590330374
+  },
+  {
+   "patient_id": "000055",
+   "subject": "BH0040",
+   "split": "train",
+   "shape": [
+    288,
+    320,
+    199
+   ],
+   "zooms": [
+    0.61875,
+    0.61875,
+    0.62
+   ],
+   "raw_dtype": "int16",
+   "zero_frac": 0.6749269895484367,
+   "used_p995_fallback": true,
+   "thr_legacy": 243.0,
+   "thr_nonzero_mad": 317.0514484726274,
+   "thr_ratio_nz_over_leg": 1.3047384710807712,
+   "legacy_nz_median": 0.6213991641998291,
+   "legacy_nz_mean": 0.5891789793968201,
+   "legacy_clip_frac": 0.0154626456798943,
+   "nonzero_nz_median": 0.4762634038925171,
+   "nonzero_nz_mean": 0.45270034670829773,
+   "nonzero_clip_frac": 0.002004097093706971
+  }
+ ]
+}

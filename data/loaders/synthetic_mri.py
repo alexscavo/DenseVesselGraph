@@ -86,6 +86,7 @@ class SyntheticMRIDataset(Dataset):
         augment: bool = False,
         rotate_90: bool = True,
         flip: bool = False,
+        intensity_aug: bool = False,
         zoom_range=(0.6, 1.0),
         gaussian_noise_probability: float = 0.35,
         gaussian_noise_max_std: float = 0.015,
@@ -119,6 +120,7 @@ class SyntheticMRIDataset(Dataset):
         # Random axis flips (13 Nov 2026), opt-in: with augment, each axis is flipped with probability 1/2 after the quarter
         # turns. Off by default, and no random number is drawn when off, so default runs are unchanged.
         self.flip = bool(flip)
+        self.intensity_aug = bool(intensity_aug)
         self.zoom_range = (
             None
             if zoom_range is None
@@ -163,6 +165,14 @@ class SyntheticMRIDataset(Dataset):
         source_shape = tuple(int(value) for value in raw_image.shape[-3:])
         image = raw_image.unsqueeze(0)
         if self.input_modality == 'raw_mra':
+            if self.augment and self.intensity_aug:
+                # 12 Dec 2026, opt-in (--intensity-aug): mild gamma + contrast jitter on [0, 1] normalized image
+                # before subtracting foreground_mean (training augmentation only; default False is unchanged).
+                image = image.clamp(0.0, 1.0)
+                if self.rng.random() < 0.5:
+                    image = image.pow(self.rng.uniform(0.85, 1.15))
+                if self.rng.random() < 0.5:
+                    image = (image * self.rng.uniform(0.90, 1.10)).clamp(0.0, 1.0)
             image = image - self.foreground_mean
         segmentation = mask.unsqueeze(0) - 0.5
         sdf = None

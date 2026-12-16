@@ -1,0 +1,46 @@
+{
+ "definition": "Radius targets for the IXI-simp2 patches (9 Dec 2026; user: \"Can you try to use the best head for now on ixi?\";\ndocs/research/radius_20261208.md \"IXI\").\n\nIXI graphs carry no radius (vedo_original centrelines of the annotated masks), so the label is computed from the mask,\nwith the same definition as PARSE's Kimimaro radius (distance from a skeleton voxel to the nearest background voxel of\nthe binary mask; checked on PARSE: -SDF at the guide points = Kimimaro radius, median difference 0.00 voxel):\n  guide_radius_mm (E, 64) float32 = max, over the 3x3x3 voxels around the nearest voxel of each guide point, of the\n  Euclidean distance transform of the FULL-volume mask (vascular_graph_sources/.../seg, true anisotropic spacing,\n  0.47 x 0.47 x 0.8 mm), i.e. the value on the medial ridge next to the GT centreline point.\nbuild  New cache folder (nothing existing is modified): raw / seg / vtp symlink the IXI-simp2 cache files (resolved), and\n       spline/<id>.npz = the IXI-simp2 targets plus guide_radius_mm. Checks: each patch crop of the full mask equals\n       the patch seg file voxel for voxel; share of guide voxels inside the mask; ridge vs direct EDT value.\nplan   Plan entry IXI-simp2-radius = IXI-simp2 with root = the new cache (same ids); plan.json backed up first.\nusage: radius_cache_ixi_20261209.py build|plan --work DIR --out-cache DIR [--workers N] [--limit N]\n",
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/IXI/radius_cache_20261209_smoke",
+ "patients": 2,
+ "patches": 144,
+ "spacings_mm": [
+  [
+   0.46875,
+   0.46875,
+   0.800000011920929
+  ]
+ ],
+ "crop_mismatches": 0,
+ "guide_points": 125632,
+ "guide_voxel_inside_mask": 0.9968877356087621,
+ "direct_minus_ridge_mm": {
+  "p1": -0.6803810596466064,
+  "p10": -0.45846444368362427,
+  "p50": -0.1370874047279358,
+  "p90": 0.0
+ },
+ "radius_mm_train": {
+  "p1": 0.46875,
+  "p10": 0.6629126071929932,
+  "p25": 0.800000011920929,
+  "p50": 0.9272144436836243,
+  "p75": 1.0389673709869385,
+  "p90": 1.2324391603469849,
+  "p99": 2.8208625316619873,
+  "p100": 3.314563035964966,
+  "points": 24128,
+  "zero_share": 0.0
+ },
+ "radius_mm_val": {
+  "p1": 0.46875,
+  "p10": 0.6629126071929932,
+  "p25": 0.800000011920929,
+  "p50": 0.9272144436836243,
+  "p75": 1.0481568574905396,
+  "p90": 1.40625,
+  "p99": 2.0385351181030273,
+  "p100": 2.9613988399505615,
+  "points": 101504,
+  "zero_share": 0.0
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "pred": "experiments/graph_viz_20261214/ixi_000019/IXI-t1-iso0469-000019.json",
+ "ref": "experiments/graph_viz_20261214/ixi_000019/gt-000019.json",
+ "out": "experiments/graph_viz_20261214/ixi_000019/ixi_000019_pred.vtp",
+ "frame": "world LPS",
+ "pred_nodes": 192,
+ "pred_edges": 209,
+ "ref_nodes": 1256,
+ "ref_edges": 1274,
+ "spacing_mm": 0.5,
+ "within_mm": 2.0,
+ "edge_samples": 4246,
+ "share_within": 0.9955252001884126,
+ "radius_samples": 4227,
+ "radius_mae_mm": 0.0820613816983887,
+ "radius_bias_mm": -0.008567737041823363,
+ "pred_radius_median_mm": 0.8996608050764292,
+ "ref_radius_median_mm": 0.8783849093529246
+}

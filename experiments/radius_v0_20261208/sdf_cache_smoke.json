@@ -1,0 +1,16 @@
+{
+ "definition": "Signed-distance targets for radius v1 (8 Dec 2026; docs/research/radius_20261208.md \"v1\").\n\nFor every training and validation patch of PARSE-simp2-radius: the truncated signed distance to the vessel wall of the\nFULL-volume segmentation (sources/seg, 0.5 mm), cropped to the patch, in voxels: negative inside (|value| at the\ncentreline ~ radius), positive outside, clipped to [-CLIP_IN, +CLIP_OUT] and divided by SCALE, stored float16 as\n<radius cache>/<split>/sdf/<id>_sdf.npy. Computed on a box with a MARGIN-voxel margin around the patch (MARGIN > both\nclips, so every value inside the patch equals the full-volume value). Checks: the cropped segmentation equals the patch\nseg file voxel for voxel; -SDF at the GT guide points vs guide_radius_mm. Nothing existing is modified.\nusage: radius_sdf_cache_20261208.py --work DIR [--workers N] [--limit N]\n",
+ "patients": 1,
+ "patches": 59,
+ "clip_in": 32.0,
+ "clip_out": 8.0,
+ "scale": 8.0,
+ "margin": 34,
+ "guide_check": {
+  "patches_with_edges": 43,
+  "median_of_patch_median_minus_sdf_minus_radius_vox": 0.0,
+  "p10": -0.004128837585449218,
+  "p90": 0.0,
+  "guide_inside_mask_median": 0.99375
+ }
+}

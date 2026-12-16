@@ -1,0 +1,40 @@
+{
+ "definition": "Radius targets for the PARSE-simp2 patches (8 Dec 2026; radius head v0, docs/research/radius_20261208.md).\n\nbuild  New cache folder (nothing existing is modified): for every training and validation patch of PARSE-simp2,\n       raw / seg / vtp are symlinks to the base cache and spline/<id>.npz = the base targets plus\n         guide_radius_mm  (E, 64) float32: at each of the 64 guide points of every GT edge, the radius (mm) of the\n                          nearest raw GT sample (Trexplorer centrelines with per-point radius, sampled every 0.5 mm by\n                          vessel_graph_tool; the same lookup as node_radius_mm of the thick pilot).\n       Patch voxel = start (patches/patch_index.csv) + 64 * normalised guide point. Records the guide-to-sample\n       distance (how well the lookup fits) and the training radius distribution (the head's initial bias).\nplan   Plan entry PARSE-simp2-radius = PARSE-simp2 with root = the new cache (same ids); plan.json backed up first.\nusage: radius_cache_20261208.py build|plan --work DIR --out-cache DIR [--workers N]\n",
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/radius_cache_20261208",
+ "patients": 80,
+ "patches": 5120,
+ "guide_points": 1607744,
+ "guide_to_sample_mm": {
+  "p50": 0.11955510171215779,
+  "p90": 0.21659638286590155,
+  "p99": 0.2420364900257407,
+  "p99.9": 0.24629115035020746,
+  "p100": 0.25,
+  "over_0p5": 0.0,
+  "over_1": 0.0
+ },
+ "radius_mm_train": {
+  "p1": 0.5,
+  "p10": 0.5,
+  "p25": 0.622414906761584,
+  "p50": 1.0,
+  "p75": 1.5,
+  "p90": 2.2746208936818975,
+  "p99": 7.525895871002813,
+  "p100": 15.892551821669056,
+  "points": 1205440,
+  "mean_log": 0.04257664503207055
+ },
+ "radius_mm_val": {
+  "p1": 0.5,
+  "p10": 0.5,
+  "p25": 0.5048792636796696,
+  "p50": 0.8518545323183269,
+  "p75": 1.1864723455596355,
+  "p90": 1.8027749693840918,
+  "p99": 6.9991716758283,
+  "p100": 15.747443784174688,
+  "points": 402304,
+  "mean_log": -0.10707896367263268
+ }
+}

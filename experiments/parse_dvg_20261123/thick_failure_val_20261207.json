@@ -1,0 +1,120 @@
+{
+ "definition": "Where does fuse-and-decode fail on thick PARSE vessels? (7 Dec 2026, CPU, validation, diagnostic: nothing chosen.)\n\nFrozen fuse-and-decode at 0.5 mm (PARSE val, node 0.20 / edge 0.70): the decode pkl (every candidate with\nP(edge) >= 0.05: pair, P(edge), traced flag, 64-point curve; all predicted nodes), the exported final graph\n(densevesselgraph/2) and the averaged centreline map. GT = raw Trexplorer centrelines with per-point radius r (mm),\nsampled every 0.5 mm. A structure is \"inside the vessel\" at a GT sample when within max(1.5 mm, r) of it.\nEach GT sample gets the FIRST class that holds:\n  drawn      a final graph edge inside the vessel;\n  rejected   a traced candidate inside the vessel, P(edge) < 0.70 (so not kept);\n  knn_only   only 16-NN (untraced) candidates inside the vessel (traced-only drops them);\n  no_cand    the map >= 0.5 at the sample but no candidate inside the vessel;\n  map_off    the map < 0.5.\nNodes: predicted nodes (all, before the cleaning) inside each vessel bin per 100 mm of GT; GT nodes (degree != 2 of the\nraw tree, radius = that of the nearest GT sample) with a predicted node within max(2 mm, r).\nFor 'no_cand' samples: the distance to the nearest predicted node (are there nodes to pair at all?).\nusage: parse_thick_failure_20261207.py --out JSON\n",
+ "classes": [
+  "drawn",
+  "rejected",
+  "knn_only",
+  "no_cand",
+  "map_off"
+ ],
+ "bins": [
+  {
+   "radius_mm": [
+    0,
+    1
+   ],
+   "gt_mm": 66509.0,
+   "class_share": {
+    "drawn": 0.6038205355666151,
+    "rejected": 0.09115307702716925,
+    "knn_only": 0.03333383451863658,
+    "no_cand": 0.10748921198634771,
+    "map_off": 0.16420334090123143
+   },
+   "pred_nodes_inside_per_100mm": 7.456133756333729,
+   "gt_nodes": 6510,
+   "gt_nodes_with_pred_node": 0.40337941628264207,
+   "no_cand_nearest_node_mm_median": 5.50141399604972
+  },
+  {
+   "radius_mm": [
+    1,
+    2
+   ],
+   "gt_mm": 36448.0,
+   "class_share": {
+    "drawn": 0.8525021949078139,
+    "rejected": 0.052965869183494295,
+    "knn_only": 0.014157155399473223,
+    "no_cand": 0.04964607111501317,
+    "map_off": 0.030728709394205442
+   },
+   "pred_nodes_inside_per_100mm": 7.09229587357331,
+   "gt_nodes": 3113,
+   "gt_nodes_with_pred_node": 0.7504015419209765,
+   "no_cand_nearest_node_mm_median": 8.744010595584488
+  },
+  {
+   "radius_mm": [
+    2,
+    3
+   ],
+   "gt_mm": 5336.5,
+   "class_share": {
+    "drawn": 0.6779724538555233,
+    "rejected": 0.15319029326337488,
+    "knn_only": 0.019956900590274523,
+    "no_cand": 0.0940691464442987,
+    "map_off": 0.05481120584652863
+   },
+   "pred_nodes_inside_per_100mm": 6.2962615946781595,
+   "gt_nodes": 454,
+   "gt_nodes_with_pred_node": 0.6872246696035242,
+   "no_cand_nearest_node_mm_median": 9.601761465028183
+  },
+  {
+   "radius_mm": [
+    3,
+    5
+   ],
+   "gt_mm": 1886.0,
+   "class_share": {
+    "drawn": 0.4284199363732768,
+    "rejected": 0.25715800636267233,
+    "knn_only": 0.01166489925768823,
+    "no_cand": 0.1378579003181336,
+    "map_off": 0.16489925768822905
+   },
+   "pred_nodes_inside_per_100mm": 3.2343584305408273,
+   "gt_nodes": 141,
+   "gt_nodes_with_pred_node": 0.475177304964539,
+   "no_cand_nearest_node_mm_median": 12.575937061510256
+  },
+  {
+   "radius_mm": [
+    5,
+    8
+   ],
+   "gt_mm": 995.5,
+   "class_share": {
+    "drawn": 0.03867403314917127,
+    "rejected": 0.1245605223505776,
+    "knn_only": 0.0005022601707684581,
+    "no_cand": 0.42692114515318935,
+    "map_off": 0.4093420391762933
+   },
+   "pred_nodes_inside_per_100mm": 0.40180813661476644,
+   "gt_nodes": 53,
+   "gt_nodes_with_pred_node": 0.11320754716981132,
+   "no_cand_nearest_node_mm_median": 16.405575164549774
+  },
+  {
+   "radius_mm": [
+    8,
+    100
+   ],
+   "gt_mm": 888.5,
+   "class_share": {
+    "drawn": 0.0,
+    "rejected": 0.0,
+    "knn_only": 0.0,
+    "no_cand": 0.17163759144625773,
+    "map_off": 0.8283624085537422
+   },
+   "pred_nodes_inside_per_100mm": 0.0,
+   "gt_nodes": 38,
+   "gt_nodes_with_pred_node": 0.0,
+   "no_cand_nearest_node_mm_median": 24.954685196604213
+  }
+ ]
+}

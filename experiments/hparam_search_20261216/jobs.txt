@@ -1,0 +1,4 @@
+2026-12-16T14:56:33+01:00 tuning flags CPU check 2030163 (scripts/checks/check_tuning_flags_20261216.py; code_before = trainers before the 16 Dec edits)
+2026-12-16T14:58:54+01:00 GPU smoke array 2030515 (tasks_smoke.json: configs 0, 3 x IXI, PARSE; SMOKE=1)
+2026-12-16T15:11:18+01:00 GPU smoke 2030515 COMPLETED (4/4; flags printed in both stages; decode --check same pairs); collector tested on smoke (path-type fix)
+2026-12-16T15:11:41+01:00 CPU check 2030163 COMPLETED: ALL CHECKS PASSED; harness ready (round 1 waits for the GT update and the full-data caches)

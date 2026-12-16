@@ -1,0 +1,9 @@
+check 1618287 cache-full 1618290
+2026-12-10T15:40:51+01:00 smoke ctxsig: stage 1 1633197 (PARSE-t2pilot/spline6_unet_wide_t2_ctxsig_smoke_r1210) -> stage 2 1633198 (PARSE-t2pilot/traced_unet_wide_t2_ctxsig_smoke_r1210) -> decode 1633199 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t2pilot_20261210/decode_smoke/ctxsig)
+2026-12-10T16:55:17+01:00 full ctl: stage 1 1638490 (PARSE-t2pilot/spline6_unet_wide_t2_ctl_r1210) -> stage 2 1638491 (PARSE-t2pilot/traced_unet_wide_t2_ctl_r1210) -> decode 1638492 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t2pilot_20261210/decode/ctl)
+2026-12-10T16:55:18+01:00 full sig: stage 1 1638493 (PARSE-t2pilot/spline6_unet_wide_t2_sig_r1210) -> stage 2 1638494 (PARSE-t2pilot/traced_unet_wide_t2_sig_r1210) -> decode 1638495 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t2pilot_20261210/decode/sig)
+2026-12-10T16:55:20+01:00 full ctx: stage 1 1638496 (PARSE-t2pilot/spline6_unet_wide_t2_ctx_r1210) -> stage 2 1638499 (PARSE-t2pilot/traced_unet_wide_t2_ctx_r1210) -> decode 1638500 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t2pilot_20261210/decode/ctx)
+2026-12-10T16:55:20+01:00 full ctxsig: stage 1 1638501 (PARSE-t2pilot/spline6_unet_wide_t2_ctxsig_r1210) -> stage 2 1638502 (PARSE-t2pilot/traced_unet_wide_t2_ctxsig_r1210) -> decode 1638503 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/t2pilot_20261210/decode/ctxsig)
+gate 1638517 (after decodes 1638492:1638495:1638500:1638503)
+ctx: 1685582 -> 1685583 -> 1685584 | ctxsig: 1685585 -> 1685586 -> 1685587
+gate 1685647 (after decodes 1685584:1685587)

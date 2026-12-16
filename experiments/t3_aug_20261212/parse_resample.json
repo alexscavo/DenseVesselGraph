@@ -1,0 +1,62 @@
+{
+ "train_0355": {
+  "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/sources_train57_0355_20261212",
+  "patients": 57,
+  "target_voxel_mm": [
+   0.355,
+   0.355,
+   0.355
+  ],
+  "inside_mask_share": 0.9786763089868238,
+  "min_patient_share": {
+   "patient": "000190",
+   "share": 0.9496128105399628
+  },
+  "total_curve_points": 1146612
+ },
+ "train_0705": {
+  "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/sources_train57_0705_20261212",
+  "patients": 57,
+  "target_voxel_mm": [
+   0.705,
+   0.705,
+   0.705
+  ],
+  "inside_mask_share": 0.9484533564972284,
+  "min_patient_share": {
+   "patient": "000190",
+   "share": 0.8874522583131854
+  },
+  "total_curve_points": 1146612
+ },
+ "gate_0355": {
+  "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/sources_gate_0355_20261212",
+  "patients": 15,
+  "target_voxel_mm": [
+   0.355,
+   0.355,
+   0.355
+  ],
+  "inside_mask_share": 0.9794592038372545,
+  "min_patient_share": {
+   "patient": "000229",
+   "share": 0.9643438224807006
+  },
+  "total_curve_points": 296045
+ },
+ "gate_0705": {
+  "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/PARSE2022_dvg_20261123/sources_gate_0705_20261212",
+  "patients": 15,
+  "target_voxel_mm": [
+   0.705,
+   0.705,
+   0.705
+  ],
+  "inside_mask_share": 0.9490516644429057,
+  "min_patient_share": {
+   "patient": "000229",
+   "share": 0.9219372035863883
+  },
+  "total_curve_points": 296045
+ }
+}

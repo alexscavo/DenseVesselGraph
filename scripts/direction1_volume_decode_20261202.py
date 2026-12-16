@@ -59,6 +59,7 @@ from oracle_geometry_20261030 import to_mm  # noqa: E402
 SIZE = 64
 NODE_GRID = (0.1, 0.15, 0.2, 0.25, 0.3)
 KEEP = 0.05          # candidates saved with P(edge) >= KEEP
+HEAT_FLOOR = 0.02    # --save-heat: lowest peak score saved (15 Dec 2026)
 MAX_SWEEPS = 4000    # whole-volume relaxation cap (early stop when stable; T uses 320 inside a 64^3 patch)
 DESCEND_STEPS = 4096
 CHUNK, CROP_VOXELS = 512, 3.0e7
@@ -67,20 +68,38 @@ HALF_STEPS = [float(np.linalg.norm(o)) for o in T.HALF]
 
 
 @torch.no_grad()
-def fuse(model, volume, starts, metric, patient, a, device):
-    """As FV.fuse, plus the single-pass heat (edge-head input) next to the flip-averaged node heat."""
+def fuse(model, volume, starts, metric, patient, a, device, crop_size=(SIZE, SIZE, SIZE), pad=(0, 0, 0)):
+    """As FV.fuse, plus the single-pass heat (edge-head input) next to the flip-averaged node heat.
+    When caches were generated with non-zero patch padding (e.g. SyntheticMRI crop_size=54, pad=5), feed identical
+    padded 64^3 patches and fuse only each window's unpadded interior [pad:pad+crop_size] into the volume."""
+    crop_size = tuple(int(x) for x in crop_size)
+    pad = tuple(int(x) for x in pad)
+    assert all(c > 0 and p >= 0 and c + 2 * p == SIZE for c, p in zip(crop_size, pad)), (crop_size, pad)
+    assert not (model.context_stream and any(pad)), 'context_stream with non-zero patch padding is not supported'
+    cd, ch, cw = crop_size
+    pd, ph, pw = pad
+    in_sl = (slice(pd, pd + cd), slice(ph, ph + ch), slice(pw, pw + cw))
     shape = volume.shape
-    g = FV.gauss_cube(device)
+    g = FV.gauss_cube(device)[in_sl]
     wsum = torch.zeros(shape, device=device)
     for d, h, w in starts:
-        wsum[d:d + SIZE, h:h + SIZE, w:w + SIZE] += g
+        wsum[d:d + cd, h:h + ch, w:w + cw] += g
     heat_nodes = torch.zeros(shape, device=device)
     heat_feat = torch.zeros(shape, device=device)
     prob = torch.zeros(shape, device=device)
     off = torch.zeros((3,) + tuple(shape), device=device)
-    feat = torch.zeros((model.fc,) + tuple(shape), device=device, dtype=torch.float16)
-    loader = torch.utils.data.DataLoader(P.GridPatches(volume, starts, metric, patient, context=model.context_stream), batch_size=a.batch, num_workers=a.workers,
-                                         collate_fn=collate)
+    cpu_feat = bool(getattr(a, 'cpu_feat', False))
+    if cpu_feat:
+        d_step = max((starts[i + 1][0] - starts[i][0] for i in range(len(starts) - 1) if starts[i + 1][0] > starts[i][0]), default=0)
+        slab_len = min(shape[0], cd + d_step + 16)
+        slab = torch.zeros((model.fc, slab_len, shape[1], shape[2]), device=device, dtype=torch.float16)
+        slab_d0 = 0
+        # num_workers=0 avoids fork() COW duplication of the 32-ch CPU feature tensor across DataLoader workers.
+        feat = torch.zeros((model.fc,) + tuple(shape), dtype=torch.float16)
+    else:
+        feat = torch.zeros((model.fc,) + tuple(shape), device=device, dtype=torch.float16)
+    ds = P.GridPatches(volume, starts, metric, patient, context=model.context_stream, crop_size=crop_size, pad=pad)
+    loader = torch.utils.data.DataLoader(ds, batch_size=a.batch, num_workers=(0 if cpu_feat else a.workers), collate_fn=collate)
     k = 0
     for images, _, _, _ in loader:
         images = images.to(device)
@@ -88,16 +107,38 @@ def fuse(model, volume, starts, metric, patient, a, device):
             raw = model.forward_image(images)
             dec = D.decoding_output(model, images, raw)  # channel 0 = flip-averaged heat logit with D.FLIP_AVERAGE
         raw, dec = raw.float(), dec.float()
+        raw_in = raw[(slice(None), slice(None)) + in_sl]
+        dec_in = dec[(slice(None), slice(None)) + in_sl]
+        off_src = dec_in if D.OFFSET_MODE in D.TIP_MODES else raw_in
         for b in range(len(images)):
             d, h, w = starts[k]
             k += 1
-            sl = (slice(d, d + SIZE), slice(h, h + SIZE), slice(w, w + SIZE))
+            sl = (slice(d, d + cd), slice(h, h + ch), slice(w, w + cw))
             wt = g / wsum[sl]
-            heat_nodes[sl] += wt * dec[b, 0].sigmoid()
-            heat_feat[sl] += wt * raw[b, 0].sigmoid()
-            off[(slice(None),) + sl] += wt * (dec if D.OFFSET_MODE in D.TIP_MODES else raw)[b, 1:4]  # tip_graph: flip-averaged offsets
-            prob[sl] += wt * raw[b, 4].sigmoid()
-            feat[(slice(None),) + sl] += (wt * raw[b, 5:]).half()
+            heat_nodes[sl] += wt * dec_in[b, 0].sigmoid()
+            heat_feat[sl] += wt * raw_in[b, 0].sigmoid()
+            off[(slice(None),) + sl] += wt * off_src[b, 1:4]  # tip_graph: flip-averaged offsets
+            prob[sl] += wt * raw_in[b, 4].sigmoid()
+            if cpu_feat:
+                if d + cd > slab_d0 + slab_len:
+                    done = d - slab_d0
+                    for d0 in range(0, done, 16):
+                        d1 = min(done, d0 + 16)
+                        feat[:, slab_d0 + d0:slab_d0 + d1].copy_(slab[:, d0:d1].cpu())
+                    rem = slab_len - done
+                    if rem > 0 and done > 0:
+                        slab[:, :rem].copy_(slab[:, done:].clone())
+                    slab[:, max(0, rem):].zero_()
+                    slab_d0 = d
+                slab[:, d - slab_d0:d - slab_d0 + cd, h:h + ch, w:w + cw] += (wt * raw_in[b, 5:]).half()
+            else:
+                feat[(slice(None),) + sl] += (wt * raw_in[b, 5:]).half()
+    if cpu_feat:
+        rem = shape[0] - slab_d0
+        for d0 in range(0, max(0, rem), 16):
+            d1 = min(rem, d0 + 16)
+            feat[:, slab_d0 + d0:slab_d0 + d1].copy_(slab[:, d0:d1].cpu())
+        del slab
     del wsum
     return heat_nodes, heat_feat, off, prob, feat
 
@@ -254,7 +295,7 @@ def path_features(model, feat, heat, paths):
     lo = torch.minimum(allp.amin(0).floor().long().clamp_min(0), vol - 2)
     hi = torch.maximum(torch.minimum(allp.amax(0).ceil().long() + 2, vol), lo + 2)
     box = tuple(slice(int(x), int(y)) for x, y in zip(lo, hi))
-    crop = feat[(slice(None),) + box].float()
+    crop = feat[(slice(None),) + box].to(paths.device).float()
     hc = heat[box].float()[None]
     den = (hi - lo - 1).float()
     grid = ((pts - lo) / den * 2 - 1).flip(-1)
@@ -290,6 +331,8 @@ def chunks(paths):
 
 
 SAVE_RADIUS = False  # 10 Dec 2026, opt-in (--save-radius): runs with a radius head also save radius_mm (n, 64) of kept candidates
+BIDIRECTIONAL_EDGES = False  # 12 Dec 2026, opt-in (--bidirectional-edges): average (a->b, b->a) edge logits and log-radius
+TRACED_ONLY = False  # 16 Dec 2026, opt-in (--traced-only): no 16-NN fallback candidates (the scorer drops them anyway)
 _RADIUS = {}
 
 
@@ -308,8 +351,12 @@ def score_pairs(model, feat, heat, paths, traced, A, with_controls=False):
         idx = torch.tensor(idx, device=paths.device)
         p, tr = paths[idx], traced[idx]
         x = path_features(model, feat, heat, p)
+        x_rev = path_features(model, feat, heat, p.flip(1)) if BIDIRECTIONAL_EDGES else None
         if rad is not None:  # radius head: log radius in voxels at the 64 curve samples -> mm (mean voxel edge, as in training)
-            rad[idx] = model.path_radius(x).exp() * T.voxel_size(metric)
+            if BIDIRECTIONAL_EDGES:
+                rad[idx] = (0.5 * (model.path_radius(x) + model.path_radius(x_rev).flip(1))).exp() * T.voxel_size(metric)
+            else:
+                rad[idx] = model.path_radius(x).exp() * T.voxel_size(metric)
         interior = T.choose_interior(to_mm(p, metric[None].expand(len(p), 3, 3)), tr, T.voxel_size(metric))
         if with_controls:
             c, ctrl = model.path_curves(x, p, interior, tr, return_controls=True)
@@ -321,7 +368,10 @@ def score_pairs(model, feat, heat, paths, traced, A, with_controls=False):
             c = model.path_curves(x, p, interior, tr)
             if T.MODE['compress_tol']:
                 c, _ = T.compress_curves(c, T.MODE['compress_tol'], interior)
-        scores[idx] = model.edge_head(x).squeeze(-1).sigmoid()
+        if BIDIRECTIONAL_EDGES:
+            scores[idx] = (0.5 * (model.edge_head(x) + model.edge_head(x_rev))).sigmoid().squeeze(-1)
+        else:
+            scores[idx] = model.edge_head(x).squeeze(-1).sigmoid()
         curves[idx] = c
     _RADIUS['last'] = rad
     if with_controls:
@@ -351,12 +401,28 @@ def decode(model, heat_nodes, heat_feat, off, prob, feat, A, t, nms, save_contro
             nodes, node_scores, anchors = D.dedup_shifted(nodes, node_scores, anchors, torch.as_tensor(A, dtype=torch.float32))
     else:
         nodes, node_scores = FV.global_nodes(heat_nodes, off, t, nms)
+    Am = torch.as_tensor(A, dtype=torch.float32, device=nodes.device)
+    if len(nodes) == 0:
+        extra = {} if anchors is None else dict(moved_mm=np.zeros((0,), dtype=np.float32))
+        if SAVE_RADIUS and T.MODE.get('radius_k'):
+            _RADIUS['last'] = torch.zeros(0, T.SAMPLES, device=nodes.device)
+            extra.update(radius_mm=np.zeros((0, T.SAMPLES), dtype=np.float32))
+        else:
+            _RADIUS['last'] = None
+        if save_controls:
+            extra.update(controls_mm=np.zeros((0, max(model.interiors) + 2, 3), dtype=np.float32),
+                         n_controls=np.zeros((0,), dtype=np.int64))
+        return dict(**extra, node_threshold=t, nodes_mm=(nodes @ Am.T).cpu().numpy(), node_scores=node_scores.cpu().numpy(),
+                    pairs=np.zeros((0, 2), dtype=np.int64), scores=np.zeros((0,), dtype=np.float32),
+                    traced=np.zeros((0,), dtype=bool), curves_mm=np.zeros((0, T.SAMPLES, 3), dtype=np.float32),
+                    candidates=0, contacts=0, knn_pairs=0, traced_pairs=0, sweeps=0, box=[0, 0, 0],
+                    seconds=dict(regions=time.perf_counter() - t0, paths=0.0, scores=0.0))
     lo, m, dist, label, weight, sweeps = regions(prob, nodes, anchors)
     con = contacts(m, dist, label, weight)
     t1 = time.perf_counter()
     keys = set(con)
     n_knn = 0
-    if T.MODE['knn_fallback']:
+    if T.MODE['knn_fallback'] and not TRACED_ONLY:
         knn = D.candidate_pairs(nodes @ torch.as_tensor(A, dtype=torch.float32, device=nodes.device).T)
         n_knn = len(knn)
         keys |= {tuple(p) for p in knn.tolist()}
@@ -371,7 +437,6 @@ def decode(model, heat_nodes, heat_feat, off, prob, feat, A, t, nms, save_contro
         scores, curves = score_pairs(model, feat, heat_feat, paths, traced, A)
     t3 = time.perf_counter()
     keep = scores >= KEEP
-    Am = torch.as_tensor(A, dtype=torch.float32, device=nodes.device)
     extra = {} if anchors is None else dict(moved_mm=((nodes - anchors) @ Am.T).norm(dim=1).cpu().numpy())  # node - its peak
     if _RADIUS.get('last') is not None:
         extra.update(radius_mm=_RADIUS['last'][keep].cpu().numpy().astype(np.float32))
@@ -385,9 +450,9 @@ def decode(model, heat_nodes, heat_feat, off, prob, feat, A, t, nms, save_contro
 
 
 @torch.no_grad()
-def check(model, volume, starts, metric, patient, A, nms, t, device):
+def check(model, volume, starts, metric, patient, A, nms, t, device, crop_size=(SIZE, SIZE, SIZE), pad=(0, 0, 0)):
     """Whole-volume functions on one 64^3 patch alone == the model's own patch functions."""
-    ds = P.GridPatches(volume, starts, metric, patient, context=model.context_stream)
+    ds = P.GridPatches(volume, starts, metric, patient, context=model.context_stream, crop_size=crop_size, pad=pad)
     for k in range(len(starts)):
         img = ds.image(k)[None].to(device)
         with torch.autocast('cuda', dtype=torch.bfloat16):
@@ -456,11 +521,24 @@ def main():
     ap.add_argument('--source-root', type=Path, help='7 Dec 2026: read raw/<patient>.nii.gz from this folder instead of the entry\'s '
                     'source root (e.g. a resampled copy); default unchanged')
     ap.add_argument('--maps-only', action='store_true', help='write only <patient>-centreline.npz (the averaged centreline map); no tracing')
+    ap.add_argument('--save-heat', action='store_true', help='15 Dec 2026, opt-in (node-recall step 0): also write <patient>-heat.npz = the '
+                    'flip-averaged node heat (uint8, p * 255) and every NMS peak >= HEAT_FLOOR (positions mm, scores, peak voxels), '
+                    'the same peaks as the decoder\'s nodes at any threshold >= HEAT_FLOOR. Nothing else changes')
     ap.add_argument('--save-controls', action='store_true', help='7 Dec 2026: also save each kept curve\'s B-spline controls (controls_mm, '
                     'n_controls), for scripts/fuse_decode_export_20261207.py; everything else unchanged')
+    ap.add_argument('--bidirectional-edges', action='store_true', help='12 Dec 2026, opt-in: average (a->b, b->a) edge logits before sigmoid and '
+                    'log-radius before exp; curves unchanged')
+    ap.add_argument('--traced-only', action='store_true', help='16 Dec 2026, opt-in (audit fix): do not add the run\'s 16-NN fallback '
+                    'candidates. Every evaluated graph is traced-only (stitch_select_20261202.graph_d1(..., traced_only=True)), '
+                    'and the fallback pairs were ~90%% of the scored pairs. Traced pairs, their tracing batches and paths are the '
+                    'same; recorded as doc["traced_only"]')
+    ap.add_argument('--cpu-feat', action='store_true', help='12 Dec 2026, opt-in: keep the 32-channel fp16 feature map in host RAM via a rolling GPU slab '
+                    'so huge volumes (e.g. 0.355 mm PARSE) fit in 80 GB VRAM')
     a = ap.parse_args()
-    global SAVE_RADIUS
+    global SAVE_RADIUS, BIDIRECTIONAL_EDGES, TRACED_ONLY
     SAVE_RADIUS = bool(a.save_radius)
+    BIDIRECTIONAL_EDGES = bool(a.bidirectional_edges)
+    TRACED_ONLY = bool(a.traced_only)
     run_dir = P.RUNS / a.entry / a.run
     final = json.loads((run_dir / 'final.json').read_text())
     T.apply_saved_mode(final)
@@ -470,6 +548,9 @@ def main():
     original = Path(json.loads((Path(plan['root']) / 'simplify_manifest.json').read_text())['source'])
     gen = json.loads((original / 'generation_config.json').read_text())
     source_root, maximum_stride, normalization = Path(gen['source_root']), gen['maximum_stride'], gen['normalization']
+    crop_size = tuple(int(x) for x in gen.get('crop_size', (SIZE, SIZE, SIZE)))
+    pad = tuple(int(x) for x in gen.get('pad', (0, 0, 0)))
+    assert all(c > 0 and p >= 0 and c + 2 * p == SIZE for c, p in zip(crop_size, pad)), (crop_size, pad)
     source_root = a.source_root or source_root  # 7 Dec 2026: opt-in override (resampled copies); default unchanged
     normalization = a.normalization or normalization  # 9 Dec 2026: opt-in override; default unchanged
     if (original / 'patch_index.csv').exists():
@@ -487,14 +568,18 @@ def main():
     run_args = torch.load(run_dir / 'model.pt', map_location='cpu').get('args', {})  # 3-4 Dec 2026: the run's offset head / mode
     D.OFFSET_HEAD, D.OFFSET_MODE = run_args.get('offset_head') == 'True', run_args.get('offset_mode', 'ball')
     D.CONTEXT_STREAM = run_args.get('context_stream') == 'True'  # 10 Dec 2026 (T2): each window also gets its context crop
+    D.NODE_CLASSES = run_args.get('node_classes') == 'True'  # 15 Dec 2026 (A): class heads; channel 0 = calibrated max over classes
+    D.CENTRELINE_LOSS = run_args.get('centreline_loss', 'bce')  # 15 Dec 2026 (B): side heads exist in the checkpoint (unused here)
     model = T.TracedDenseGraph(gap_features=T.MODE['gap_features'], two_hop=T.MODE['two_hop'], passthrough=T.MODE['passthrough'],
                                backbone=final.get('backbone', 'unet'), feature_channels=final.get('feature_channels', 32)).to(device)
     model.load_state_dict(torch.load(run_dir / 'model.pt', map_location=device)['model'])
     model.eval()
+    assert not (model.context_stream and any(pad)), 'context_stream with non-zero patch padding is not supported'
     a.out.mkdir(parents=True, exist_ok=True)
     thresholds = [round(t, 4) for t in a.node_thresholds]
     print(f'{a.entry} {a.run}: {a.split} {len(patients)} volumes {patients}, nms {a.nms}, flip nodes {not a.no_flip_nodes}, node thresholds '
-          f'{thresholds}, keep P(edge) >= {KEEP}, MODE {T.MODE}, context stream {model.context_stream}, {torch.cuda.get_device_name(0)} on {platform.node()}', flush=True)
+          f'{thresholds}, keep P(edge) >= {KEEP}, bidir {BIDIRECTIONAL_EDGES}, crop_size {list(crop_size)}, pad {list(pad)}, '
+          f'MODE {T.MODE}, context stream {model.context_stream}, {torch.cuda.get_device_name(0)} on {platform.node()}', flush=True)
     for n_done, patient in enumerate(patients):
         t0 = time.perf_counter()
         torch.cuda.reset_peak_memory_stats()
@@ -502,18 +587,30 @@ def main():
         A = raw.affine[:3, :3]
         metric = (A @ np.diag([SIZE] * 3)).astype(np.float32)
         volume = P.normalise(raw, normalization)
-        axes = P.grid_starts(volume.shape, 'overlap', maximum_stride)
+        if a.cpu_feat:
+            del raw
+        vol_shape = tuple(volume.shape)
+        axes = P.grid_starts(vol_shape, 'overlap', maximum_stride, crop_size=crop_size)
         starts = [(d, h, w) for d in axes[0] for h in axes[1] for w in axes[2]]
         if a.check and n_done == 0:
             mid = len(starts) // 2
-            check(model, volume, starts[mid:] + starts[:mid], metric, patient, A, a.nms, 0.3, device)
-        heat_nodes, heat_feat, off, prob, feat = fuse(model, volume, starts, metric, patient, a, device)
+            check(model, volume, starts[mid:] + starts[:mid], metric, patient, A, a.nms, 0.3, device, crop_size=crop_size, pad=pad)
+        heat_nodes, heat_feat, off, prob, feat = fuse(model, volume, starts, metric, patient, a, device, crop_size=crop_size, pad=pad)
+        if a.cpu_feat:
+            del volume
         torch.cuda.synchronize()
         t1 = time.perf_counter()
         q = (prob.clamp(0, 1) * 255).round().to(torch.uint8).cpu().numpy()
-        np.savez_compressed(a.out / f'{patient}-centreline.npz', prob_u8=q, A=A, shape=np.asarray(volume.shape))
+        np.savez_compressed(a.out / f'{patient}-centreline.npz', prob_u8=q, A=A, shape=np.asarray(vol_shape))
+        if a.save_heat:  # 15 Dec 2026, opt-in: peaks exactly as FV.global_nodes, at a low floor
+            hp, hs = FV.global_nodes(heat_nodes, off, HEAT_FLOOR, a.nms)
+            hk = (heat_nodes == F.max_pool3d(heat_nodes[None, None], a.nms, 1, a.nms // 2)[0, 0]) & (heat_nodes >= HEAT_FLOOR)
+            np.savez_compressed(a.out / f'{patient}-heat.npz', heat_u8=(heat_nodes.clamp(0, 1) * 255).round().to(torch.uint8).cpu().numpy(),
+                                peaks_mm=(hp @ torch.as_tensor(A, dtype=torch.float32, device=hp.device).T).cpu().numpy(),
+                                peak_scores=hs.cpu().numpy(), peak_vox=hk.nonzero().cpu().numpy().astype(np.int32),
+                                floor=HEAT_FLOOR, nms=a.nms, A=A, shape=np.asarray(vol_shape))
         if a.maps_only:
-            print(f'{patient}: shape {tuple(volume.shape)}, {len(starts)} positions, map only, fuse {t1 - t0:.0f} s, '
+            print(f'{patient}: shape {vol_shape}, {len(starts)} positions, map only, fuse {t1 - t0:.0f} s, '
                   f'peak GPU {torch.cuda.max_memory_allocated() / 1e9:.1f} GB', flush=True)
             del heat_nodes, heat_feat, off, prob, feat
             torch.cuda.empty_cache()
@@ -526,11 +623,17 @@ def main():
                   f'{len(r["scores"])} saved (>= {KEEP}), {int((r["scores"] >= 0.8).sum())} >= 0.8; sweeps {r["sweeps"]}; '
                   + ', '.join(f'{k} {v:.0f} s' for k, v in r['seconds'].items()), flush=True)
             torch.cuda.empty_cache()
-        doc = dict(patient=patient, entry=a.entry, run=a.run, A=A.tolist(), shape=list(volume.shape), nms=a.nms, flip_nodes=not a.no_flip_nodes,
+        doc = dict(patient=patient, entry=a.entry, run=a.run, A=A.tolist(), shape=list(vol_shape), nms=a.nms, flip_nodes=not a.no_flip_nodes,
                    keep=KEEP, positions=len(starts), mode=dict(T.MODE), per_threshold=per, fuse_seconds=t1 - t0,
                    peak_gpu_gb=torch.cuda.max_memory_allocated() / 1e9)
+        if any(pad):
+            doc.update(crop_size=list(crop_size), pad=list(pad))
+        if BIDIRECTIONAL_EDGES:
+            doc['bidirectional_edges'] = True
+        if TRACED_ONLY:
+            doc['traced_only'] = True
         (a.out / f'{patient}.pkl').write_bytes(pickle.dumps(doc))
-        print(f'{patient}: shape {tuple(volume.shape)}, {len(starts)} positions, fuse {t1 - t0:.0f} s, total {time.perf_counter() - t0:.0f} s, '
+        print(f'{patient}: shape {vol_shape}, {len(starts)} positions, fuse {t1 - t0:.0f} s, total {time.perf_counter() - t0:.0f} s, '
               f'peak GPU {doc["peak_gpu_gb"]:.1f} GB', flush=True)
         del heat_nodes, heat_feat, off, prob, feat
         torch.cuda.empty_cache()

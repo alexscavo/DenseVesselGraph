@@ -1,0 +1,639 @@
+{
+ "definition": "Option 1 vs the stitcher on the same model output (30 Nov 2026, CPU): paired volume scores.\n\n  S  the current spline stitcher (stitch_splines_20261117: patch_splines -> stitch -> 2 mm cleaning -> export_graph)\n     on per-patch rows of a decoding (--rows-dir);\n  F  the fused decode of scripts/fused_volume_decode_20261130.py (--fused): global nodes protected (as the stitcher's\n     predicted nodes), crossing points unprotected (as its cut points), every kept edge chained along its curve, then\n     the same 2 mm cleaning (simplify, scale 2).\nBoth scored by stitch_volume_20261112.score (vertex polylines, = the stitcher's 'vertices' scores) against the same\n2 mm GT; plus, at 1.5 mm, the share of the predicted length on the GT that lies in the largest piece (connected\nlength), and for F the degree of the crossing points before cleaning (2 = joined across the window face, 1 = an edge\non one side only). Paired bootstrap over volumes (2000 resamples). Validation volumes only measure; nothing is chosen.\nusage: fused_volume_score_20261130.py --rows-dir DIR --fused DIR --out FILE [--entry PARSE-simp2]\n",
+ "rows_dir": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/rows/PARSE-simp2-traced_unet_wide_long_r1128",
+ "fused": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fused_20261130/PARSE-simp2-traced_unet_wide_long_r1128-nms3-single",
+ "patients": [
+  "000239",
+  "000242",
+  "000245",
+  "000247",
+  "000255",
+  "000261",
+  "000263",
+  "000273"
+ ],
+ "pooled": {
+  "S": {
+   "node_precision": 0.39521973785659215,
+   "node_recall": 0.26102454425094207,
+   "node_f1": 0.31440137389597644,
+   "edge_precision": 0.20723684210526316,
+   "edge_recall": 0.1155845479563755,
+   "edge_f1": 0.14840018321010273,
+   "centreline_precision": 0.9606368358426527,
+   "centreline_recall": 0.41043194707438435,
+   "nodes_per_volume": 810.625,
+   "gt_nodes_per_volume": 1227.375,
+   "edges_per_volume": 684.0,
+   "gt_edges_per_volume": 1226.375,
+   "beta0_per_volume": 158.75,
+   "gt_beta0_per_volume": 1.0,
+   "beta1_per_volume": 32.125,
+   "gt_beta1_per_volume": 0.0,
+   "beta0_abs_error": 157.75,
+   "beta1_abs_error": 32.125,
+   "largest_piece_share": 0.05033896233256331
+  },
+  "F": {
+   "node_precision": 0.4548080190282025,
+   "node_recall": 0.27263468785008654,
+   "node_f1": 0.34091053804520854,
+   "edge_precision": 0.2100199673261935,
+   "edge_recall": 0.11792885536642544,
+   "edge_f1": 0.1510443864229765,
+   "centreline_precision": 0.8926703248152658,
+   "centreline_recall": 0.5149722544601953,
+   "nodes_per_volume": 735.75,
+   "gt_nodes_per_volume": 1227.375,
+   "edges_per_volume": 688.625,
+   "gt_edges_per_volume": 1226.375,
+   "beta0_per_volume": 134.25,
+   "gt_beta0_per_volume": 1.0,
+   "beta1_per_volume": 87.125,
+   "gt_beta1_per_volume": 0.0,
+   "beta0_abs_error": 133.25,
+   "beta1_abs_error": 87.125,
+   "largest_piece_share": 0.05977840187148057
+  }
+ },
+ "f_minus_s": {
+  "node_precision": {
+   "point": 0.05958828117161036,
+   "ci95": [
+    0.041441155621428916,
+    0.07432092231395265
+   ],
+   "f_higher": 8
+  },
+  "node_recall": {
+   "point": 0.011610143599144473,
+   "ci95": [
+    0.0063589743589743675,
+    0.017804154302670627
+   ],
+   "f_higher": 7
+  },
+  "node_f1": {
+   "point": 0.0265091641492321,
+   "ci95": [
+    0.01712846619870904,
+    0.03707047628066327
+   ],
+   "f_higher": 8
+  },
+  "edge_precision": {
+   "point": 0.002783125220930327,
+   "ci95": [
+    -0.012794169352416652,
+    0.017877451720439766
+   ],
+   "f_higher": 4
+  },
+  "edge_recall": {
+   "point": 0.0023443074100499423,
+   "ci95": [
+    -0.0016817710760413664,
+    0.006408916254153968
+   ],
+   "f_higher": 6
+  },
+  "edge_f1": {
+   "point": 0.002644203212873758,
+   "ci95": [
+    -0.004357302571965241,
+    0.009903397219547168
+   ],
+   "f_higher": 5
+  },
+  "centreline_precision": {
+   "point": -0.06796651102738693,
+   "ci95": [
+    -0.08674682355594343,
+    -0.05163477771484031
+   ],
+   "f_higher": 0
+  },
+  "centreline_recall": {
+   "point": 0.104540307385811,
+   "ci95": [
+    0.08942959565378496,
+    0.11772880331508033
+   ],
+   "f_higher": 8
+  },
+  "beta0_abs_error": {
+   "point": -24.5,
+   "ci95": [
+    -34.375,
+    -14.625
+   ],
+   "f_higher": 0
+  },
+  "beta1_abs_error": {
+   "point": 55.0,
+   "ci95": [
+    39.875,
+    69.0
+   ],
+   "f_higher": 8
+  },
+  "nodes_per_volume": {
+   "point": -74.875,
+   "ci95": [
+    -106.1375,
+    -41.62187500000002
+   ],
+   "f_higher": 1
+  },
+  "edges_per_volume": {
+   "point": 4.625,
+   "ci95": [
+    -25.75,
+    34.881249999999966
+   ],
+   "f_higher": 4
+  },
+  "largest_piece_share": {
+   "point": 0.009439439538917259,
+   "ci95": [
+    -0.0043263131810148195,
+    0.022150498011985778
+   ],
+   "f_higher": 6
+  }
+ },
+ "per_volume": {
+  "000239": {
+   "S": {
+    "score": {
+     "node_tp": 374,
+     "nodes": 1017,
+     "gt_nodes": 1211,
+     "edge_tp": 161,
+     "edges": 868,
+     "gt_edges": 1210,
+     "cl_pred": 35192,
+     "cl_pred_ok": 33254,
+     "cl_gt": 54819,
+     "cl_gt_ok": 25390,
+     "beta0": 195,
+     "beta1": 46,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.07045282799511714,
+    "pieces": 195
+   },
+   "F": {
+    "score": {
+     "node_tp": 385,
+     "nodes": 898,
+     "gt_nodes": 1211,
+     "edge_tp": 173,
+     "edges": 840,
+     "gt_edges": 1210,
+     "cl_pred": 87296,
+     "cl_pred_ok": 75351,
+     "cl_gt": 54819,
+     "cl_gt_ok": 29993,
+     "beta0": 165,
+     "beta1": 107,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.03808141158076945,
+    "pieces": 165
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 196,
+     "1": 381,
+     "2": 188,
+     "3": 80
+    },
+    "n_global": 521,
+    "n_crossing": 845,
+    "kept_edges": 1065,
+    "pairs_two_windows": 758,
+    "seconds": {
+     "fuse": 27.551713578985073,
+     "nodes_crossings": 0.8148240150185302,
+     "windows": 4.57595311908517
+    }
+   }
+  },
+  "000242": {
+   "S": {
+    "score": {
+     "node_tp": 233,
+     "nodes": 596,
+     "gt_nodes": 1127,
+     "edge_tp": 93,
+     "edges": 483,
+     "gt_edges": 1126,
+     "cl_pred": 22991,
+     "cl_pred_ok": 19666,
+     "cl_gt": 47186,
+     "cl_gt_ok": 16603,
+     "beta0": 138,
+     "beta1": 25,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.05122384524279511,
+    "pieces": 138
+   },
+   "F": {
+    "score": {
+     "node_tp": 236,
+     "nodes": 599,
+     "gt_nodes": 1127,
+     "edge_tp": 84,
+     "edges": 557,
+     "gt_edges": 1126,
+     "cl_pred": 62829,
+     "cl_pred_ok": 48305,
+     "cl_gt": 47186,
+     "cl_gt_ok": 21489,
+     "beta0": 132,
+     "beta1": 90,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.06242207630288422,
+    "pieces": 132
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 189,
+     "1": 295,
+     "2": 159,
+     "3": 83
+    },
+    "n_global": 284,
+    "n_crossing": 726,
+    "kept_edges": 740,
+    "pairs_two_windows": 815,
+    "seconds": {
+     "fuse": 21.164156383951195,
+     "nodes_crossings": 0.627364092040807,
+     "windows": 3.540823473013006
+    }
+   }
+  },
+  "000245": {
+   "S": {
+    "score": {
+     "node_tp": 465,
+     "nodes": 1183,
+     "gt_nodes": 1387,
+     "edge_tp": 231,
+     "edges": 1011,
+     "gt_edges": 1386,
+     "cl_pred": 41477,
+     "cl_pred_ok": 41204,
+     "cl_gt": 67358,
+     "cl_gt_ok": 30555,
+     "beta0": 218,
+     "beta1": 46,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.040992854456562616,
+    "pieces": 218
+   },
+   "F": {
+    "score": {
+     "node_tp": 498,
+     "nodes": 1066,
+     "gt_nodes": 1387,
+     "edge_tp": 225,
+     "edges": 1029,
+     "gt_edges": 1386,
+     "cl_pred": 106901,
+     "cl_pred_ok": 101557,
+     "cl_gt": 67358,
+     "cl_gt_ok": 39147,
+     "beta0": 169,
+     "beta1": 132,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.04868772985623537,
+    "pieces": 169
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 211,
+     "1": 434,
+     "2": 222,
+     "3": 105
+    },
+    "n_global": 614,
+    "n_crossing": 972,
+    "kept_edges": 1289,
+    "pairs_two_windows": 1153,
+    "seconds": {
+     "fuse": 18.622701233020052,
+     "nodes_crossings": 0.5114846370415762,
+     "windows": 3.5951969689922407
+    }
+   }
+  },
+  "000247": {
+   "S": {
+    "score": {
+     "node_tp": 293,
+     "nodes": 607,
+     "gt_nodes": 1295,
+     "edge_tp": 130,
+     "edges": 514,
+     "gt_edges": 1294,
+     "cl_pred": 19849,
+     "cl_pred_ok": 19544,
+     "cl_gt": 49032,
+     "cl_gt_ok": 16865,
+     "beta0": 117,
+     "beta1": 24,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.04228413357044063,
+    "pieces": 117
+   },
+   "F": {
+    "score": {
+     "node_tp": 308,
+     "nodes": 602,
+     "gt_nodes": 1295,
+     "edge_tp": 132,
+     "edges": 575,
+     "gt_edges": 1294,
+     "cl_pred": 59634,
+     "cl_pred_ok": 53216,
+     "cl_gt": 49032,
+     "cl_gt_ok": 21650,
+     "beta0": 115,
+     "beta1": 88,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.06330481016864667,
+    "pieces": 115
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 182,
+     "1": 254,
+     "2": 127,
+     "3": 57
+    },
+    "n_global": 349,
+    "n_crossing": 620,
+    "kept_edges": 720,
+    "pairs_two_windows": 782,
+    "seconds": {
+     "fuse": 17.231377852964215,
+     "nodes_crossings": 0.4632355399662629,
+     "windows": 2.3168075270950794
+    }
+   }
+  },
+  "000255": {
+   "S": {
+    "score": {
+     "node_tp": 282,
+     "nodes": 815,
+     "gt_nodes": 752,
+     "edge_tp": 128,
+     "edges": 672,
+     "gt_edges": 751,
+     "cl_pred": 30325,
+     "cl_pred_ok": 29055,
+     "cl_gt": 40889,
+     "cl_gt_ok": 23025,
+     "beta0": 164,
+     "beta1": 21,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.04136823080527478,
+    "pieces": 164
+   },
+   "F": {
+    "score": {
+     "node_tp": 282,
+     "nodes": 718,
+     "gt_nodes": 752,
+     "edge_tp": 131,
+     "edges": 640,
+     "gt_edges": 751,
+     "cl_pred": 70959,
+     "cl_pred_ok": 60689,
+     "cl_gt": 40889,
+     "cl_gt_ok": 25863,
+     "beta0": 139,
+     "beta1": 61,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.07359081419624217,
+    "pieces": 139
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 172,
+     "1": 326,
+     "2": 197,
+     "3": 44
+    },
+    "n_global": 415,
+    "n_crossing": 739,
+    "kept_edges": 853,
+    "pairs_two_windows": 780,
+    "seconds": {
+     "fuse": 24.015150214079767,
+     "nodes_crossings": 0.6878142779460177,
+     "windows": 3.1052539340453222
+    }
+   }
+  },
+  "000261": {
+   "S": {
+    "score": {
+     "node_tp": 274,
+     "nodes": 796,
+     "gt_nodes": 863,
+     "edge_tp": 122,
+     "edges": 660,
+     "gt_edges": 862,
+     "cl_pred": 28824,
+     "cl_pred_ok": 27800,
+     "cl_gt": 44567,
+     "cl_gt_ok": 21181,
+     "beta0": 163,
+     "beta1": 27,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.05018146286990508,
+    "pieces": 163
+   },
+   "F": {
+    "score": {
+     "node_tp": 298,
+     "nodes": 688,
+     "gt_nodes": 863,
+     "edge_tp": 131,
+     "edges": 611,
+     "gt_edges": 862,
+     "cl_pred": 68106,
+     "cl_pred_ok": 61406,
+     "cl_gt": 44567,
+     "cl_gt_ok": 26570,
+     "beta0": 129,
+     "beta1": 52,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.07551911122867346,
+    "pieces": 129
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 198,
+     "1": 315,
+     "2": 182,
+     "3": 46
+    },
+    "n_global": 385,
+    "n_crossing": 741,
+    "kept_edges": 809,
+    "pairs_two_windows": 641,
+    "seconds": {
+     "fuse": 19.767872647033073,
+     "nodes_crossings": 0.5593296049628407,
+     "windows": 3.0050868690013885
+    }
+   }
+  },
+  "000263": {
+   "S": {
+    "score": {
+     "node_tp": 278,
+     "nodes": 683,
+     "gt_nodes": 1441,
+     "edge_tp": 100,
+     "edges": 561,
+     "gt_edges": 1440,
+     "cl_pred": 22704,
+     "cl_pred_ok": 22177,
+     "cl_gt": 58454,
+     "cl_gt_ok": 19314,
+     "beta0": 147,
+     "beta1": 25,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0325451531279993,
+    "pieces": 147
+   },
+   "F": {
+    "score": {
+     "node_tp": 291,
+     "nodes": 586,
+     "gt_nodes": 1441,
+     "edge_tp": 109,
+     "edges": 519,
+     "gt_edges": 1440,
+     "cl_pred": 57495,
+     "cl_pred_ok": 52374,
+     "cl_gt": 58454,
+     "cl_gt_ok": 24597,
+     "beta0": 118,
+     "beta1": 51,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.05259069369999223,
+    "pieces": 118
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 192,
+     "1": 265,
+     "2": 163,
+     "3": 46
+    },
+    "n_global": 340,
+    "n_crossing": 666,
+    "kept_edges": 699,
+    "pairs_two_windows": 725,
+    "seconds": {
+     "fuse": 23.13152336399071,
+     "nodes_crossings": 0.6069663900416344,
+     "windows": 3.0410617630695924
+    }
+   }
+  },
+  "000273": {
+   "S": {
+    "score": {
+     "node_tp": 364,
+     "nodes": 788,
+     "gt_nodes": 1743,
+     "edge_tp": 169,
+     "edges": 703,
+     "gt_edges": 1742,
+     "cl_pred": 26389,
+     "cl_pred_ok": 26086,
+     "cl_gt": 63349,
+     "cl_gt_ok": 21769,
+     "beta0": 128,
+     "beta1": 43,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0736631905924118,
+    "pieces": 128
+   },
+   "F": {
+    "score": {
+     "node_tp": 379,
+     "nodes": 729,
+     "gt_nodes": 1743,
+     "edge_tp": 172,
+     "edges": 738,
+     "gt_edges": 1742,
+     "cl_pred": 79794,
+     "cl_pred_ok": 76468,
+     "cl_gt": 63349,
+     "cl_gt_ok": 29891,
+     "beta0": 107,
+     "beta1": 116,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.06403056793840098,
+    "pieces": 107
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 152,
+     "1": 291,
+     "2": 188,
+     "3": 70
+    },
+    "n_global": 441,
+    "n_crossing": 701,
+    "kept_edges": 959,
+    "pairs_two_windows": 922,
+    "seconds": {
+     "fuse": 17.486305734026246,
+     "nodes_crossings": 0.4621466180542484,
+     "windows": 2.4691209649899974
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "definition": "Where do our stitched PARSE volume graphs break? (30 Nov 2026, CPU, diagnostic only: nothing is changed or tuned.)\n\nPieces of our graph that lie on the same GT tree are separated by GAPS along that tree. Here every gap is found and\nmeasured on the GT itself, so only breaks that matter for connectivity are counted:\n  1. the GT graph (2 mm simplified, as scored) is sampled every 0.5 mm into a sample graph that follows the tree;\n  2. each GT sample takes the piece (connected component) of our nearest predicted sample within TOL mm, else none;\n  3. a TOUCH is two adjacent GT samples covered by two different pieces (they overlap but were never joined);\n     a GAP is a connected run of uncovered GT samples whose covered neighbours belong to >= 2 pieces; its length is the\n     GT length between the covered borders;\n  4. joins: in increasing gap length (touches first), union the pieces a touch / gap would connect; the counts per\n     length bin = how many pieces would be joined by closing all breaks up to that length.\nFor every touch and gap:\n  seam      the event's GT midpoint lies within SEAM mm of a core plane of the overlap grid (where the stitcher cuts and\n            matches); reported with the chance rate = share of ALL GT samples within SEAM mm of a core plane;\n  evidence  (gaps) share of the gap's samples within TOL mm of an edge some overlapping patch KEPT (both nodes >= node\n            threshold, edge >= edge threshold; whole patch curve, not only its core), or of any CANDIDATE edge of any\n            patch (any score); class kept / candidate / none by >= 50% of the samples.\nConnected length: of our predicted length on the GT (within TOL), the share in the largest piece; pieces with no\nsample on the GT. Radius: the GT radius (Trexplorer target trees, its unit) at each GT sample; coverage by radius\nquartile and the median radius along each gap (are the long gaps the wide central arteries?). Our graphs = the exported stitched graphs that were scored (spline export, thresholds 0.30 / 0.80).\nusage: diagnose_volume_breaks_20261130.py --export DIR --rows-dir DIR --out FILE [--subjects N]\n",
+ "step_mm": 0.5,
+ "tol_mm": 1.5,
+ "seam_mm": 1.0,
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8,
+  "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+ },
+ "summary": {
+  "volumes": 1,
+  "pieces_mean": 135.0,
+  "pieces_off_gt_mean": 7.0,
+  "largest_piece_share_mean": 0.0742296918767507,
+  "top5_share_mean": 0.20184544405997693,
+  "seam_chance_mean": 0.29031897034135423,
+  "bins_total": {
+   "touch": {
+    "events": 31,
+    "joins": 31,
+    "seam": 22
+   },
+   "0-2": {
+    "events": 7,
+    "joins": 7,
+    "seam": 3,
+    "kept": 7,
+    "candidate": 0,
+    "none": 0
+   },
+   "2-5": {
+    "events": 5,
+    "joins": 5,
+    "seam": 3,
+    "kept": 5,
+    "candidate": 0,
+    "none": 0
+   },
+   "5-10": {
+    "events": 6,
+    "joins": 6,
+    "seam": 2,
+    "kept": 6,
+    "candidate": 0,
+    "none": 0
+   },
+   "10-20": {
+    "events": 3,
+    "joins": 3,
+    "seam": 0,
+    "kept": 3,
+    "candidate": 0,
+    "none": 0
+   },
+   "20-inf": {
+    "events": 8,
+    "joins": 73,
+    "seam": 3,
+    "kept": 4,
+    "candidate": 4,
+    "none": 0
+   }
+  },
+  "covered_share_by_radius_quartile": [
+   0.14093859583675297,
+   0.4187747183046041,
+   0.6775108192807043,
+   0.5076096687555953
+  ],
+  "gap_radius_median": {
+   "0-2": 2.295826433063643,
+   "2-5": 1.8294936760491443,
+   "5-10": 1.8364053100472235,
+   "10-20": 1.701400900213621,
+   "20-inf": 2.045241368328637
+  },
+  "gt_radius_median": 1.6512882194277356
+ },
+ "per_volume": [
+  {
+   "patient": "000239",
+   "pieces": 135,
+   "pieces_with_edges": 135,
+   "pieces_off_gt": 7,
+   "pieces_on_gt": 128,
+   "on_gt_length_mm": 6069.0,
+   "largest_piece_share": 0.0742296918767507,
+   "top5_share": 0.20184544405997693,
+   "gt_covered_share": 0.4314088984181132,
+   "seam_chance": 0.29031897034135423,
+   "bins": {
+    "touch": {
+     "events": 31,
+     "joins": 31,
+     "seam": 22
+    },
+    "0-2": {
+     "events": 7,
+     "joins": 7,
+     "seam": 3,
+     "kept": 7,
+     "candidate": 0,
+     "none": 0
+    },
+    "2-5": {
+     "events": 5,
+     "joins": 5,
+     "seam": 3,
+     "kept": 5,
+     "candidate": 0,
+     "none": 0
+    },
+    "5-10": {
+     "events": 6,
+     "joins": 6,
+     "seam": 2,
+     "kept": 6,
+     "candidate": 0,
+     "none": 0
+    },
+    "10-20": {
+     "events": 3,
+     "joins": 3,
+     "seam": 0,
+     "kept": 3,
+     "candidate": 0,
+     "none": 0
+    },
+    "20-inf": {
+     "events": 8,
+     "joins": 73,
+     "seam": 3,
+     "kept": 4,
+     "candidate": 4,
+     "none": 0
+    }
+   },
+   "radius": {
+    "quartile_edges": [
+     1.0191134554710717,
+     1.6512882194277356,
+     2.2360679576352425
+    ],
+    "covered_share_by_quartile": [
+     0.14093859583675297,
+     0.4187747183046041,
+     0.6775108192807043,
+     0.5076096687555953
+    ],
+    "median_covered": 1.99953184404918,
+    "median_uncovered": 1.3565240747540783
+   },
+   "gap_radius": {
+    "0-2": [
+     [
+      2.295826433063643,
+      0.9410205166132312
+     ],
+     [
+      2.8284270763397217,
+      0.979433772178918
+     ],
+     [
+      2.236751951321459,
+      0.9959037239263795
+     ],
+     [
+      3.913573296240688,
+      1.243857646933402
+     ],
+     [
+      2.2360680103302,
+      1.4443689048174932
+     ],
+     [
+      1.3763139735029486,
+      1.885512551889776
+     ],
+     [
+      2.575224481906019,
+      1.891620134334604
+     ]
+    ],
+    "2-5": [
+     [
+      1.9052090399084356,
+      2.405626125315641
+     ],
+     [
+      1.7132539561644389,
+      2.996150815802962
+     ],
+     [
+      1.8294936760491443,
+      3.0030152835703645
+     ],
+     [
+      1.1908546921795289,
+      3.5273446931516252
+     ],
+     [
+      2.6194196329030293,
+      4.192576773470636
+     ]
+    ],
+    "5-10": [
+     [
+      2.2832604325461197,
+      5.452781640614976
+     ],
+     [
+      1.4436854128790437,
+      5.464107756562711
+     ],
+     [
+      3.1052036517707204,
+      5.484016801010814
+     ],
+     [
+      1.6868677324588477,
+      5.754641328132506
+     ],
+     [
+      1.7890897428446633,
+      5.9632419834782695
+     ],
+     [
+      1.883720877249784,
+      6.933432011859213
+     ]
+    ],
+    "10-20": [
+     [
+      1.1262740644338756,
+      11.542579812101117
+     ],
+     [
+      1.701400900213621,
+      13.739081631730066
+     ],
+     [
+      2.0116668690869814,
+      14.924810633217877
+     ]
+    ],
+    "20-inf": [
+     [
+      3.605551242828369,
+      27.362149988719437
+     ],
+     [
+      2.265729977147446,
+      29.507805509935242
+     ],
+     [
+      1.60815411137528,
+      37.847505333308725
+     ],
+     [
+      2.0,
+      50.89107722497387
+     ],
+     [
+      1.6643822665549428,
+      58.35992184550146
+     ],
+     [
+      1.6904006065389785,
+      106.02365321049784
+     ],
+     [
+      2.0904827366572736,
+      108.4097232133718
+     ],
+     [
+      3.1748629911856603,
+      2136.7889254198244
+     ]
+    ]
+   },
+   "kept_points": 233024,
+   "candidate_points": 2036864
+  }
+ ]
+}

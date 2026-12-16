@@ -1,0 +1,890 @@
+{
+ "status": "complete_with_notes",
+ "plan_json_modified": false,
+ "plan_entries_path": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/onboard_20261212/plan_entries.json",
+ "verification": {
+  "TopBrainCTA-iso0484": {
+   "root": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0484_ct_20261212/cache",
+   "base_entry": "TopBrainCTA-simp2",
+   "train_patients": 15,
+   "val_patients": 5,
+   "train_patches": 2727,
+   "val_patches": 940,
+   "max_target_nodes": 40,
+   "loop_training_patches": 394,
+   "loop_validation_patches": 111,
+   "normalization": "window_-100_400_v1",
+   "patch_size": [
+    64,
+    64,
+    64
+   ],
+   "pad": [
+    0,
+    0,
+    0
+   ],
+   "crop_size": [
+    64,
+    64,
+    64
+   ],
+   "maximum_stride": [
+    40,
+    40,
+    40
+   ],
+   "checked_files_and_npz": 3667,
+   "all_files_ok": true,
+   "loader_smoke_train_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "loader_smoke_val_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "exact_base_patch_ids_match": false
+  },
+  "TopBrainMRA-iso0332": {
+   "root": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0332_mr_20261212/cache",
+   "base_entry": "TopBrainMRA-simp2",
+   "train_patients": 15,
+   "val_patients": 5,
+   "train_patches": 4383,
+   "val_patches": 1309,
+   "max_target_nodes": 31,
+   "loop_training_patches": 250,
+   "loop_validation_patches": 40,
+   "normalization": "legacy_mad_clip_v1_nonzero",
+   "patch_size": [
+    64,
+    64,
+    64
+   ],
+   "pad": [
+    0,
+    0,
+    0
+   ],
+   "crop_size": [
+    64,
+    64,
+    64
+   ],
+   "maximum_stride": [
+    40,
+    40,
+    40
+   ],
+   "checked_files_and_npz": 5692,
+   "all_files_ok": true,
+   "loader_smoke_train_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "loader_smoke_val_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "exact_base_patch_ids_match": false
+  },
+  "BRAVA-simp2-radius": {
+   "root": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava_restored_20261212/cache",
+   "base_entry": "BRAVA-simp2",
+   "train_patients": 39,
+   "val_patients": 8,
+   "train_patches": 8768,
+   "val_patches": 1796,
+   "max_target_nodes": 60,
+   "loop_training_patches": 0,
+   "loop_validation_patches": 0,
+   "normalization": "legacy_mad_clip_v1_nonzero",
+   "patch_size": [
+    64,
+    64,
+    64
+   ],
+   "pad": [
+    0,
+    0,
+    0
+   ],
+   "crop_size": [
+    64,
+    64,
+    64
+   ],
+   "maximum_stride": [
+    40,
+    40,
+    40
+   ],
+   "checked_files_and_npz": 10564,
+   "all_files_ok": true,
+   "loader_smoke_train_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "loader_smoke_val_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "exact_base_patch_ids_match": true
+  },
+  "SyntheticMRI-simp2-radius": {
+   "root": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/radius_cache_20261212",
+   "base_entry": "SyntheticMRI-simp2",
+   "train_patients": 64,
+   "val_patients": 13,
+   "train_patches": 4096,
+   "val_patches": 480,
+   "max_target_nodes": 52,
+   "loop_training_patches": 116,
+   "loop_validation_patches": 8,
+   "normalization": "legacy_mad_clip_v1",
+   "patch_size": [
+    64,
+    64,
+    64
+   ],
+   "pad": [
+    5,
+    5,
+    5
+   ],
+   "crop_size": [
+    54,
+    54,
+    54
+   ],
+   "maximum_stride": [
+    40,
+    40,
+    40
+   ],
+   "checked_files_and_npz": 4576,
+   "all_files_ok": true,
+   "loader_smoke_train_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "loader_smoke_val_batch": [
+    8,
+    1,
+    64,
+    64,
+    64
+   ],
+   "exact_base_patch_ids_match": true
+  }
+ },
+ "artifacts": {
+  "TopBrainCTA-iso0484": {
+   "resample": {
+    "tag": "topbrain_ct_iso0484",
+    "base_entry": "TopBrainCTA-simp2",
+    "native_src": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/ct",
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0484_ct_20261212/sources",
+    "patients": 20,
+    "train": 15,
+    "val": 5,
+    "train_pids": [
+     "000025",
+     "000026",
+     "000029",
+     "000030",
+     "000031",
+     "000032",
+     "000034",
+     "000035",
+     "000040",
+     "000041",
+     "000042",
+     "000045",
+     "000046",
+     "000047",
+     "000049"
+    ],
+    "val_pids": [
+     "000028",
+     "000033",
+     "000037",
+     "000038",
+     "000044"
+    ],
+    "target_voxel_mm": [
+     0.484375,
+     0.484375,
+     0.484375
+    ],
+    "observed_zooms_mm": [
+     [
+      0.484375,
+      0.484375,
+      0.484375
+     ]
+    ],
+    "inside_mask_share": 0.9663676669814032,
+    "min_patient_share": {
+     "patient": "000028",
+     "share": 0.9556673479012734
+    },
+    "per_patient_share": {
+     "000033": 0.9789667896678966,
+     "000032": 0.9633963396339634,
+     "000046": 0.9691678035470669,
+     "000049": 0.9631886884446611,
+     "000030": 0.9799313440718247,
+     "000042": 0.9676767676767677,
+     "000045": 0.9601194284495628,
+     "000031": 0.9638171815488785,
+     "000038": 0.9680668666952422,
+     "000040": 0.9699733096085409,
+     "000041": 0.958619409909074,
+     "000047": 0.9750143047873355,
+     "000026": 0.9573276694342537,
+     "000029": 0.9752657399836467,
+     "000025": 0.9579314590601272,
+     "000034": 0.975609756097561,
+     "000037": 0.9645956265185699,
+     "000028": 0.9556673479012734,
+     "000044": 0.9680866637388377,
+     "000035": 0.965143299767622
+    },
+    "total_curve_points": 97436
+   },
+   "cache": {
+    "tag": "topbrain_ct_iso0484",
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0484_ct_20261212/cache",
+    "patients": 20,
+    "patches": 3667,
+    "crop_mismatches": 0,
+    "guide_fallback_count": 0,
+    "node_fallback_count": 0,
+    "guide_radius_mm_train": {
+     "p1": 0.45703125,
+     "p10": 0.6822475790977478,
+     "p25": 0.75,
+     "p50": 0.9380857348442078,
+     "p75": 1.220759391784668,
+     "p90": 1.5140498876571655,
+     "p99": 2.10003662109375,
+     "p100": 3.0819289684295654,
+     "points": 1031808,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_train": {
+     "p1": 0.419921875,
+     "p10": 0.5938591957092285,
+     "p25": 0.7057270407676697,
+     "p50": 0.9035604596138,
+     "p75": 1.188424825668335,
+     "p90": 1.50111985206604,
+     "p99": 2.1030259132385254,
+     "p100": 3.0819289684295654,
+     "count": 20605,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "guide_radius_mm_val": {
+     "p1": 0.431640625,
+     "p10": 0.70001220703125,
+     "p25": 0.7816844582557678,
+     "p50": 0.9316734075546265,
+     "p75": 1.2208640575408936,
+     "p90": 1.5379046201705933,
+     "p99": 2.03125,
+     "p100": 2.710895299911499,
+     "points": 342976,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_val": {
+     "p1": 0.40625,
+     "p10": 0.6104320287704468,
+     "p25": 0.75,
+     "p50": 0.9055910706520081,
+     "p75": 1.1468271017074585,
+     "p90": 1.5,
+     "p99": 2.0262222290039062,
+     "p100": 2.710895299911499,
+     "count": 7171,
+     "zero_share": 0.0,
+     "all_finite": true
+    }
+   },
+   "inside_mask_share_note": "Exact t4_resample_20261209.py (order=0 NN on seg) gave inside_mask_share=0.966368 (below 0.97) over 97,436 curve points across 20 CT volumes (native=0.99832), because 10/20 scans coarsen from 0.398-0.461 mm to 0.484375 mm on 1-voxel thin distal branches; 99.983% of points lie within 1 isotropic voxel (3x3x3=0.99983, outside p50=0.353 mm, p95=0.464 mm). Spline crops use world-mm GT graphs directly, and radii come from native CT mask EDT ridge."
+  },
+  "TopBrainMRA-iso0332": {
+   "resample": {
+    "tag": "topbrain_mr_iso0332",
+    "base_entry": "TopBrainMRA-simp2",
+    "native_src": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/vascular_graph_sources/optimal_radius_0p75x_c095_vedo_original/mr",
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0332_mr_20261212/sources",
+    "patients": 20,
+    "train": 15,
+    "val": 5,
+    "train_pids": [
+     "000000",
+     "000001",
+     "000004",
+     "000005",
+     "000006",
+     "000007",
+     "000009",
+     "000010",
+     "000015",
+     "000016",
+     "000017",
+     "000020",
+     "000021",
+     "000022",
+     "000024"
+    ],
+    "val_pids": [
+     "000003",
+     "000008",
+     "000012",
+     "000013",
+     "000019"
+    ],
+    "target_voxel_mm": [
+     0.332,
+     0.332,
+     0.332
+    ],
+    "observed_zooms_mm": [
+     [
+      0.332,
+      0.332,
+      0.332
+     ]
+    ],
+    "inside_mask_share": 0.9817092947826893,
+    "min_patient_share": {
+     "patient": "000005",
+     "share": 0.9739985945186226
+    },
+    "per_patient_share": {
+     "000013": 0.9776071657069738,
+     "000020": 0.9778353483016695,
+     "000008": 0.9757575757575757,
+     "000019": 0.9875814332247557,
+     "000007": 0.9810479375696767,
+     "000006": 0.9793133802816901,
+     "000015": 0.9858647450110865,
+     "000024": 0.9882352941176471,
+     "000010": 0.9771828961552281,
+     "000012": 0.9867394695787831,
+     "000001": 0.9769762087490407,
+     "000004": 0.98413140311804,
+     "000005": 0.9739985945186226,
+     "000021": 0.9813508064516129,
+     "000022": 0.9828009828009828,
+     "000017": 0.9774977497749775,
+     "000016": 0.9874354947273951,
+     "000000": 0.9861851194000395,
+     "000009": 0.9828981243104082,
+     "000003": 0.9816981132075472
+    },
+    "total_curve_points": 86328
+   },
+   "cache": {
+    "tag": "topbrain_mr_iso0332",
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TopBrain_tight_restored_20261209/iso0332_mr_20261212/cache",
+    "patients": 20,
+    "patches": 5692,
+    "crop_mismatches": 0,
+    "guide_fallback_count": 0,
+    "node_fallback_count": 0,
+    "guide_radius_mm_train": {
+     "p1": 0.296875,
+     "p10": 0.5000007748603821,
+     "p25": 0.5999979376792908,
+     "p50": 0.8441161513328552,
+     "p75": 1.0738775730133057,
+     "p90": 1.3951427936553955,
+     "p99": 2.1832849979400635,
+     "p100": 2.9353325366973877,
+     "points": 1023296,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_train": {
+     "p1": 0.296875,
+     "p10": 0.4198446571826935,
+     "p25": 0.59375,
+     "p50": 0.839689314365387,
+     "p75": 1.0703980922698975,
+     "p90": 1.3304712772369385,
+     "p99": 2.156432867050171,
+     "p100": 2.889940023422241,
+     "count": 22993,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "guide_radius_mm_val": {
+     "p1": 0.296875,
+     "p10": 0.5937499403953552,
+     "p25": 0.6638326048851013,
+     "p50": 0.8441216349601746,
+     "p75": 1.1875,
+     "p90": 1.513771414756775,
+     "p99": 2.467541217803955,
+     "p100": 2.9289755821228027,
+     "points": 266048,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_val": {
+     "p1": 0.2968749701976776,
+     "p10": 0.4198446273803711,
+     "p25": 0.59375,
+     "p50": 0.839689314365387,
+     "p75": 1.073878526687622,
+     "p90": 1.456947922706604,
+     "p99": 2.417999505996704,
+     "p100": 2.9289755821228027,
+     "count": 6211,
+     "zero_share": 0.0,
+     "all_finite": true
+    }
+   }
+  },
+  "BRAVA-simp2-radius": {
+   "norm_audit": {
+    "patients": 47,
+    "used_p995_fallback_count": 47,
+    "thr_ratio_nz_over_leg": {
+     "p0": 1.1994125346569193,
+     "p10": 1.225810952671198,
+     "p25": 1.2464723517424798,
+     "p50": 1.2630603788401595,
+     "p75": 1.2828643697528481,
+     "p90": 1.293222689778709,
+     "p100": 1.3195525643522878
+    },
+    "legacy_nz_median": {
+     "p0": 0.6143497824668884,
+     "p10": 0.6380708456039429,
+     "p50": 0.6580086350440979,
+     "p90": 0.684037184715271,
+     "p100": 0.7089201807975769
+    },
+    "nonzero_nz_median": {
+     "p0": 0.4762634038925171,
+     "p10": 0.5037055373191833,
+     "p50": 0.524649441242218,
+     "p90": 0.5402912855148315,
+     "p100": 0.5500587821006775
+    },
+    "legacy_clip_frac": {
+     "p0": 0.011686067783534296,
+     "p50": 0.014695195688099908,
+     "p90": 0.01613592228428965,
+     "p100": 0.018008178263608135
+    },
+    "nonzero_clip_frac": {
+     "p0": 0.0017405385410237918,
+     "p50": 0.0030455965060931477,
+     "p90": 0.003921689394570698,
+     "p100": 0.004811946394178836
+    }
+   },
+   "radius_distribution": {
+    "patients_16": [
+     "000002",
+     "000005",
+     "000007",
+     "000010",
+     "000012",
+     "000014",
+     "000019",
+     "000021",
+     "000024",
+     "000026",
+     "000028",
+     "000030",
+     "000032",
+     "000036",
+     "000038",
+     "000040"
+    ],
+    "adaptive_graph_16": {
+     "patients": 16,
+     "voxel_mm_median": [
+      0.6187,
+      0.6187,
+      0.62
+     ],
+     "native_unit": "voxel",
+     "estimators": {
+      "direct": {
+       "points": 274173,
+       "length_mm": 137086.5,
+       "p10": 2.475,
+       "p25": 6.231,
+       "p50": 15.754,
+       "p75": 25.42,
+       "p90": 34.24,
+       "p99": 47.06,
+       "p100": 56.584,
+       "share_by_bin": {
+        "0-0.5": 0.0,
+        "0.5-1": 0.0063,
+        "1-2": 0.0618,
+        "2-3": 0.0627,
+        "3-5": 0.0812,
+        "5-8": 0.0864,
+        "8-100": 0.7016
+       }
+      },
+      "ridge": {
+       "points": 274387,
+       "length_mm": 137193.5,
+       "p10": 3.332,
+       "p25": 7.145,
+       "p50": 16.643,
+       "p75": 26.228,
+       "p90": 35.096,
+       "p99": 47.868,
+       "p100": 57.207,
+       "share_by_bin": {
+        "0-0.5": 0.0,
+        "0.5-1": 0.0007,
+        "1-2": 0.0116,
+        "2-3": 0.0584,
+        "3-5": 0.1127,
+        "5-8": 0.0906,
+        "8-100": 0.7261
+       }
+      },
+      "native": {
+       "points": 39369,
+       "length_mm": 19684.5,
+       "p10": 0.31,
+       "p25": 0.31,
+       "p50": 0.619,
+       "p75": 0.619,
+       "p90": 0.693,
+       "p99": 1.275,
+       "p100": 3.405,
+       "share_by_bin": {
+        "0-0.5": 0.451,
+        "0.5-1": 0.5276,
+        "1-2": 0.0198,
+        "2-3": 0.0016,
+        "3-5": 0.0001,
+        "5-8": 0.0,
+        "8-100": 0.0
+       }
+      },
+      "direct_invalid_reason": "seg is not a vessel mask"
+     },
+     "inside_mask_share": 0.9973626581495681,
+     "rule_estimator": "native",
+     "rule_k2": {
+      "finest_native_axis_mm": 0.619,
+      "p25": {
+       "r_ref_mm": 0.31,
+       "s_fine_mm": 0.619,
+       "fine_limited_by_native": true,
+       "window_fine_mm": 39.6,
+       "window_coarse_mm": 158.4
+      },
+      "p50": {
+       "r_ref_mm": 0.619,
+       "s_fine_mm": 0.619,
+       "fine_limited_by_native": true,
+       "window_fine_mm": 39.6,
+       "window_coarse_mm": 158.4
+      }
+     }
+    },
+    "adaptive_graph_39": {
+     "patients": 39,
+     "voxel_mm_median": [
+      0.6187,
+      0.6187,
+      0.62
+     ],
+     "native_unit": "voxel",
+     "estimators": {
+      "direct": {
+       "points": 678032,
+       "length_mm": 339016.0,
+       "p10": 2.475,
+       "p25": 6.188,
+       "p50": 15.385,
+       "p75": 24.8,
+       "p90": 33.518,
+       "p99": 46.527,
+       "p100": 57.068,
+       "share_by_bin": {
+        "0-0.5": 0.0,
+        "0.5-1": 0.0054,
+        "1-2": 0.0616,
+        "2-3": 0.0619,
+        "3-5": 0.0852,
+        "5-8": 0.0881,
+        "8-100": 0.6978
+       }
+      },
+      "ridge": {
+       "points": 678571,
+       "length_mm": 339285.5,
+       "p10": 3.333,
+       "p25": 7.035,
+       "p50": 16.217,
+       "p75": 25.554,
+       "p90": 34.368,
+       "p99": 47.362,
+       "p100": 57.78,
+       "share_by_bin": {
+        "0-0.5": 0.0,
+        "0.5-1": 0.0007,
+        "1-2": 0.0102,
+        "2-3": 0.0576,
+        "3-5": 0.1157,
+        "5-8": 0.0926,
+        "8-100": 0.7232
+       }
+      },
+      "native": {
+       "points": 97929,
+       "length_mm": 48964.5,
+       "p10": 0.31,
+       "p25": 0.31,
+       "p50": 0.619,
+       "p75": 0.619,
+       "p90": 0.693,
+       "p99": 1.247,
+       "p100": 3.405,
+       "share_by_bin": {
+        "0-0.5": 0.4616,
+        "0.5-1": 0.5186,
+        "1-2": 0.0183,
+        "2-3": 0.0015,
+        "3-5": 0.0001,
+        "5-8": 0.0,
+        "8-100": 0.0
+       }
+      },
+      "direct_invalid_reason": "seg is not a vessel mask"
+     },
+     "inside_mask_share": 0.9976355094395701,
+     "rule_estimator": "native",
+     "rule_k2": {
+      "finest_native_axis_mm": 0.619,
+      "p25": {
+       "r_ref_mm": 0.31,
+       "s_fine_mm": 0.619,
+       "fine_limited_by_native": true,
+       "window_fine_mm": 39.6,
+       "window_coarse_mm": 158.4
+      },
+      "p50": {
+       "r_ref_mm": 0.619,
+       "s_fine_mm": 0.619,
+       "fine_limited_by_native": true,
+       "window_fine_mm": 39.6,
+       "window_coarse_mm": 158.4
+      }
+     }
+    },
+    "full_swc_39": {
+     "points": 546545,
+     "length_mm": 273272.5,
+     "p10": 0.3096,
+     "p25": 0.3346,
+     "p50": 0.5333,
+     "p75": 0.6192,
+     "p90": 0.7952,
+     "p99": 1.7828,
+     "p100": 3.643
+    }
+   },
+   "cache": {
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava_restored_20261212/cache",
+    "base_cache": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/Brava_restored_20261212/simp2",
+    "normalization": "legacy_mad_clip_v1_nonzero",
+    "patients": 47,
+    "patches": 10564,
+    "crop_mismatches": 0,
+    "guide_to_swc_mm": {
+     "p50": 0.12247775105519826,
+     "p90": 0.22076342774185775,
+     "p99": 0.24496916420442078,
+     "p99.9": 0.2486634676511421,
+     "p100": 0.49790594789109704
+    },
+    "node_to_swc_mm": {
+     "p50": 0.07603582975967105,
+     "p90": 0.2129365659606878,
+     "p99": 0.24447151493032057,
+     "p99.9": 0.2488148780170684,
+     "p100": 0.49790594789109704
+    },
+    "guide_radius_mm_train": {
+     "p1": 0.3095826804637909,
+     "p10": 0.30958300828933716,
+     "p25": 0.3421311676502228,
+     "p50": 0.5448850989341736,
+     "p75": 0.6191667318344116,
+     "p90": 0.8300181031227112,
+     "p99": 1.508010983467102,
+     "p100": 3.608464241027832,
+     "points": 5374144,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_train": {
+     "p1": 0.30958235263824463,
+     "p10": 0.30958300828933716,
+     "p25": 0.3095836937427521,
+     "p50": 0.5362855792045593,
+     "p75": 0.619166374206543,
+     "p90": 0.7989808917045593,
+     "p99": 1.5479134321212769,
+     "p100": 3.608464241027832,
+     "count": 130494,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "guide_radius_mm_val": {
+     "p1": 0.3095826804637909,
+     "p10": 0.3095831871032715,
+     "p25": 0.3432622253894806,
+     "p50": 0.5432927012443542,
+     "p75": 0.6191667318344116,
+     "p90": 0.8419257998466492,
+     "p99": 1.5479151010513306,
+     "p100": 3.817218780517578,
+     "points": 1115072,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_val": {
+     "p1": 0.3095826804637909,
+     "p10": 0.30958300828933716,
+     "p25": 0.30958351492881775,
+     "p50": 0.5314652919769287,
+     "p75": 0.6191667318344116,
+     "p90": 0.8188961744308472,
+     "p99": 1.5583232641220093,
+     "p100": 3.685032606124878,
+     "count": 27191,
+     "zero_share": 0.0,
+     "all_finite": true
+    }
+   },
+   "normalization_note": "Audited all 47 train+val BRAVA volumes: 47/47 (100%) hit P99.5 fallback under legacy_mad_clip_v1 (thr_ratio_nz_over_leg median=1.263, legacy nonzero median=0.658 vs nonzero-mad median=0.525, clipping 1.47% vs 0.30% of brain voxels). Regenerated BRAVA-simp2-radius patches with --nonzero-mad (legacy_mad_clip_v1_nonzero) and native SWC physical radii."
+  },
+  "SyntheticMRI-simp2-radius": {
+   "cache": {
+    "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/radius_cache_20261212",
+    "base_cache": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/transfer_source_k8_25k_loops_simp2mm_20261110",
+    "store_src": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/radius_cache_20261212_prep",
+    "pad": [
+     5,
+     5,
+     5
+    ],
+    "crop_size": [
+     54,
+     54,
+     54
+    ],
+    "spacings_mm": [
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "patients": 77,
+    "patches": 4576,
+    "crop_mismatches": 0,
+    "guide_points": 4374592,
+    "guide_voxel_inside_mask": 0.997487537123462,
+    "guide_fallback_count": 0,
+    "node_fallback_count": 0,
+    "guide_radius_mm_train": {
+     "p1": 1.0,
+     "p10": 1.0,
+     "p25": 1.4142135381698608,
+     "p50": 1.7320507764816284,
+     "p75": 2.2360680103302,
+     "p90": 3.0,
+     "p99": 5.196152210235596,
+     "p100": 6.633249759674072,
+     "points": 3929344,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_train": {
+     "p1": 1.0,
+     "p10": 1.0,
+     "p25": 1.4142135381698608,
+     "p50": 1.7320507764816284,
+     "p75": 2.2360680103302,
+     "p90": 3.0,
+     "p99": 5.196152210235596,
+     "p100": 6.633249759674072,
+     "count": 79523,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "guide_radius_mm_val": {
+     "p1": 1.0,
+     "p10": 1.0,
+     "p25": 1.4142135381698608,
+     "p50": 1.7320507764816284,
+     "p75": 2.2360680103302,
+     "p90": 3.0,
+     "p99": 5.099019527435303,
+     "p100": 6.480740547180176,
+     "points": 445248,
+     "zero_share": 0.0,
+     "all_finite": true
+    },
+    "node_radius_mm_val": {
+     "p1": 1.0,
+     "p10": 1.0,
+     "p25": 1.4142135381698608,
+     "p50": 1.7320507764816284,
+     "p75": 2.2360680103302,
+     "p90": 3.0,
+     "p99": 5.196152210235596,
+     "p100": 6.480740547180176,
+     "count": 9083,
+     "zero_share": 0.0,
+     "all_finite": true
+    }
+   }
+  }
+ }
+}

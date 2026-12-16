@@ -1,0 +1,114 @@
+{
+ "definition": "Option 1 vs the stitcher on the same model output (30 Nov 2026, CPU): paired volume scores.\n\n  S  the current spline stitcher (stitch_splines_20261117: patch_splines -> stitch -> 2 mm cleaning -> export_graph)\n     on per-patch rows of a decoding (--rows-dir);\n  F  the fused decode of scripts/fused_volume_decode_20261130.py (--fused): global nodes protected (as the stitcher's\n     predicted nodes), crossing points unprotected (as its cut points), every kept edge chained along its curve, then\n     the same 2 mm cleaning (simplify, scale 2).\nBoth scored by stitch_volume_20261112.score (vertex polylines, = the stitcher's 'vertices' scores) against the same\n2 mm GT; plus, at 1.5 mm, the share of the predicted length on the GT that lies in the largest piece (connected\nlength), and for F the degree of the crossing points before cleaning (2 = joined across the window face, 1 = an edge\non one side only). Paired bootstrap over volumes (2000 resamples). Validation volumes only measure; nothing is chosen.\nusage: fused_volume_score_20261130.py --rows-dir DIR --fused DIR --out FILE [--entry PARSE-simp2]\n",
+ "rows_dir": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/rows/PARSE-simp2-traced_unet_wide_long_r1128",
+ "fused": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fused_20261130/PARSE-simp2-traced_unet_wide_long_r1128-nms3-single-smoke",
+ "patients": [
+  "000239"
+ ],
+ "pooled": {
+  "S": {
+   "node_precision": 0.36774827925270404,
+   "node_recall": 0.3088356729975227,
+   "node_f1": 0.3357271095152603,
+   "edge_precision": 0.18548387096774194,
+   "edge_recall": 0.13305785123966943,
+   "edge_f1": 0.15495668912415783,
+   "centreline_precision": 0.9449306660604683,
+   "centreline_recall": 0.4631605830095405,
+   "nodes_per_volume": 1017.0,
+   "gt_nodes_per_volume": 1211.0,
+   "edges_per_volume": 868.0,
+   "gt_edges_per_volume": 1210.0,
+   "beta0_per_volume": 195.0,
+   "gt_beta0_per_volume": 1.0,
+   "beta1_per_volume": 46.0,
+   "gt_beta1_per_volume": 0.0,
+   "beta0_abs_error": 194.0,
+   "beta1_abs_error": 46.0,
+   "largest_piece_share": 0.07045282799511714
+  },
+  "F": {
+   "node_precision": 0.4287305122494432,
+   "node_recall": 0.3179190751445087,
+   "node_f1": 0.36510194404931245,
+   "edge_precision": 0.20595238095238094,
+   "edge_recall": 0.14297520661157026,
+   "edge_f1": 0.16878048780487806,
+   "centreline_precision": 0.8631666972140762,
+   "centreline_recall": 0.5471278206461263,
+   "nodes_per_volume": 898.0,
+   "gt_nodes_per_volume": 1211.0,
+   "edges_per_volume": 840.0,
+   "gt_edges_per_volume": 1210.0,
+   "beta0_per_volume": 165.0,
+   "gt_beta0_per_volume": 1.0,
+   "beta1_per_volume": 107.0,
+   "gt_beta1_per_volume": 0.0,
+   "beta0_abs_error": 164.0,
+   "beta1_abs_error": 107.0,
+   "largest_piece_share": 0.03808141158076945
+  }
+ },
+ "f_minus_s": null,
+ "per_volume": {
+  "000239": {
+   "S": {
+    "score": {
+     "node_tp": 374,
+     "nodes": 1017,
+     "gt_nodes": 1211,
+     "edge_tp": 161,
+     "edges": 868,
+     "gt_edges": 1210,
+     "cl_pred": 35192,
+     "cl_pred_ok": 33254,
+     "cl_gt": 54819,
+     "cl_gt_ok": 25390,
+     "beta0": 195,
+     "beta1": 46,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.07045282799511714,
+    "pieces": 195
+   },
+   "F": {
+    "score": {
+     "node_tp": 385,
+     "nodes": 898,
+     "gt_nodes": 1211,
+     "edge_tp": 173,
+     "edges": 840,
+     "gt_edges": 1210,
+     "cl_pred": 87296,
+     "cl_pred_ok": 75351,
+     "cl_gt": 54819,
+     "cl_gt_ok": 29993,
+     "beta0": 165,
+     "beta1": 107,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.03808141158076945,
+    "pieces": 165
+   },
+   "F_info": {
+    "crossing_degree": {
+     "0": 196,
+     "1": 381,
+     "2": 188,
+     "3": 80
+    },
+    "n_global": 521,
+    "n_crossing": 845,
+    "kept_edges": 1065,
+    "pairs_two_windows": 758,
+    "seconds": {
+     "fuse": 28.01839307101909,
+     "nodes_crossings": 0.8475065999664366,
+     "windows": 4.753958857967518
+    }
+   }
+  }
+ }
+}

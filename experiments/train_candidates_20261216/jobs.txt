@@ -1,0 +1,11 @@
+2026-12-16T11:09:49+01:00 smoke ixi C: stage2 2016530 (IXI-t1-iso0469/traced_unet_wide_C_smoke_r1216) -> decode 2016531 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/train_candidates_20261216/decode_smoke/ixi/C)
+2026-12-16T11:09:54+01:00 smoke parse C: stage2 2016532 (PARSE-t2pilot/traced_unet_wide_C_smoke_r1216) -> decode 2016534 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/train_candidates_20261216/decode_smoke/parse/C)
+2026-12-16T11:23:23+01:00 smoke 2016530/31 2016532/34 COMPLETED (decode --check same pairs, P diff <= 8e-05; s/update smoke IXI 0.589 vs B 0.625, PARSE 0.309 vs B 0.240)
+2026-12-16T11:23:24+01:00 full ixi C: stage2 2017256 (IXI-t1-iso0469/traced_unet_wide_C_r1216) -> decode 2017257 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/train_candidates_20261216/decode/ixi/C)
+2026-12-16T11:23:24+01:00 full parse C: stage2 2017258 (PARSE-t2pilot/traced_unet_wide_C_r1216) -> decode 2017259 (/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/train_candidates_20261216/decode/parse/C)
+2026-12-16T11:23:28+01:00 readout ixi 2017264 (afterok 2017257)
+2026-12-16T11:23:28+01:00 readout parse 2017266 (afterok 2017259)
+2026-12-16T12:37:46+01:00 stage2 parse 2017258 COMPLETED (1:08:59); decode 2017259 running
+2026-12-16T13:14:48+01:00 stage2 ixi 2017256 COMPLETED (1:43:47); decode 2017257 running
+2026-12-16T13:28:17+01:00 readout ixi 2017264 COMPLETED: C no detectable difference (Edge F1 +0.0009 [-0.0046, +0.0065]); written to train_candidates_20261216.md
+2026-12-16T14:17:14+01:00 readout parse 2017266 COMPLETED: C no detectable difference (Edge F1 +0.0015 [-0.0014, +0.0045]); C not adopted; doc closed

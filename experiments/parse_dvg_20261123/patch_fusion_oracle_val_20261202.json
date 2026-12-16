@@ -1,0 +1,2923 @@
+{
+ "definition": "Learned patch-graph fusion, stage 1: candidates, GT labels and the ORACLE ceiling (2 Dec 2026, CPU; user's design of\n2 Dec, docs/research/parse_dvg_20261128.md). Nothing is trained or chosen here; validation volumes, diagnostic.\n\nPer-patch graphs (adopted-decoding rows, node 0.20 / edge 0.75, the per-patch point chosen on training volumes) are all\nkept WHOLE (no core cut). For every pair of overlapping patches (up to 26 neighbours per patch) the candidates are:\n  dup      node pairs closer than 2 mm (possible duplicates of one point);\n  touch    node pairs whose geodesic territories touch on the averaged centreline map (all patch nodes are seeds; the\n           model's own neighbour rule, as scripts/centreline_stitch_20261202.MapRegions);\n  near     the remaining node pairs closer than FALLBACK mm (user: fallback);\n  on       a node and the nearest sample of an overlapping patch's curve within 2 mm, when that patch has no node within\n           2 mm of it (\"this node lies on the other patch's curve\").\nGT labels (2 mm GT; scripts/refine_features_20261130.GTTree): a point is on the tree when it snaps within 2 mm;\n  same       both on the tree with <= 2 mm between their snaps along the tree, or both off the tree and <= 2 mm apart;\n  connected  (node pairs, not same) both on the tree, no bifurcation strictly between them, and no other node of the two\n             patches lying between them along the tree (consecutive).\nOracle assembly (what a perfect head would produce): 'same' node pairs merged; 'same' node-on-curve pairs spliced (the\ncurve is split at that sample and the node merged there); 'connected' pairs joined by a straight segment; a stretch drawn\nby several patches (two pieces between the same two merged points) kept once, the copy with the highest patch edge\nscore (user: a single edge after stitching); then the 2 mm cleaning and the volume scorer.\nRows reported: union (every patch graph whole, nothing merged), oracle_same (merges and splices only), oracle (all\ndecisions), baseline (current stitcher, same rows and point), d1 (Direction 1 traced-only, its own point).\nusage: patch_fusion_oracle_20261202.py --rows DIR --maps DIR --d1 DIR --out JSON [--fallback MM] [--subjects N]\n",
+ "fallback_mm": 10.0,
+ "patients": [
+  "000239",
+  "000242",
+  "000245",
+  "000247",
+  "000255",
+  "000261",
+  "000263",
+  "000273"
+ ],
+ "pooled": {
+  "union": {
+   "node_f1": 0.18976532743580293,
+   "edge_precision": 0.01992549597158451,
+   "edge_recall": 0.09377229640199776,
+   "edge_f1": 0.032867120375828375,
+   "centreline_precision": 0.8788597070332187,
+   "centreline_recall": 0.8368228655198824,
+   "beta0_abs_error": 1953.0,
+   "beta1_abs_error": 813.875,
+   "nodes_per_volume": 6911.625,
+   "edges_per_volume": 5771.5,
+   "largest_piece_share": 0.005540375103200605,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "oracle_same": {
+   "node_f1": 0.42956102414941255,
+   "edge_precision": 0.16256018125177005,
+   "edge_recall": 0.35103455305269593,
+   "edge_f1": 0.2222150530696519,
+   "centreline_precision": 0.8361246344801841,
+   "centreline_recall": 0.8294154407100602,
+   "beta0_abs_error": 150.75,
+   "beta1_abs_error": 761.25,
+   "nodes_per_volume": 2038.75,
+   "edges_per_volume": 2648.25,
+   "largest_piece_share": 0.15351894010295167,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "oracle": {
+   "node_f1": 0.43636363636363634,
+   "edge_precision": 0.15365497652767368,
+   "edge_recall": 0.3970033635715014,
+   "edge_f1": 0.2215585893060296,
+   "centreline_precision": 0.8434761629860674,
+   "centreline_recall": 0.8687267123062393,
+   "beta0_abs_error": 132.875,
+   "beta1_abs_error": 1113.0,
+   "nodes_per_volume": 2189.5,
+   "edges_per_volume": 3168.625,
+   "largest_piece_share": 0.1908287516147703,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "oracle_same_geom": {
+   "node_f1": 0.4480497646267653,
+   "edge_precision": 0.2445404738019909,
+   "edge_recall": 0.3230047905412292,
+   "edge_f1": 0.27834870443566095,
+   "centreline_precision": 0.7976826860032715,
+   "centreline_recall": 0.8215921852020656,
+   "beta0_abs_error": 183.375,
+   "beta1_abs_error": 57.625,
+   "nodes_per_volume": 1746.625,
+   "edges_per_volume": 1619.875,
+   "largest_piece_share": 0.11868029737907926,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "oracle_geom": {
+   "node_f1": 0.45923237742100903,
+   "edge_precision": 0.22962915021681446,
+   "edge_recall": 0.361634899602487,
+   "edge_f1": 0.2808962077428549,
+   "centreline_precision": 0.7938268632701931,
+   "centreline_recall": 0.8649302015251824,
+   "beta0_abs_error": 151.0,
+   "beta1_abs_error": 141.875,
+   "nodes_per_volume": 1941.5,
+   "edges_per_volume": 1931.375,
+   "largest_piece_share": 0.17955036012533343,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "baseline": {
+   "node_f1": 0.43487305564748713,
+   "edge_precision": 0.26413255360623783,
+   "edge_recall": 0.27622056874936296,
+   "edge_f1": 0.27004135319615363,
+   "centreline_precision": 0.917776378177324,
+   "centreline_recall": 0.715527165256288,
+   "beta0_abs_error": 181.125,
+   "beta1_abs_error": 48.125,
+   "nodes_per_volume": 1416.5,
+   "edges_per_volume": 1282.5,
+   "largest_piece_share": 0.06448114810357035,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  },
+  "d1": {
+   "node_f1": 0.48372093023255813,
+   "edge_precision": 0.3817157712305026,
+   "edge_recall": 0.26939149933747836,
+   "edge_f1": 0.31586495368987155,
+   "centreline_precision": 0.9262957720201224,
+   "centreline_recall": 0.6721351144356684,
+   "beta0_abs_error": 65.5,
+   "beta1_abs_error": 9.375,
+   "nodes_per_volume": 922.625,
+   "edges_per_volume": 865.5,
+   "largest_piece_share": 0.10647827664781694,
+   "apls": 0.0,
+   "apls_gt_to_pred": 0.0
+  }
+ },
+ "paired": {
+  "oracle_same-baseline": {
+   "node_f1": {
+    "point": -0.005312031498074576,
+    "ci95": [
+     -0.019757442247444912,
+     0.007634555573958806
+    ],
+    "higher": 3
+   },
+   "edge_precision": {
+    "point": -0.10157237235446778,
+    "ci95": [
+     -0.11676092177029017,
+     -0.08811522650425294
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.07481398430333297,
+    "ci95": [
+     0.06136537077757813,
+     0.08482965218495103
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": -0.04782630012650174,
+    "ci95": [
+     -0.07377175852403128,
+     -0.02267564419850358
+    ],
+    "higher": 0
+   },
+   "centreline_precision": {
+    "point": -0.0816517436971399,
+    "ci95": [
+     -0.09248067447341601,
+     -0.0720303480918974
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.11388827545377223,
+    "ci95": [
+     0.09822529572137047,
+     0.12933274019729152
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": -30.375,
+    "ci95": [
+     -60.00625,
+     4.75
+    ],
+    "higher": 2
+   },
+   "beta1_abs_error": {
+    "point": 713.125,
+    "ci95": [
+     601.875,
+     820.6687499999998
+    ],
+    "higher": 8
+   },
+   "nodes_per_volume": {
+    "point": 622.25,
+    "ci95": [
+     581.121875,
+     677.8812499999999
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 1365.75,
+    "ci95": [
+     1192.875,
+     1539.7937499999998
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.08903779199938132,
+    "ci95": [
+     0.07491635404049826,
+     0.10079097955068775
+    ],
+    "higher": 8
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "oracle-baseline": {
+   "node_f1": {
+    "point": 0.0014905807161492146,
+    "ci95": [
+     -0.01329492990044927,
+     0.0157718072576145
+    ],
+    "higher": 3
+   },
+   "edge_precision": {
+    "point": -0.11047757707856415,
+    "ci95": [
+     -0.1265068356808254,
+     -0.09601839859266545
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.12078279482213844,
+    "ci95": [
+     0.10447992017848082,
+     0.1357917230622511
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": -0.04848276389012404,
+    "ci95": [
+     -0.07739579894667242,
+     -0.018897490371432506
+    ],
+    "higher": 0
+   },
+   "centreline_precision": {
+    "point": -0.07430021519125662,
+    "ci95": [
+     -0.08519112824965532,
+     -0.06469112263439884
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.1531995470499513,
+    "ci95": [
+     0.12969717550023643,
+     0.17811005454812537
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": -48.25,
+    "ci95": [
+     -76.50625,
+     -12.121875000000017
+    ],
+    "higher": 1
+   },
+   "beta1_abs_error": {
+    "point": 1064.875,
+    "ci95": [
+     924.746875,
+     1203.125
+    ],
+    "higher": 8
+   },
+   "nodes_per_volume": {
+    "point": 773.0,
+    "ci95": [
+     714.7375,
+     841.0062499999999
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 1886.125,
+    "ci95": [
+     1673.621875,
+     2103.0125
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.12634760351119995,
+    "ci95": [
+     0.0977503314806278,
+     0.15533625660444483
+    ],
+    "higher": 8
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "oracle_same_geom-baseline": {
+   "node_f1": {
+    "point": 0.013176708979278196,
+    "ci95": [
+     0.004554254782421133,
+     0.02174600737715396
+    ],
+    "higher": 6
+   },
+   "edge_precision": {
+    "point": -0.01959207980424693,
+    "ci95": [
+     -0.03069166095727774,
+     -0.009769137700926647
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.046784221791866254,
+    "ci95": [
+     0.03493911274855047,
+     0.056899142988972244
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": 0.008307351239507321,
+    "ci95": [
+     -0.007112973944156553,
+     0.022369347270168153
+    ],
+    "higher": 5
+   },
+   "centreline_precision": {
+    "point": -0.12009369217405252,
+    "ci95": [
+     -0.13424205844578002,
+     -0.107353245017676
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.10606501994577755,
+    "ci95": [
+     0.09178212398900654,
+     0.12006870600812836
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": 2.25,
+    "ci95": [
+     -25.503125,
+     35.12812499999998
+    ],
+    "higher": 4
+   },
+   "beta1_abs_error": {
+    "point": 9.5,
+    "ci95": [
+     3.371875,
+     15.875
+    ],
+    "higher": 7
+   },
+   "nodes_per_volume": {
+    "point": 330.125,
+    "ci95": [
+     288.621875,
+     369.38749999999993
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 337.375,
+    "ci95": [
+     308.375,
+     365.884375
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.05419914927550891,
+    "ci95": [
+     0.03966566866020517,
+     0.06937813538855467
+    ],
+    "higher": 8
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "oracle_geom-baseline": {
+   "node_f1": {
+    "point": 0.024359321773521903,
+    "ci95": [
+     0.013880315467748459,
+     0.03564436176065852
+    ],
+    "higher": 8
+   },
+   "edge_precision": {
+    "point": -0.03450340338942337,
+    "ci95": [
+     -0.047019118452545236,
+     -0.023432836214897695
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.08541433085312405,
+    "ci95": [
+     0.07025720169134275,
+     0.09864043165518685
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": 0.010854854546701265,
+    "ci95": [
+     -0.008796656413455681,
+     0.02976513719776017
+    ],
+    "higher": 5
+   },
+   "centreline_precision": {
+    "point": -0.12394951490713091,
+    "ci95": [
+     -0.13847975677969454,
+     -0.11030387679843864
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.1494030362688944,
+    "ci95": [
+     0.12609087075799716,
+     0.17367276666763648
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": -30.125,
+    "ci95": [
+     -57.021875,
+     4.628124999999983
+    ],
+    "higher": 2
+   },
+   "beta1_abs_error": {
+    "point": 93.75,
+    "ci95": [
+     77.25,
+     109.875
+    ],
+    "higher": 8
+   },
+   "nodes_per_volume": {
+    "point": 525.0,
+    "ci95": [
+     447.36875,
+     594.875
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 648.875,
+    "ci95": [
+     567.746875,
+     733.25
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.11506921202176308,
+    "ci95": [
+     0.08578357408322226,
+     0.14368019761808581
+    ],
+    "higher": 8
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "d1-baseline": {
+   "node_f1": {
+    "point": 0.048847874585071005,
+    "ci95": [
+     0.03387669921684586,
+     0.06622698732207019
+    ],
+    "higher": 8
+   },
+   "edge_precision": {
+    "point": 0.11758321762426477,
+    "ci95": [
+     0.10365579712909696,
+     0.1278287511829435
+    ],
+    "higher": 8
+   },
+   "edge_recall": {
+    "point": -0.006829069411884603,
+    "ci95": [
+     -0.012434405658224956,
+     -0.0015862788414334806
+    ],
+    "higher": 1
+   },
+   "edge_f1": {
+    "point": 0.04582360049371792,
+    "ci95": [
+     0.0354197668150783,
+     0.05732978373731129
+    ],
+    "higher": 8
+   },
+   "centreline_precision": {
+    "point": 0.008519393842798317,
+    "ci95": [
+     -0.002879754135252377,
+     0.029193542682455505
+    ],
+    "higher": 5
+   },
+   "centreline_recall": {
+    "point": -0.04339205082061959,
+    "ci95": [
+     -0.04722209011873457,
+     -0.03950965407813597
+    ],
+    "higher": 0
+   },
+   "beta0_abs_error": {
+    "point": -115.625,
+    "ci95": [
+     -133.125,
+     -97.125
+    ],
+    "higher": 0
+   },
+   "beta1_abs_error": {
+    "point": -38.75,
+    "ci95": [
+     -47.875,
+     -30.25
+    ],
+    "higher": 0
+   },
+   "nodes_per_volume": {
+    "point": -493.875,
+    "ci95": [
+     -573.759375,
+     -419.740625
+    ],
+    "higher": 0
+   },
+   "edges_per_volume": {
+    "point": -417.0,
+    "ci95": [
+     -488.0,
+     -350.375
+    ],
+    "higher": 0
+   },
+   "largest_piece_share": {
+    "point": 0.04199712854424659,
+    "ci95": [
+     0.03272042688288364,
+     0.050773557897259944
+    ],
+    "higher": 8
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "oracle-d1": {
+   "node_f1": {
+    "point": -0.04735729386892179,
+    "ci95": [
+     -0.0772694544184005,
+     -0.019933069239883878
+    ],
+    "higher": 2
+   },
+   "edge_precision": {
+    "point": -0.22806079470282892,
+    "ci95": [
+     -0.25147051999542724,
+     -0.20060642222349348
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.12761186423402304,
+    "ci95": [
+     0.1149090909090909,
+     0.1383393587226945
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": -0.09430636438384196,
+    "ci95": [
+     -0.1334352978725848,
+     -0.056206759827993086
+    ],
+    "higher": 0
+   },
+   "centreline_precision": {
+    "point": -0.08281960903405494,
+    "ci95": [
+     -0.11034691382453617,
+     -0.0650841251961137
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.1965915978705709,
+    "ci95": [
+     0.17499243982397314,
+     0.21786332456225455
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": 67.375,
+    "ci95": [
+     48.0,
+     96.13124999999997
+    ],
+    "higher": 8
+   },
+   "beta1_abs_error": {
+    "point": 1103.625,
+    "ci95": [
+     955.959375,
+     1249.1562499999998
+    ],
+    "higher": 8
+   },
+   "nodes_per_volume": {
+    "point": 1266.875,
+    "ci95": [
+     1156.8625,
+     1399.125
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 2303.125,
+    "ci95": [
+     2034.621875,
+     2584.128125
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.08435047496695337,
+    "ci95": [
+     0.04966077543128321,
+     0.1195860495226511
+    ],
+    "higher": 7
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  },
+  "oracle_geom-d1": {
+   "node_f1": {
+    "point": -0.024488552811549102,
+    "ci95": [
+     -0.04845239057967418,
+     -0.0013500688890671552
+    ],
+    "higher": 2
+   },
+   "edge_precision": {
+    "point": -0.15208662101368814,
+    "ci95": [
+     -0.172292010350273,
+     -0.12890292462528039
+    ],
+    "higher": 0
+   },
+   "edge_recall": {
+    "point": 0.09224340026500866,
+    "ci95": [
+     0.07934081607519729,
+     0.10211818770956539
+    ],
+    "higher": 8
+   },
+   "edge_f1": {
+    "point": -0.034968745947016655,
+    "ci95": [
+     -0.06504273280446796,
+     -0.007936350428353415
+    ],
+    "higher": 2
+   },
+   "centreline_precision": {
+    "point": -0.13246890874992923,
+    "ci95": [
+     -0.164826054357958,
+     -0.11185783610878468
+    ],
+    "higher": 0
+   },
+   "centreline_recall": {
+    "point": 0.19279508708951398,
+    "ci95": [
+     0.17167594487710705,
+     0.21357697928844996
+    ],
+    "higher": 8
+   },
+   "beta0_abs_error": {
+    "point": 85.5,
+    "ci95": [
+     66.375,
+     112.75
+    ],
+    "higher": 8
+   },
+   "beta1_abs_error": {
+    "point": 132.5,
+    "ci95": [
+     114.5,
+     150.75
+    ],
+    "higher": 8
+   },
+   "nodes_per_volume": {
+    "point": 1018.875,
+    "ci95": [
+     931.121875,
+     1121.128125
+    ],
+    "higher": 8
+   },
+   "edges_per_volume": {
+    "point": 1065.875,
+    "ci95": [
+     958.6,
+     1182.38125
+    ],
+    "higher": 8
+   },
+   "largest_piece_share": {
+    "point": 0.0730720834775165,
+    "ci95": [
+     0.03716390802021173,
+     0.11033479303506318
+    ],
+    "higher": 7
+   },
+   "apls": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   },
+   "apls_gt_to_pred": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "higher": 0
+   }
+  }
+ },
+ "per_volume": {
+  "000239": {
+   "stats": {
+    "nodes": 13796,
+    "face_nodes": 8047,
+    "on_tree_nodes": 9331,
+    "edges": 9072,
+    "candidates": {
+     "dup": 27780,
+     "touch": 19438,
+     "near": 100471
+    },
+    "on_curve": 10133,
+    "labels": {
+     "dup": {
+      "neither": 581,
+      "same": 26215,
+      "connected": 984
+     },
+     "touch": {
+      "connected": 12190,
+      "neither": 5786,
+      "same": 1462
+     },
+     "near": {
+      "neither": 76717,
+      "connected": 23013,
+      "same": 741
+     }
+    },
+    "on_curve_same": 10045,
+    "assembly": {
+     "union": {
+      "segments": 9072,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 337719.5,
+      "loops_before_cleaning": 1167,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 3904,
+      "rings": 14,
+      "groups": 3137,
+      "group_extent_p50": 0.40101051330566406,
+      "group_extent_p95": 2.5562267303466797,
+      "groups_over_4mm": 36,
+      "duplicated_mm": 85105.5,
+      "loops_before_cleaning": 1033,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 4337,
+      "rings": 14,
+      "groups": 3137,
+      "group_extent_p50": 0.40101051330566406,
+      "group_extent_p95": 2.5562267303466797,
+      "groups_over_4mm": 36,
+      "duplicated_mm": 90657.0,
+      "loops_before_cleaning": 1369,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 2787,
+      "rings": 8,
+      "groups": 3137,
+      "group_extent_p50": 0.40101051330566406,
+      "group_extent_p95": 2.5562267303466797,
+      "groups_over_4mm": 36,
+      "duplicated_mm": 25624.0,
+      "loops_before_cleaning": 70,
+      "geometric_copies_dropped": 1117
+     },
+     "oracle_geom": {
+      "segments": 2982,
+      "rings": 8,
+      "groups": 3137,
+      "group_extent_p50": 0.40101051330566406,
+      "group_extent_p95": 2.5562267303466797,
+      "groups_over_4mm": 36,
+      "duplicated_mm": 26227.0,
+      "loops_before_cleaning": 140,
+      "geometric_copies_dropped": 1355
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 903,
+     "nodes": 8874,
+     "gt_nodes": 1211,
+     "edge_tp": 129,
+     "edges": 7640,
+     "gt_edges": 1210,
+     "cl_pred": 731538,
+     "cl_pred_ok": 602580,
+     "cl_gt": 54819,
+     "cl_gt_ok": 48884,
+     "beta0": 2401,
+     "beta1": 1167,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0038943928022885928,
+    "pieces": 2401,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 829,
+     "nodes": 2503,
+     "gt_nodes": 1211,
+     "edge_tp": 523,
+     "edges": 3395,
+     "gt_edges": 1210,
+     "cl_pred": 243892,
+     "cl_pred_ok": 191502,
+     "cl_gt": 54819,
+     "cl_gt_ok": 48495,
+     "beta0": 141,
+     "beta1": 1033,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.19066707583720127,
+    "pieces": 141,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 858,
+     "nodes": 2633,
+     "gt_nodes": 1211,
+     "edge_tp": 558,
+     "edges": 3874,
+     "gt_edges": 1210,
+     "cl_pred": 253210,
+     "cl_pred_ok": 200587,
+     "cl_gt": 54819,
+     "cl_gt_ok": 49969,
+     "beta0": 128,
+     "beta1": 1369,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.22071818010904307,
+    "pieces": 128,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 781,
+     "nodes": 2121,
+     "gt_nodes": 1211,
+     "edge_tp": 490,
+     "edges": 2011,
+     "gt_edges": 1210,
+     "cl_pred": 157130,
+     "cl_pred_ok": 117018,
+     "cl_gt": 54819,
+     "cl_gt_ok": 48108,
+     "beta0": 180,
+     "beta1": 70,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.15825592679883543,
+    "pieces": 180,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 830,
+     "nodes": 2293,
+     "gt_nodes": 1211,
+     "edge_tp": 505,
+     "edges": 2284,
+     "gt_edges": 1210,
+     "cl_pred": 153664,
+     "cl_pred_ok": 113459,
+     "cl_gt": 54819,
+     "cl_gt_ok": 49713,
+     "beta0": 149,
+     "beta1": 140,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.220651486401012,
+    "pieces": 149,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 688,
+     "nodes": 1835,
+     "gt_nodes": 1211,
+     "edge_tp": 419,
+     "edges": 1689,
+     "gt_edges": 1210,
+     "cl_pred": 69435,
+     "cl_pred_ok": 59469,
+     "cl_gt": 54819,
+     "cl_gt_ok": 43946,
+     "beta0": 222,
+     "beta1": 76,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.083802885711494,
+    "pieces": 222,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 625,
+     "nodes": 1201,
+     "gt_nodes": 1211,
+     "edge_tp": 408,
+     "edges": 1125,
+     "gt_edges": 1210,
+     "cl_pred": 94520,
+     "cl_pred_ok": 80801,
+     "cl_gt": 54819,
+     "cl_gt_ok": 41475,
+     "beta0": 89,
+     "beta1": 13,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.12302564845674539,
+    "pieces": 89,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000242": {
+   "stats": {
+    "nodes": 9060,
+    "face_nodes": 6478,
+    "on_tree_nodes": 5719,
+    "edges": 4520,
+    "candidates": {
+     "dup": 14237,
+     "touch": 11298,
+     "near": 47543
+    },
+    "on_curve": 6227,
+    "labels": {
+     "dup": {
+      "same": 13486,
+      "connected": 680,
+      "neither": 71
+     },
+     "touch": {
+      "connected": 7170,
+      "neither": 3427,
+      "same": 701
+     },
+     "near": {
+      "connected": 11582,
+      "neither": 35536,
+      "same": 425
+     }
+    },
+    "on_curve_same": 6186,
+    "assembly": {
+     "union": {
+      "segments": 4520,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 166675.0,
+      "loops_before_cleaning": 472,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 2341,
+      "rings": 12,
+      "groups": 2376,
+      "group_extent_p50": 0.30105698108673096,
+      "group_extent_p95": 2.4163818359375,
+      "groups_over_4mm": 13,
+      "duplicated_mm": 39830.5,
+      "loops_before_cleaning": 450,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 2733,
+      "rings": 12,
+      "groups": 2376,
+      "group_extent_p50": 0.30105698108673096,
+      "group_extent_p95": 2.4163818359375,
+      "groups_over_4mm": 13,
+      "duplicated_mm": 45229.5,
+      "loops_before_cleaning": 737,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 1851,
+      "rings": 10,
+      "groups": 2376,
+      "group_extent_p50": 0.30105698108673096,
+      "group_extent_p95": 2.4163818359375,
+      "groups_over_4mm": 13,
+      "duplicated_mm": 13555.5,
+      "loops_before_cleaning": 29,
+      "geometric_copies_dropped": 490
+     },
+     "oracle_geom": {
+      "segments": 2061,
+      "rings": 10,
+      "groups": 2376,
+      "group_extent_p50": 0.30105698108673096,
+      "group_extent_p95": 2.4163818359375,
+      "groups_over_4mm": 13,
+      "duplicated_mm": 15128.5,
+      "loops_before_cleaning": 109,
+      "geometric_copies_dropped": 672
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 564,
+     "nodes": 5040,
+     "gt_nodes": 1127,
+     "edge_tp": 82,
+     "edges": 3856,
+     "gt_edges": 1126,
+     "cl_pred": 371463,
+     "cl_pred_ok": 320253,
+     "cl_gt": 47186,
+     "cl_gt_ok": 35573,
+     "beta0": 1656,
+     "beta1": 472,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.007048120280866932,
+    "pieces": 1656,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 502,
+     "nodes": 1535,
+     "gt_nodes": 1127,
+     "edge_tp": 311,
+     "edges": 1765,
+     "gt_edges": 1126,
+     "cl_pred": 136917,
+     "cl_pred_ok": 106429,
+     "cl_gt": 47186,
+     "cl_gt_ok": 35074,
+     "beta0": 220,
+     "beta1": 450,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.12062800122603276,
+    "pieces": 220,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 532,
+     "nodes": 1673,
+     "gt_nodes": 1127,
+     "edge_tp": 359,
+     "edges": 2202,
+     "gt_edges": 1126,
+     "cl_pred": 145005,
+     "cl_pred_ok": 114344,
+     "cl_gt": 47186,
+     "cl_gt_ok": 36761,
+     "beta0": 208,
+     "beta1": 737,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.12628836463582227,
+    "pieces": 208,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 468,
+     "nodes": 1353,
+     "gt_nodes": 1127,
+     "edge_tp": 264,
+     "edges": 1141,
+     "gt_edges": 1126,
+     "cl_pred": 99241,
+     "cl_pred_ok": 71907,
+     "cl_gt": 47186,
+     "cl_gt_ok": 34766,
+     "beta0": 241,
+     "beta1": 29,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1114139321923035,
+    "pieces": 241,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 508,
+     "nodes": 1509,
+     "gt_nodes": 1127,
+     "edge_tp": 306,
+     "edges": 1398,
+     "gt_edges": 1126,
+     "cl_pred": 98679,
+     "cl_pred_ok": 71234,
+     "cl_gt": 47186,
+     "cl_gt_ok": 36591,
+     "beta0": 220,
+     "beta1": 109,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.11524638229452379,
+    "pieces": 220,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 395,
+     "nodes": 943,
+     "gt_nodes": 1127,
+     "edge_tp": 212,
+     "edges": 822,
+     "gt_edges": 1126,
+     "cl_pred": 38657,
+     "cl_pred_ok": 34372,
+     "cl_gt": 47186,
+     "cl_gt_ok": 30024,
+     "beta0": 147,
+     "beta1": 26,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.07464206892648972,
+    "pieces": 147,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 351,
+     "nodes": 570,
+     "gt_nodes": 1127,
+     "edge_tp": 204,
+     "edges": 531,
+     "gt_edges": 1126,
+     "cl_pred": 46123,
+     "cl_pred_ok": 45604,
+     "cl_gt": 47186,
+     "cl_gt_ok": 27697,
+     "beta0": 45,
+     "beta1": 6,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1278814489571899,
+    "pieces": 45,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000245": {
+   "stats": {
+    "nodes": 14560,
+    "face_nodes": 8958,
+    "on_tree_nodes": 11078,
+    "edges": 9232,
+    "candidates": {
+     "dup": 27029,
+     "touch": 19574,
+     "near": 102028
+    },
+    "on_curve": 10578,
+    "labels": {
+     "dup": {
+      "same": 25678,
+      "connected": 936,
+      "neither": 415
+     },
+     "touch": {
+      "connected": 14547,
+      "neither": 3655,
+      "same": 1372
+     },
+     "near": {
+      "neither": 76143,
+      "connected": 24920,
+      "same": 965
+     }
+    },
+    "on_curve_same": 10496,
+    "assembly": {
+     "union": {
+      "segments": 9232,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 342673.0,
+      "loops_before_cleaning": 1121,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 4200,
+      "rings": 26,
+      "groups": 3502,
+      "group_extent_p50": 0.3856792449951172,
+      "group_extent_p95": 2.658642578124998,
+      "groups_over_4mm": 39,
+      "duplicated_mm": 87690.5,
+      "loops_before_cleaning": 1010,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 4821,
+      "rings": 26,
+      "groups": 3502,
+      "group_extent_p50": 0.3856792449951172,
+      "group_extent_p95": 2.658642578124998,
+      "groups_over_4mm": 39,
+      "duplicated_mm": 96591.5,
+      "loops_before_cleaning": 1488,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 3095,
+      "rings": 12,
+      "groups": 3502,
+      "group_extent_p50": 0.3856792449951172,
+      "group_extent_p95": 2.658642578124998,
+      "groups_over_4mm": 39,
+      "duplicated_mm": 27132.0,
+      "loops_before_cleaning": 72,
+      "geometric_copies_dropped": 1105
+     },
+     "oracle_geom": {
+      "segments": 3368,
+      "rings": 13,
+      "groups": 3502,
+      "group_extent_p50": 0.3856792449951172,
+      "group_extent_p95": 2.658642578124998,
+      "groups_over_4mm": 39,
+      "duplicated_mm": 28717.0,
+      "loops_before_cleaning": 172,
+      "geometric_copies_dropped": 1453
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 1074,
+     "nodes": 9271,
+     "gt_nodes": 1387,
+     "edge_tp": 163,
+     "edges": 7763,
+     "gt_edges": 1386,
+     "cl_pred": 746223,
+     "cl_pred_ok": 677340,
+     "cl_gt": 67358,
+     "cl_gt_ok": 61257,
+     "beta0": 2629,
+     "beta1": 1121,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.004051381501891284,
+    "pieces": 2629,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 996,
+     "nodes": 2766,
+     "gt_nodes": 1387,
+     "edge_tp": 611,
+     "edges": 3593,
+     "gt_edges": 1386,
+     "cl_pred": 262727,
+     "cl_pred_ok": 227194,
+     "cl_gt": 67358,
+     "cl_gt_ok": 60904,
+     "beta0": 183,
+     "beta1": 1010,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14322391940201495,
+    "pieces": 183,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 1058,
+     "nodes": 2944,
+     "gt_nodes": 1387,
+     "edge_tp": 681,
+     "edges": 4271,
+     "gt_edges": 1386,
+     "cl_pred": 276105,
+     "cl_pred_ok": 240345,
+     "cl_gt": 67358,
+     "cl_gt_ok": 62977,
+     "beta0": 161,
+     "beta1": 1488,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.17210201145371964,
+    "pieces": 161,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 961,
+     "nodes": 2341,
+     "gt_nodes": 1387,
+     "edge_tp": 599,
+     "edges": 2188,
+     "gt_edges": 1386,
+     "cl_pred": 175646,
+     "cl_pred_ok": 145333,
+     "cl_gt": 67358,
+     "cl_gt_ok": 60487,
+     "beta0": 225,
+     "beta1": 72,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.10233023747288805,
+    "pieces": 225,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 1044,
+     "nodes": 2607,
+     "gt_nodes": 1387,
+     "edge_tp": 644,
+     "edges": 2596,
+     "gt_edges": 1386,
+     "cl_pred": 170740,
+     "cl_pred_ok": 140391,
+     "cl_gt": 67358,
+     "cl_gt_ok": 62812,
+     "beta0": 183,
+     "beta1": 172,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14238911915812463,
+    "pieces": 183,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 869,
+     "nodes": 1970,
+     "gt_nodes": 1387,
+     "edge_tp": 550,
+     "edges": 1792,
+     "gt_edges": 1386,
+     "cl_pred": 74371,
+     "cl_pred_ok": 71616,
+     "cl_gt": 67358,
+     "cl_gt_ok": 54144,
+     "beta0": 246,
+     "beta1": 68,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.047519766056536336,
+    "pieces": 246,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 772,
+     "nodes": 1279,
+     "gt_nodes": 1387,
+     "edge_tp": 524,
+     "edges": 1203,
+     "gt_edges": 1386,
+     "cl_pred": 102380,
+     "cl_pred_ok": 98699,
+     "cl_gt": 67358,
+     "cl_gt_ok": 50757,
+     "beta0": 88,
+     "beta1": 12,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.11082204015066206,
+    "pieces": 88,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000247": {
+   "stats": {
+    "nodes": 9499,
+    "face_nodes": 5908,
+    "on_tree_nodes": 7318,
+    "edges": 5836,
+    "candidates": {
+     "dup": 18321,
+     "touch": 12502,
+     "near": 75516
+    },
+    "on_curve": 6268,
+    "labels": {
+     "dup": {
+      "same": 17184,
+      "connected": 963,
+      "neither": 174
+     },
+     "touch": {
+      "connected": 8829,
+      "neither": 3003,
+      "same": 670
+     },
+     "near": {
+      "connected": 17109,
+      "neither": 57910,
+      "same": 497
+     }
+    },
+    "on_curve_same": 6191,
+    "assembly": {
+     "union": {
+      "segments": 5836,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 213492.5,
+      "loops_before_cleaning": 691,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 2666,
+      "rings": 16,
+      "groups": 2259,
+      "group_extent_p50": 0.4027900695800781,
+      "group_extent_p95": 2.5487304687499996,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 55195.0,
+      "loops_before_cleaning": 696,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 3144,
+      "rings": 16,
+      "groups": 2259,
+      "group_extent_p50": 0.4027900695800781,
+      "group_extent_p95": 2.5487304687499996,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 61263.5,
+      "loops_before_cleaning": 1041,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 1956,
+      "rings": 13,
+      "groups": 2259,
+      "group_extent_p50": 0.4027900695800781,
+      "group_extent_p95": 2.5487304687499996,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 17714.0,
+      "loops_before_cleaning": 72,
+      "geometric_copies_dropped": 710
+     },
+     "oracle_geom": {
+      "segments": 2213,
+      "rings": 13,
+      "groups": 2259,
+      "group_extent_p50": 0.4027900695800781,
+      "group_extent_p95": 2.5487304687499996,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 19499.0,
+      "loops_before_cleaning": 163,
+      "geometric_copies_dropped": 931
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 738,
+     "nodes": 5965,
+     "gt_nodes": 1295,
+     "edge_tp": 114,
+     "edges": 4957,
+     "gt_edges": 1294,
+     "cl_pred": 464533,
+     "cl_pred_ok": 417441,
+     "cl_gt": 49032,
+     "cl_gt_ok": 39517,
+     "beta0": 1699,
+     "beta1": 691,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.006250752608129262,
+    "pieces": 1699,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 649,
+     "nodes": 1754,
+     "gt_nodes": 1295,
+     "edge_tp": 408,
+     "edges": 2308,
+     "gt_edges": 1294,
+     "cl_pred": 164317,
+     "cl_pred_ok": 141057,
+     "cl_gt": 49032,
+     "cl_gt_ok": 38960,
+     "beta0": 142,
+     "beta1": 696,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.15753350038130515,
+    "pieces": 142,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 701,
+     "nodes": 1904,
+     "gt_nodes": 1295,
+     "edge_tp": 496,
+     "edges": 2825,
+     "gt_edges": 1294,
+     "cl_pred": 174370,
+     "cl_pred_ok": 150929,
+     "cl_gt": 49032,
+     "cl_gt_ok": 41144,
+     "beta0": 120,
+     "beta1": 1041,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1706808442376882,
+    "pieces": 120,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 623,
+     "nodes": 1517,
+     "gt_nodes": 1295,
+     "edge_tp": 363,
+     "edges": 1410,
+     "gt_edges": 1294,
+     "cl_pred": 108687,
+     "cl_pred_ok": 88790,
+     "cl_gt": 49032,
+     "cl_gt_ok": 38557,
+     "beta0": 179,
+     "beta1": 72,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.08533534714683533,
+    "pieces": 179,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 683,
+     "nodes": 1712,
+     "gt_nodes": 1295,
+     "edge_tp": 436,
+     "edges": 1736,
+     "gt_edges": 1294,
+     "cl_pred": 107783,
+     "cl_pred_ok": 87856,
+     "cl_gt": 49032,
+     "cl_gt_ok": 40937,
+     "beta0": 139,
+     "beta1": 163,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.15755640009703242,
+    "pieces": 139,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 516,
+     "nodes": 1158,
+     "gt_nodes": 1295,
+     "edge_tp": 294,
+     "edges": 1071,
+     "gt_edges": 1294,
+     "cl_pred": 40379,
+     "cl_pred_ok": 38335,
+     "cl_gt": 49032,
+     "cl_gt_ok": 32425,
+     "beta0": 135,
+     "beta1": 48,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.06388008651476283,
+    "pieces": 135,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 483,
+     "nodes": 795,
+     "gt_nodes": 1295,
+     "edge_tp": 300,
+     "edges": 742,
+     "gt_edges": 1294,
+     "cl_pred": 61454,
+     "cl_pred_ok": 58430,
+     "cl_gt": 49032,
+     "cl_gt_ok": 30482,
+     "beta0": 65,
+     "beta1": 12,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.11314769122312301,
+    "pieces": 65,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000255": {
+   "stats": {
+    "nodes": 10788,
+    "face_nodes": 6430,
+    "on_tree_nodes": 6560,
+    "edges": 6803,
+    "candidates": {
+     "dup": 20337,
+     "touch": 15513,
+     "near": 65108
+    },
+    "on_curve": 8154,
+    "labels": {
+     "dup": {
+      "same": 18996,
+      "neither": 780,
+      "connected": 561
+     },
+     "touch": {
+      "neither": 5183,
+      "same": 1191,
+      "connected": 9139
+     },
+     "near": {
+      "neither": 50224,
+      "connected": 14197,
+      "same": 687
+     }
+    },
+    "on_curve_same": 8083,
+    "assembly": {
+     "union": {
+      "segments": 6803,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 254880.5,
+      "loops_before_cleaning": 775,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 3080,
+      "rings": 18,
+      "groups": 2577,
+      "group_extent_p50": 0.37939453125,
+      "group_extent_p95": 2.5990989685058588,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 64537.5,
+      "loops_before_cleaning": 710,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 3401,
+      "rings": 18,
+      "groups": 2577,
+      "group_extent_p50": 0.37939453125,
+      "group_extent_p95": 2.5990989685058588,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 69393.5,
+      "loops_before_cleaning": 978,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 2247,
+      "rings": 7,
+      "groups": 2577,
+      "group_extent_p50": 0.37939453125,
+      "group_extent_p95": 2.5990989685058588,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 19663.0,
+      "loops_before_cleaning": 47,
+      "geometric_copies_dropped": 833
+     },
+     "oracle_geom": {
+      "segments": 2365,
+      "rings": 7,
+      "groups": 2577,
+      "group_extent_p50": 0.37939453125,
+      "group_extent_p95": 2.5990989685058588,
+      "groups_over_4mm": 22,
+      "duplicated_mm": 20273.0,
+      "loops_before_cleaning": 103,
+      "geometric_copies_dropped": 1036
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 605,
+     "nodes": 6919,
+     "gt_nodes": 752,
+     "edge_tp": 77,
+     "edges": 5720,
+     "gt_edges": 751,
+     "cl_pred": 551715,
+     "cl_pred_ok": 453635,
+     "cl_gt": 40889,
+     "cl_gt_ok": 37869,
+     "beta0": 1974,
+     "beta1": 775,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0054405038055578845,
+    "pieces": 1974,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 563,
+     "nodes": 2048,
+     "gt_nodes": 752,
+     "edge_tp": 303,
+     "edges": 2627,
+     "gt_edges": 751,
+     "cl_pred": 191102,
+     "cl_pred_ok": 149032,
+     "cl_gt": 40889,
+     "cl_gt_ok": 37839,
+     "beta0": 131,
+     "beta1": 710,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14311377245508983,
+    "pieces": 131,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 591,
+     "nodes": 2153,
+     "gt_nodes": 752,
+     "edge_tp": 331,
+     "edges": 3012,
+     "gt_edges": 751,
+     "cl_pred": 198400,
+     "cl_pred_ok": 156168,
+     "cl_gt": 40889,
+     "cl_gt_ok": 38676,
+     "beta0": 119,
+     "beta1": 978,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.23942221654096893,
+    "pieces": 119,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 526,
+     "nodes": 1719,
+     "gt_nodes": 752,
+     "edge_tp": 284,
+     "edges": 1598,
+     "gt_edges": 751,
+     "cl_pred": 126133,
+     "cl_pred_ok": 94446,
+     "cl_gt": 40889,
+     "cl_gt_ok": 37736,
+     "beta0": 168,
+     "beta1": 47,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.09775396661858644,
+    "pieces": 168,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 561,
+     "nodes": 1822,
+     "gt_nodes": 752,
+     "edge_tp": 316,
+     "edges": 1789,
+     "gt_edges": 751,
+     "cl_pred": 122542,
+     "cl_pred_ok": 90951,
+     "cl_gt": 40889,
+     "cl_gt_ok": 38588,
+     "beta0": 136,
+     "beta1": 103,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.22295789035602134,
+    "pieces": 136,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 462,
+     "nodes": 1487,
+     "gt_nodes": 752,
+     "edge_tp": 259,
+     "edges": 1330,
+     "gt_edges": 751,
+     "cl_pred": 56720,
+     "cl_pred_ok": 48531,
+     "cl_gt": 40889,
+     "cl_gt_ok": 34360,
+     "beta0": 198,
+     "beta1": 41,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.04958313291646625,
+    "pieces": 198,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 419,
+     "nodes": 971,
+     "gt_nodes": 752,
+     "edge_tp": 247,
+     "edges": 907,
+     "gt_edges": 751,
+     "cl_pred": 76699,
+     "cl_pred_ok": 64694,
+     "cl_gt": 40889,
+     "cl_gt_ok": 32435,
+     "beta0": 71,
+     "beta1": 7,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.08312400091345055,
+    "pieces": 71,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000261": {
+   "stats": {
+    "nodes": 10663,
+    "face_nodes": 6383,
+    "on_tree_nodes": 7401,
+    "edges": 6577,
+    "candidates": {
+     "dup": 20574,
+     "touch": 14174,
+     "near": 65925
+    },
+    "on_curve": 7976,
+    "labels": {
+     "dup": {
+      "neither": 699,
+      "same": 19147,
+      "connected": 728
+     },
+     "touch": {
+      "connected": 9135,
+      "same": 990,
+      "neither": 4049
+     },
+     "near": {
+      "neither": 48823,
+      "connected": 16439,
+      "same": 663
+     }
+    },
+    "on_curve_same": 7901,
+    "assembly": {
+     "union": {
+      "segments": 6577,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 245504.0,
+      "loops_before_cleaning": 791,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 3067,
+      "rings": 16,
+      "groups": 2504,
+      "group_extent_p50": 0.40008544921875,
+      "group_extent_p95": 2.524196529388427,
+      "groups_over_4mm": 23,
+      "duplicated_mm": 65387.0,
+      "loops_before_cleaning": 768,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 3462,
+      "rings": 16,
+      "groups": 2504,
+      "group_extent_p50": 0.40008544921875,
+      "group_extent_p95": 2.524196529388427,
+      "groups_over_4mm": 23,
+      "duplicated_mm": 70619.0,
+      "loops_before_cleaning": 1070,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 2238,
+      "rings": 12,
+      "groups": 2504,
+      "group_extent_p50": 0.40008544921875,
+      "group_extent_p95": 2.524196529388427,
+      "groups_over_4mm": 23,
+      "duplicated_mm": 20842.0,
+      "loops_before_cleaning": 50,
+      "geometric_copies_dropped": 829
+     },
+     "oracle_geom": {
+      "segments": 2413,
+      "rings": 11,
+      "groups": 2504,
+      "group_extent_p50": 0.40008544921875,
+      "group_extent_p95": 2.524196529388427,
+      "groups_over_4mm": 23,
+      "duplicated_mm": 21693.0,
+      "loops_before_cleaning": 117,
+      "geometric_copies_dropped": 1049
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 661,
+     "nodes": 6676,
+     "gt_nodes": 863,
+     "edge_tp": 109,
+     "edges": 5570,
+     "gt_edges": 862,
+     "cl_pred": 534531,
+     "cl_pred_ok": 456127,
+     "cl_gt": 44567,
+     "cl_gt_ok": 40353,
+     "beta0": 1897,
+     "beta1": 791,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0054281098546042,
+    "pieces": 1897,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 615,
+     "nodes": 1956,
+     "gt_nodes": 863,
+     "edge_tp": 354,
+     "edges": 2599,
+     "gt_edges": 862,
+     "cl_pred": 191276,
+     "cl_pred_ok": 156626,
+     "cl_gt": 44567,
+     "cl_gt_ok": 40198,
+     "beta0": 125,
+     "beta1": 768,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14810830605845599,
+    "pieces": 125,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 652,
+     "nodes": 2078,
+     "gt_nodes": 863,
+     "edge_tp": 387,
+     "edges": 3038,
+     "gt_edges": 862,
+     "cl_pred": 199886,
+     "cl_pred_ok": 165123,
+     "cl_gt": 44567,
+     "cl_gt_ok": 41684,
+     "beta0": 110,
+     "beta1": 1070,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1560923652002653,
+    "pieces": 110,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 599,
+     "nodes": 1673,
+     "gt_nodes": 863,
+     "edge_tp": 320,
+     "edges": 1575,
+     "gt_edges": 862,
+     "cl_pred": 126224,
+     "cl_pred_ok": 98102,
+     "cl_gt": 44567,
+     "cl_gt_ok": 39958,
+     "beta0": 148,
+     "beta1": 50,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0976854456320823,
+    "pieces": 148,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 645,
+     "nodes": 1825,
+     "gt_nodes": 863,
+     "edge_tp": 351,
+     "edges": 1814,
+     "gt_edges": 862,
+     "cl_pred": 123068,
+     "cl_pred_ok": 94919,
+     "cl_gt": 44567,
+     "cl_gt_ok": 41593,
+     "beta0": 128,
+     "beta1": 117,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14289856122929728,
+    "pieces": 128,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 516,
+     "nodes": 1398,
+     "gt_nodes": 863,
+     "edge_tp": 309,
+     "edges": 1244,
+     "gt_edges": 862,
+     "cl_pred": 52650,
+     "cl_pred_ok": 47507,
+     "cl_gt": 44567,
+     "cl_gt_ok": 34817,
+     "beta0": 190,
+     "beta1": 36,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.05701790239516063,
+    "pieces": 190,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 475,
+     "nodes": 875,
+     "gt_nodes": 863,
+     "edge_tp": 309,
+     "edges": 821,
+     "gt_edges": 862,
+     "cl_pred": 70252,
+     "cl_pred_ok": 63017,
+     "cl_gt": 44567,
+     "cl_gt_ok": 32905,
+     "beta0": 61,
+     "beta1": 7,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.09973061606933709,
+    "pieces": 61,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000263": {
+   "stats": {
+    "nodes": 9675,
+    "face_nodes": 6019,
+    "on_tree_nodes": 7914,
+    "edges": 5771,
+    "candidates": {
+     "dup": 17932,
+     "touch": 13238,
+     "near": 61776
+    },
+    "on_curve": 6948,
+    "labels": {
+     "dup": {
+      "same": 16853,
+      "connected": 943,
+      "neither": 136
+     },
+     "touch": {
+      "connected": 10291,
+      "same": 736,
+      "neither": 2211
+     },
+     "near": {
+      "neither": 44643,
+      "connected": 16522,
+      "same": 611
+     }
+    },
+    "on_curve_same": 6851,
+    "assembly": {
+     "union": {
+      "segments": 5771,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 213110.5,
+      "loops_before_cleaning": 649,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 2745,
+      "rings": 14,
+      "groups": 2328,
+      "group_extent_p50": 0.36583346128463745,
+      "group_extent_p95": 2.4714721679687504,
+      "groups_over_4mm": 20,
+      "duplicated_mm": 56573.5,
+      "loops_before_cleaning": 674,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 3275,
+      "rings": 14,
+      "groups": 2328,
+      "group_extent_p50": 0.36583346128463745,
+      "group_extent_p95": 2.4714721679687504,
+      "groups_over_4mm": 20,
+      "duplicated_mm": 63035.0,
+      "loops_before_cleaning": 1044,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 2015,
+      "rings": 13,
+      "groups": 2328,
+      "group_extent_p50": 0.36583346128463745,
+      "group_extent_p95": 2.4714721679687504,
+      "groups_over_4mm": 20,
+      "duplicated_mm": 17997.5,
+      "loops_before_cleaning": 60,
+      "geometric_copies_dropped": 730
+     },
+     "oracle_geom": {
+      "segments": 2316,
+      "rings": 13,
+      "groups": 2328,
+      "group_extent_p50": 0.36583346128463745,
+      "group_extent_p95": 2.4714721679687504,
+      "groups_over_4mm": 20,
+      "duplicated_mm": 19121.5,
+      "loops_before_cleaning": 146,
+      "geometric_copies_dropped": 959
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 744,
+     "nodes": 5948,
+     "gt_nodes": 1441,
+     "edge_tp": 107,
+     "edges": 4897,
+     "gt_edges": 1440,
+     "cl_pred": 465369,
+     "cl_pred_ok": 432762,
+     "cl_gt": 58454,
+     "cl_gt_ok": 44732,
+     "beta0": 1700,
+     "beta1": 649,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.005628630767841556,
+    "pieces": 1700,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 664,
+     "nodes": 1805,
+     "gt_nodes": 1441,
+     "edge_tp": 408,
+     "edges": 2340,
+     "gt_edges": 1440,
+     "cl_pred": 168247,
+     "cl_pred_ok": 150109,
+     "cl_gt": 58454,
+     "cl_gt_ok": 44238,
+     "beta0": 139,
+     "beta1": 674,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1823054969599206,
+    "pieces": 139,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 707,
+     "nodes": 1962,
+     "gt_nodes": 1441,
+     "edge_tp": 465,
+     "edges": 2882,
+     "gt_edges": 1440,
+     "cl_pred": 179056,
+     "cl_pred_ok": 160729,
+     "cl_gt": 58454,
+     "cl_gt_ok": 47050,
+     "beta0": 124,
+     "beta1": 1044,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.18465580662112455,
+    "pieces": 124,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 608,
+     "nodes": 1531,
+     "gt_nodes": 1441,
+     "edge_tp": 354,
+     "edges": 1416,
+     "gt_edges": 1440,
+     "cl_pred": 111984,
+     "cl_pred_ok": 96045,
+     "cl_gt": 58454,
+     "cl_gt_ok": 43517,
+     "beta0": 175,
+     "beta1": 60,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.1664414224174339,
+    "pieces": 175,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 692,
+     "nodes": 1766,
+     "gt_nodes": 1441,
+     "edge_tp": 420,
+     "edges": 1768,
+     "gt_edges": 1440,
+     "cl_pred": 110738,
+     "cl_pred_ok": 94699,
+     "cl_gt": 58454,
+     "cl_gt_ok": 46790,
+     "beta0": 144,
+     "beta1": 146,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.18862888482632542,
+    "pieces": 144,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 528,
+     "nodes": 1222,
+     "gt_nodes": 1441,
+     "edge_tp": 293,
+     "edges": 1101,
+     "gt_edges": 1440,
+     "cl_pred": 44653,
+     "cl_pred_ok": 43225,
+     "cl_gt": 58454,
+     "cl_gt_ok": 37075,
+     "beta0": 162,
+     "beta1": 41,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.0707504925667204,
+    "pieces": 162,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 463,
+     "nodes": 798,
+     "gt_nodes": 1441,
+     "edge_tp": 278,
+     "edges": 751,
+     "gt_edges": 1440,
+     "cl_pred": 63699,
+     "cl_pred_ok": 61853,
+     "cl_gt": 58454,
+     "cl_gt_ok": 34757,
+     "beta0": 55,
+     "beta1": 8,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.10911440704043325,
+    "pieces": 55,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  },
+  "000273": {
+   "stats": {
+    "nodes": 11156,
+    "face_nodes": 6781,
+    "on_tree_nodes": 9339,
+    "edges": 6797,
+    "candidates": {
+     "dup": 21780,
+     "touch": 15267,
+     "near": 92422
+    },
+    "on_curve": 7083,
+    "labels": {
+     "dup": {
+      "same": 20330,
+      "connected": 1262,
+      "neither": 188
+     },
+     "touch": {
+      "connected": 11706,
+      "neither": 2261,
+      "same": 1300
+     },
+     "near": {
+      "neither": 68167,
+      "connected": 23395,
+      "same": 860
+     }
+    },
+    "on_curve_same": 6998,
+    "assembly": {
+     "union": {
+      "segments": 6797,
+      "rings": 0,
+      "groups": 0,
+      "group_extent_p50": 0.0,
+      "group_extent_p95": 0.0,
+      "groups_over_4mm": 0,
+      "duplicated_mm": 247409.0,
+      "loops_before_cleaning": 845,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same": {
+      "segments": 2985,
+      "rings": 18,
+      "groups": 2558,
+      "group_extent_p50": 0.384960412979126,
+      "group_extent_p95": 2.639201068878174,
+      "groups_over_4mm": 27,
+      "duplicated_mm": 63015.0,
+      "loops_before_cleaning": 749,
+      "geometric_copies_dropped": 0
+     },
+     "oracle": {
+      "segments": 3676,
+      "rings": 18,
+      "groups": 2558,
+      "group_extent_p50": 0.384960412979126,
+      "group_extent_p95": 2.639201068878174,
+      "groups_over_4mm": 27,
+      "duplicated_mm": 70815.0,
+      "loops_before_cleaning": 1177,
+      "geometric_copies_dropped": 0
+     },
+     "oracle_same_geom": {
+      "segments": 2182,
+      "rings": 11,
+      "groups": 2558,
+      "group_extent_p50": 0.384960412979126,
+      "group_extent_p95": 2.639201068878174,
+      "groups_over_4mm": 27,
+      "duplicated_mm": 20504.5,
+      "loops_before_cleaning": 61,
+      "geometric_copies_dropped": 803
+     },
+     "oracle_geom": {
+      "segments": 2608,
+      "rings": 11,
+      "groups": 2558,
+      "group_extent_p50": 0.384960412979126,
+      "group_extent_p95": 2.639201068878174,
+      "groups_over_4mm": 27,
+      "duplicated_mm": 22990.0,
+      "loops_before_cleaning": 185,
+      "geometric_copies_dropped": 1068
+     }
+    }
+   },
+   "union": {
+    "score": {
+     "node_tp": 889,
+     "nodes": 6600,
+     "gt_nodes": 1743,
+     "edge_tp": 139,
+     "edges": 5769,
+     "gt_edges": 1742,
+     "cl_pred": 539496,
+     "cl_pred_ok": 511123,
+     "cl_gt": 63349,
+     "cl_gt_ok": 48012,
+     "beta0": 1676,
+     "beta1": 845,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.006581109204425134,
+    "pieces": 1676,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same": {
+    "score": {
+     "node_tp": 794,
+     "nodes": 1943,
+     "gt_nodes": 1743,
+     "edge_tp": 526,
+     "edges": 2559,
+     "gt_edges": 1742,
+     "cl_pred": 184530,
+     "cl_pred_ok": 168198,
+     "cl_gt": 63349,
+     "cl_gt_ok": 47336,
+     "beta0": 133,
+     "beta1": 749,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.14257144850359277,
+    "pieces": 133,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle": {
+    "score": {
+     "node_tp": 865,
+     "nodes": 2169,
+     "gt_nodes": 1743,
+     "edge_tp": 618,
+     "edges": 3245,
+     "gt_edges": 1742,
+     "cl_pred": 198794,
+     "cl_pred_ok": 182277,
+     "cl_gt": 63349,
+     "cl_gt_ok": 51516,
+     "beta0": 101,
+     "beta1": 1177,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.25667022411953044,
+    "pieces": 101,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_same_geom": {
+    "score": {
+     "node_tp": 764,
+     "nodes": 1718,
+     "gt_nodes": 1743,
+     "edge_tp": 495,
+     "edges": 1620,
+     "gt_edges": 1742,
+     "cl_pred": 121402,
+     "cl_pred_ok": 107138,
+     "cl_gt": 63349,
+     "cl_gt_ok": 46585,
+     "beta0": 159,
+     "beta1": 61,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.13022610075366917,
+    "pieces": 159,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "oracle_geom": {
+    "score": {
+     "node_tp": 858,
+     "nodes": 1998,
+     "gt_nodes": 1743,
+     "edge_tp": 570,
+     "edges": 2066,
+     "gt_edges": 1742,
+     "cl_pred": 122127,
+     "cl_pred_ok": 107733,
+     "cl_gt": 63349,
+     "cl_gt_ok": 51137,
+     "beta0": 117,
+     "beta1": 185,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.24607415664033047,
+    "pieces": 117,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "baseline": {
+    "score": {
+     "node_tp": 625,
+     "nodes": 1319,
+     "gt_nodes": 1743,
+     "edge_tp": 374,
+     "edges": 1211,
+     "gt_edges": 1742,
+     "cl_pred": 43890,
+     "cl_pred_ok": 43104,
+     "cl_gt": 63349,
+     "cl_gt_ok": 37776,
+     "beta0": 157,
+     "beta1": 49,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.06865284974093264,
+    "pieces": 157,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   },
+   "d1": {
+    "score": {
+     "node_tp": 572,
+     "nodes": 892,
+     "gt_nodes": 1743,
+     "edge_tp": 373,
+     "edges": 844,
+     "gt_edges": 1742,
+     "cl_pred": 69100,
+     "cl_pred_ok": 68069,
+     "cl_gt": 63349,
+     "cl_gt_ok": 35589,
+     "beta0": 58,
+     "beta1": 10,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "largest_piece_share": 0.08498036037159423,
+    "pieces": 58,
+    "apls": {
+     "apls_3d": null,
+     "apls_gt_to_pred": null
+    }
+   }
+  }
+ }
+}

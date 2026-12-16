@@ -1,0 +1,127 @@
+{
+ "definition": "Where do the extra loops of Direction 1 + fill come from? (2 Dec 2026, CPU; validation, diagnostic only.)\nBoth graphs are rebuilt exactly as scored (stitch_select_20261202: Direction 1 traced-only at 0.20 / 0.70; + fill at the\noperating point of the given selection JSON). Every independent loop of the fill graph (networkx cycle basis, parallel\nedges counted) is sampled every 0.5 mm and classified by the share of its length that the fill ADDED (farther than\n1.5 mm from the Direction 1 graph):\n  direction1   nothing added: a loop Direction 1 already had;\n  duplicate    the added part runs alongside a Direction 1 vessel (>= 50% of its samples within 3 mm of it): the same\n               vessel drawn twice, just beyond the 1.5 mm \"already drawn\" test;\n  bridge       the added part is mostly away from Direction 1: an added piece whose two ends attach to parts that were\n               already connected another way.\nAlso the loop lengths (short loops < 10 mm are local tangles).\nusage: d1fill_loops_20261202.py --rows DIR --d1 DIR --select JSON --out JSON\n",
+ "summary": {
+  "chosen": [
+   0.2,
+   0.9
+  ],
+  "loops_per_volume": 23.375,
+  "kinds_per_volume": {
+   "bridge": 12.5,
+   "bridge < 10 mm": 10.5,
+   "bridge >= 10 mm": 2.0,
+   "direction1": 9.375,
+   "direction1 < 10 mm": 1.75,
+   "direction1 >= 10 mm": 7.625,
+   "duplicate": 1.5,
+   "duplicate < 10 mm": 0.5,
+   "duplicate >= 10 mm": 1.0
+  }
+ },
+ "per_volume": {
+  "000239": {
+   "loops": 19,
+   "kinds": {
+    "direction1": 13,
+    "direction1 >= 10 mm": 12,
+    "bridge": 6,
+    "bridge < 10 mm": 6,
+    "direction1 < 10 mm": 1
+   },
+   "loop_mm_median": 11.768217175180311
+  },
+  "000242": {
+   "loops": 19,
+   "kinds": {
+    "direction1": 6,
+    "direction1 < 10 mm": 3,
+    "direction1 >= 10 mm": 3,
+    "bridge": 13,
+    "bridge >= 10 mm": 3,
+    "bridge < 10 mm": 10
+   },
+   "loop_mm_median": 5.538829986398582
+  },
+  "000245": {
+   "loops": 37,
+   "kinds": {
+    "direction1": 12,
+    "direction1 >= 10 mm": 9,
+    "direction1 < 10 mm": 3,
+    "bridge": 22,
+    "bridge >= 10 mm": 4,
+    "bridge < 10 mm": 18,
+    "duplicate": 3,
+    "duplicate >= 10 mm": 2,
+    "duplicate < 10 mm": 1
+   },
+   "loop_mm_median": 8.47203633075685
+  },
+  "000247": {
+   "loops": 26,
+   "kinds": {
+    "direction1": 12,
+    "direction1 >= 10 mm": 11,
+    "direction1 < 10 mm": 1,
+    "duplicate": 3,
+    "duplicate < 10 mm": 2,
+    "bridge": 11,
+    "bridge < 10 mm": 11,
+    "duplicate >= 10 mm": 1
+   },
+   "loop_mm_median": 9.373571435871817
+  },
+  "000255": {
+   "loops": 22,
+   "kinds": {
+    "direction1": 7,
+    "direction1 >= 10 mm": 5,
+    "duplicate": 4,
+    "duplicate >= 10 mm": 4,
+    "direction1 < 10 mm": 2,
+    "bridge": 11,
+    "bridge >= 10 mm": 1,
+    "bridge < 10 mm": 10
+   },
+   "loop_mm_median": 9.018558742335292
+  },
+  "000261": {
+   "loops": 21,
+   "kinds": {
+    "direction1": 7,
+    "direction1 >= 10 mm": 7,
+    "duplicate": 2,
+    "duplicate >= 10 mm": 1,
+    "bridge": 12,
+    "bridge < 10 mm": 8,
+    "bridge >= 10 mm": 4,
+    "duplicate < 10 mm": 1
+   },
+   "loop_mm_median": 13.466713789203341
+  },
+  "000263": {
+   "loops": 20,
+   "kinds": {
+    "direction1": 8,
+    "direction1 >= 10 mm": 6,
+    "direction1 < 10 mm": 2,
+    "bridge": 12,
+    "bridge < 10 mm": 9,
+    "bridge >= 10 mm": 3
+   },
+   "loop_mm_median": 9.19419525682768
+  },
+  "000273": {
+   "loops": 23,
+   "kinds": {
+    "direction1": 10,
+    "direction1 >= 10 mm": 8,
+    "direction1 < 10 mm": 2,
+    "bridge": 13,
+    "bridge < 10 mm": 12,
+    "bridge >= 10 mm": 1
+   },
+   "loop_mm_median": 8.27674917873134
+  }
+ }
+}

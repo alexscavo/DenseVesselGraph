@@ -1,0 +1,62 @@
+{
+ "mode": "new",
+ "modules": {
+  "simplify_graph_caches_20261110": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/simplify_graph_caches_20261110.py",
+  "stitch_volume_20261112": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/stitch_volume_20261112.py",
+  "radius_metric_20261216": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/radius_metric_20261216.py",
+  "t1_ixi_eval_20261211": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/t1_ixi_eval_20261211.py",
+  "t2pilot_gate_20261210": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/t2pilot_gate_20261210.py",
+  "bidir_compare_20261212": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/scripts/bidir_compare_20261212.py"
+ },
+ "ixi": {
+  "edge_f1": 0.49704510108864697,
+  "edge_precision": 0.5699001426533523,
+  "edge_recall": 0.44070601213458355,
+  "node_f1": 0.6542056074766355,
+  "node_precision": 0.7392571012381646,
+  "node_recall": 0.5867052023121387,
+  "centreline_recall": 0.6822386596560022,
+  "centreline_precision": 0.9757735932166061,
+  "beta0_abs_error": 7.5,
+  "beta1_abs_error": 12.25,
+  "thick_node_recall": 0.801980198019802,
+  "thin_node_recall": 0.6604870956015995,
+  "thick_node_recall_g2": 0.8794326241134752,
+  "thin_node_recall_g2": 0.7275015733165513,
+  "drawn_ge1p4": 0.8671852492077211,
+  "drawn_lt1p4": 0.6653169918863782,
+  "radius_mae_mm": 0.08989634569274126,
+  "radius_coverage": 0.6756397376041605
+ },
+ "parse": {
+  "edge_f1": 0.3231890766026383,
+  "edge_precision": 0.37374548374146926,
+  "edge_recall": 0.2846804607073693,
+  "node_f1": 0.49163611365719523,
+  "node_precision": 0.5618698441796517,
+  "node_recall": 0.43700987880639575,
+  "centreline_recall": 0.7159609990650461,
+  "centreline_precision": 0.9267649227132316,
+  "beta0_abs_error": 33.875,
+  "beta1_abs_error": 14.375,
+  "thick_node_recall": 0.4945054945054945,
+  "thick_node_recall_ge8": 0.21052631578947367,
+  "thick_nodes_per_100mm": 2.8662420382165603,
+  "drawn_ge5": 0.3067940552016985,
+  "drawn_ge8": 0.06527855936972425,
+  "map_ge5": 0.3099787685774947,
+  "map_ge8": 0.12436691052335397,
+  "radius_mae_mm": 0.2009034264847952,
+  "radius_coverage": 0.7219032066640788
+ },
+ "parse_pids": [
+  "000239",
+  "000242",
+  "000245",
+  "000247",
+  "000255",
+  "000261",
+  "000263",
+  "000273"
+ ]
+}

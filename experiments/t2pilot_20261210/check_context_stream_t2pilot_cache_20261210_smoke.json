@@ -1,0 +1,96 @@
+{
+ "unet_features_reproduces_forward": true,
+ "context_to_fine_max_err": 0.0,
+ "context_model": {
+  "shapes": {
+   "out": [
+    2,
+    37,
+    64,
+    64,
+    64
+   ],
+   "aux": [
+    2,
+    1,
+    64,
+    64,
+    64
+   ],
+   "final_conv": [
+    37,
+    84,
+    1,
+    1,
+    1
+   ]
+  },
+  "parameters": 23319457,
+  "context_parameters": 3893829,
+  "plain_parameters": 19424592
+ },
+ "context_grad": {
+  "context_unet": 182.82143498417304,
+  "final_conv_context_columns": 10.155701637268066
+ },
+ "context_flip_average_shape": [
+  1,
+  37,
+  64,
+  64,
+  64
+ ],
+ "configure": {
+  "evaluate_only": [
+   true,
+   true
+  ],
+  "inherited": [
+   true,
+   true,
+   true
+  ],
+  "off": [
+   false,
+   false
+  ],
+  "on": [
+   true,
+   true
+  ]
+ },
+ "loader_context": {
+  "aug0_flip0": {
+   "centre_vs_block_max": 0.00024366378784179688,
+   "gt_nodes_on_context_line": 1.0,
+   "gt_nodes": 152
+  },
+  "aug1_flip0": {
+   "centre_vs_block_max": 0.00024366378784179688,
+   "gt_nodes_on_context_line": 1.0,
+   "gt_nodes": 456
+  },
+  "aug1_flip1": {
+   "centre_vs_block_max": 0.00024366378784179688,
+   "gt_nodes_on_context_line": 1.0,
+   "gt_nodes": 456
+  }
+ },
+ "decoder_input_equals_loader": {
+  "patient": "000016",
+  "patches": 6,
+  "equal": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "default_path_identical": {
+  "tensors": 342,
+  "entries": 246,
+  "differ": []
+ }
+}

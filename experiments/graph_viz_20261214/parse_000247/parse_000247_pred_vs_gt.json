@@ -1,0 +1,19 @@
+{
+ "pred": "experiments/graph_viz_20261214/parse_000247/PARSE-simp2-000247.json",
+ "ref": "experiments/graph_viz_20261214/parse_000247/gt-000247.json",
+ "out": "experiments/graph_viz_20261214/parse_000247/parse_000247_pred.vtp",
+ "frame": "world LPS",
+ "pred_nodes": 757,
+ "pred_edges": 750,
+ "ref_nodes": 1380,
+ "ref_edges": 1379,
+ "spacing_mm": 0.5,
+ "within_mm": 2.0,
+ "edge_samples": 14261,
+ "share_within": 0.968094804010939,
+ "radius_samples": 13806,
+ "radius_mae_mm": 0.18985161769577008,
+ "radius_bias_mm": 0.10202915863381702,
+ "pred_radius_median_mm": 1.0048651407119678,
+ "ref_radius_median_mm": 0.7518707159569549
+}

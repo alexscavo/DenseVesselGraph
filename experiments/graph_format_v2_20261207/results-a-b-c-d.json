@@ -1,0 +1,597 @@
+{
+ "a": {
+  "upgrade_rc": 0,
+  "validate_errors": 0,
+  "validate_warnings": 0,
+  "validate_rc": 0,
+  "vtp_points": [
+   6167,
+   6167
+  ],
+  "vtp_max_point_diff_mm": 0.0,
+  "roundtrip": {
+   ".json": true,
+   ".json.gz": true,
+   ".jsonl": true,
+   ".jsonl.gz": true,
+   "VesselGraph.to_doc": true
+  },
+  "graphml": {
+   "dense": {
+    "validate_errors": 0,
+    "same_topology": true,
+    "max_node_diff_mm": 0.0,
+    "max_point_diff_mm": 7.105427357601002e-15,
+    "nodes": 258,
+    "edges": 261
+   },
+   "straight": {
+    "validate_errors": 0,
+    "same_nodes": true,
+    "same_edges": true,
+    "note": null
+   }
+  },
+  "corrupted_doc": {
+   "validate_rc": 1,
+   "errors": 3
+  }
+ },
+ "b": {
+  "import_rc": 0,
+  "validate_errors": 0,
+  "validate_warnings": 0,
+  "warnings": [],
+  "validate_rc": 0,
+  "nodes": 1864,
+  "edges": 1863,
+  "edges_with_radii": 1863,
+  "samples": 35473,
+  "inside_seg": {
+   "ball1_6conn": 0.9997744763623038,
+   "cube3": 1.0,
+   "none": 0.9546697488230486
+  },
+  "same_nodes_as_SourceGraph": true,
+  "max_polyline_diff_vs_SourceGraph_mm": 0.0,
+  "gt2": {
+   "import_rc": 0,
+   "validate_errors": 0,
+   "nodes": 1743,
+   "edges": 1742,
+   "same_as_volume_gt": true,
+   "max_diff_mm": 0.0
+  },
+  "seconds": 82.54573202133179
+ },
+ "c": {
+  "import_rc": 0,
+  "validate": {
+   "000239": [
+    0,
+    0
+   ],
+   "000242": [
+    0,
+    0
+   ],
+   "000245": [
+    0,
+    0
+   ],
+   "000247": [
+    0,
+    0
+   ],
+   "000255": [
+    0,
+    0
+   ],
+   "000261": [
+    0,
+    0
+   ],
+   "000263": [
+    0,
+    0
+   ],
+   "000273": [
+    0,
+    0
+   ]
+  },
+  "nodes_edges": {
+   "000239": [
+    142,
+    141
+   ],
+   "000242": [
+    244,
+    243
+   ],
+   "000245": [
+    216,
+    215
+   ],
+   "000247": [
+    154,
+    153
+   ],
+   "000255": [
+    562,
+    561
+   ],
+   "000261": [
+    474,
+    473
+   ],
+   "000263": [
+    112,
+    111
+   ],
+   "000273": [
+    174,
+    173
+   ]
+  },
+  "all_counts_identical": true,
+  "differences": [],
+  "per_volume": {
+   "000239": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.12269031781226904,
+      0.05921539600296077
+     ],
+     "node_f1_edge_f1_here": [
+      0.12269031781226904,
+      0.05921539600296077
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.12130177514792899,
+      0.057777777777777775
+     ],
+     "node_f1_edge_f1_here": [
+      0.12130177514792899,
+      0.057777777777777775
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.1227810650887574,
+      0.05925925925925926
+     ],
+     "node_f1_edge_f1_here": [
+      0.1227810650887574,
+      0.05925925925925926
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.12134189864382584,
+      0.054324517512508934
+     ],
+     "node_f1_edge_f1_here": [
+      0.12134189864382584,
+      0.054324517512508934
+     ],
+     "identical_counts": true
+    }
+   },
+   "000242": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.1400437636761488,
+      0.08765522279035792
+     ],
+     "node_f1_edge_f1_here": [
+      0.1400437636761488,
+      0.08765522279035792
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.14045354791514264,
+      0.08937728937728938
+     ],
+     "node_f1_edge_f1_here": [
+      0.14045354791514264,
+      0.08937728937728938
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.14045354791514264,
+      0.08937728937728938
+     ],
+     "node_f1_edge_f1_here": [
+      0.14045354791514264,
+      0.08937728937728938
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.14315496872828354,
+      0.07654836464857341
+     ],
+     "node_f1_edge_f1_here": [
+      0.14315496872828354,
+      0.07654836464857341
+     ],
+     "identical_counts": true
+    }
+   },
+   "000245": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.14348097317529632,
+      0.0886945658963148
+     ],
+     "node_f1_edge_f1_here": [
+      0.14348097317529632,
+      0.0886945658963148
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.14375,
+      0.09011264080100125
+     ],
+     "node_f1_edge_f1_here": [
+      0.14375,
+      0.09011264080100125
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.14375,
+      0.09011264080100125
+     ],
+     "node_f1_edge_f1_here": [
+      0.14375,
+      0.09011264080100125
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.14311704063068525,
+      0.08500303582270795
+     ],
+     "node_f1_edge_f1_here": [
+      0.14311704063068525,
+      0.08500303582270795
+     ],
+     "identical_counts": true
+    }
+   },
+   "000247": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.12560386473429952,
+      0.07049067035245335
+     ],
+     "node_f1_edge_f1_here": [
+      0.12560386473429952,
+      0.07049067035245335
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.1259515570934256,
+      0.07484407484407485
+     ],
+     "node_f1_edge_f1_here": [
+      0.1259515570934256,
+      0.07484407484407485
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.12586445366528354,
+      0.07479224376731301
+     ],
+     "node_f1_edge_f1_here": [
+      0.12586445366528354,
+      0.07479224376731301
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.121251629726206,
+      0.06135770234986945
+     ],
+     "node_f1_edge_f1_here": [
+      0.121251629726206,
+      0.06135770234986945
+     ],
+     "identical_counts": true
+    }
+   },
+   "000255": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.2450532724505327,
+      0.09451219512195122
+     ],
+     "node_f1_edge_f1_here": [
+      0.2450532724505327,
+      0.09451219512195122
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.24731182795698925,
+      0.10153846153846154
+     ],
+     "node_f1_edge_f1_here": [
+      0.24731182795698925,
+      0.10153846153846154
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.24731182795698925,
+      0.10153846153846154
+     ],
+     "node_f1_edge_f1_here": [
+      0.24731182795698925,
+      0.10153846153846154
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.25333333333333335,
+      0.09198813056379822
+     ],
+     "node_f1_edge_f1_here": [
+      0.25333333333333335,
+      0.09198813056379822
+     ],
+     "identical_counts": true
+    }
+   },
+   "000261": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.30665669409124907,
+      0.16329588014981272
+     ],
+     "node_f1_edge_f1_here": [
+      0.30665669409124907,
+      0.16329588014981272
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.3075768942235559,
+      0.1622839969947408
+     ],
+     "node_f1_edge_f1_here": [
+      0.3075768942235559,
+      0.1622839969947408
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.3075768942235559,
+      0.1622839969947408
+     ],
+     "node_f1_edge_f1_here": [
+      0.3075768942235559,
+      0.1622839969947408
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.3041880969875092,
+      0.15746872700515085
+     ],
+     "node_f1_edge_f1_here": [
+      0.3041880969875092,
+      0.15746872700515085
+     ],
+     "identical_counts": true
+    }
+   },
+   "000263": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.06825499034127495,
+      0.025789813023855575
+     ],
+     "node_f1_edge_f1_here": [
+      0.06825499034127495,
+      0.025789813023855575
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.06829896907216494,
+      0.025806451612903226
+     ],
+     "node_f1_edge_f1_here": [
+      0.06829896907216494,
+      0.025806451612903226
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.06701030927835051,
+      0.024516129032258065
+     ],
+     "node_f1_edge_f1_here": [
+      0.06701030927835051,
+      0.024516129032258065
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.06687306501547988,
+      0.024798512089274645
+     ],
+     "node_f1_edge_f1_here": [
+      0.06687306501547988,
+      0.024798512089274645
+     ],
+     "identical_counts": true
+    }
+   },
+   "000273": {
+    "trx_raw|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.10641627543035993,
+      0.04699738903394256
+     ],
+     "node_f1_edge_f1_here": [
+      0.10641627543035993,
+      0.04699738903394256
+     ],
+     "identical_counts": true
+    },
+    "trx_protected|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.1044932079414838,
+      0.043933054393305436
+     ],
+     "node_f1_edge_f1_here": [
+      0.1044932079414838,
+      0.043933054393305436
+     ],
+     "identical_counts": true
+    },
+    "trx_gtrule|gt2": {
+     "node_f1_edge_f1_saved": [
+      0.1044932079414838,
+      0.043933054393305436
+     ],
+     "node_f1_edge_f1_here": [
+      0.1044932079414838,
+      0.043933054393305436
+     ],
+     "identical_counts": true
+    },
+    "trx_raw|orig": {
+     "node_f1_edge_f1_saved": [
+      0.10402355250245339,
+      0.03929273084479371
+     ],
+     "node_f1_edge_f1_here": [
+      0.10402355250245339,
+      0.03929273084479371
+     ],
+     "identical_counts": true
+    }
+   }
+  }
+ },
+ "d": {
+  "bspline": {
+   "info": 0,
+   "vtp --out bspline.vtp": 0,
+   "vtp --lps --out bspline-lps.vtp": 0,
+   "markups --out bspline-edges.mrk.json": 0,
+   "markups --group branch --spacing 1 --out bspline-branches.mrk.json": 0,
+   "mask --out bspline-centreline.nii.gz": 0,
+   "mask --dilate 1 --out bspline-dilate1.nii.gz": 0,
+   "mask --tube --default-radius 0.5 --out bspline-tube.nii.gz": 0,
+   "dense --spacing 1 --out bspline-dense.json": 0,
+   "dense --spacing 1 --out bspline-dense.graphml": 0,
+   "dense --spacing 1 --out bspline-dense.npz": 0,
+   "dense --spacing 1 --out bspline-dense.vtp": 0,
+   "straight --out bspline-straight.json": 0,
+   "straight --out bspline-straight.graphml": 0,
+   "straight --out bspline-straight.vtp": 0,
+   "features --out bspline-edges.csv": 0,
+   "csv --out bspline-tables.csv": 0,
+   "swc --spacing 1 --out bspline.swc": 0,
+   "html --out bspline.html": 0,
+   "bspline-edges.mrk.json schema": "valid (261 curves, 6431 control points)",
+   "bspline-branches.mrk.json schema": "valid (217 curves, 3359 control points)",
+   "mask affine == graph affine": true,
+   "mask shape == grid_shape": true,
+   "voxels centreline/dilate1/tube": [
+    6627,
+    29420,
+    12698
+   ]
+  },
+  "polyline": {
+   "info": 0,
+   "vtp --out polyline.vtp": 0,
+   "vtp --lps --out polyline-lps.vtp": 0,
+   "markups --out polyline-edges.mrk.json": 0,
+   "markups --group branch --spacing 1 --out polyline-branches.mrk.json": 0,
+   "mask --out polyline-centreline.nii.gz": 0,
+   "mask --dilate 1 --out polyline-dilate1.nii.gz": 0,
+   "mask --tube --default-radius 0.5 --out polyline-tube.nii.gz": 0,
+   "dense --spacing 1 --out polyline-dense.json": 0,
+   "dense --spacing 1 --out polyline-dense.graphml": 0,
+   "dense --spacing 1 --out polyline-dense.npz": 0,
+   "dense --spacing 1 --out polyline-dense.vtp": 0,
+   "straight --out polyline-straight.json": 0,
+   "straight --out polyline-straight.graphml": 0,
+   "straight --out polyline-straight.vtp": 0,
+   "features --out polyline-edges.csv": 0,
+   "csv --out polyline-tables.csv": 0,
+   "swc --spacing 1 --out polyline.swc": 0,
+   "html --out polyline.html": 0,
+   "polyline-edges.mrk.json schema": "valid (1863 curves, 33609 control points)",
+   "polyline-branches.mrk.json schema": "valid (1863 curves, 18208 control points)",
+   "mask affine == graph affine": true,
+   "mask shape == grid_shape": true,
+   "voxels centreline/dilate1/tube": [
+    33785,
+    159944,
+    501021
+   ]
+  },
+  "swc": {
+   "brava_import_rc": 0,
+   "brava_validate": [
+    0,
+    0
+   ],
+   "brava_nodes_edges": [
+    144,
+    143
+   ],
+   "brava_edges_with_radii": 143,
+   "brava_share_in_brain_mask_dil1": 0.999912579770959,
+   "export_import_roundtrip": {
+    "nodes": [
+     144,
+     144
+    ],
+    "edges": [
+     143,
+     143
+    ],
+    "max_node_diff_mm": 4.927139229948807e-07
+   },
+   "ixi_loops_cut": 31
+  }
+ }
+}

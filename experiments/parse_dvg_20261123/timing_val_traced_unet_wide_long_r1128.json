@@ -1,0 +1,323 @@
+{
+ "model": "DenseVesselGraph (ours)",
+ "entry": "PARSE-simp2",
+ "run": "traced_unet_wide_long_r1128",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8
+ },
+ "decodings": {
+  "flipavg": {
+   "nms": 5,
+   "flip_average": true,
+   "flip_average_edges": true
+  },
+  "single": {
+   "nms": 5,
+   "flip_average": false,
+   "flip_average_edges": false
+  }
+ },
+ "host": "jzxh002",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.3.1",
+ "workers": 8,
+ "batch": 8,
+ "parameters": 19437440,
+ "parameters_by_module": {
+  "unet": 15567741,
+  "corridor": 276672,
+  "edge_head": 1788161,
+  "heads": 1804866
+ },
+ "weights_gb": 0.07316255569458008,
+ "mean_load_normalise_seconds": 4.397150069853524,
+ "summary": {
+  "flipavg": {
+   "mean_seconds": 140.91038818501693,
+   "mean_ms_per_position": 34.653599534440815,
+   "max_peak_allocated_gb": 3.5711936950683594,
+   "max_peak_reserved_gb": 4.3671875,
+   "counts_equal_saved": 8
+  },
+  "single": {
+   "mean_seconds": 34.15287632800755,
+   "mean_ms_per_position": 8.4266760506346,
+   "max_peak_allocated_gb": 2.4004526138305664,
+   "max_peak_reserved_gb": 4.3671875
+  }
+ },
+ "warm_up": {
+  "flipavg": {
+   "positions": 64,
+   "seconds": 2.858210403006524,
+   "peak_allocated_gb": 3.531498432159424,
+   "peak_reserved_gb": 4.36328125
+  },
+  "single": {
+   "positions": 64,
+   "seconds": 0.9522738440427929,
+   "peak_allocated_gb": 2.357903480529785,
+   "peak_reserved_gb": 4.36328125
+  }
+ },
+ "volumes": [
+  {
+   "patient": "000239",
+   "shape": [
+    714,
+    714,
+    658
+   ],
+   "positions": 5184,
+   "load_normalise_seconds": 5.161987447994761,
+   "flipavg": {
+    "seconds": 177.7798411110416,
+    "ms_per_position": 34.29395083160525,
+    "peak_allocated_gb": 3.566895008087158,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 6858,
+    "edges": 3641,
+    "saved_nodes": 6858,
+    "saved_edges": 3641
+   },
+   "single": {
+    "seconds": 41.88801076693926,
+    "ms_per_position": 8.080248990536123,
+    "peak_allocated_gb": 2.3953299522399902,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 7492,
+    "edges": 4225
+   },
+   "order": [
+    "flipavg",
+    "single"
+   ]
+  },
+  {
+   "patient": "000242",
+   "shape": [
+    660,
+    660,
+    650
+   ],
+   "positions": 4096,
+   "load_normalise_seconds": 4.517145610996522,
+   "single": {
+    "seconds": 35.98277467605658,
+    "ms_per_position": 8.784857098646626,
+    "peak_allocated_gb": 2.395440101623535,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 5299,
+    "edges": 2430
+   },
+   "flipavg": {
+    "seconds": 143.3871553069912,
+    "ms_per_position": 35.006629713620896,
+    "peak_allocated_gb": 3.565554141998291,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 4777,
+    "edges": 2028,
+    "saved_nodes": 4777,
+    "saved_edges": 2028
+   },
+   "order": [
+    "single",
+    "flipavg"
+   ]
+  },
+  {
+   "patient": "000245",
+   "shape": [
+    620,
+    620,
+    646
+   ],
+   "positions": 3600,
+   "load_normalise_seconds": 4.067331764032133,
+   "flipavg": {
+    "seconds": 130.15526527003385,
+    "ms_per_position": 36.154240352787184,
+    "peak_allocated_gb": 3.5691375732421875,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 7595,
+    "edges": 4139,
+    "saved_nodes": 7595,
+    "saved_edges": 4139
+   },
+   "single": {
+    "seconds": 33.519042817060836,
+    "ms_per_position": 9.310845226961343,
+    "peak_allocated_gb": 2.3962655067443848,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 8308,
+    "edges": 4866
+   },
+   "order": [
+    "flipavg",
+    "single"
+   ]
+  },
+  {
+   "patient": "000247",
+   "shape": [
+    644,
+    644,
+    524
+   ],
+   "positions": 3328,
+   "load_normalise_seconds": 3.482671858975664,
+   "single": {
+    "seconds": 27.38186758896336,
+    "ms_per_position": 8.227724636106778,
+    "peak_allocated_gb": 2.4004526138305664,
+    "peak_reserved_gb": 4.365234375,
+    "nodes": 5226,
+    "edges": 2695
+   },
+   "flipavg": {
+    "seconds": 114.1328419049969,
+    "ms_per_position": 34.29472413010724,
+    "peak_allocated_gb": 3.5711936950683594,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 4715,
+    "edges": 2300,
+    "saved_nodes": 4715,
+    "saved_edges": 2300
+   },
+   "order": [
+    "single",
+    "flipavg"
+   ]
+  },
+  {
+   "patient": "000255",
+   "shape": [
+    704,
+    704,
+    654
+   ],
+   "positions": 4624,
+   "load_normalise_seconds": 5.218550563906319,
+   "flipavg": {
+    "seconds": 157.70315407007,
+    "ms_per_position": 34.105353388855974,
+    "peak_allocated_gb": 3.566155433654785,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 5610,
+    "edges": 2971,
+    "saved_nodes": 5610,
+    "saved_edges": 2971
+   },
+   "single": {
+    "seconds": 37.29125375801232,
+    "ms_per_position": 8.064717508220657,
+    "peak_allocated_gb": 2.3961830139160156,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 6135,
+    "edges": 3493
+   },
+   "order": [
+    "flipavg",
+    "single"
+   ]
+  },
+  {
+   "patient": "000261",
+   "shape": [
+    648,
+    648,
+    624
+   ],
+   "positions": 3840,
+   "load_normalise_seconds": 4.240837447927333,
+   "single": {
+    "seconds": 33.14705598098226,
+    "ms_per_position": 8.632045828380797,
+    "peak_allocated_gb": 2.3933496475219727,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 5978,
+    "edges": 3376
+   },
+   "flipavg": {
+    "seconds": 134.1836187390145,
+    "ms_per_position": 34.943650713285024,
+    "peak_allocated_gb": 3.56545352935791,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 5465,
+    "edges": 2919,
+    "saved_nodes": 5465,
+    "saved_edges": 2919
+   },
+   "order": [
+    "single",
+    "flipavg"
+   ]
+  },
+  {
+   "patient": "000263",
+   "shape": [
+    732,
+    732,
+    560
+   ],
+   "positions": 4536,
+   "load_normalise_seconds": 4.714719734969549,
+   "flipavg": {
+    "seconds": 152.3296826450387,
+    "ms_per_position": 33.58238153550236,
+    "peak_allocated_gb": 3.567770481109619,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 4773,
+    "edges": 2284,
+    "saved_nodes": 4773,
+    "saved_edges": 2284
+   },
+   "single": {
+    "seconds": 34.99375249200966,
+    "ms_per_position": 7.714672066139697,
+    "peak_allocated_gb": 2.395678997039795,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 5348,
+    "edges": 2778
+   },
+   "order": [
+    "flipavg",
+    "single"
+   ]
+  },
+  {
+   "patient": "000273",
+   "shape": [
+    608,
+    608,
+    604
+   ],
+   "positions": 3375,
+   "load_normalise_seconds": 3.7739561300259084,
+   "single": {
+    "seconds": 29.019252544036135,
+    "ms_per_position": 8.598297050084781,
+    "peak_allocated_gb": 2.397902488708496,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 6196,
+    "edges": 3733
+   },
+   "flipavg": {
+    "seconds": 117.61154643294867,
+    "ms_per_position": 34.84786560976257,
+    "peak_allocated_gb": 3.5689401626586914,
+    "peak_reserved_gb": 4.3671875,
+    "nodes": 5651,
+    "edges": 3227,
+    "saved_nodes": 5651,
+    "saved_edges": 3227
+   },
+   "order": [
+    "single",
+    "flipavg"
+   ]
+  }
+ ],
+ "note": "every grid position of the volume (no empty-patch skipping); stitching timed separately on CPU"
+}

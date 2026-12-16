@@ -35,11 +35,16 @@ Commands (each writes --out; the extension picks the format where several exist)
               has each loop cut at one node (the closing edge's last point is a separate SWC point, not linked back), with
               a warning; radius per point from the file (--default-radius where none)
   html        interactive 3D view (plotly); --controls also draws B-spline control polygons
+  compare     prediction vs reference (--ref REF.json, e.g. the GT): the prediction's vtp plus point data dist_to_ref_mm,
+              ref_radius_mm, radius_error_mm (pred - ref), abs_radius_error_mm, has_ref (a reference sample within --within
+              mm, default 2, with a radius); prints / --summary writes share within, radius MAE / bias (14 Dec 2026)
 Importers (write a /2 file to --out; .json / .jsonl / .gz):
   import-source DIR      our GT source graph directory (nodes.csv, edges.csv, graph.vvg; world coordinates): polyline
                          edges, node kind from degree (isAtSampleBorder -> boundary); grid from --image (default: the
                          subject's seg/<name>.nii.gz found above DIR). --simplify 2.0: the scorer's 2 mm GT instead
                          (stitch_select_20261202.gt_of: simplify at 2 mm, nodes = vertices of degree != 2)
+                         --radius-from-seg SEG: radii from SEG's 3^3 max-filtered EDT (mm) instead of the VVG
+                         (IXI: the native seg = the T1 training target and scorer radius)
   import-swc FILE        SWC tree with radii; --swc-frame world (default, x y z RAS mm) | lps | voxel (indices of --image)
                          | brava (BRAVA tracer units, prepare_brava.swc_to_voxel + the NIfTI affine; needs --image)
   import-graphml FILE    GraphML with x, y, z per node (round trip of this tool's dense / straight GraphML: nodes,
@@ -52,6 +57,7 @@ Examples, per software:
   3D Slicer model       vessel_graph_tool.py vtp g.json --lps --out g.vtp            (Add Data; LPS as Slicer expects)
   3D Slicer markups     vessel_graph_tool.py markups g.json --group branch --spacing 1 --out g.mrk.json
   ParaView              vessel_graph_tool.py vtp g.json --out g.vtp                  (RAS; colour by edge_score, degree)
+  pred vs GT radius     vessel_graph_tool.py compare pred.json --ref gt.json --lps --out pred-vs-gt.vtp --summary s.json
   ITK-SNAP / Slicer     vessel_graph_tool.py mask g.json --tube --out g-mask.nii.gz  (on the graph's own grid)
   NetworkX              vessel_graph_tool.py dense g.json --spacing 1 --out g.graphml; or in Python (below)
   SWC viewers           vessel_graph_tool.py swc g.json --spacing 1 --out g.swc
@@ -442,11 +448,13 @@ def write_vtp(path, points, lines, verts=(), point_data=None, cell_data=None, fr
         + '  </Piece>\n </PolyData>\n</VTKFile>\n')
 
 
-def graph_vtp(g, path, spacing):
-    """Nodes as vertices + each edge as one polyline sampled from its geometry."""
+def graph_polydata(g, spacing):
+    """Nodes as vertices + each edge as one polyline sampled from its geometry, sharing the node points (the first
+    len(g.nodes) points are the nodes, in order). Returns (points, lines, verts, point_data, cell_data) for write_vtp."""
     pts = [p for p in g.nodes]
     u_arr, node_score, degree, is_node = [-1.0] * len(g.nodes), list(g.node_scores), list(g.degree()), [1] * len(g.nodes)
-    has_r = any(e.radii is not None for e in g.edges) or (g.node_radii is not None and np.isfinite(g.node_radii).any())
+    has_r = (any(e.radii is not None or e.extra.get('radius_mm') is not None for e in g.edges)
+             or (g.node_radii is not None and np.isfinite(g.node_radii).any()))
     radius = list(g.node_radii) if g.node_radii is not None else [np.nan] * len(g.nodes)
     lines, table = [], g.edge_table()
     for i, e in enumerate(g.edges):
@@ -469,13 +477,18 @@ def graph_vtp(g, path, spacing):
     point_data = dict(is_node=(is_node, 'Int32'), u=(u_arr,), node_score=(np.nan_to_num(node_score, nan=-1),), degree=(degree, 'Int32'))
     if has_r:
         point_data['radius_mm'] = (np.nan_to_num(np.asarray(radius, float), nan=-1),)
-    write_vtp(path, np.asarray(pts), lines, verts=list(range(nv)), point_data=point_data,
-              cell_data=dict(edge_id=(cell([-1] * nv, range(len(g.edges))), 'Int32'),
-                             edge_score=(cell([-1] * nv, [np.nan_to_num(e.score, nan=-1) for e in g.edges]),),
-                             length_mm=(cell([0] * nv, [r['length_mm'] for r in table]),),
-                             tortuosity=(cell([0] * nv, [min(r['tortuosity'], 1e6) for r in table]),),
-                             controls=(cell([0] * nv, [len(e.controls) for e in g.edges]), 'Int32')),
-              frame=g.frame)
+    cell_data = dict(edge_id=(cell([-1] * nv, range(len(g.edges))), 'Int32'),
+                     edge_score=(cell([-1] * nv, [np.nan_to_num(e.score, nan=-1) for e in g.edges]),),
+                     length_mm=(cell([0] * nv, [r['length_mm'] for r in table]),),
+                     tortuosity=(cell([0] * nv, [min(r['tortuosity'], 1e6) for r in table]),),
+                     controls=(cell([0] * nv, [len(e.controls) for e in g.edges]), 'Int32'))
+    return np.asarray(pts, float).reshape(-1, 3), lines, list(range(nv)), point_data, cell_data
+
+
+def graph_vtp(g, path, spacing):
+    """Nodes as vertices + each edge as one polyline sampled from its geometry (graph_polydata)."""
+    pts, lines, verts, point_data, cell_data = graph_polydata(g, spacing)
+    write_vtp(path, pts, lines, verts=verts, point_data=point_data, cell_data=cell_data, frame=g.frame)
 
 
 def _graph_attrs(meta):
@@ -905,6 +918,71 @@ def import_source(directory, image=None, simplify_mm=None, radius_unit='auto', d
     return doc
 
 
+def radii_from_seg(doc, seg):
+    """Set every polyline point's radius and every node's radius (mm) of a /2 document from a vessel mask: the 3^3
+    max-filtered Euclidean distance transform (mm) of `seg` > 0, read at the voxel nearest each point (world RAS through
+    the inverse of seg's affine). This is the radius the IXI T1 models were trained and scored on (14 Dec 2026:
+    t1_ixi_data_20261211.py iso-radius, t1_ixi_eval_20261211._gt_world_with_radius; pass the NATIVE-resolution seg).
+    Bspline edges are left as they are. Returns the document, with extra.radius_source.
+    Read at the stored skeleton points, not at the scorer's 0.5 mm arc samples: on IXI 000019 the means agree (0.877 vs
+    0.884 mm); medians differ more (0.800 vs 0.927 mm) because the EDT takes discrete values on a 0.47 x 0.47 x 0.8 grid."""
+    import nibabel as nib
+    from scipy.ndimage import distance_transform_edt, maximum_filter
+    img = nib.load(str(seg))
+    vol = np.asarray(img.dataobj) > 0
+    ridge = maximum_filter(distance_transform_edt(vol, sampling=img.header.get_zooms()[:3]).astype(np.float32), size=3)
+    inv, shp = np.linalg.inv(img.affine), np.array(vol.shape)
+
+    def at(p):
+        v = np.clip(np.round(np.asarray(p, float).reshape(-1, 3) @ inv[:3, :3].T + inv[:3, 3]).astype(int), 0, shp - 1)
+        return ridge[v[:, 0], v[:, 1], v[:, 2]].astype(float)
+
+    for e in doc['edges']:
+        geo = e['geometry']
+        if geo['type'] == 'polyline':
+            geo['radii'] = [float(x) for x in at(geo['points'])]
+    if doc['nodes']:
+        for n, r in zip(doc['nodes'], at([n['xyz'] for n in doc['nodes']])):
+            n['radius'] = float(r)
+    doc.setdefault('extra', {})['radius_source'] = f'3^3 max-filtered EDT (mm) of {seg}, nearest voxel'
+    return doc
+
+
+def compare_graphs(g, h, out, spacing, within=2.0):
+    """Prediction g against reference h (both /2, same frame): writes g as graph_polydata .vtp plus point data
+    dist_to_ref_mm (to the nearest reference sample, every 0.25 mm along h), ref_radius_mm / radius_error_mm (pred - ref)
+    / abs_radius_error_mm at that sample when it lies within `within` mm and both radii exist (else -1 / 0 / 0), and
+    has_ref (1 there). Returns a summary over g's edge samples (nodes excluded): share within `within` mm, radius MAE and
+    bias where has_ref, medians. Every sample along an edge is one --spacing step of arc, so the means are length-weighted."""
+    from scipy.spatial import cKDTree
+    q, r = [], []
+    for i in range(len(h.edges)):
+        c = h.curve(i, 0.25)
+        rr = h.curve_radii(i, 0.25)
+        q.append(c)
+        r.append(np.full(len(c), np.nan) if rr is None else rr)
+    q, r = np.concatenate(q), np.concatenate(r)
+    pts, lines, verts, pd, cd = graph_polydata(g, spacing)
+    d, j = cKDTree(q).query(pts)
+    pr = np.asarray(pd['radius_mm'][0], float) if 'radius_mm' in pd else np.full(len(pts), -1.0)
+    rr = r[j]
+    ok = (d <= within) & np.isfinite(rr) & (pr >= 0)
+    err = np.where(ok, pr - np.nan_to_num(rr), 0.0)
+    pd.update(dist_to_ref_mm=(d,), ref_radius_mm=(np.where(ok, np.nan_to_num(rr), -1.0),), radius_error_mm=(err,),
+              abs_radius_error_mm=(np.abs(err),), has_ref=(ok.astype(int), 'Int32'))
+    write_vtp(out, pts, lines, verts=verts, point_data=pd, cell_data=cd, frame=g.frame)
+    edge_pt = np.ones(len(pts), bool)
+    edge_pt[:len(g.nodes)] = False
+    near = d[edge_pt] <= within
+    e_ok = ok[edge_pt]
+    med = lambda x: float(np.median(x)) if len(x) else float('nan')  # noqa: E731
+    return dict(pred_nodes=len(g.nodes), pred_edges=len(g.edges), ref_nodes=len(h.nodes), ref_edges=len(h.edges), spacing_mm=spacing,
+                within_mm=within, edge_samples=int(edge_pt.sum()), share_within=float(near.mean()) if len(near) else float('nan'),
+                radius_samples=int(e_ok.sum()), radius_mae_mm=float(np.abs(err[edge_pt][e_ok]).mean()) if e_ok.any() else float('nan'),
+                radius_bias_mm=float(err[edge_pt][e_ok].mean()) if e_ok.any() else float('nan'),
+                pred_radius_median_mm=med(pr[edge_pt][pr[edge_pt] >= 0]), ref_radius_median_mm=med(r[np.isfinite(r)]))
+
+
 def read_swc(path):
     a = np.loadtxt(path, comments='#', ndmin=2)
     if a.shape[1] < 7:
@@ -1116,6 +1194,19 @@ def run(cmd, g, out, a):
         print(summary(g))
     elif cmd == 'vtp':
         graph_vtp(g, out, a.spacing)
+    elif cmd == 'compare':
+        if not a.ref:
+            raise SystemExit('compare needs --ref REF.json')
+        h = load(a.ref)
+        if g.version != 2 or h.version != 2:
+            raise SystemExit('compare: both graphs must be /2 (world RAS); upgrade /1 files first')
+        if a.lps:
+            h = h.lps()
+        res = dict(pred=str(a.graph), ref=str(a.ref), out=str(out), frame=g.frame, **compare_graphs(g, h, out, a.spacing, a.within))
+        res = {k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in res.items()}
+        print(json.dumps(res, indent=1))
+        if a.summary:
+            Path(a.summary).write_text(json.dumps(res, indent=1) + '\n')
     elif cmd == 'dense':
         pts, links, kind, owner = g.dense(a.spacing if a.per_edge is None else None, a.per_edge)
         el = np.asarray(g.dense_links(a.spacing if a.per_edge is None else None, a.per_edge), int).reshape(-1, 2)
@@ -1151,9 +1242,9 @@ def run(cmd, g, out, a):
             print(f'warning: {g.name} has loops: {cut} edge(s) cut in the SWC tree (see the file header)', file=sys.stderr)
 
 
-EXT = dict(vtp='.vtp', dense='.vtp', straight='.vtp', features='.csv', csv='.csv', html='.html', mask='.npy',
+EXT = dict(vtp='.vtp', compare='.vtp', dense='.vtp', straight='.vtp', features='.csv', csv='.csv', html='.html', mask='.npy',
            markups='.mrk.json', swc='.swc')
-EXPORTS = ['info', 'vtp', 'dense', 'straight', 'features', 'csv', 'html', 'mask', 'markups', 'swc']
+EXPORTS = ['info', 'vtp', 'dense', 'straight', 'features', 'csv', 'html', 'mask', 'markups', 'swc', 'compare']
 IMPORTS = ['import-source', 'import-swc', 'import-graphml', 'import-trexplorer']
 
 
@@ -1200,7 +1291,9 @@ def cmd_upgrade(a):
 
 def cmd_import(a):
     if a.command == 'import-source':
-        docs = [import_source(a.graph, a.image, a.simplify, a.radius_unit, a.dataset, a.subject)]
+        docs = [import_source(a.graph, a.image, a.simplify, 'none' if a.radius_from_seg else a.radius_unit, a.dataset, a.subject)]
+        if a.radius_from_seg:
+            docs = [radii_from_seg(docs[0], a.radius_from_seg)]
     elif a.command == 'import-swc':
         docs = [import_swc(a.graph, a.image, a.swc_frame, a.subject, a.dataset)]
     elif a.command == 'import-graphml':
@@ -1242,6 +1335,11 @@ def main():
     ap.add_argument('--group', choices=['edge', 'branch'], default='edge', help='markups: one curve per edge or per branch')
     ap.add_argument('--simplify', type=float, help='import-source: the scorer GT simplified at this scale (mm), e.g. 2.0')
     ap.add_argument('--radius-unit', choices=['auto', 'mm', 'voxel', 'none'], default='auto', help='import-source: radius unit of the VVG')
+    ap.add_argument('--radius-from-seg', type=Path, help='import-source: radii (mm) from this mask instead of the VVG: 3^3 max-filtered EDT '
+                    'at each point (radii_from_seg; IXI: the native seg, as the T1 training target and scorer)')
+    ap.add_argument('--ref', type=Path, help='compare: the reference graph (.json; e.g. the GT from import-source)')
+    ap.add_argument('--within', type=float, default=2.0, help='compare: max distance (mm) to the reference for a radius error (default 2)')
+    ap.add_argument('--summary', type=Path, help='compare: also write the summary JSON here')
     ap.add_argument('--swc-frame', choices=['world', 'lps', 'voxel', 'brava'], default='world', help='import-swc: coordinates of the SWC')
     ap.add_argument('--contract', action='store_true', help='import-graphml: degree-2 points become edge interiors')
     ap.add_argument('--subject', help='importers: subject id (import-trexplorer: which volume)')

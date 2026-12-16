@@ -1,0 +1,110 @@
+{
+ "definition": "Patch level: are the node / edge errors at real vessel ends or at window exits? (3 Dec 2026, CPU; diagnostic)\n\nUser (3 Dec): \"check if also at patch level our main problem are these terminations (real vessel terminations) rather\nthan edges / vessels leaving the patch boundaries\". Adopted PARSE model traced_unet_wide_long_r1128, adopted decoding\n(final-v2-nms5-flipavg-edges: flip-averaged heat and edges, NMS 5) at the run's own train-monitor thresholds.\nGT node classes per patch cache (as pu_finetune_compare_20261126.node_detail; inserted anchors excluded):\n  exit      the cache 'boundary' flag: where the volume graph is cut at the patch face (a vessel leaving the window);\n  tip       degree 1 and not an exit: a real vessel end inside the window;\n  junction  degree >= 3;  other  anything else (degree 2).\nA. Validation patches (the run's saved validation rows), nodes matched one-to-one within 2 mm (match_nodes):\n   recall per class and share of the misses; for missed tips / exits the nearest predicted node (< 2 lost in the\n   matching, 2-4, 4-8, >= 8 mm); GT edges by the classes of their ends (any exit / else any tip / internal): found or\n   missed (an edge is found when both ends are matched and the matched predicted nodes are joined by a kept edge);\n   unmatched predicted nodes: at the face (< 3 voxels) or interior. Official totals of the patch scorer\n   (compare_dense_anchored_20261030.dense_patch) printed alongside.\nB. Training patches (caches only, no prediction): how the GT nodes the model is trained on split into the classes,\n   i.e. how many of the degree-1 nodes it learns are real ends versus window exits.\nusage: patch_node_classes_20261203.py --out JSON [--workers 16]\n",
+ "summary": {
+  "thresholds": {
+   "node": 0.3,
+   "edge": 0.8
+  },
+  "validation_patches": 1024,
+  "training_patches": 4096,
+  "val_gt_nodes": {
+   "exit": 4267,
+   "tip": 2289,
+   "junction": 1759,
+   "other": 0
+  },
+  "val_node_recall": {
+   "exit": 0.7065854230138271,
+   "tip": 0.04106596767147226,
+   "junction": 0.4167140420693576,
+   "other": 0.0
+  },
+  "val_share_of_node_misses": {
+   "exit": 0.27990163201430807,
+   "tip": 0.4907221104404203,
+   "junction": 0.22937625754527163,
+   "other": 0.0
+  },
+  "val_gt_edges": {
+   "exit": 3989,
+   "tip": 1275,
+   "internal": 1022
+  },
+  "val_edge_recall": {
+   "exit": 0.29330659313111057,
+   "tip": 0.02666666666666667,
+   "internal": 0.22896281800391388
+  },
+  "val_share_of_edge_misses": {
+   "exit": 0.581476897689769,
+   "tip": 0.2559818481848185,
+   "internal": 0.16254125412541254
+  },
+  "val_pred_unmatched": {
+   "face": 941,
+   "interior": 200,
+   "pred_nodes": 4983
+  },
+  "official": {
+   "node_f1": 0.5778312528199729,
+   "edge_f1": 0.3204813906841988
+  },
+  "train_gt_nodes": {
+   "tip": 6303,
+   "exit": 14322,
+   "junction": 5129
+  },
+  "train_degree1_exit_share": 0.6944,
+  "train_tips_per_patch": 1.538818359375,
+  "train_exits_per_patch": 3.49658203125
+ },
+ "validation_counts": {
+  "found_exit": 3015,
+  "found_junction": 733,
+  "found_tip": 94,
+  "gt_edge_exit": 3989,
+  "gt_edge_exit found": 1170,
+  "gt_edge_exit missed: both ends missed": 914,
+  "gt_edge_exit missed: ends found, not joined": 111,
+  "gt_edge_exit missed: one end missed": 1794,
+  "gt_edge_internal": 1022,
+  "gt_edge_internal found": 234,
+  "gt_edge_internal missed: both ends missed": 349,
+  "gt_edge_internal missed: ends found, not joined": 19,
+  "gt_edge_internal missed: one end missed": 420,
+  "gt_edge_tip": 1275,
+  "gt_edge_tip found": 34,
+  "gt_edge_tip missed: both ends missed": 795,
+  "gt_edge_tip missed: ends found, not joined": 4,
+  "gt_edge_tip missed: one end missed": 442,
+  "gt_exit": 4267,
+  "gt_junction": 1759,
+  "gt_tip": 2289,
+  "missed_exit nearest 2-4 mm": 176,
+  "missed_exit nearest 4-8 mm": 235,
+  "missed_exit nearest <2 mm": 110,
+  "missed_exit nearest >=8 mm": 731,
+  "missed_junction nearest 2-4 mm": 298,
+  "missed_junction nearest 4-8 mm": 366,
+  "missed_junction nearest <2 mm": 45,
+  "missed_junction nearest >=8 mm": 317,
+  "missed_tip nearest 2-4 mm": 168,
+  "missed_tip nearest 4-8 mm": 710,
+  "missed_tip nearest <2 mm": 7,
+  "missed_tip nearest >=8 mm": 1310,
+  "official_fn": 4848,
+  "official_fp": 1250,
+  "official_node_fn": 4473,
+  "official_node_fp": 1141,
+  "official_node_tp": 3842,
+  "official_tp": 1438,
+  "pred_nodes": 4983,
+  "pred_unmatched face": 941,
+  "pred_unmatched interior": 200
+ },
+ "training_counts": {
+  "tip": 6303,
+  "exit": 14322,
+  "junction": 5129
+ }
+}

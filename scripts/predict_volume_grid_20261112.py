@@ -85,13 +85,14 @@ def normalise(raw_image, normalization):
     raise ValueError(f'unknown normalization {normalization!r}')
 
 
-def grid_starts(shape, grid, maximum_stride):
+def grid_starts(shape, grid, maximum_stride, crop_size=SIZE):
+    crops = (crop_size,) * 3 if isinstance(crop_size, int) else tuple(int(c) for c in crop_size)
     if grid == 'overlap':
-        return [endpoint_axis_starts(s, SIZE, m) for s, m in zip(shape, maximum_stride)]
+        return [endpoint_axis_starts(s, c, m) for s, c, m in zip(shape, crops, maximum_stride)]
     if grid == 'thin':
-        return [endpoint_axis_starts(s, SIZE, SIZE) for s in shape]
+        return [endpoint_axis_starts(s, c, c) for s, c in zip(shape, crops)]
     if grid == 'tile0':
-        return [list(range(0, int(math.ceil(s / SIZE)) * SIZE, SIZE)) for s in shape]
+        return [list(range(0, int(math.ceil(s / c)) * c, c)) for s, c in zip(shape, crops)]
     raise ValueError(grid)
 
 
@@ -99,10 +100,14 @@ class GridPatches(torch.utils.data.Dataset):
     """What T.predict needs: items as SyntheticMRIDataset (image minus the foreground mean, geometry['metric']) and
     records with sample_id / graph. There is no GT here: nodes and edges are empty."""
 
-    def __init__(self, volume, starts, metric, patient, context=False):
+    def __init__(self, volume, starts, metric, patient, context=False, crop_size=SIZE, pad=0):
         self.volume, self.starts, self.patient = volume, [tuple(int(x) for x in s) for s in starts], patient
         self.metric = torch.as_tensor(np.asarray(metric, np.float32))
         self.context = bool(context)  # 10 Dec 2026 (T2), opt-in: append the context crop as channel 1 (default unchanged)
+        self.crop_size = (crop_size,) * 3 if isinstance(crop_size, int) else tuple(int(x) for x in crop_size)
+        self.pad = (pad,) * 3 if isinstance(pad, int) else tuple(int(x) for x in pad)
+        assert all(c > 0 and p >= 0 and c + 2 * p == SIZE for c, p in zip(self.crop_size, self.pad)), (self.crop_size, self.pad)
+        assert not (self.context and any(self.pad)), 'context_stream with non-zero patch padding is not supported'
         nowhere = Path('/nonexistent/vtp/none.vtp')  # T.predict derives a 'cache' path from it; overwritten below
         self.records = [SimpleNamespace(sample_id=f'{patient}_{d:03d}_{h:03d}_{w:03d}', graph=nowhere) for d, h, w in self.starts]
 
@@ -111,8 +116,11 @@ class GridPatches(torch.utils.data.Dataset):
 
     def image(self, i):
         d, h, w = self.starts[i]
-        crop = np.ascontiguousarray(self.volume[d:d + SIZE, h:h + SIZE, w:w + SIZE])
-        assert crop.shape == (SIZE,) * 3, (self.patient, self.starts[i], crop.shape)
+        cd, ch, cw = self.crop_size
+        crop = np.ascontiguousarray(self.volume[d:d + cd, h:h + ch, w:w + cw])
+        assert crop.shape == self.crop_size, (self.patient, self.starts[i], crop.shape)
+        if any(self.pad):
+            crop = np.pad(crop, tuple((p, p) for p in self.pad)).astype(np.float32, copy=False)
         image = torch.from_numpy(crop).float().unsqueeze(0) - FOREGROUND_MEAN  # same ops, same order as the loader
         if self.context:  # the cache's rule (scripts/context_stream_20261210.context_crop), same order as the loader
             from context_stream_20261210 import context_crop

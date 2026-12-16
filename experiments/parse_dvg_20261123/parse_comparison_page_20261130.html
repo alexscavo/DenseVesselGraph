@@ -1,0 +1,304 @@
+<title>PARSE model comparison</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: results page for a supervisor, graphics-desk restraint
+   IDEA a journal results figure: finding as title, effect sizes with CIs, then the per-volume evidence
+   PICTURE forest plot of ours minus Trexplorer per metric, 95% CI, the 8 volume differences as ticks
+   COLOUR page plane + white chart surface, ink, ours blue #257de0, Trexplorer orange #f47230 (validated pair)
+   TYPE system sans throughout (dataviz rule), tabular figures only in columns
+   LAYOUT title + 4 figures across the top, forest full width beneath; stacked sections below; phone stacks all */
+:root{color-scheme:light dark;--bg:light-dark(#f9f9f9,#0b0b0b);--surf:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#666666,#9c9c9c);--grid:light-dark(#e7e7e7,#303030);--axis:light-dark(#c2c2c2,#474747);--line:light-dark(rgba(11,11,11,.10),rgba(255,255,255,.10));--ours:light-dark(#257de0,#338ced);--trx:light-dark(#f47230,#e76624);--good:light-dark(#006c10,#53c556)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;max-width:34ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.sub{color:var(--ink2);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:22px 0 0}
+.tile{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.tile .k{font-size:14px;color:var(--ink2)}
+.tile .v{font-size:30px;font-weight:700;line-height:1.1;margin-top:4px;white-space:nowrap}
+.tile .v small{font-size:16px;font-weight:500;color:var(--ink2)}
+.tile .d{font-size:14px;margin-top:2px}
+.up{color:var(--good)}.down{color:light-dark(#b3261e,#ff8a80)}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:16px clamp(12px,2vw,20px);margin-top:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;padding:8px 14px;min-height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--axis)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surf);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--ours);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ours)}
+.ring{width:11px;height:11px;border-radius:50%;border:2px solid var(--trx);background:var(--surf)}
+.fig{position:relative;width:100%}
+.fig>svg{display:block;width:100%;height:100%}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--surf);stroke-width:4px;stroke-linejoin:round}
+svg .t2{fill:var(--ink2)}
+svg .num{font-variant-numeric:tabular-nums}
+.facets{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:10px}
+@media(min-width:900px){.facets{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.facet h3{font-size:15px;margin:0;font-weight:650}
+.facet .m{font-size:13px;color:var(--ink2);margin:0 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cost{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 28px}
+@media(min-width:760px){.cost{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cg h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cg h3 b{font-weight:600;color:var(--ink2);font-size:14px;white-space:nowrap}
+.cr{display:grid;grid-template-columns:9.5em minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.cr .tr{height:16px;position:relative}
+.cr .b{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.cr .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cg .note{font-size:13px;color:var(--ink2);margin-top:4px}
+ul.c{margin:6px 0 0;padding-left:20px;max-width:80ch}
+ul.c li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.sw{display:inline-block;width:18px;height:3px;border-radius:2px}
+.vw{margin:0}
+.vw figcaption{font-size:14px;margin-bottom:6px;color:var(--ink2)}
+.vw figcaption b{color:var(--ink)}
+.cv{position:relative;height:clamp(330px,40vw,520px);background:var(--surf);border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:grab;overflow:hidden}
+.cv:active{cursor:grabbing}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:640px){#volSeg{display:grid;grid-template-columns:1fr 1fr;width:100%}#volSeg button{border-left:1px solid var(--axis)}#volSeg button:nth-child(odd){border-left:0}#volSeg button:nth-child(n+3){border-top:1px solid var(--axis)}}
+.cv .msg{position:absolute;left:12px;bottom:6px;margin:0;font-size:13px;color:var(--ink2)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;max-width:280px}
+#tip b{display:block;font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cr{grid-template-columns:7.2em minmax(0,1fr) max-content}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Our model beats Trexplorer Super on every accuracy metric on PARSE, but splits the vessel tree into ~113 pieces</h1>
+  <p class="sub">The 8 PARSE 2022 validation volumes, one training run per model, the same ground truth for both. Test volumes untouched.</p>
+  <div class="tiles" id="tiles"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="panel">
+    <div class="bar">
+      <div><h2>Ours minus Trexplorer, per metric</h2><p class="sub" style="margin:0">Dot: difference in percentage points. Bar: 95% bootstrap CI over volumes. Ticks: the 8 volumes. Right: volumes where ours is better.</p></div>
+      <div class="seg" role="group" aria-label="Metric">
+        <button data-m="f1" aria-pressed="true">F1</button><button data-m="precision" aria-pressed="false">Precision</button><button data-m="recall" aria-pressed="false">Recall</button>
+      </div>
+    </div>
+    <div class="fig" id="forest"></div>
+  </div>
+
+  <div class="panel">
+    <div class="bar">
+      <div><h2 id="pdTitle">Every volume, both models</h2><p class="sub" style="margin:0">One row per validation volume; the line joins the two models' scores. Same metric switch as above.</p></div>
+      <div class="legend"><span><i class="dot"></i>Ours (DenseVesselGraph)</span><span><i class="ring"></i>Trexplorer Super</span></div>
+    </div>
+    <div class="facets" id="facets"></div>
+  </div>
+
+  <div class="panel">
+    <div class="bar">
+      <div><h2>See the graphs: two whole volumes</h2><p class="sub" style="margin:0">Each model's prediction drawn over the ground-truth tree. Grey left uncovered is what the model missed. Black (white in dark mode) is prediction with no annotated artery within 1.5 mm: the false positives of the precision score. Since PARSE annotates only pulmonary arteries, some of it may be veins or unannotated small vessels rather than errors. Drag to rotate; both views turn together.</p></div>
+      <div class="legend"><span><i class="sw" style="background:var(--axis)"></i>Ground truth</span><span><i class="sw" style="background:var(--ours)"></i>Ours, on a vessel</span><span><i class="sw" style="background:var(--trx)"></i>Trexplorer, on a vessel</span><span><i class="sw" style="background:var(--ink)"></i>Off the annotated tree (&gt; 1.5 mm)</span></div>
+    </div>
+    <div class="bar" style="margin-top:12px">
+      <div class="seg" role="group" aria-label="Volume" id="volSeg"><button data-v="000261" aria-pressed="true">261 · smallest gap</button><button data-v="000273" aria-pressed="false">273 · median</button><button data-v="000263" aria-pressed="false">263 · median</button><button data-v="000239" aria-pressed="false">239 · largest gap</button></div>
+      <div class="seg" role="group" aria-label="View" id="viewSeg"><button data-p="front" aria-pressed="true">Front</button><button data-p="side" aria-pressed="false">Side</button><button data-p="top" aria-pressed="false">Top</button></div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <figure class="vw"><figcaption><b>Ours</b> <span id="capO"></span></figcaption><div class="cv" id="cvO"><canvas></canvas><p class="msg">Loading volume</p></div></figure>
+      <figure class="vw"><figcaption><b>Trexplorer Super</b> <span id="capT"></span></figcaption><div class="cv" id="cvT"><canvas></canvas><p class="msg">Loading volume</p></div></figure>
+    </div>
+    <p class="sub" style="margin:10px 0 0">Volumes picked by rule, not by eye, to span our lead on point F1 (Trexplorer vs ours): 261 has the smallest gap (42.9 vs 50.6), 273 and 263 the two middle ones (22.3 vs 36.3; 18.3 vs 33.7), 239 the largest (17.4 vs 47.2). Captions give the scorer's centreline precision and recall for that volume (1.5 mm). Front: the patient's right on the left, head up.</p>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Connectivity is where we lose</h2>
+  <p class="sub">Trexplorer grows one tree from the ground-truth root, so it has one piece and no loops by construction. Our stitched graph has 113 pieces per volume (ground truth: 1) and about 8 loops (ground truth: 0). It also finds more of the tree: 577 nodes per volume against Trexplorer's 256 (ground truth 1,227).</p>
+  <div class="two">
+    <div class="panel" style="margin-top:6px"><h3 style="margin:0;font-size:15px">Separate pieces per volume (β0)</h3><div class="fig" id="b0"></div></div>
+    <div class="panel" style="margin-top:6px"><h3 style="margin:0;font-size:15px">Loops per volume (β1)</h3><div class="fig" id="b1"></div></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Cost: smaller and cheaper to train, slower at inference</h2>
+  <p class="sub">Measured on single H100 GPUs. Training time from the original training jobs; inference is the mean over the 8 volumes, after one warm-up volume. Nothing was retrained.</p>
+  <div class="panel"><div class="cost" id="cost"></div></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>What this does and doesn't show</h2>
+  <ul class="c">
+    <li>Validation volumes only (8). One training run per model, so no seed spread. CIs resample volumes, not runs.</li>
+    <li>Our thresholds (node 0.30, edge 0.80) were fixed from the training monitor, not tuned on these volumes. Trexplorer uses its best-validation checkpoint and its paper's inference limits.</li>
+    <li>Trexplorer starts from the ground-truth root of each tree, as in its paper's evaluation; ours gets no ground truth.</li>
+    <li>Point and branch scores use Trexplorer's own code against its ground-truth trees and are averaged per volume. Node, edge and Curve scores are ours, pooled over volumes, against the same trees with forks closer than 2 mm merged.</li>
+    <li>Our inference time covers every patch position (3,300 to 5,200 per volume), empty ones included, with the adopted 8-flip averaging. The single-pass time is a measurement only: that decoding has not been scored.</li>
+    <li>The two models' GPU timings ran on two H100 nodes of the same partition.</li>
+  </ul>
+  <details><summary>All numbers as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
+</div></div>
+<div id="tip" hidden></div>
+
+<script>
+{
+const D={"patients":["000239","000242","000245","000247","000255","000261","000263","000273"],"families":[{"key":"point","name":"Point","agg":"mean of volumes","rule":"Trexplorer's point metric: graph points within 1.5 voxels, 1-voxel sampling","gt":"Trexplorer's GT trees","ours":{"precision":0.7838,"recall":0.2997,"f1":0.4285},"trx":{"precision":0.6414,"recall":0.1873,"f1":0.2643},"diff":{"precision":{"point":0.1424,"ci95":[0.0579,0.2344],"ours_better":6,"volumes":8},"recall":{"point":0.1124,"ci95":[0.0669,0.1678],"ours_better":8,"volumes":8},"f1":{"point":0.1642,"ci95":[0.1171,0.2154],"ours_better":8,"volumes":8}},"vols":[{"ours":{"precision":0.76,"recall":0.3423,"f1":0.472},"trx":{"precision":0.6293,"recall":0.101,"f1":0.1741}},{"ours":{"precision":0.6976,"recall":0.247,"f1":0.3648},"trx":{"precision":0.5666,"recall":0.1835,"f1":0.2772}},{"ours":{"precision":0.826,"recall":0.3399,"f1":0.4817},"trx":{"precision":0.6755,"recall":0.1346,"f1":0.2245}},{"ours":{"precision":0.7862,"recall":0.2227,"f1":0.3471},"trx":{"precision":0.8036,"recall":0.1376,"f1":0.235}},{"ours":{"precision":0.8116,"recall":0.4236,"f1":0.5566},"trx":{"precision":0.3964,"recall":0.3447,"f1":0.3687}},{"ours":{"precision":0.7794,"recall":0.3751,"f1":0.5065},"trx":{"precision":0.5257,"recall":0.3621,"f1":0.4288}},{"ours":{"precision":0.7949,"recall":0.2136,"f1":0.3367},"trx":{"precision":0.7951,"recall":0.1037,"f1":0.1835}},{"ours":{"precision":0.8146,"recall":0.2332,"f1":0.3626},"trx":{"precision":0.7393,"recall":0.1312,"f1":0.2228}}]},{"key":"branch","name":"Branch","agg":"mean of volumes","rule":"Trexplorer's branch metric: a GT branch is found when a predicted branch covers > 80% of it","gt":"Trexplorer's GT trees","ours":{"precision":0.6697,"recall":0.1891,"f1":0.2894},"trx":{"precision":0.6353,"recall":0.127,"f1":0.1901},"diff":{"precision":{"point":0.0344,"ci95":[-0.0366,0.1076],"ours_better":5,"volumes":8},"recall":{"point":0.0621,"ci95":[0.0149,0.1041],"ours_better":6,"volumes":8},"f1":{"point":0.0992,"ci95":[0.0448,0.1473],"ours_better":6,"volumes":8}},"vols":[{"ours":{"precision":0.6033,"recall":0.2043,"f1":0.3052},"trx":{"precision":0.5461,"recall":0.0612,"f1":0.1101}},{"ours":{"precision":0.7647,"recall":0.1742,"f1":0.2838},"trx":{"precision":0.5473,"recall":0.1114,"f1":0.1851}},{"ours":{"precision":0.6439,"recall":0.2235,"f1":0.3318},"trx":{"precision":0.5767,"recall":0.0866,"f1":0.1506}},{"ours":{"precision":0.8372,"recall":0.1566,"f1":0.2639},"trx":{"precision":0.8758,"recall":0.0972,"f1":0.1749}},{"ours":{"precision":0.4973,"recall":0.23,"f1":0.3145},"trx":{"precision":0.3815,"recall":0.2719,"f1":0.3175}},{"ours":{"precision":0.5067,"recall":0.2133,"f1":0.3002},"trx":{"precision":0.4588,"recall":0.2449,"f1":0.3194}},{"ours":{"precision":0.6445,"recall":0.1292,"f1":0.2152},"trx":{"precision":0.7658,"recall":0.0566,"f1":0.1054}},{"ours":{"precision":0.8604,"recall":0.182,"f1":0.3004},"trx":{"precision":0.9306,"recall":0.0864,"f1":0.1582}}]},{"key":"curve","name":"Curve","agg":"pooled over volumes","rule":"Samples every 0.25 mm along each graph, covered when within 1 mm of the other graph","gt":"GT trees, 2 mm simplified","ours":{"precision":0.9445,"recall":0.3528,"f1":0.5137},"trx":{"precision":0.8027,"recall":0.2027,"f1":0.3237},"diff":{"precision":{"point":0.1418,"ci95":[0.0743,0.1942],"ours_better":8,"volumes":8},"recall":{"point":0.15,"ci95":[0.0931,0.2031],"ours_better":8,"volumes":8},"f1":{"point":0.19,"ci95":[0.1253,0.2554],"ours_better":8,"volumes":8}},"vols":[{"ours":{"precision":0.9215,"recall":0.4085,"f1":0.5661},"trx":{"precision":0.8699,"recall":0.1181,"f1":0.2079}},{"ours":{"precision":0.827,"recall":0.3024,"f1":0.4428},"trx":{"precision":0.7327,"recall":0.2176,"f1":0.3355}},{"ours":{"precision":0.986,"recall":0.3963,"f1":0.5654},"trx":{"precision":0.8579,"recall":0.1514,"f1":0.2574}},{"ours":{"precision":0.9648,"recall":0.2817,"f1":0.4361},"trx":{"precision":0.9124,"recall":0.169,"f1":0.2852}},{"ours":{"precision":0.9553,"recall":0.4839,"f1":0.6424},"trx":{"precision":0.8009,"recall":0.3777,"f1":0.5134}},{"ours":{"precision":0.949,"recall":0.4293,"f1":0.5911},"trx":{"precision":0.6927,"recall":0.4055,"f1":0.5115}},{"ours":{"precision":0.9523,"recall":0.2686,"f1":0.419},"trx":{"precision":0.896,"recall":0.1295,"f1":0.2264}},{"ours":{"precision":0.9796,"recall":0.2909,"f1":0.4486},"trx":{"precision":0.9411,"recall":0.1586,"f1":0.2715}}]},{"key":"node","name":"Node","agg":"pooled over volumes","rule":"Ends and junctions matched one-to-one within 2 mm","gt":"GT trees, 2 mm simplified","ours":{"precision":0.4932,"recall":0.232,"f1":0.3156},"trx":{"precision":0.4411,"recall":0.092,"f1":0.1522},"diff":{"precision":{"point":0.052,"ci95":[-0.0289,0.1128],"ours_better":4,"volumes":8},"recall":{"point":0.14,"ci95":[0.1076,0.1728],"ours_better":8,"volumes":8},"f1":{"point":0.1634,"ci95":[0.119,0.1993],"ours_better":8,"volumes":8}},"vols":[{"ours":{"precision":0.4616,"recall":0.2684,"f1":0.3394},"trx":{"precision":0.5887,"recall":0.0685,"f1":0.1228}},{"ours":{"precision":0.5,"recall":0.1917,"f1":0.2771},"trx":{"precision":0.4,"recall":0.0852,"f1":0.1405}},{"ours":{"precision":0.5162,"recall":0.2992,"f1":0.3788},"trx":{"precision":0.5399,"recall":0.0829,"f1":0.1437}},{"ours":{"precision":0.5603,"recall":0.1938,"f1":0.288},"trx":{"precision":0.6026,"recall":0.0703,"f1":0.1259}},{"ours":{"precision":0.4218,"recall":0.3298,"f1":0.3701},"trx":{"precision":0.2927,"recall":0.2141,"f1":0.2473}},{"ours":{"precision":0.4244,"recall":0.2897,"f1":0.3444},"trx":{"precision":0.4362,"recall":0.2375,"f1":0.3076}},{"ours":{"precision":0.4866,"recall":0.1638,"f1":0.2451},"trx":{"precision":0.4685,"recall":0.0361,"f1":0.067}},{"ours":{"precision":0.5923,"recall":0.1933,"f1":0.2915},"trx":{"precision":0.5848,"recall":0.0574,"f1":0.1045}}]},{"key":"edge","name":"Edge","agg":"pooled over volumes","rule":"An edge counts when its two matched ends are joined by one GT edge","gt":"GT trees, 2 mm simplified","ours":{"precision":0.2965,"recall":0.1141,"f1":0.1647},"trx":{"precision":0.2266,"recall":0.0471,"f1":0.078},"diff":{"precision":{"point":0.0699,"ci95":[0.0082,0.1144],"ours_better":6,"volumes":8},"recall":{"point":0.067,"ci95":[0.0471,0.0877],"ours_better":8,"volumes":8},"f1":{"point":0.0868,"ci95":[0.0616,0.1107],"ours_better":8,"volumes":8}},"vols":[{"ours":{"precision":0.2669,"recall":0.1273,"f1":0.1724},"trx":{"precision":0.2857,"recall":0.0331,"f1":0.0593}},{"ours":{"precision":0.2714,"recall":0.0817,"f1":0.1256},"trx":{"precision":0.2552,"recall":0.0542,"f1":0.0894}},{"ours":{"precision":0.3463,"recall":0.1674,"f1":0.2257},"trx":{"precision":0.3396,"recall":0.0519,"f1":0.0901}},{"ours":{"precision":0.3175,"recall":0.0881,"f1":0.1379},"trx":{"precision":0.36,"recall":0.0417,"f1":0.0748}},{"ours":{"precision":0.2531,"recall":0.1611,"f1":0.1969},"trx":{"precision":0.1202,"recall":0.0879,"f1":0.1015}},{"ours":{"precision":0.2857,"recall":0.1578,"f1":0.2033},"trx":{"precision":0.2303,"recall":0.1253,"f1":0.1623}},{"ours":{"precision":0.248,"recall":0.0653,"f1":0.1034},"trx":{"precision":0.1727,"recall":0.0132,"f1":0.0245}},{"ours":{"precision":0.3548,"recall":0.101,"f1":0.1573},"trx":{"precision":0.2471,"recall":0.0241,"f1":0.0439}}]}],"topology":{"ours":[{"b0":135,"b1":8},{"b0":99,"b1":6},{"b0":142,"b1":8},{"b0":97,"b1":8},{"b0":119,"b1":9},{"b0":119,"b1":6},{"b0":113,"b1":7},{"b0":82,"b1":9}],"trx":[{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0},{"b0":1,"b1":0}]},"size":{"nodes_ours":577.375,"nodes_trx":255.875,"nodes_gt":1227.375},"cost":{"params":{"ours":19437440,"trx":55282634},"train_gpuh":{"ours":4.55,"trx":111.5},"infer_s":{"ours":140.9104,"ours_single":34.1529,"trx":41.458,"stitch":3.8659,"ours_load":4.3972,"trx_load":3.51},"infer_range":{"ours":[114.1328,177.7798],"trx":[20.3219,88.807]},"mem_gb":{"ours":3.5712,"ours_single":2.4005,"trx":18.1642,"trx_reserved":42.0957},"per_volume":[{"patient":"000239","positions":5184,"ours":177.7798,"single":41.888},{"patient":"000242","positions":4096,"ours":143.3872,"single":35.9828},{"patient":"000245","positions":3600,"ours":130.1553,"single":33.519},{"patient":"000247","positions":3328,"ours":114.1328,"single":27.3819},{"patient":"000255","positions":4624,"ours":157.7032,"single":37.2913},{"patient":"000261","positions":3840,"ours":134.1836,"single":33.1471},{"patient":"000263","positions":4536,"ours":152.3297,"single":34.9938},{"patient":"000273","positions":3375,"ours":117.6115,"single":29.0193}],"trx_per_volume":[{"id":239,"s":22.972,"points":4324},{"id":242,"s":38.6053,"points":7478},{"id":245,"s":34.0879,"points":6613},{"id":247,"s":21.3229,"points":4088},{"id":255,"s":88.807,"points":17510},{"id":261,"s":76.8237,"points":15139},{"id":263,"s":20.3219,"points":3738},{"id":273,"s":28.7233,"points":5467}]}};
+const F=D.families, M={f1:'F1',precision:'Precision',recall:'Recall'};
+const SUB={point:"Trexplorer's metric",branch:"Trexplorer's metric",curve:'ours, 0.25 / 1 mm',node:'ours, 2 mm',edge:'ours, strict'};
+let metric='f1';
+const $=s=>document.querySelector(s);
+const pct=v=>(100*v).toFixed(1), sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+const tip=$('#tip');
+function showTip(ev,lines){tip.replaceChildren();lines.forEach((l,i)=>{const n=document.createElement(i?'div':'b');n.textContent=l;tip.appendChild(n)});tip.hidden=false;const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px'}
+function hit(node,lines){node.style.cursor='default';node.addEventListener('pointermove',e=>showTip(e,lines));node.addEventListener('pointerleave',()=>tip.hidden=true)}
+function svgIn(box,H){box.style.height=H+'px';const s=el('svg',{width:box.clientWidth,height:H,role:'img'});box.replaceChildren(s);return s}
+
+// ---- tiles
+const fam=k=>F.find(f=>f.key===k), C=D.cost, T=D.topology;
+const b0=a=>a.reduce((s,v)=>s+v.b0,0)/a.length;
+const tiles=[
+  ['Point F1, Trexplorer\'s own metric',pct(fam('point').ours.f1),pct(fam('point').trx.f1),sg(100*fam('point').diff.f1.point)+' points, better on '+fam('point').diff.f1.ours_better+'/8','up'],
+  ['Curve F1',pct(fam('curve').ours.f1),pct(fam('curve').trx.f1),sg(100*fam('curve').diff.f1.point)+' points, better on '+fam('curve').diff.f1.ours_better+'/8','up'],
+  ['Separate pieces per volume',b0(T.ours).toFixed(0),b0(T.trx).toFixed(0),'ground truth: 1 tree','down'],
+  ['Training compute, GPU-hours',C.train_gpuh.ours.toFixed(1),C.train_gpuh.trx.toFixed(0),(C.train_gpuh.trx/C.train_gpuh.ours).toFixed(0)+'× less','up']];
+$('#tiles').innerHTML=tiles.map(()=>'<div class="tile"><div class="k"></div><div class="v"></div><div class="d"></div></div>').join('');
+[...$('#tiles').children].forEach((t,i)=>{const [k,o,x,d,c]=tiles[i];t.children[0].textContent=k;const v=t.children[1];v.textContent=o+' ';const sm=document.createElement('small');sm.textContent='vs '+x+' Trexplorer';v.appendChild(sm);t.children[2].textContent=d;t.children[2].className='d '+c});
+
+// ---- forest
+function drawForest(){
+  const box=$('#forest'),W=box.clientWidth,nar=W<560;
+  const lw=nar?96:190,rw=nar?62:92,rh=nar?54:50,top=30,bot=34;
+  const rows=F.map(f=>({f,d:f.diff[metric],vd:f.vols.map(v=>100*(v.ours[metric]-v.trx[metric]))}));
+  const all=rows.flatMap(r=>[...r.vd,100*r.d.ci95[0],100*r.d.ci95[1]]);
+  const lo=Math.min(0,Math.floor(Math.min(...all)/10)*10),hi=Math.ceil(Math.max(...all)/10)*10;
+  const H=top+rows.length*rh+bot,s=svgIn(box,H),x=v=>lw+(v-lo)/(hi-lo)*(W-lw-rw);
+  const step=(hi-lo)>40&&nar?20:10;
+  for(let t=lo;t<=hi;t+=step){s.appendChild(el('line',{x1:x(t),x2:x(t),y1:top-6,y2:H-bot,stroke:t===0?'var(--ink2)':'var(--grid)','stroke-width':t===0?1.5:1}));s.appendChild(el('text',{x:x(t),y:H-bot+18,'text-anchor':'middle',class:'t2 num'},(t>0?'+':t<0?'−':'')+Math.abs(t)))}
+  s.appendChild(el('text',{x:x(0)+6,y:top-12,class:'t2'},'ours better →'));
+  if(lo<0)s.appendChild(el('text',{x:x(0)-6,y:top-12,'text-anchor':'end',class:'t2'},'← Trexplorer'));
+  if(!nar)s.appendChild(el('text',{x:W,y:top-12,'text-anchor':'end',class:'t2'},'better on'));
+  rows.forEach((r,i)=>{
+    const cy=top+i*rh+rh/2,g=el('g',{});
+    g.appendChild(el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'}));
+    g.appendChild(el('text',{x:0,y:cy-3,'font-weight':600},r.f.name+(nar?'':' '+M[metric])));
+    g.appendChild(el('text',{x:0,y:cy+14,class:'t2'},nar?M[metric]:SUB[r.f.key]));
+    r.vd.forEach(v=>g.appendChild(el('line',{x1:x(v),x2:x(v),y1:cy-9,y2:cy+9,stroke:'var(--ink2)','stroke-opacity':.45,'stroke-width':1.5})));
+    g.appendChild(el('line',{x1:x(100*r.d.ci95[0]),x2:x(100*r.d.ci95[1]),y1:cy,y2:cy,stroke:'var(--ours)','stroke-width':3,'stroke-linecap':'round'}));
+    g.appendChild(el('circle',{cx:x(100*r.d.point),cy,r:6.5,fill:'var(--ours)',stroke:'var(--surf)','stroke-width':2}));
+    g.appendChild(el('text',{x:W,y:cy-3,'text-anchor':'end','font-weight':700,class:'num'},sg(100*r.d.point)));
+    g.appendChild(el('text',{x:W,y:cy+14,'text-anchor':'end',class:'t2 num'},r.d.ours_better+'/8'));
+    hit(g,[r.f.name+' '+M[metric],'Ours '+pct(r.f.ours[metric])+', Trexplorer '+pct(r.f.trx[metric]),'Difference '+sg(100*r.d.point)+' [95% CI '+sg(100*r.d.ci95[0])+', '+sg(100*r.d.ci95[1])+']','Ours better on '+r.d.ours_better+' of 8 volumes',r.f.agg]);
+    s.appendChild(g)});
+}
+
+// ---- paired dots (shared by facets and topology)
+function paired(box,rows,lo,hi,fmt,ref){
+  const W=box.clientWidth,lw=34,rp=12,rh=24,top=6,bot=26,H=top+rows.length*rh+bot,s=svgIn(box,H),x=v=>lw+(v-lo)/(hi-lo)*(W-lw-rp);
+  const ticks=[lo,(lo+hi)/2,hi];
+  ticks.forEach(t=>{s.appendChild(el('line',{x1:x(t),x2:x(t),y1:top,y2:H-bot,stroke:'var(--grid)'}));s.appendChild(el('text',{x:x(t),y:H-bot+17,'text-anchor':t===lo?'start':t===hi?'end':'middle',class:'t2 num'},fmt(t)))});
+  if(ref!=null){s.appendChild(el('line',{x1:x(ref.v),x2:x(ref.v),y1:top,y2:H-bot,stroke:'var(--ink2)','stroke-dasharray':'3 3'}))}
+  rows.forEach((r,i)=>{const cy=top+i*rh+rh/2,g=el('g',{});
+    g.appendChild(el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'}));
+    g.appendChild(el('text',{x:0,y:cy+4,class:'t2 num'},r.label));
+    g.appendChild(el('line',{x1:x(r.trx),x2:x(r.ours),y1:cy,y2:cy,stroke:'var(--axis)','stroke-width':2}));
+    g.appendChild(el('circle',{cx:x(r.trx),cy,r:5,fill:'var(--surf)',stroke:'var(--trx)','stroke-width':2.5}));
+    g.appendChild(el('circle',{cx:x(r.ours),cy,r:5.5,fill:'var(--ours)',stroke:'var(--surf)','stroke-width':2}));
+    hit(g,r.tip);s.appendChild(g)});
+}
+function drawFacets(){
+  const box=$('#facets');
+  if(box.children.length!==F.length)box.innerHTML=F.map(()=>'<div class="facet"><h3></h3><p class="m"></p><div class="fig"></div></div>').join('');
+  const hi=Math.min(100,Math.ceil(100*Math.max(...F.flatMap(f=>f.vols.flatMap(v=>[v.ours[metric],v.trx[metric]])))/10)*10);
+  $('#pdTitle').textContent='Every volume, both models: '+M[metric];
+  F.forEach((f,i)=>{const n=box.children[i];n.children[0].textContent=f.name+' '+M[metric];n.children[1].textContent='Ours '+pct(f.ours[metric])+' · Trexplorer '+pct(f.trx[metric]);
+    paired(n.children[2],f.vols.map((v,k)=>({label:D.patients[k].slice(3),ours:100*v.ours[metric],trx:100*v.trx[metric],tip:['Volume '+D.patients[k]+', '+f.name+' '+M[metric],'Ours '+pct(v.ours[metric]),'Trexplorer '+pct(v.trx[metric]),'Difference '+sg(100*(v.ours[metric]-v.trx[metric]))]})),0,hi,t=>t.toFixed(0))});
+}
+function drawTopo(){
+  [['b0','pieces',150],['b1','loops',10]].forEach(([k,w,hi])=>paired($('#'+k),T.ours.map((v,i)=>({label:D.patients[i].slice(3),ours:v[k],trx:T.trx[i][k],tip:['Volume '+D.patients[i],'Ours '+v[k]+' '+w,'Trexplorer '+T.trx[i][k]+' '+w,'Ground truth '+(k==='b0'?1:0)]})),0,hi,t=>t.toFixed(0),{v:k==='b0'?1:0}));
+}
+
+// ---- cost
+const groups=[
+  ['Training compute','GPU-hours',[['Ours',C.train_gpuh.ours,1],['Trexplorer',C.train_gpuh.trx,0]],(C.train_gpuh.trx/C.train_gpuh.ours).toFixed(0)+'× less','Ours: 1 GPU, 4.5 h. Trexplorer: 4 GPUs, 27.9 h. Both include periodic validation.',1],
+  ['Parameters','millions',[['Ours',C.params.ours/1e6,1],['Trexplorer',C.params.trx/1e6,0]],(C.params.trx/C.params.ours).toFixed(1)+'× fewer','Ours: U-Net 15.6 M + heads. Trexplorer: transformer 48.4 M + embeddings.',1],
+  ['Peak GPU memory, inference','GB',[['Ours',C.mem_gb.ours,1],['Trexplorer',C.mem_gb.trx,0]],(C.mem_gb.trx/C.mem_gb.ours).toFixed(1)+'× less','Allocated, weights included. Trexplorer also reserves '+C.mem_gb.trx_reserved.toFixed(0)+' GB.',1],
+  ['Inference per volume','seconds',[['Ours, 8 flips',C.infer_s.ours,1],['Ours, 1 pass*',C.infer_s.ours_single,2],['Trexplorer',C.infer_s.trx,0]],(C.infer_s.ours/C.infer_s.trx).toFixed(1)+'× slower','Plus '+C.infer_s.stitch.toFixed(1)+' s stitching on one CPU core for ours. Ranges: ours '+C.infer_range.ours.map(v=>v.toFixed(0)).join('–')+' s, Trexplorer '+C.infer_range.trx.map(v=>v.toFixed(0)).join('–')+' s. *Single pass timed only, not scored.',0]];
+$('#cost').innerHTML=groups.map(()=>'<div class="cg"><h3><span></span><b></b></h3><div class="rows"></div><div class="note"></div></div>').join('');
+[...$('#cost').children].forEach((n,i)=>{const [name,unit,rows,ratio,note,good]=groups[i];n.querySelector('span').textContent=name+', '+unit;const b=n.querySelector('b');b.textContent=ratio;b.className=good?'up':'down';n.querySelector('.note').textContent=note;
+  const mx=Math.max(...rows.map(r=>r[1]));
+  n.querySelector('.rows').innerHTML=rows.map(()=>'<div class="cr"><span></span><div class="tr"><div class="b"></div></div><span class="val"></span></div>').join('');
+  [...n.querySelectorAll('.cr')].forEach((r,k)=>{const [lab,v,who]=rows[k];r.children[0].textContent=lab;const bar=r.querySelector('.b');bar.style.width=Math.max(1.5,100*v/mx)+'%';
+    if(who===2){bar.style.background='transparent';bar.style.border='2px dashed var(--ours)'}else bar.style.background=who?'var(--ours)':'var(--trx)';
+    r.children[2].textContent=v>=10?v.toFixed(0):v.toFixed(1);hit(r,[lab,(v>=10?v.toFixed(0):v.toFixed(2))+' '+unit])})});
+
+// ---- table
+const th='<tr><th>Metric</th><th>Ours</th><th>Trexplorer</th><th>Difference</th><th>95% CI</th><th>Ours better</th></tr>';
+const trs=F.flatMap(f=>['f1','precision','recall'].map(m=>[f.name+' '+M[m]+' ('+f.agg+')',pct(f.ours[m]),pct(f.trx[m]),sg(100*f.diff[m].point),sg(100*f.diff[m].ci95[0])+' to '+sg(100*f.diff[m].ci95[1]),f.diff[m].ours_better+'/8']));
+trs.push(['Pieces per volume (β0; GT 1)',b0(T.ours).toFixed(1),b0(T.trx).toFixed(1),'','','0/8'],['Loops per volume (β1; GT 0)',(T.ours.reduce((s,v)=>s+v.b1,0)/8).toFixed(1),'0.0','','','0/8'],['Nodes per volume (GT '+D.size.nodes_gt.toFixed(0)+')',D.size.nodes_ours.toFixed(0),D.size.nodes_trx.toFixed(0),'','','']);
+const tb=$('#tbl');tb.innerHTML=th+trs.map(r=>'<tr>'+r.map(()=>'<td></td>').join('')+'</tr>').join('');
+[...tb.rows].slice(1).forEach((tr,i)=>[...tr.cells].forEach((c,k)=>c.textContent=trs[i][k]));
+
+// ---- wiring
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.m;document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));drawForest();drawFacets()}));
+const drawAll=()=>{drawForest();drawFacets();drawTopo()};
+let raf=0;const lastW=new Map();const ro=new ResizeObserver(es=>{let ch=false;for(const e of es){const w=Math.round(e.contentRect.width);if(lastW.get(e.target)!==w){lastW.set(e.target,w);ch=true}}if(ch){cancelAnimationFrame(raf);raf=requestAnimationFrame(drawAll)}});
+['#forest','#facets','#b0','#b1'].forEach(s=>ro.observe($(s)));
+drawAll();
+
+// ---- 3D viewer: two whole volumes, ground truth under each prediction
+const VOLS={},cols={},PRE={front:[0,0],side:[-Math.PI/2,0],top:[0,Math.PI/2]};
+let vol='000261',yaw=0,pitch=0,cur=null,vraf=0;
+function readCols(){const p=document.createElement('span');document.body.appendChild(p);['ours','trx','ink','axis'].forEach(k=>{p.style.color='var(--'+k+')';cols[k]=getComputedStyle(p).color});p.remove()}
+async function load(v){
+  if(VOLS[v])return VOLS[v];
+  const r=await fetch('view_'+v+'.json');if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json(),c=d.extent_mm.map(e=>e/2);
+  const dec=(lines,flags)=>{let n=0;lines.forEach(l=>n+=l.length/3);const xyz=new Float32Array(3*n),f=new Uint8Array(n),brk=[];let k=0;
+    lines.forEach((l,i)=>{brk.push(k);for(let j=0;j<l.length;j+=3){for(let a=0;a<3;a++)xyz[3*k+a]=l[j+a]*d.unit_mm-c[a];f[k]=flags?(flags[i].charCodeAt(j/3)===49?1:0):1;k++}});brk.push(k);return {xyz,f,brk}};
+  return VOLS[v]={d,gt:dec(d.gt.lines,null),ours:dec(d.ours.lines,d.ours.ok),trx:dec(d.trx.lines,d.trx.ok),R:Math.max(...d.extent_mm)};
+}
+function paint(box,V,layer){
+  const cv=box.querySelector('canvas'),W=box.clientWidth,H=box.clientHeight,dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.lineCap='round';
+  const s=Math.min(W,H)/(V.R*1.12),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const X=(a,i)=>W/2-(a[3*i]*cy-a[3*i+1]*sy)*s,Y=(a,i)=>H/2-(a[3*i+2]*cp+(a[3*i]*sy+a[3*i+1]*cy)*sp)*s;
+  const pass=(L,want,color,lw)=>{g.beginPath();for(let b=0;b<L.brk.length-1;b++)for(let i=L.brk[b];i<L.brk[b+1]-1;i++){if(want!==null&&((L.f[i]&L.f[i+1])!==want))continue;g.moveTo(X(L.xyz,i),Y(L.xyz,i));g.lineTo(X(L.xyz,i+1),Y(L.xyz,i+1))}g.strokeStyle=color;g.lineWidth=lw;g.stroke()};
+  pass(V.gt,null,cols.axis,1.1);pass(V[layer],1,cols[layer],1.7);pass(V[layer],0,cols.ink,1.7);
+}
+const cap=(c,b)=>'· '+pct(c.precision_scorer)+'% of its length on a vessel, '+pct(c.recall_scorer)+'% of the tree found, '+b+(b===1?' piece':' pieces');
+function repaint(){if(!cur)return;readCols();paint($('#cvO'),cur,'ours');paint($('#cvT'),cur,'trx')}
+async function show(v){
+  const msgs=document.querySelectorAll('.cv .msg');msgs.forEach(m=>m.textContent='Loading volume');
+  try{cur=await load(v)}catch(e){msgs.forEach(m=>m.textContent='Could not load the volume geometry ('+e.message+').');return}
+  if(v!==vol)return;
+  msgs.forEach(m=>m.textContent='');
+  const i=D.patients.indexOf(v),ck=cur.d.check;
+  $('#capO').textContent=cap(ck.ours,T.ours[i].b0);$('#capT').textContent=cap(ck.trx,T.trx[i].b0);
+  repaint();
+}
+const press=(seg,btn)=>seg.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+$('#volSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{press($('#volSeg'),b);vol=b.dataset.v;show(vol)}));
+$('#viewSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{press($('#viewSeg'),b);[yaw,pitch]=PRE[b.dataset.p];repaint()}));
+let drag=null;
+['#cvO','#cvT'].forEach(sel=>{const bx=$(sel);
+  bx.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};bx.setPointerCapture(e.pointerId)});
+  bx.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*0.01;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+(e.clientY-drag.y)*0.01));drag={x:e.clientX,y:e.clientY};press($('#viewSeg'),null);cancelAnimationFrame(vraf);vraf=requestAnimationFrame(repaint)});
+  ['pointerup','pointercancel'].forEach(t=>bx.addEventListener(t,()=>drag=null));});
+const vro=new ResizeObserver(()=>{cancelAnimationFrame(vraf);vraf=requestAnimationFrame(repaint)});vro.observe($('#cvO'));vro.observe($('#cvT'));
+const mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',repaint);
+const tmo=new MutationObserver(repaint);tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+show(vol);
+}
+</script>

@@ -1,0 +1,86 @@
+{
+ "entry": "IXI-simp2",
+ "mode": "tip_only",
+ "run": "spline6_unet_wide_long_r1111",
+ "held_subjects": [
+  "000000",
+  "000008",
+  "000015",
+  "000022",
+  "000029",
+  "000035",
+  "000043",
+  "000050",
+  "000060",
+  "000065",
+  "000072",
+  "000078",
+  "000087",
+  "000093",
+  "000099",
+  "000106",
+  "000111",
+  "000119",
+  "000126",
+  "000133",
+  "000139",
+  "000146",
+  "000153",
+  "000160",
+  "000167"
+ ],
+ "held_patches": 256,
+ "steps": 3000,
+ "thresholds": {
+  "vol": 0.3,
+  "patch": 0.35
+ },
+ "tip_basin_3_8": {
+  "l1_over_zero": 0.5763341661277382,
+  "l1_over_zero_before": 1.0008426027530937,
+  "cosine": 0.7545653581619263
+ },
+ "short_end_peaks": {
+  "n": 802,
+  "median_mm_before": 3.0990376472473145,
+  "median_mm_after": 2.6152403354644775,
+  "within_2mm_before": 0.2880299251870324,
+  "within_2mm_after": 0.3877805486284289,
+  "move_mm_quartiles": [
+   0.197,
+   0.458,
+   1.075
+  ],
+  "move_cos_quartiles": [
+   0.061,
+   0.799,
+   0.951
+  ],
+  "in_tip_class": 0.49875311720698257
+ },
+ "matched_before_pushed_out": {
+  "n": 4389,
+  "share": 0.028252449305080883
+ },
+ "matching": {
+  "tips_before_vol": 369,
+  "tips_before_patch": 284,
+  "tips_after_vol": 348,
+  "tips_after_patch": 267,
+  "junc_before_vol": 818,
+  "junc_before_patch": 769,
+  "junc_after_vol": 805,
+  "junc_after_patch": 761,
+  "exit_before_vol": 2047,
+  "exit_before_patch": 1985,
+  "exit_after_vol": 2027,
+  "exit_after_patch": 1965,
+  "pred_before_vol": 4609,
+  "pred_before_patch": 3979,
+  "pred_after_vol": 4240,
+  "pred_after_patch": 3716,
+  "gt_tips": 761,
+  "gt_junc": 940
+ },
+ "gate": "FAIL"
+}

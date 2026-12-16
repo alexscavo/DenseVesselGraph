@@ -1,0 +1,108 @@
+{
+ "definition": "How much of the GT tree do the overlapping patches see before stitching? (30 Nov 2026, CPU, diagnostic only.)\n\nFor each PARSE validation volume, with the adopted rows (thresholds 0.30 / 0.80): every KEPT patch edge (64-sample\ncurve, whole patch, mm), split into the part inside its patch's core (what the stitcher keeps) and the part outside\nit (thrown away; another patch owns that region). GT = 2 mm simplified tree sampled every 0.5 mm, as the diagnosis.\nReports, at 1.5 mm: share of the GT covered by the final stitched graph, by the core parts, by the whole kept curves\n(union over patches), and by the outside parts only where the final graph does not cover the GT; and the share of\nkept-curve samples on the GT for the core and the outside parts (a precision proxy: 64 samples per curve, not\nlength-weighted). usage: union_coverage_20261130.py --export DIR --rows-dir DIR --out FILE\n",
+ "thresholds": {
+  "node": 0.3,
+  "edge": 0.8,
+  "policy": "train monitor only; candidates = geodesic contacts U 16-NN over retained nodes"
+ },
+ "mean": {
+  "gt_by_final": 0.3808083216577215,
+  "gt_by_core": 0.38311568580600164,
+  "gt_by_union": 0.625389636523707,
+  "gt_by_outside_not_final": 0.24444722976712407,
+  "core_samples_on_gt": 0.9714837658693287,
+  "outside_samples_on_gt": 0.9189709504673162,
+  "core_samples": 23774.375,
+  "outside_samples": 164297.625
+ },
+ "per_volume": [
+  {
+   "patient": "000239",
+   "gt_by_final": 0.436205931729155,
+   "gt_by_core": 0.43648573027420257,
+   "gt_by_union": 0.6759000186532363,
+   "gt_by_outside_not_final": 0.23963812721507183,
+   "core_samples_on_gt": 0.9444198179152317,
+   "outside_samples_on_gt": 0.8876419387619847,
+   "core_samples": 29327,
+   "outside_samples": 203697
+  },
+  {
+   "patient": "000242",
+   "gt_by_final": 0.3243959097718243,
+   "gt_by_core": 0.32717483337313563,
+   "gt_by_union": 0.5329671522546189,
+   "gt_by_outside_not_final": 0.20852782180152407,
+   "core_samples_on_gt": 0.92607849868406,
+   "outside_samples_on_gt": 0.8786972238545506,
+   "core_samples": 17478,
+   "outside_samples": 112314
+  },
+  {
+   "patient": "000245",
+   "gt_by_final": 0.4176557076379731,
+   "gt_by_core": 0.4204750428205478,
+   "gt_by_union": 0.6915101632486017,
+   "gt_by_outside_not_final": 0.273566459005957,
+   "core_samples_on_gt": 0.9934506152897296,
+   "outside_samples_on_gt": 0.9366376864330054,
+   "core_samples": 34049,
+   "outside_samples": 230847
+  },
+  {
+   "patient": "000247",
+   "gt_by_final": 0.3042166781876453,
+   "gt_by_core": 0.307400657743145,
+   "gt_by_union": 0.5566727413645028,
+   "gt_by_outside_not_final": 0.2521418546680911,
+   "core_samples_on_gt": 0.9869244208983825,
+   "outside_samples_on_gt": 0.9235190063109758,
+   "core_samples": 17743,
+   "outside_samples": 129457
+  },
+  {
+   "patient": "000255",
+   "gt_by_final": 0.5097037793667007,
+   "gt_by_core": 0.5121702085253743,
+   "gt_by_union": 0.7669349012182666,
+   "gt_by_outside_not_final": 0.2571812949998754,
+   "core_samples_on_gt": 0.9741012909632571,
+   "outside_samples_on_gt": 0.8951257508986536,
+   "core_samples": 25175,
+   "outside_samples": 164969
+  },
+  {
+   "patient": "000261",
+   "gt_by_final": 0.452775362650437,
+   "gt_by_core": 0.4546057749508077,
+   "gt_by_union": 0.7014826339633002,
+   "gt_by_outside_not_final": 0.24863863085159932,
+   "core_samples_on_gt": 0.9725655072833057,
+   "outside_samples_on_gt": 0.9037539275673888,
+   "core_samples": 23547,
+   "outside_samples": 163269
+  },
+  {
+   "patient": "000263",
+   "gt_by_final": 0.2926247478733667,
+   "gt_by_core": 0.2939752696658774,
+   "gt_by_union": 0.5229325616065947,
+   "gt_by_outside_not_final": 0.23018503902481802,
+   "core_samples_on_gt": 0.9803834889760734,
+   "outside_samples_on_gt": 0.9571982916793541,
+   "core_samples": 18097,
+   "outside_samples": 128079
+  },
+  {
+   "patient": "000273",
+   "gt_by_final": 0.3088884560446695,
+   "gt_by_core": 0.31263796909492275,
+   "gt_by_union": 0.554716919880535,
+   "gt_by_outside_not_final": 0.24569861057005585,
+   "core_samples_on_gt": 0.9939464869445902,
+   "outside_samples_on_gt": 0.9691937782326175,
+   "core_samples": 24779,
+   "outside_samples": 181749
+  }
+ ]
+}

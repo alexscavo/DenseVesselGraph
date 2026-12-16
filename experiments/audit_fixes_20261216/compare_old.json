@@ -1,0 +1,59 @@
+{
+ "mode": "old",
+ "modules": {
+  "simplify_graph_caches_20261110": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/audit_fixes_20261216/code_before/simplify_graph_caches_20261110.py",
+  "stitch_volume_20261112": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/audit_fixes_20261216/code_before/stitch_volume_20261112.py",
+  "t1_ixi_eval_20261211": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/audit_fixes_20261216/code_before/t1_ixi_eval_20261211.py",
+  "t2pilot_gate_20261210": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/audit_fixes_20261216/code_before/t2pilot_gate_20261210.py",
+  "bidir_compare_20261212": "/lustre/fswork/projects/rech/vnc/upz25mj/projects/DenseVesselGraph/experiments/audit_fixes_20261216/code_before/bidir_compare_20261212.py"
+ },
+ "ixi": {
+  "edge_f1": 0.49642301710730946,
+  "edge_precision": 0.5691868758915835,
+  "edge_recall": 0.44015444015444016,
+  "node_f1": 0.6542056074766355,
+  "node_precision": 0.7392571012381646,
+  "node_recall": 0.5867052023121387,
+  "centreline_recall": 0.6794185004480733,
+  "centreline_precision": 0.9709371245171644,
+  "beta0_abs_error": 7.5,
+  "beta1_abs_error": 12.25,
+  "thick_node_recall": 0.801980198019802,
+  "thin_node_recall": 0.6604870956015995,
+  "thick_node_recall_g2": 0.8794326241134752,
+  "thin_node_recall_g2": 0.7275015733165513,
+  "drawn_ge1p4": 0.8671852492077211,
+  "drawn_lt1p4": 0.6653169918863782,
+  "radius_mae_mm": 0.08981491432087864
+ },
+ "parse": {
+  "edge_f1": 0.3222633649618144,
+  "edge_precision": 0.3726749632008564,
+  "edge_recall": 0.2838650494343084,
+  "node_f1": 0.4912923923006416,
+  "node_precision": 0.5614770197721618,
+  "node_recall": 0.43670434871168146,
+  "centreline_recall": 0.7165937592504711,
+  "centreline_precision": 0.9223383296294545,
+  "beta0_abs_error": 33.875,
+  "beta1_abs_error": 14.375,
+  "thick_node_recall": 0.4945054945054945,
+  "thick_node_recall_ge8": 0.21052631578947367,
+  "thick_nodes_per_100mm": 2.8662420382165603,
+  "drawn_ge5": 0.3067940552016985,
+  "drawn_ge8": 0.06527855936972425,
+  "map_ge5": 0.3099787685774947,
+  "map_ge8": 0.12436691052335397,
+  "radius_mae_mm": 0.20080312607653736
+ },
+ "parse_pids": [
+  "000239",
+  "000242",
+  "000245",
+  "000247",
+  "000255",
+  "000261",
+  "000263",
+  "000273"
+ ]
+}

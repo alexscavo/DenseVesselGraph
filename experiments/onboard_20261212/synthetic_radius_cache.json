@@ -1,0 +1,81 @@
+{
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/radius_cache_20261212",
+ "base_cache": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/transfer_source_k8_25k_loops_simp2mm_20261110",
+ "store_src": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/syntheticMRI/radius_cache_20261212_prep",
+ "pad": [
+  5,
+  5,
+  5
+ ],
+ "crop_size": [
+  54,
+  54,
+  54
+ ],
+ "spacings_mm": [
+  [
+   1.0,
+   1.0,
+   1.0
+  ]
+ ],
+ "patients": 77,
+ "patches": 4576,
+ "crop_mismatches": 0,
+ "guide_points": 4374592,
+ "guide_voxel_inside_mask": 0.997487537123462,
+ "guide_fallback_count": 0,
+ "node_fallback_count": 0,
+ "guide_radius_mm_train": {
+  "p1": 1.0,
+  "p10": 1.0,
+  "p25": 1.4142135381698608,
+  "p50": 1.7320507764816284,
+  "p75": 2.2360680103302,
+  "p90": 3.0,
+  "p99": 5.196152210235596,
+  "p100": 6.633249759674072,
+  "points": 3929344,
+  "zero_share": 0.0,
+  "all_finite": true
+ },
+ "node_radius_mm_train": {
+  "p1": 1.0,
+  "p10": 1.0,
+  "p25": 1.4142135381698608,
+  "p50": 1.7320507764816284,
+  "p75": 2.2360680103302,
+  "p90": 3.0,
+  "p99": 5.196152210235596,
+  "p100": 6.633249759674072,
+  "count": 79523,
+  "zero_share": 0.0,
+  "all_finite": true
+ },
+ "guide_radius_mm_val": {
+  "p1": 1.0,
+  "p10": 1.0,
+  "p25": 1.4142135381698608,
+  "p50": 1.7320507764816284,
+  "p75": 2.2360680103302,
+  "p90": 3.0,
+  "p99": 5.099019527435303,
+  "p100": 6.480740547180176,
+  "points": 445248,
+  "zero_share": 0.0,
+  "all_finite": true
+ },
+ "node_radius_mm_val": {
+  "p1": 1.0,
+  "p10": 1.0,
+  "p25": 1.4142135381698608,
+  "p50": 1.7320507764816284,
+  "p75": 2.2360680103302,
+  "p90": 3.0,
+  "p99": 5.196152210235596,
+  "p100": 6.480740547180176,
+  "count": 9083,
+  "zero_share": 0.0,
+  "all_finite": true
+ }
+}

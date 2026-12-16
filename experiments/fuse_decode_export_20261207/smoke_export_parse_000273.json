@@ -1,0 +1,219 @@
+{
+ "entry": "PARSE-simp2",
+ "thresholds": [
+  0.2,
+  0.7
+ ],
+ "decode": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/smoke/decode",
+ "frozen": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/direction1_20261202/val",
+ "out": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/smoke/export",
+ "volumes": 1,
+ "all_ok": true,
+ "graph_identical": true,
+ "nodes": 892,
+ "edges": 844,
+ "rerouted_edges": 8,
+ "pieces": {
+  "whole": 852
+ },
+ "ops": {
+  "junction_to_boundary": 5,
+  "isolated_node": 312
+ },
+ "b_candidates_max_abs_mm": 4.1641291943506076e-05,
+ "b_edges_max_abs_mm": 4.698240877587523e-05,
+ "b_end_controls_max_abs_mm": 0.0,
+ "file_roundtrip_max_abs_mm": 0.0,
+ "validate_errors": 0,
+ "validate_warnings": [],
+ "file_end_controls_max_abs_mm": 0.0,
+ "spline_vs_chain_hausdorff_mm": 0.07250632588582785,
+ "snap_mm_max": 0.0,
+ "controls_hist": {
+  "8": 2256,
+  "16": 14
+ },
+ "per_volume": [
+  {
+   "patient": "000273",
+   "a": {
+    "nodes": [
+     1209,
+     1209
+    ],
+    "candidates": [
+     2270,
+     2270
+    ],
+    "same_pairs": true,
+    "same_traced": true,
+    "nodes_mm_max_abs": 0.0,
+    "node_scores_max_abs": 0.0,
+    "scores_max_abs": 0.0,
+    "curves_mm_max_abs": 0.0
+   },
+   "b_candidates_max_abs_mm": 4.1641291943506076e-05,
+   "controls_hist": {
+    "8": 2256,
+    "16": 14
+   },
+   "graph_identical": true,
+   "ops": {
+    "junction_to_boundary": 5,
+    "isolated_node": 312
+   },
+   "nodes": 892,
+   "edges": 844,
+   "kept_candidates": 849,
+   "rerouted_edges": 8,
+   "rerouted": [
+    {
+     "u": 260,
+     "v": 314,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 301,
+     "v": 333,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 301,
+     "v": 317,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 442,
+     "v": 472,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 455,
+     "v": 467,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 455,
+     "v": 465,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 728,
+     "v": 746,
+     "pieces": {
+      "whole": 2
+     }
+    },
+    {
+     "u": 746,
+     "v": 792,
+     "pieces": {
+      "whole": 2
+     }
+    }
+   ],
+   "pieces": {
+    "whole": 852,
+    "snap_mm_max": 0.0
+   },
+   "b_edges_max_abs_mm": 4.698240877587523e-05,
+   "b_end_controls_max_abs_mm": 0.0,
+   "spline_vs_chain_hausdorff_mm": 0.07250632588582785,
+   "nodes_without_score": 0,
+   "validate": {
+    "errors": [],
+    "warnings": []
+   },
+   "file": "/lustre/fsn1/projects/rech/vnc/upz25mj/experiments/gnbm/stitching_20261112/fuse_decode_export_20261207/smoke/export/PARSE-simp2-000273.json",
+   "validate_file": {
+    "errors": [],
+    "warnings": []
+   },
+   "file_roundtrip_max_abs_mm": 0.0,
+   "file_end_controls_max_abs_mm": 0.0,
+   "c": {
+    "export": {
+     "node_tp": 572,
+     "nodes": 892,
+     "gt_nodes": 1743,
+     "edge_tp": 373,
+     "edges": 844,
+     "gt_edges": 1742,
+     "cl_pred": 90910,
+     "cl_pred_ok": 89645,
+     "cl_gt": 63349,
+     "cl_gt_ok": 35592,
+     "beta0": 58,
+     "beta1": 10,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    },
+    "graph_d1": {
+     "node_tp": 572,
+     "nodes": 892,
+     "gt_nodes": 1743,
+     "edge_tp": 373,
+     "edges": 844,
+     "gt_edges": 1742,
+     "cl_pred": 69100,
+     "cl_pred_ok": 68069,
+     "cl_gt": 63349,
+     "cl_gt_ok": 35589,
+     "beta0": 58,
+     "beta1": 10,
+     "gt_beta0": 1,
+     "gt_beta1": 0
+    }
+   },
+   "ok": true
+  }
+ ],
+ "a": {
+  "same_pairs": true,
+  "same_traced": true,
+  "same_node_counts": true,
+  "nodes_mm_max_abs": 0.0,
+  "node_scores_max_abs": 0.0,
+  "scores_max_abs": 0.0,
+  "curves_mm_max_abs": 0.0
+ },
+ "c": {
+  "export": {
+   "node_f1": 0.43415559772296014,
+   "node_precision": 0.6412556053811659,
+   "node_recall": 0.32816982214572576,
+   "edge_f1": 0.288476411446249,
+   "edge_precision": 0.4419431279620853,
+   "edge_recall": 0.21412169919632607,
+   "centreline_precision": 0.9860851391486085,
+   "centreline_recall": 0.5618399659031713,
+   "beta0_abs_error": 57.0,
+   "beta1_abs_error": 10.0
+  },
+  "graph_d1": {
+   "node_f1": 0.43415559772296014,
+   "node_precision": 0.6412556053811659,
+   "node_recall": 0.32816982214572576,
+   "edge_f1": 0.288476411446249,
+   "edge_precision": 0.4419431279620853,
+   "edge_recall": 0.21412169919632607,
+   "centreline_precision": 0.9850795947901592,
+   "centreline_recall": 0.5617926091966724,
+   "beta0_abs_error": 57.0,
+   "beta1_abs_error": 10.0
+  },
+  "same_counts": true
+ }
+}

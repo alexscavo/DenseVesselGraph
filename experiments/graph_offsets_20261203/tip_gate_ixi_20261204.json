@@ -1,0 +1,62 @@
+{
+ "entry": "IXI-simp2",
+ "run": "spline6_unet_wide_long_r1111",
+ "held_subjects": [
+  "000000",
+  "000008",
+  "000015",
+  "000022",
+  "000029",
+  "000035",
+  "000043",
+  "000050",
+  "000060",
+  "000065",
+  "000072",
+  "000078",
+  "000087",
+  "000093",
+  "000099",
+  "000106",
+  "000111",
+  "000119",
+  "000126",
+  "000133",
+  "000139",
+  "000146",
+  "000153",
+  "000160",
+  "000167"
+ ],
+ "held_patches": 256,
+ "steps": 3000,
+ "tip_basin_3_8": {
+  "l1_over_zero": 0.5916347035215951,
+  "l1_over_zero_before": 1.0007157272661482,
+  "cosine": 0.7148141860961914
+ },
+ "short_end_peaks": {
+  "n": 962,
+  "median_mm_before": 2.638447403907776,
+  "median_mm_after": 2.592413306236267,
+  "within_2mm_before": 0.3180873180873181,
+  "within_2mm_after": 0.3711018711018711
+ },
+ "matched_before_pushed_out": {
+  "n": 4389,
+  "share": 0.039644565960355434
+ },
+ "matching": {
+  "tips_before": 284,
+  "tips_after": 259,
+  "junc_before": 769,
+  "junc_after": 745,
+  "exit_before": 1985,
+  "exit_after": 1956,
+  "pred_before": 3979,
+  "pred_after": 3646,
+  "gt_tips": 761,
+  "gt_junc": 940
+ },
+ "gate": "FAIL"
+}

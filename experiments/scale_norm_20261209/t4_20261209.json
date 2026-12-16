@@ -1,0 +1,168 @@
+{
+ "definition": "T4 readout (9 Dec 2026; docs/research/scale_normalisation_20261209.md). The frozen IXI model (traced_unet_wide_long_r1111,\nfuse-and-decode at its frozen point 0.30 / 0.80, chosen on IXI training volumes) decoded on TopBrain MRA TRAINING volumes\nat three voxel sizes (arms): native (0.30 x 0.30 x 0.6 mm), IXI's own spacing (0.469 x 0.469 x 0.8) and 0.469 isotropic.\nEach arm is scored against the same GT graph (world coordinates; stitch_select_20261202.gt_of on that arm's source root,\n2 mm cleaning) with the frozen scorer (graph_d1 traced-only + stitch_volume_20261112.score): pooled node / edge F1,\ncentreline precision / recall; paired differences between arms over volumes (bootstrap 2000, seed 261209).\nDescriptive: the question is whether matching the training scale helps a model applied to another dataset of the same\nmodality (the premise of the vessel-scale normalisation); nothing is selected or tuned here.\nusage: t4_score_20261209.py --arm name=DECODE_DIR=SOURCE_ROOT ... --out JSON\n",
+ "volumes": [
+  "000000",
+  "000001",
+  "000004",
+  "000005",
+  "000006",
+  "000007",
+  "000009",
+  "000010",
+  "000015",
+  "000016",
+  "000017",
+  "000020",
+  "000021",
+  "000022",
+  "000024"
+ ],
+ "pooled": {
+  "native": {
+   "edge_f1": 0.045871559633027525,
+   "edge_precision": 0.5434782608695652,
+   "edge_recall": 0.023946360153256706,
+   "node_f1": 0.06503298774740811,
+   "node_precision": 0.6272727272727273,
+   "node_recall": 0.03429423459244533,
+   "centreline_precision": 0.8074698795180723,
+   "centreline_recall": 0.03644222348980887
+  },
+  "ixi_spacing": {
+   "edge_f1": 0.05512489233419466,
+   "edge_precision": 0.27350427350427353,
+   "edge_recall": 0.03065134099616858,
+   "node_f1": 0.08669267446900737,
+   "node_precision": 0.3389830508474576,
+   "node_recall": 0.04970178926441352,
+   "centreline_precision": 0.5696802025696334,
+   "centreline_recall": 0.06970298302415824
+  },
+  "iso0469": {
+   "edge_f1": 0.043557168784029036,
+   "edge_precision": 0.41379310344827586,
+   "edge_recall": 0.022988505747126436,
+   "node_f1": 0.05846867749419954,
+   "node_precision": 0.4405594405594406,
+   "node_recall": 0.031312127236580514,
+   "centreline_precision": 0.6635786929815729,
+   "centreline_recall": 0.03698050148227298
+  }
+ },
+ "paired": {
+  "native-ixi_spacing": {
+   "edge_f1": {
+    "diff": -0.009253332701167134,
+    "ci95": [
+     -0.027704135577346203,
+     0.013503511777174489
+    ],
+    "better": 2,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": -0.021659686721599264,
+    "ci95": [
+     -0.04664654693357405,
+     0.008893236501644494
+    ],
+    "better": 2,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.03326075953434937,
+    "ci95": [
+     -0.06718438700911636,
+     -0.004628028977560894
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.2377896769484389,
+    "ci95": [
+     -0.3166443004901696,
+     0.4865929558823568
+    ],
+    "better": 2,
+    "n": 15
+   }
+  },
+  "native-iso0469": {
+   "edge_f1": {
+    "diff": 0.002314390848998489,
+    "ci95": [
+     -0.008232416854883138,
+     0.016555610031792883
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": 0.006564310253208569,
+    "ci95": [
+     -0.010253582426827114,
+     0.03148712834617842
+    ],
+    "better": 2,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": -0.0005382779924641076,
+    "ci95": [
+     -0.012042622797674625,
+     0.014093502900852584
+    ],
+    "better": 1,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": 0.14389118653649935,
+    "ci95": [
+     -0.07896619102251541,
+     0.5997762969801097
+    ],
+    "better": 2,
+    "n": 15
+   }
+  },
+  "ixi_spacing-iso0469": {
+   "edge_f1": {
+    "diff": 0.011567723550165623,
+    "ci95": [
+     -0.004067326283695518,
+     0.023582130995609518
+    ],
+    "better": 6,
+    "n": 15
+   },
+   "node_f1": {
+    "diff": 0.028223996974807833,
+    "ci95": [
+     0.014611696986816105,
+     0.04056918018206996
+    ],
+    "better": 10,
+    "n": 15
+   },
+   "centreline_recall": {
+    "diff": 0.032722481541885264,
+    "ci95": [
+     0.011611672559403473,
+     0.057823079501841686
+    ],
+    "better": 10,
+    "n": 15
+   },
+   "centreline_precision": {
+    "diff": -0.09389849041193954,
+    "ci95": [
+     -0.1458807769952508,
+     0.3100666823751539
+    ],
+    "better": 9,
+    "n": 15
+   }
+  }
+ }
+}
