@@ -1,0 +1,99 @@
+{
+ "created": "2026-12-17",
+ "script": "scripts/checks/check_tubetk_eval_gt_20261217.py",
+ "source": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TubeTK_restored_20261216/TubeTK",
+ "subjects": 2,
+ "failures": {
+  "sub-Normal008": "StopIteration()"
+ },
+ "all_equal_2mm": false,
+ "all_equal_raw": false,
+ "differing_2mm": [],
+ "differing_raw": [],
+ "totals": {
+  "raw": {
+   "nodes_U": 290,
+   "nodes_C": 290,
+   "edges_U": 284,
+   "edges_C": 284
+  },
+  "gt_2mm": {
+   "nodes_U": 258,
+   "nodes_C": 258,
+   "edges_U": 253,
+   "edges_C": 253
+  }
+ },
+ "raw_zero_length_edges": 70,
+ "per_subject": {
+  "sub-Normal099": {
+   "subject": "sub-Normal099",
+   "raw_zero_length_edges": 70,
+   "clipped_U": {
+    "nodes": 64017,
+    "edges": 64011,
+    "zero_length_edges": 70,
+    "dense_nodes_deg_ne2": 290
+   },
+   "contracted_C": 70,
+   "clipped_C": {
+    "nodes": 63947,
+    "edges": 63941,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 290
+   },
+   "raw": {
+    "nodes": [
+     290,
+     290
+    ],
+    "edges": [
+     284,
+     284
+    ],
+    "length_mm": [
+     4048.2307,
+     4048.2307
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.944109290391274e-14,
+    "degree_hist_U": {
+     "1": 151,
+     "3": 139
+    },
+    "degree_hist_C": {
+     "1": 151,
+     "3": 139
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     258,
+     258
+    ],
+    "edges": [
+     253,
+     253
+    ],
+    "length_mm": [
+     4043.937356,
+     4043.937356
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.944109290391274e-14,
+    "degree_hist_U": {
+     "1": 138,
+     "3": 112,
+     "4": 8
+    },
+    "degree_hist_C": {
+     "1": 138,
+     "3": 112,
+     "4": 8
+    },
+    "equal": true
+   }
+  }
+ }
+}

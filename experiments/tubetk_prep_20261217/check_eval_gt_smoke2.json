@@ -1,0 +1,238 @@
+{
+ "created": "2026-12-17",
+ "script": "scripts/checks/check_tubetk_eval_gt_20261217.py",
+ "source": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TubeTK_restored_20261216/TubeTK",
+ "subjects": 2,
+ "failures": {},
+ "all_equal_2mm": true,
+ "all_equal_raw": true,
+ "differing_2mm": [],
+ "differing_raw": [],
+ "totals": {
+  "raw": {
+   "nodes_U": 1087,
+   "nodes_C": 1087,
+   "edges_U": 1080,
+   "edges_C": 1080
+  },
+  "gt_2mm": {
+   "nodes_U": 921,
+   "nodes_C": 921,
+   "edges_U": 914,
+   "edges_C": 914
+  }
+ },
+ "raw_zero_length_edges": 109,
+ "per_subject": {
+  "sub-Normal008": {
+   "subject": "sub-Normal008",
+   "raw_zero_length_edges": 59,
+   "contracted_U": 59,
+   "dedupe_U": {
+    "removed_nodes": 31036,
+    "pure_copy_nodes": 31033,
+    "merged_copy_endpoints": 3,
+    "removed_duplicate_edges": 31034,
+    "betti_before": [
+     5,
+     0
+    ],
+    "betti_after": [
+     3,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_U": {
+    "nodes": 124884,
+    "edges": 124881,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 620
+   },
+   "contracted_C": 59,
+   "dedupe_C": {
+    "removed_nodes": 31036,
+    "pure_copy_nodes": 31033,
+    "merged_copy_endpoints": 3,
+    "removed_duplicate_edges": 31034,
+    "betti_before": [
+     5,
+     0
+    ],
+    "betti_after": [
+     3,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_C": {
+    "nodes": 124884,
+    "edges": 124881,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 620
+   },
+   "raw": {
+    "nodes": [
+     620,
+     620
+    ],
+    "edges": [
+     617,
+     617
+    ],
+    "length_mm": [
+     7864.399063,
+     7864.399063
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 316,
+     "3": 298,
+     "4": 6
+    },
+    "degree_hist_C": {
+     "1": 316,
+     "3": 298,
+     "4": 6
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     520,
+     520
+    ],
+    "edges": [
+     517,
+     517
+    ],
+    "length_mm": [
+     7861.1635,
+     7861.1635
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.050708060596688e-14,
+    "degree_hist_U": {
+     "1": 282,
+     "3": 202,
+     "4": 34,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 282,
+     "3": 202,
+     "4": 34,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal014": {
+   "subject": "sub-Normal014",
+   "raw_zero_length_edges": 50,
+   "contracted_U": 50,
+   "dedupe_U": {
+    "removed_nodes": 26041,
+    "pure_copy_nodes": 26041,
+    "merged_copy_endpoints": 0,
+    "removed_duplicate_edges": 26039,
+    "betti_before": [
+     6,
+     0
+    ],
+    "betti_after": [
+     4,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_U": {
+    "nodes": 93524,
+    "edges": 93520,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 467
+   },
+   "contracted_C": 50,
+   "dedupe_C": {
+    "removed_nodes": 26041,
+    "pure_copy_nodes": 26041,
+    "merged_copy_endpoints": 0,
+    "removed_duplicate_edges": 26039,
+    "betti_before": [
+     6,
+     0
+    ],
+    "betti_after": [
+     4,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_C": {
+    "nodes": 93524,
+    "edges": 93520,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 467
+   },
+   "raw": {
+    "nodes": [
+     467,
+     467
+    ],
+    "edges": [
+     463,
+     463
+    ],
+    "length_mm": [
+     5916.167296,
+     5916.167296
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 240,
+     "3": 223,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 240,
+     "3": 223,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     401,
+     401
+    ],
+    "edges": [
+     397,
+     397
+    ],
+    "length_mm": [
+     5925.435221,
+     5925.435221
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 221,
+     "3": 149,
+     "4": 29,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 221,
+     "3": 149,
+     "4": 29,
+     "5": 2
+    },
+    "equal": true
+   }
+  }
+ }
+}

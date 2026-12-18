@@ -1,0 +1,7157 @@
+{
+ "created": "2026-12-17",
+ "script": "scripts/checks/check_tubetk_eval_gt_20261217.py",
+ "source": "/lustre/fsn1/projects/rech/vnc/upz25mj/datasets/TubeTK_restored_20261216/TubeTK",
+ "subjects": 97,
+ "failures": {},
+ "all_equal_2mm": true,
+ "all_equal_raw": true,
+ "differing_2mm": [],
+ "differing_raw": [],
+ "totals": {
+  "raw": {
+   "nodes_U": 46101,
+   "nodes_C": 46101,
+   "edges_U": 45350,
+   "edges_C": 45350
+  },
+  "gt_2mm": {
+   "nodes_U": 40003,
+   "nodes_C": 40003,
+   "edges_U": 39390,
+   "edges_C": 39390
+  }
+ },
+ "raw_zero_length_edges": 4658,
+ "per_subject": {
+  "sub-Normal001": {
+   "subject": "sub-Normal001",
+   "raw_zero_length_edges": 60,
+   "clipped_U": {
+    "nodes": 116181,
+    "edges": 116175,
+    "zero_length_edges": 55,
+    "dense_nodes_deg_ne2": 523
+   },
+   "contracted_C": 60,
+   "clipped_C": {
+    "nodes": 116126,
+    "edges": 116120,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 523
+   },
+   "raw": {
+    "nodes": [
+     523,
+     523
+    ],
+    "edges": [
+     517,
+     517
+    ],
+    "length_mm": [
+     7215.213236,
+     7215.213236
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 269,
+     "3": 251,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 269,
+     "3": 251,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     450,
+     450
+    ],
+    "edges": [
+     445,
+     445
+    ],
+    "length_mm": [
+     7215.613479,
+     7215.613479
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 241,
+     "3": 188,
+     "4": 20,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 241,
+     "3": 188,
+     "4": 20,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal002": {
+   "subject": "sub-Normal002",
+   "raw_zero_length_edges": 41,
+   "clipped_U": {
+    "nodes": 106171,
+    "edges": 106166,
+    "zero_length_edges": 41,
+    "dense_nodes_deg_ne2": 370
+   },
+   "contracted_C": 41,
+   "clipped_C": {
+    "nodes": 106130,
+    "edges": 106125,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 370
+   },
+   "raw": {
+    "nodes": [
+     370,
+     370
+    ],
+    "edges": [
+     365,
+     365
+    ],
+    "length_mm": [
+     6451.042327,
+     6451.042327
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.237055564881302e-14,
+    "degree_hist_U": {
+     "1": 191,
+     "3": 177,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 191,
+     "3": 177,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     324,
+     324
+    ],
+    "edges": [
+     319,
+     319
+    ],
+    "length_mm": [
+     6452.238546,
+     6452.238546
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.237055564881302e-14,
+    "degree_hist_U": {
+     "1": 175,
+     "3": 133,
+     "4": 16
+    },
+    "degree_hist_C": {
+     "1": 175,
+     "3": 133,
+     "4": 16
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal003": {
+   "subject": "sub-Normal003",
+   "raw_zero_length_edges": 20,
+   "clipped_U": {
+    "nodes": 119273,
+    "edges": 119268,
+    "zero_length_edges": 20,
+    "dense_nodes_deg_ne2": 495
+   },
+   "contracted_C": 20,
+   "clipped_C": {
+    "nodes": 119253,
+    "edges": 119248,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 495
+   },
+   "raw": {
+    "nodes": [
+     495,
+     495
+    ],
+    "edges": [
+     490,
+     490
+    ],
+    "length_mm": [
+     7373.187095,
+     7373.187095
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 253,
+     "3": 241,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 253,
+     "3": 241,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     430,
+     430
+    ],
+    "edges": [
+     425,
+     425
+    ],
+    "length_mm": [
+     7386.686014,
+     7386.686014
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 233,
+     "3": 175,
+     "4": 18,
+     "5": 4
+    },
+    "degree_hist_C": {
+     "1": 233,
+     "3": 175,
+     "4": 18,
+     "5": 4
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal004": {
+   "subject": "sub-Normal004",
+   "raw_zero_length_edges": 12,
+   "clipped_U": {
+    "nodes": 107962,
+    "edges": 107957,
+    "zero_length_edges": 12,
+    "dense_nodes_deg_ne2": 419
+   },
+   "contracted_C": 12,
+   "clipped_C": {
+    "nodes": 107950,
+    "edges": 107945,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 419
+   },
+   "raw": {
+    "nodes": [
+     419,
+     419
+    ],
+    "edges": [
+     414,
+     414
+    ],
+    "length_mm": [
+     6639.878482,
+     6639.878482
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.994752605795614e-14,
+    "degree_hist_U": {
+     "1": 215,
+     "3": 203,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 215,
+     "3": 203,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     363,
+     363
+    ],
+    "edges": [
+     358,
+     358
+    ],
+    "length_mm": [
+     6643.244903,
+     6643.244903
+    ],
+    "node_two_way_mm": 6.355287432313019e-14,
+    "curve_two_way_mm": 8.994752605795614e-14,
+    "degree_hist_U": {
+     "1": 196,
+     "3": 150,
+     "4": 15,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 196,
+     "3": 150,
+     "4": 15,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal005": {
+   "subject": "sub-Normal005",
+   "raw_zero_length_edges": 94,
+   "clipped_U": {
+    "nodes": 146041,
+    "edges": 146035,
+    "zero_length_edges": 94,
+    "dense_nodes_deg_ne2": 653
+   },
+   "contracted_C": 94,
+   "clipped_C": {
+    "nodes": 145947,
+    "edges": 145941,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 653
+   },
+   "raw": {
+    "nodes": [
+     653,
+     653
+    ],
+    "edges": [
+     647,
+     647
+    ],
+    "length_mm": [
+     9094.080689,
+     9094.080689
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 335,
+     "3": 314,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 335,
+     "3": 314,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     579,
+     579
+    ],
+    "edges": [
+     573,
+     573
+    ],
+    "length_mm": [
+     9108.854429,
+     9108.854429
+    ],
+    "node_two_way_mm": 2.842170943040401e-14,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 313,
+     "3": 233,
+     "4": 31,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 313,
+     "3": 233,
+     "4": 31,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal006": {
+   "subject": "sub-Normal006",
+   "raw_zero_length_edges": 29,
+   "clipped_U": {
+    "nodes": 108497,
+    "edges": 108491,
+    "zero_length_edges": 29,
+    "dense_nodes_deg_ne2": 439
+   },
+   "contracted_C": 29,
+   "clipped_C": {
+    "nodes": 108468,
+    "edges": 108462,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 439
+   },
+   "raw": {
+    "nodes": [
+     439,
+     439
+    ],
+    "edges": [
+     433,
+     433
+    ],
+    "length_mm": [
+     6703.470759,
+     6703.470759
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0253749628689812e-13,
+    "degree_hist_U": {
+     "1": 226,
+     "3": 212,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 226,
+     "3": 212,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     394,
+     394
+    ],
+    "edges": [
+     388,
+     388
+    ],
+    "length_mm": [
+     6708.930992,
+     6708.930992
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 1.0253749628689812e-13,
+    "degree_hist_U": {
+     "1": 214,
+     "3": 159,
+     "4": 20,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 214,
+     "3": 159,
+     "4": 20,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal007": {
+   "subject": "sub-Normal007",
+   "raw_zero_length_edges": 39,
+   "clipped_U": {
+    "nodes": 118214,
+    "edges": 118209,
+    "zero_length_edges": 39,
+    "dense_nodes_deg_ne2": 561
+   },
+   "contracted_C": 39,
+   "clipped_C": {
+    "nodes": 118175,
+    "edges": 118170,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 561
+   },
+   "raw": {
+    "nodes": [
+     561,
+     561
+    ],
+    "edges": [
+     556,
+     556
+    ],
+    "length_mm": [
+     7557.429828,
+     7557.429828
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 289,
+     "3": 267,
+     "4": 3,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 289,
+     "3": 267,
+     "4": 3,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     493,
+     493
+    ],
+    "edges": [
+     488,
+     488
+    ],
+    "length_mm": [
+     7566.602732,
+     7566.602732
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 268,
+     "3": 195,
+     "4": 27,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 268,
+     "3": 195,
+     "4": 27,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal008": {
+   "subject": "sub-Normal008",
+   "raw_zero_length_edges": 59,
+   "contracted_U": 59,
+   "dedupe_U": {
+    "removed_nodes": 31036,
+    "pure_copy_nodes": 31033,
+    "merged_copy_endpoints": 3,
+    "removed_duplicate_edges": 31034,
+    "betti_before": [
+     5,
+     0
+    ],
+    "betti_after": [
+     3,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_U": {
+    "nodes": 124884,
+    "edges": 124881,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 620
+   },
+   "contracted_C": 59,
+   "dedupe_C": {
+    "removed_nodes": 31036,
+    "pure_copy_nodes": 31033,
+    "merged_copy_endpoints": 3,
+    "removed_duplicate_edges": 31034,
+    "betti_before": [
+     5,
+     0
+    ],
+    "betti_after": [
+     3,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_C": {
+    "nodes": 124884,
+    "edges": 124881,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 620
+   },
+   "raw": {
+    "nodes": [
+     620,
+     620
+    ],
+    "edges": [
+     617,
+     617
+    ],
+    "length_mm": [
+     7864.399063,
+     7864.399063
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 316,
+     "3": 298,
+     "4": 6
+    },
+    "degree_hist_C": {
+     "1": 316,
+     "3": 298,
+     "4": 6
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     520,
+     520
+    ],
+    "edges": [
+     517,
+     517
+    ],
+    "length_mm": [
+     7861.1635,
+     7861.1635
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.050708060596688e-14,
+    "degree_hist_U": {
+     "1": 282,
+     "3": 202,
+     "4": 34,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 282,
+     "3": 202,
+     "4": 34,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal009": {
+   "subject": "sub-Normal009",
+   "raw_zero_length_edges": 54,
+   "clipped_U": {
+    "nodes": 147182,
+    "edges": 147177,
+    "zero_length_edges": 54,
+    "dense_nodes_deg_ne2": 601
+   },
+   "contracted_C": 54,
+   "clipped_C": {
+    "nodes": 147128,
+    "edges": 147123,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 601
+   },
+   "raw": {
+    "nodes": [
+     601,
+     601
+    ],
+    "edges": [
+     596,
+     596
+    ],
+    "length_mm": [
+     9088.062496,
+     9088.062496
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 306,
+     "3": 294,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 306,
+     "3": 294,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     540,
+     540
+    ],
+    "edges": [
+     535,
+     535
+    ],
+    "length_mm": [
+     9093.705562,
+     9093.705562
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 287,
+     "3": 230,
+     "4": 22,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 287,
+     "3": 230,
+     "4": 22,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal010": {
+   "subject": "sub-Normal010",
+   "raw_zero_length_edges": 49,
+   "clipped_U": {
+    "nodes": 125478,
+    "edges": 125473,
+    "zero_length_edges": 49,
+    "dense_nodes_deg_ne2": 521
+   },
+   "contracted_C": 49,
+   "clipped_C": {
+    "nodes": 125429,
+    "edges": 125424,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 521
+   },
+   "raw": {
+    "nodes": [
+     521,
+     521
+    ],
+    "edges": [
+     516,
+     516
+    ],
+    "length_mm": [
+     7715.613577,
+     7715.613577
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 267,
+     "3": 251,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 267,
+     "3": 251,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     457,
+     457
+    ],
+    "edges": [
+     452,
+     452
+    ],
+    "length_mm": [
+     7716.28604,
+     7716.28604
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 247,
+     "3": 184,
+     "4": 25,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 247,
+     "3": 184,
+     "4": 25,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal011": {
+   "subject": "sub-Normal011",
+   "raw_zero_length_edges": 41,
+   "clipped_U": {
+    "nodes": 123021,
+    "edges": 123016,
+    "zero_length_edges": 41,
+    "dense_nodes_deg_ne2": 533
+   },
+   "contracted_C": 41,
+   "clipped_C": {
+    "nodes": 122980,
+    "edges": 122975,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 533
+   },
+   "raw": {
+    "nodes": [
+     533,
+     533
+    ],
+    "edges": [
+     528,
+     528
+    ],
+    "length_mm": [
+     7715.161373,
+     7715.161373
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 274,
+     "3": 255,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 274,
+     "3": 255,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     465,
+     465
+    ],
+    "edges": [
+     460,
+     460
+    ],
+    "length_mm": [
+     7735.383753,
+     7735.383753
+    ],
+    "node_two_way_mm": 2.842170943040401e-14,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 256,
+     "3": 177,
+     "4": 28,
+     "5": 3,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 256,
+     "3": 177,
+     "4": 28,
+     "5": 3,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal012": {
+   "subject": "sub-Normal012",
+   "raw_zero_length_edges": 46,
+   "clipped_U": {
+    "nodes": 127485,
+    "edges": 127477,
+    "zero_length_edges": 46,
+    "dense_nodes_deg_ne2": 524
+   },
+   "contracted_C": 46,
+   "clipped_C": {
+    "nodes": 127439,
+    "edges": 127431,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 524
+   },
+   "raw": {
+    "nodes": [
+     524,
+     524
+    ],
+    "edges": [
+     516,
+     516
+    ],
+    "length_mm": [
+     7937.721258,
+     7937.721258
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 271,
+     "3": 251,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 271,
+     "3": 251,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     460,
+     460
+    ],
+    "edges": [
+     454,
+     454
+    ],
+    "length_mm": [
+     7945.249868,
+     7945.249868
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 247,
+     "3": 191,
+     "4": 22
+    },
+    "degree_hist_C": {
+     "1": 247,
+     "3": 191,
+     "4": 22
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal013": {
+   "subject": "sub-Normal013",
+   "raw_zero_length_edges": 38,
+   "clipped_U": {
+    "nodes": 135657,
+    "edges": 135652,
+    "zero_length_edges": 38,
+    "dense_nodes_deg_ne2": 635
+   },
+   "contracted_C": 38,
+   "clipped_C": {
+    "nodes": 135619,
+    "edges": 135614,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 635
+   },
+   "raw": {
+    "nodes": [
+     635,
+     635
+    ],
+    "edges": [
+     630,
+     630
+    ],
+    "length_mm": [
+     8459.393046,
+     8459.393046
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 324,
+     "3": 308,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 324,
+     "3": 308,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     544,
+     544
+    ],
+    "edges": [
+     539,
+     539
+    ],
+    "length_mm": [
+     8463.274182,
+     8463.274182
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 292,
+     "3": 222,
+     "4": 30
+    },
+    "degree_hist_C": {
+     "1": 292,
+     "3": 222,
+     "4": 30
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal014": {
+   "subject": "sub-Normal014",
+   "raw_zero_length_edges": 50,
+   "contracted_U": 50,
+   "dedupe_U": {
+    "removed_nodes": 26041,
+    "pure_copy_nodes": 26041,
+    "merged_copy_endpoints": 0,
+    "removed_duplicate_edges": 26039,
+    "betti_before": [
+     6,
+     0
+    ],
+    "betti_after": [
+     4,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_U": {
+    "nodes": 93524,
+    "edges": 93520,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 467
+   },
+   "contracted_C": 50,
+   "dedupe_C": {
+    "removed_nodes": 26041,
+    "pure_copy_nodes": 26041,
+    "merged_copy_endpoints": 0,
+    "removed_duplicate_edges": 26039,
+    "betti_before": [
+     6,
+     0
+    ],
+    "betti_after": [
+     4,
+     0
+    ],
+    "rule": "edge removed iff an earlier node-disjoint edge has the identical unordered pair of endpoint positions"
+   },
+   "clipped_C": {
+    "nodes": 93524,
+    "edges": 93520,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 467
+   },
+   "raw": {
+    "nodes": [
+     467,
+     467
+    ],
+    "edges": [
+     463,
+     463
+    ],
+    "length_mm": [
+     5916.167296,
+     5916.167296
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 240,
+     "3": 223,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 240,
+     "3": 223,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     401,
+     401
+    ],
+    "edges": [
+     397,
+     397
+    ],
+    "length_mm": [
+     5925.435221,
+     5925.435221
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 221,
+     "3": 149,
+     "4": 29,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 221,
+     "3": 149,
+     "4": 29,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal015": {
+   "subject": "sub-Normal015",
+   "raw_zero_length_edges": 25,
+   "clipped_U": {
+    "nodes": 98816,
+    "edges": 98810,
+    "zero_length_edges": 25,
+    "dense_nodes_deg_ne2": 397
+   },
+   "contracted_C": 25,
+   "clipped_C": {
+    "nodes": 98791,
+    "edges": 98785,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 397
+   },
+   "raw": {
+    "nodes": [
+     397,
+     397
+    ],
+    "edges": [
+     391,
+     391
+    ],
+    "length_mm": [
+     6093.271948,
+     6093.271948
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 205,
+     "3": 191,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 205,
+     "3": 191,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     346,
+     346
+    ],
+    "edges": [
+     340,
+     340
+    ],
+    "length_mm": [
+     6106.408493,
+     6106.408493
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 190,
+     "3": 136,
+     "4": 18,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 190,
+     "3": 136,
+     "4": 18,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal016": {
+   "subject": "sub-Normal016",
+   "raw_zero_length_edges": 26,
+   "clipped_U": {
+    "nodes": 113007,
+    "edges": 113001,
+    "zero_length_edges": 26,
+    "dense_nodes_deg_ne2": 437
+   },
+   "contracted_C": 26,
+   "clipped_C": {
+    "nodes": 112981,
+    "edges": 112975,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 437
+   },
+   "raw": {
+    "nodes": [
+     437,
+     437
+    ],
+    "edges": [
+     431,
+     431
+    ],
+    "length_mm": [
+     7027.580914,
+     7027.580914
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.660536638593119e-14,
+    "degree_hist_U": {
+     "1": 225,
+     "3": 211,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 225,
+     "3": 211,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     390,
+     390
+    ],
+    "edges": [
+     384,
+     384
+    ],
+    "length_mm": [
+     7025.582685,
+     7025.582685
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 210,
+     "3": 162,
+     "4": 18
+    },
+    "degree_hist_C": {
+     "1": 210,
+     "3": 162,
+     "4": 18
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal017": {
+   "subject": "sub-Normal017",
+   "raw_zero_length_edges": 50,
+   "clipped_U": {
+    "nodes": 136607,
+    "edges": 136601,
+    "zero_length_edges": 50,
+    "dense_nodes_deg_ne2": 667
+   },
+   "contracted_C": 50,
+   "clipped_C": {
+    "nodes": 136557,
+    "edges": 136551,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 667
+   },
+   "raw": {
+    "nodes": [
+     667,
+     667
+    ],
+    "edges": [
+     661,
+     661
+    ],
+    "length_mm": [
+     8622.011836,
+     8622.011836
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 341,
+     "3": 323,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 341,
+     "3": 323,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     586,
+     586
+    ],
+    "edges": [
+     580,
+     580
+    ],
+    "length_mm": [
+     8627.55268,
+     8627.55268
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 315,
+     "3": 241,
+     "4": 28,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 315,
+     "3": 241,
+     "4": 28,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal018": {
+   "subject": "sub-Normal018",
+   "raw_zero_length_edges": 67,
+   "clipped_U": {
+    "nodes": 125894,
+    "edges": 125889,
+    "zero_length_edges": 67,
+    "dense_nodes_deg_ne2": 552
+   },
+   "contracted_C": 67,
+   "clipped_C": {
+    "nodes": 125827,
+    "edges": 125822,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 552
+   },
+   "raw": {
+    "nodes": [
+     552,
+     552
+    ],
+    "edges": [
+     547,
+     547
+    ],
+    "length_mm": [
+     7871.266925,
+     7871.266925
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 282,
+     "3": 268,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 282,
+     "3": 268,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     482,
+     482
+    ],
+    "edges": [
+     477,
+     477
+    ],
+    "length_mm": [
+     7858.877355,
+     7858.877355
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 255,
+     "3": 210,
+     "4": 16,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 255,
+     "3": 210,
+     "4": 16,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal019": {
+   "subject": "sub-Normal019",
+   "raw_zero_length_edges": 39,
+   "clipped_U": {
+    "nodes": 117241,
+    "edges": 117236,
+    "zero_length_edges": 39,
+    "dense_nodes_deg_ne2": 440
+   },
+   "contracted_C": 39,
+   "clipped_C": {
+    "nodes": 117202,
+    "edges": 117197,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 440
+   },
+   "raw": {
+    "nodes": [
+     440,
+     440
+    ],
+    "edges": [
+     435,
+     435
+    ],
+    "length_mm": [
+     7237.343792,
+     7237.343792
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 227,
+     "3": 209,
+     "4": 4
+    },
+    "degree_hist_C": {
+     "1": 227,
+     "3": 209,
+     "4": 4
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     375,
+     375
+    ],
+    "edges": [
+     370,
+     370
+    ],
+    "length_mm": [
+     7248.814873,
+     7248.814873
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 207,
+     "3": 141,
+     "4": 25,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 207,
+     "3": 141,
+     "4": 25,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal020": {
+   "subject": "sub-Normal020",
+   "raw_zero_length_edges": 66,
+   "clipped_U": {
+    "nodes": 113698,
+    "edges": 113693,
+    "zero_length_edges": 66,
+    "dense_nodes_deg_ne2": 419
+   },
+   "contracted_C": 66,
+   "clipped_C": {
+    "nodes": 113632,
+    "edges": 113627,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 419
+   },
+   "raw": {
+    "nodes": [
+     419,
+     419
+    ],
+    "edges": [
+     414,
+     414
+    ],
+    "length_mm": [
+     7083.966856,
+     7083.966856
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 215,
+     "3": 203,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 215,
+     "3": 203,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     384,
+     384
+    ],
+    "edges": [
+     379,
+     379
+    ],
+    "length_mm": [
+     7093.757894,
+     7093.757894
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 206,
+     "3": 162,
+     "4": 14,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 206,
+     "3": 162,
+     "4": 14,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal021": {
+   "subject": "sub-Normal021",
+   "raw_zero_length_edges": 49,
+   "clipped_U": {
+    "nodes": 148336,
+    "edges": 148330,
+    "zero_length_edges": 49,
+    "dense_nodes_deg_ne2": 686
+   },
+   "contracted_C": 49,
+   "clipped_C": {
+    "nodes": 148287,
+    "edges": 148281,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 686
+   },
+   "raw": {
+    "nodes": [
+     686,
+     686
+    ],
+    "edges": [
+     680,
+     680
+    ],
+    "length_mm": [
+     9260.524162,
+     9260.524162
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 353,
+     "3": 326,
+     "4": 6,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 353,
+     "3": 326,
+     "4": 6,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     584,
+     584
+    ],
+    "edges": [
+     579,
+     579
+    ],
+    "length_mm": [
+     9271.829786,
+     9271.829786
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 320,
+     "3": 223,
+     "4": 37,
+     "5": 3,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 320,
+     "3": 223,
+     "4": 37,
+     "5": 3,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal022": {
+   "subject": "sub-Normal022",
+   "raw_zero_length_edges": 104,
+   "clipped_U": {
+    "nodes": 119401,
+    "edges": 119396,
+    "zero_length_edges": 104,
+    "dense_nodes_deg_ne2": 651
+   },
+   "contracted_C": 104,
+   "clipped_C": {
+    "nodes": 119297,
+    "edges": 119292,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 651
+   },
+   "raw": {
+    "nodes": [
+     651,
+     651
+    ],
+    "edges": [
+     646,
+     646
+    ],
+    "length_mm": [
+     7572.978986,
+     7572.978986
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 332,
+     "3": 317,
+     "4": 1,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 332,
+     "3": 317,
+     "4": 1,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     553,
+     553
+    ],
+    "edges": [
+     548,
+     548
+    ],
+    "length_mm": [
+     7580.010759,
+     7580.010759
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 301,
+     "3": 215,
+     "4": 35,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 301,
+     "3": 215,
+     "4": 35,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal023": {
+   "subject": "sub-Normal023",
+   "raw_zero_length_edges": 47,
+   "clipped_U": {
+    "nodes": 141697,
+    "edges": 141692,
+    "zero_length_edges": 47,
+    "dense_nodes_deg_ne2": 747
+   },
+   "contracted_C": 47,
+   "clipped_C": {
+    "nodes": 141650,
+    "edges": 141645,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 747
+   },
+   "raw": {
+    "nodes": [
+     747,
+     747
+    ],
+    "edges": [
+     742,
+     742
+    ],
+    "length_mm": [
+     9052.781377,
+     9052.781377
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0658141036401503e-13,
+    "degree_hist_U": {
+     "1": 381,
+     "3": 363,
+     "4": 1,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 381,
+     "3": 363,
+     "4": 1,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     660,
+     660
+    ],
+    "edges": [
+     655,
+     655
+    ],
+    "length_mm": [
+     9053.921614,
+     9053.921614
+    ],
+    "node_two_way_mm": 3.552713678800501e-15,
+    "curve_two_way_mm": 1.0658141036401503e-13,
+    "degree_hist_U": {
+     "1": 351,
+     "3": 279,
+     "4": 28,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 351,
+     "3": 279,
+     "4": 28,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal024": {
+   "subject": "sub-Normal024",
+   "raw_zero_length_edges": 66,
+   "clipped_U": {
+    "nodes": 101489,
+    "edges": 101483,
+    "zero_length_edges": 66,
+    "dense_nodes_deg_ne2": 409
+   },
+   "contracted_C": 66,
+   "clipped_C": {
+    "nodes": 101423,
+    "edges": 101417,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 409
+   },
+   "raw": {
+    "nodes": [
+     409,
+     409
+    ],
+    "edges": [
+     403,
+     403
+    ],
+    "length_mm": [
+     6289.029837,
+     6289.029837
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 211,
+     "3": 197,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 211,
+     "3": 197,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     366,
+     366
+    ],
+    "edges": [
+     360,
+     360
+    ],
+    "length_mm": [
+     6286.373218,
+     6286.373218
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 196,
+     "3": 156,
+     "4": 14
+    },
+    "degree_hist_C": {
+     "1": 196,
+     "3": 156,
+     "4": 14
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal025": {
+   "subject": "sub-Normal025",
+   "raw_zero_length_edges": 59,
+   "clipped_U": {
+    "nodes": 114225,
+    "edges": 114219,
+    "zero_length_edges": 59,
+    "dense_nodes_deg_ne2": 543
+   },
+   "contracted_C": 59,
+   "clipped_C": {
+    "nodes": 114166,
+    "edges": 114160,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 543
+   },
+   "raw": {
+    "nodes": [
+     543,
+     543
+    ],
+    "edges": [
+     537,
+     537
+    ],
+    "length_mm": [
+     7149.298186,
+     7149.298186
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 280,
+     "3": 259,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 280,
+     "3": 259,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     455,
+     455
+    ],
+    "edges": [
+     449,
+     449
+    ],
+    "length_mm": [
+     7143.300215,
+     7143.300215
+    ],
+    "node_two_way_mm": 3.552713678800501e-15,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 248,
+     "3": 180,
+     "4": 25,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 248,
+     "3": 180,
+     "4": 25,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal026": {
+   "subject": "sub-Normal026",
+   "raw_zero_length_edges": 26,
+   "clipped_U": {
+    "nodes": 125108,
+    "edges": 125103,
+    "zero_length_edges": 26,
+    "dense_nodes_deg_ne2": 485
+   },
+   "contracted_C": 26,
+   "clipped_C": {
+    "nodes": 125082,
+    "edges": 125077,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 485
+   },
+   "raw": {
+    "nodes": [
+     485,
+     485
+    ],
+    "edges": [
+     480,
+     480
+    ],
+    "length_mm": [
+     7780.762054,
+     7780.762054
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 250,
+     "3": 231,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 250,
+     "3": 231,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     433,
+     433
+    ],
+    "edges": [
+     428,
+     428
+    ],
+    "length_mm": [
+     7786.289353,
+     7786.289353
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 234,
+     "3": 176,
+     "4": 21,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 234,
+     "3": 176,
+     "4": 21,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal027": {
+   "subject": "sub-Normal027",
+   "raw_zero_length_edges": 12,
+   "clipped_U": {
+    "nodes": 140988,
+    "edges": 140981,
+    "zero_length_edges": 12,
+    "dense_nodes_deg_ne2": 627
+   },
+   "contracted_C": 12,
+   "clipped_C": {
+    "nodes": 140976,
+    "edges": 140969,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 627
+   },
+   "raw": {
+    "nodes": [
+     627,
+     627
+    ],
+    "edges": [
+     620,
+     620
+    ],
+    "length_mm": [
+     8842.164416,
+     8842.164416
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.106319693313691e-14,
+    "degree_hist_U": {
+     "1": 323,
+     "3": 300,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 323,
+     "3": 300,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     556,
+     556
+    ],
+    "edges": [
+     549,
+     549
+    ],
+    "length_mm": [
+     8844.514313,
+     8844.514313
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.106319693313691e-14,
+    "degree_hist_U": {
+     "1": 300,
+     "3": 227,
+     "4": 28,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 300,
+     "3": 227,
+     "4": 28,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal028": {
+   "subject": "sub-Normal028",
+   "raw_zero_length_edges": 58,
+   "clipped_U": {
+    "nodes": 113766,
+    "edges": 113762,
+    "zero_length_edges": 58,
+    "dense_nodes_deg_ne2": 602
+   },
+   "contracted_C": 58,
+   "clipped_C": {
+    "nodes": 113708,
+    "edges": 113704,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 602
+   },
+   "raw": {
+    "nodes": [
+     602,
+     602
+    ],
+    "edges": [
+     598,
+     598
+    ],
+    "length_mm": [
+     7321.529208,
+     7321.529208
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 307,
+     "3": 291,
+     "4": 4
+    },
+    "degree_hist_C": {
+     "1": 307,
+     "3": 291,
+     "4": 4
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     518,
+     518
+    ],
+    "edges": [
+     514,
+     514
+    ],
+    "length_mm": [
+     7318.290062,
+     7318.290062
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 277,
+     "3": 214,
+     "4": 26,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 277,
+     "3": 214,
+     "4": 26,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal029": {
+   "subject": "sub-Normal029",
+   "raw_zero_length_edges": 44,
+   "clipped_U": {
+    "nodes": 109078,
+    "edges": 109073,
+    "zero_length_edges": 44,
+    "dense_nodes_deg_ne2": 649
+   },
+   "contracted_C": 44,
+   "clipped_C": {
+    "nodes": 109034,
+    "edges": 109029,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 649
+   },
+   "raw": {
+    "nodes": [
+     649,
+     649
+    ],
+    "edges": [
+     644,
+     644
+    ],
+    "length_mm": [
+     7188.096302,
+     7188.096302
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.10990323433763e-13,
+    "degree_hist_U": {
+     "1": 331,
+     "3": 316,
+     "4": 1,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 331,
+     "3": 316,
+     "4": 1,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     534,
+     534
+    ],
+    "edges": [
+     529,
+     529
+    ],
+    "length_mm": [
+     7178.598849,
+     7178.598849
+    ],
+    "node_two_way_mm": 3.4809342861069267e-14,
+    "curve_two_way_mm": 1.10990323433763e-13,
+    "degree_hist_U": {
+     "1": 290,
+     "3": 210,
+     "4": 32,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 290,
+     "3": 210,
+     "4": 32,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal030": {
+   "subject": "sub-Normal030",
+   "raw_zero_length_edges": 69,
+   "clipped_U": {
+    "nodes": 114613,
+    "edges": 114600,
+    "zero_length_edges": 64,
+    "dense_nodes_deg_ne2": 582
+   },
+   "contracted_C": 69,
+   "clipped_C": {
+    "nodes": 114549,
+    "edges": 114536,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 582
+   },
+   "raw": {
+    "nodes": [
+     582,
+     582
+    ],
+    "edges": [
+     569,
+     569
+    ],
+    "length_mm": [
+     7213.761531,
+     7213.761531
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0562977157717417e-13,
+    "degree_hist_U": {
+     "1": 305,
+     "3": 275,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 305,
+     "3": 275,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     482,
+     482
+    ],
+    "edges": [
+     475,
+     475
+    ],
+    "length_mm": [
+     7205.445899,
+     7205.445899
+    ],
+    "node_two_way_mm": 2.0097183471152322e-14,
+    "curve_two_way_mm": 1.0562977157717417e-13,
+    "degree_hist_U": {
+     "1": 263,
+     "3": 191,
+     "4": 26,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 263,
+     "3": 191,
+     "4": 26,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal031": {
+   "subject": "sub-Normal031",
+   "raw_zero_length_edges": 43,
+   "clipped_U": {
+    "nodes": 96186,
+    "edges": 96180,
+    "zero_length_edges": 43,
+    "dense_nodes_deg_ne2": 383
+   },
+   "contracted_C": 43,
+   "clipped_C": {
+    "nodes": 96143,
+    "edges": 96137,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 383
+   },
+   "raw": {
+    "nodes": [
+     383,
+     383
+    ],
+    "edges": [
+     377,
+     377
+    ],
+    "length_mm": [
+     6034.970399,
+     6034.970399
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.760159180054893e-14,
+    "degree_hist_U": {
+     "1": 198,
+     "3": 184,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 198,
+     "3": 184,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     318,
+     318
+    ],
+    "edges": [
+     312,
+     312
+    ],
+    "length_mm": [
+     6024.103836,
+     6024.103836
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.760159180054893e-14,
+    "degree_hist_U": {
+     "1": 173,
+     "3": 130,
+     "4": 14,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 173,
+     "3": 130,
+     "4": 14,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal032": {
+   "subject": "sub-Normal032",
+   "raw_zero_length_edges": 35,
+   "clipped_U": {
+    "nodes": 81832,
+    "edges": 81828,
+    "zero_length_edges": 35,
+    "dense_nodes_deg_ne2": 337
+   },
+   "contracted_C": 35,
+   "clipped_C": {
+    "nodes": 81797,
+    "edges": 81793,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 337
+   },
+   "raw": {
+    "nodes": [
+     337,
+     337
+    ],
+    "edges": [
+     333,
+     333
+    ],
+    "length_mm": [
+     5117.24136,
+     5117.24136
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 173,
+     "3": 163,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 173,
+     "3": 163,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     292,
+     292
+    ],
+    "edges": [
+     288,
+     288
+    ],
+    "length_mm": [
+     5119.46863,
+     5119.46863
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 157,
+     "3": 121,
+     "4": 14
+    },
+    "degree_hist_C": {
+     "1": 157,
+     "3": 121,
+     "4": 14
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal033": {
+   "subject": "sub-Normal033",
+   "raw_zero_length_edges": 80,
+   "clipped_U": {
+    "nodes": 133103,
+    "edges": 133098,
+    "zero_length_edges": 80,
+    "dense_nodes_deg_ne2": 585
+   },
+   "contracted_C": 80,
+   "clipped_C": {
+    "nodes": 133023,
+    "edges": 133018,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 585
+   },
+   "raw": {
+    "nodes": [
+     585,
+     585
+    ],
+    "edges": [
+     580,
+     580
+    ],
+    "length_mm": [
+     8218.871338,
+     8218.871338
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 298,
+     "3": 286,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 298,
+     "3": 286,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     504,
+     504
+    ],
+    "edges": [
+     499,
+     499
+    ],
+    "length_mm": [
+     8230.868428,
+     8230.868428
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 272,
+     "3": 203,
+     "4": 28,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 272,
+     "3": 203,
+     "4": 28,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal034": {
+   "subject": "sub-Normal034",
+   "raw_zero_length_edges": 93,
+   "clipped_U": {
+    "nodes": 115655,
+    "edges": 115650,
+    "zero_length_edges": 93,
+    "dense_nodes_deg_ne2": 450
+   },
+   "contracted_C": 93,
+   "clipped_C": {
+    "nodes": 115562,
+    "edges": 115557,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 450
+   },
+   "raw": {
+    "nodes": [
+     450,
+     450
+    ],
+    "edges": [
+     445,
+     445
+    ],
+    "length_mm": [
+     7151.985607,
+     7151.985607
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 231,
+     "3": 217,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 231,
+     "3": 217,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     402,
+     402
+    ],
+    "edges": [
+     397,
+     397
+    ],
+    "length_mm": [
+     7160.347841,
+     7160.347841
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 216,
+     "3": 168,
+     "4": 16,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 216,
+     "3": 168,
+     "4": 16,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal035": {
+   "subject": "sub-Normal035",
+   "raw_zero_length_edges": 95,
+   "clipped_U": {
+    "nodes": 154986,
+    "edges": 154973,
+    "zero_length_edges": 95,
+    "dense_nodes_deg_ne2": 621
+   },
+   "contracted_C": 95,
+   "clipped_C": {
+    "nodes": 154891,
+    "edges": 154878,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 621
+   },
+   "raw": {
+    "nodes": [
+     621,
+     621
+    ],
+    "edges": [
+     608,
+     608
+    ],
+    "length_mm": [
+     9579.165805,
+     9579.165805
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.2327455730270367e-13,
+    "degree_hist_U": {
+     "1": 325,
+     "3": 293,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 325,
+     "3": 293,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     550,
+     550
+    ],
+    "edges": [
+     541,
+     541
+    ],
+    "length_mm": [
+     9589.781799,
+     9589.781799
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.2327455730270367e-13,
+    "degree_hist_U": {
+     "1": 299,
+     "3": 222,
+     "4": 28,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 299,
+     "3": 222,
+     "4": 28,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal036": {
+   "subject": "sub-Normal036",
+   "raw_zero_length_edges": 15,
+   "clipped_U": {
+    "nodes": 86853,
+    "edges": 86827,
+    "zero_length_edges": 15,
+    "dense_nodes_deg_ne2": 388
+   },
+   "contracted_C": 15,
+   "clipped_C": {
+    "nodes": 86838,
+    "edges": 86812,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 388
+   },
+   "raw": {
+    "nodes": [
+     388,
+     388
+    ],
+    "edges": [
+     362,
+     362
+    ],
+    "length_mm": [
+     5355.119562,
+     5355.119562
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 222,
+     "3": 162,
+     "4": 4
+    },
+    "degree_hist_C": {
+     "1": 222,
+     "3": 162,
+     "4": 4
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     307,
+     307
+    ],
+    "edges": [
+     294,
+     294
+    ],
+    "length_mm": [
+     5343.018219,
+     5343.018219
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 174,
+     "3": 119,
+     "4": 13,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 174,
+     "3": 119,
+     "4": 13,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal037": {
+   "subject": "sub-Normal037",
+   "raw_zero_length_edges": 97,
+   "clipped_U": {
+    "nodes": 120379,
+    "edges": 120371,
+    "zero_length_edges": 97,
+    "dense_nodes_deg_ne2": 538
+   },
+   "contracted_C": 97,
+   "clipped_C": {
+    "nodes": 120282,
+    "edges": 120274,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 538
+   },
+   "raw": {
+    "nodes": [
+     538,
+     538
+    ],
+    "edges": [
+     530,
+     530
+    ],
+    "length_mm": [
+     7468.74962,
+     7468.74962
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.015776598495165e-14,
+    "degree_hist_U": {
+     "1": 279,
+     "3": 257,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 279,
+     "3": 257,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     472,
+     472
+    ],
+    "edges": [
+     466,
+     466
+    ],
+    "length_mm": [
+     7484.506851,
+     7484.506851
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.015776598495165e-14,
+    "degree_hist_U": {
+     "1": 256,
+     "3": 191,
+     "4": 23,
+     "5": 1,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 256,
+     "3": 191,
+     "4": 23,
+     "5": 1,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal038": {
+   "subject": "sub-Normal038",
+   "raw_zero_length_edges": 29,
+   "clipped_U": {
+    "nodes": 112584,
+    "edges": 112579,
+    "zero_length_edges": 29,
+    "dense_nodes_deg_ne2": 471
+   },
+   "contracted_C": 29,
+   "clipped_C": {
+    "nodes": 112555,
+    "edges": 112550,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 471
+   },
+   "raw": {
+    "nodes": [
+     471,
+     471
+    ],
+    "edges": [
+     466,
+     466
+    ],
+    "length_mm": [
+     6957.442125,
+     6957.442125
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.014858018570358e-13,
+    "degree_hist_U": {
+     "1": 241,
+     "3": 229,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 241,
+     "3": 229,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     409,
+     409
+    ],
+    "edges": [
+     404,
+     404
+    ],
+    "length_mm": [
+     6973.714129,
+     6973.714129
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.014858018570358e-13,
+    "degree_hist_U": {
+     "1": 223,
+     "3": 162,
+     "4": 21,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 223,
+     "3": 162,
+     "4": 21,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal039": {
+   "subject": "sub-Normal039",
+   "raw_zero_length_edges": 45,
+   "clipped_U": {
+    "nodes": 101043,
+    "edges": 101035,
+    "zero_length_edges": 40,
+    "dense_nodes_deg_ne2": 479
+   },
+   "contracted_C": 45,
+   "clipped_C": {
+    "nodes": 101003,
+    "edges": 100995,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 479
+   },
+   "raw": {
+    "nodes": [
+     479,
+     479
+    ],
+    "edges": [
+     471,
+     471
+    ],
+    "length_mm": [
+     6369.848711,
+     6369.848711
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 250,
+     "3": 224,
+     "4": 5
+    },
+    "degree_hist_C": {
+     "1": 250,
+     "3": 224,
+     "4": 5
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     411,
+     411
+    ],
+    "edges": [
+     404,
+     404
+    ],
+    "length_mm": [
+     6377.729538,
+     6377.729538
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 227,
+     "3": 156,
+     "4": 27,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 227,
+     "3": 156,
+     "4": 27,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal040": {
+   "subject": "sub-Normal040",
+   "raw_zero_length_edges": 80,
+   "clipped_U": {
+    "nodes": 138491,
+    "edges": 138485,
+    "zero_length_edges": 80,
+    "dense_nodes_deg_ne2": 663
+   },
+   "contracted_C": 80,
+   "clipped_C": {
+    "nodes": 138411,
+    "edges": 138405,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 663
+   },
+   "raw": {
+    "nodes": [
+     663,
+     663
+    ],
+    "edges": [
+     657,
+     657
+    ],
+    "length_mm": [
+     8603.731248,
+     8603.731248
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 338,
+     "3": 324,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 338,
+     "3": 324,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     569,
+     569
+    ],
+    "edges": [
+     563,
+     563
+    ],
+    "length_mm": [
+     8610.963786,
+     8610.963786
+    ],
+    "node_two_way_mm": 2.0097183471152322e-14,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 309,
+     "3": 227,
+     "4": 29,
+     "5": 4
+    },
+    "degree_hist_C": {
+     "1": 309,
+     "3": 227,
+     "4": 29,
+     "5": 4
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal041": {
+   "subject": "sub-Normal041",
+   "raw_zero_length_edges": 22,
+   "clipped_U": {
+    "nodes": 92716,
+    "edges": 92706,
+    "zero_length_edges": 19,
+    "dense_nodes_deg_ne2": 452
+   },
+   "contracted_C": 22,
+   "clipped_C": {
+    "nodes": 92697,
+    "edges": 92687,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 452
+   },
+   "raw": {
+    "nodes": [
+     452,
+     452
+    ],
+    "edges": [
+     442,
+     442
+    ],
+    "length_mm": [
+     5868.294935,
+     5868.294935
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 236,
+     "3": 216
+    },
+    "degree_hist_C": {
+     "1": 236,
+     "3": 216
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     394,
+     394
+    ],
+    "edges": [
+     385,
+     385
+    ],
+    "length_mm": [
+     5863.324911,
+     5863.324911
+    ],
+    "node_two_way_mm": 2.864289338439558e-14,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 216,
+     "3": 159,
+     "4": 18,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 216,
+     "3": 159,
+     "4": 18,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal042": {
+   "subject": "sub-Normal042",
+   "raw_zero_length_edges": 58,
+   "clipped_U": {
+    "nodes": 125595,
+    "edges": 125586,
+    "zero_length_edges": 58,
+    "dense_nodes_deg_ne2": 494
+   },
+   "contracted_C": 58,
+   "clipped_C": {
+    "nodes": 125537,
+    "edges": 125528,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 494
+   },
+   "raw": {
+    "nodes": [
+     494,
+     494
+    ],
+    "edges": [
+     485,
+     485
+    ],
+    "length_mm": [
+     7773.540457,
+     7773.540457
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 260,
+     "3": 228,
+     "4": 4,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 260,
+     "3": 228,
+     "4": 4,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     435,
+     435
+    ],
+    "edges": [
+     428,
+     428
+    ],
+    "length_mm": [
+     7771.102755,
+     7771.102755
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 236,
+     "3": 178,
+     "4": 19,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 236,
+     "3": 178,
+     "4": 19,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal043": {
+   "subject": "sub-Normal043",
+   "raw_zero_length_edges": 87,
+   "clipped_U": {
+    "nodes": 144753,
+    "edges": 144747,
+    "zero_length_edges": 87,
+    "dense_nodes_deg_ne2": 619
+   },
+   "contracted_C": 87,
+   "clipped_C": {
+    "nodes": 144666,
+    "edges": 144660,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 619
+   },
+   "raw": {
+    "nodes": [
+     619,
+     619
+    ],
+    "edges": [
+     613,
+     613
+    ],
+    "length_mm": [
+     8974.026537,
+     8974.026537
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 316,
+     "3": 302,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 316,
+     "3": 302,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     550,
+     550
+    ],
+    "edges": [
+     544,
+     544
+    ],
+    "length_mm": [
+     8994.912801,
+     8994.912801
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 298,
+     "3": 220,
+     "4": 30,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 298,
+     "3": 220,
+     "4": 30,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal044": {
+   "subject": "sub-Normal044",
+   "raw_zero_length_edges": 53,
+   "clipped_U": {
+    "nodes": 94720,
+    "edges": 94706,
+    "zero_length_edges": 53,
+    "dense_nodes_deg_ne2": 438
+   },
+   "contracted_C": 53,
+   "clipped_C": {
+    "nodes": 94667,
+    "edges": 94653,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 438
+   },
+   "raw": {
+    "nodes": [
+     438,
+     438
+    ],
+    "edges": [
+     424,
+     424
+    ],
+    "length_mm": [
+     5871.442521,
+     5871.442521
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 236,
+     "3": 198,
+     "4": 2,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 236,
+     "3": 198,
+     "4": 2,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     366,
+     366
+    ],
+    "edges": [
+     356,
+     356
+    ],
+    "length_mm": [
+     5866.612093,
+     5866.612093
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 206,
+     "3": 137,
+     "4": 20,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 206,
+     "3": 137,
+     "4": 20,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal045": {
+   "subject": "sub-Normal045",
+   "raw_zero_length_edges": 39,
+   "clipped_U": {
+    "nodes": 112962,
+    "edges": 112955,
+    "zero_length_edges": 39,
+    "dense_nodes_deg_ne2": 398
+   },
+   "contracted_C": 39,
+   "clipped_C": {
+    "nodes": 112923,
+    "edges": 112916,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 398
+   },
+   "raw": {
+    "nodes": [
+     398,
+     398
+    ],
+    "edges": [
+     391,
+     391
+    ],
+    "length_mm": [
+     6917.97857,
+     6917.97857
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 208,
+     "3": 186,
+     "4": 4
+    },
+    "degree_hist_C": {
+     "1": 208,
+     "3": 186,
+     "4": 4
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     353,
+     353
+    ],
+    "edges": [
+     348,
+     348
+    ],
+    "length_mm": [
+     6927.290236,
+     6927.290236
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 191,
+     "3": 147,
+     "4": 12,
+     "5": 2,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 191,
+     "3": 147,
+     "4": 12,
+     "5": 2,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal046": {
+   "subject": "sub-Normal046",
+   "raw_zero_length_edges": 12,
+   "clipped_U": {
+    "nodes": 118279,
+    "edges": 118263,
+    "zero_length_edges": 12,
+    "dense_nodes_deg_ne2": 497
+   },
+   "contracted_C": 12,
+   "clipped_C": {
+    "nodes": 118267,
+    "edges": 118251,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 497
+   },
+   "raw": {
+    "nodes": [
+     497,
+     497
+    ],
+    "edges": [
+     481,
+     481
+    ],
+    "length_mm": [
+     7263.075512,
+     7263.075512
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.2183270001374245e-13,
+    "degree_hist_U": {
+     "1": 265,
+     "3": 231,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 265,
+     "3": 231,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     412,
+     412
+    ],
+    "edges": [
+     403,
+     403
+    ],
+    "length_mm": [
+     7271.00211,
+     7271.00211
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.2183270001374245e-13,
+    "degree_hist_U": {
+     "1": 229,
+     "3": 158,
+     "4": 22,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 229,
+     "3": 158,
+     "4": 22,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal047": {
+   "subject": "sub-Normal047",
+   "raw_zero_length_edges": 97,
+   "clipped_U": {
+    "nodes": 124132,
+    "edges": 124122,
+    "zero_length_edges": 97,
+    "dense_nodes_deg_ne2": 577
+   },
+   "contracted_C": 97,
+   "clipped_C": {
+    "nodes": 124035,
+    "edges": 124025,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 577
+   },
+   "raw": {
+    "nodes": [
+     577,
+     577
+    ],
+    "edges": [
+     567,
+     567
+    ],
+    "length_mm": [
+     7739.755773,
+     7739.755773
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 2.0201600126234867e-13,
+    "degree_hist_U": {
+     "1": 301,
+     "3": 273,
+     "4": 1,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 301,
+     "3": 273,
+     "4": 1,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     486,
+     486
+    ],
+    "edges": [
+     479,
+     479
+    ],
+    "length_mm": [
+     7756.978623,
+     7756.978623
+    ],
+    "node_two_way_mm": 2.4613922385709617e-14,
+    "curve_two_way_mm": 2.0201600126234867e-13,
+    "degree_hist_U": {
+     "1": 272,
+     "3": 176,
+     "4": 32,
+     "5": 6
+    },
+    "degree_hist_C": {
+     "1": 272,
+     "3": 176,
+     "4": 32,
+     "5": 6
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal049": {
+   "subject": "sub-Normal049",
+   "raw_zero_length_edges": 54,
+   "clipped_U": {
+    "nodes": 125771,
+    "edges": 125764,
+    "zero_length_edges": 54,
+    "dense_nodes_deg_ne2": 577
+   },
+   "contracted_C": 54,
+   "clipped_C": {
+    "nodes": 125717,
+    "edges": 125710,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 577
+   },
+   "raw": {
+    "nodes": [
+     577,
+     577
+    ],
+    "edges": [
+     570,
+     570
+    ],
+    "length_mm": [
+     7921.663932,
+     7921.663932
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.651423159652382e-14,
+    "degree_hist_U": {
+     "1": 297,
+     "3": 277,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 297,
+     "3": 277,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     523,
+     523
+    ],
+    "edges": [
+     517,
+     517
+    ],
+    "length_mm": [
+     7933.247511,
+     7933.247511
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.651423159652382e-14,
+    "degree_hist_U": {
+     "1": 280,
+     "3": 222,
+     "4": 17,
+     "5": 4
+    },
+    "degree_hist_C": {
+     "1": 280,
+     "3": 222,
+     "4": 17,
+     "5": 4
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal051": {
+   "subject": "sub-Normal051",
+   "raw_zero_length_edges": 36,
+   "clipped_U": {
+    "nodes": 116959,
+    "edges": 116940,
+    "zero_length_edges": 36,
+    "dense_nodes_deg_ne2": 524
+   },
+   "contracted_C": 36,
+   "clipped_C": {
+    "nodes": 116923,
+    "edges": 116904,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 524
+   },
+   "raw": {
+    "nodes": [
+     524,
+     524
+    ],
+    "edges": [
+     505,
+     505
+    ],
+    "length_mm": [
+     7255.055159,
+     7255.055159
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 283,
+     "3": 237,
+     "4": 4
+    },
+    "degree_hist_C": {
+     "1": 283,
+     "3": 237,
+     "4": 4
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     445,
+     445
+    ],
+    "edges": [
+     434,
+     434
+    ],
+    "length_mm": [
+     7248.382371,
+     7248.382371
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 244,
+     "3": 182,
+     "4": 17,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 244,
+     "3": 182,
+     "4": 17,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal052": {
+   "subject": "sub-Normal052",
+   "raw_zero_length_edges": 45,
+   "clipped_U": {
+    "nodes": 117518,
+    "edges": 117506,
+    "zero_length_edges": 45,
+    "dense_nodes_deg_ne2": 549
+   },
+   "contracted_C": 45,
+   "clipped_C": {
+    "nodes": 117473,
+    "edges": 117461,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 549
+   },
+   "raw": {
+    "nodes": [
+     549,
+     549
+    ],
+    "edges": [
+     537,
+     537
+    ],
+    "length_mm": [
+     7309.609179,
+     7309.609179
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 287,
+     "3": 261,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 287,
+     "3": 261,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     472,
+     472
+    ],
+    "edges": [
+     465,
+     465
+    ],
+    "length_mm": [
+     7325.580701,
+     7325.580701
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 1.0247593068766006e-13,
+    "degree_hist_U": {
+     "1": 260,
+     "3": 180,
+     "4": 30,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 260,
+     "3": 180,
+     "4": 30,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal053": {
+   "subject": "sub-Normal053",
+   "raw_zero_length_edges": 51,
+   "clipped_U": {
+    "nodes": 120251,
+    "edges": 120247,
+    "zero_length_edges": 51,
+    "dense_nodes_deg_ne2": 489
+   },
+   "contracted_C": 51,
+   "clipped_C": {
+    "nodes": 120200,
+    "edges": 120196,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 489
+   },
+   "raw": {
+    "nodes": [
+     489,
+     489
+    ],
+    "edges": [
+     485,
+     485
+    ],
+    "length_mm": [
+     7476.708191,
+     7476.708191
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 249,
+     "3": 239,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 249,
+     "3": 239,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     434,
+     434
+    ],
+    "edges": [
+     430,
+     430
+    ],
+    "length_mm": [
+     7485.218093,
+     7485.218093
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 232,
+     "3": 182,
+     "4": 18,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 232,
+     "3": 182,
+     "4": 18,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal054": {
+   "subject": "sub-Normal054",
+   "raw_zero_length_edges": 72,
+   "clipped_U": {
+    "nodes": 149355,
+    "edges": 149345,
+    "zero_length_edges": 72,
+    "dense_nodes_deg_ne2": 604
+   },
+   "contracted_C": 72,
+   "clipped_C": {
+    "nodes": 149283,
+    "edges": 149273,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 604
+   },
+   "raw": {
+    "nodes": [
+     604,
+     604
+    ],
+    "edges": [
+     594,
+     594
+    ],
+    "length_mm": [
+     9243.381405,
+     9243.381405
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.486477326574551e-14,
+    "degree_hist_U": {
+     "1": 313,
+     "3": 289,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 313,
+     "3": 289,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     535,
+     535
+    ],
+    "edges": [
+     527,
+     527
+    ],
+    "length_mm": [
+     9260.053268,
+     9260.053268
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.486477326574551e-14,
+    "degree_hist_U": {
+     "1": 291,
+     "3": 214,
+     "4": 29,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 291,
+     "3": 214,
+     "4": 29,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal055": {
+   "subject": "sub-Normal055",
+   "raw_zero_length_edges": 73,
+   "clipped_U": {
+    "nodes": 117193,
+    "edges": 117178,
+    "zero_length_edges": 73,
+    "dense_nodes_deg_ne2": 627
+   },
+   "contracted_C": 73,
+   "clipped_C": {
+    "nodes": 117120,
+    "edges": 117105,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 627
+   },
+   "raw": {
+    "nodes": [
+     627,
+     627
+    ],
+    "edges": [
+     612,
+     612
+    ],
+    "length_mm": [
+     7295.284723,
+     7295.284723
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0442802858320781e-13,
+    "degree_hist_U": {
+     "1": 330,
+     "3": 294,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 330,
+     "3": 294,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     519,
+     519
+    ],
+    "edges": [
+     510,
+     510
+    ],
+    "length_mm": [
+     7286.44602,
+     7286.44602
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0442802858320781e-13,
+    "degree_hist_U": {
+     "1": 284,
+     "3": 206,
+     "4": 28,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 284,
+     "3": 206,
+     "4": 28,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal056": {
+   "subject": "sub-Normal056",
+   "raw_zero_length_edges": 74,
+   "clipped_U": {
+    "nodes": 97527,
+    "edges": 97502,
+    "zero_length_edges": 74,
+    "dense_nodes_deg_ne2": 416
+   },
+   "contracted_C": 74,
+   "clipped_C": {
+    "nodes": 97453,
+    "edges": 97428,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 416
+   },
+   "raw": {
+    "nodes": [
+     416,
+     416
+    ],
+    "edges": [
+     391,
+     391
+    ],
+    "length_mm": [
+     6071.47384,
+     6071.47384
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 235,
+     "3": 179,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 235,
+     "3": 179,
+     "5": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     351,
+     351
+    ],
+    "edges": [
+     336,
+     336
+    ],
+    "length_mm": [
+     6065.287927,
+     6065.287927
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 200,
+     "3": 135,
+     "4": 13,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 200,
+     "3": 135,
+     "4": 13,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal057": {
+   "subject": "sub-Normal057",
+   "raw_zero_length_edges": 73,
+   "clipped_U": {
+    "nodes": 134892,
+    "edges": 134885,
+    "zero_length_edges": 73,
+    "dense_nodes_deg_ne2": 511
+   },
+   "contracted_C": 73,
+   "clipped_C": {
+    "nodes": 134819,
+    "edges": 134812,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 511
+   },
+   "raw": {
+    "nodes": [
+     511,
+     511
+    ],
+    "edges": [
+     504,
+     504
+    ],
+    "length_mm": [
+     8359.22887,
+     8359.22887
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 264,
+     "3": 244,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 264,
+     "3": 244,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     457,
+     457
+    ],
+    "edges": [
+     450,
+     450
+    ],
+    "length_mm": [
+     8360.174107,
+     8360.174107
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.209686451197087e-14,
+    "degree_hist_U": {
+     "1": 247,
+     "3": 187,
+     "4": 23
+    },
+    "degree_hist_C": {
+     "1": 247,
+     "3": 187,
+     "4": 23
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal058": {
+   "subject": "sub-Normal058",
+   "raw_zero_length_edges": 78,
+   "clipped_U": {
+    "nodes": 103586,
+    "edges": 103581,
+    "zero_length_edges": 78,
+    "dense_nodes_deg_ne2": 483
+   },
+   "contracted_C": 78,
+   "clipped_C": {
+    "nodes": 103508,
+    "edges": 103503,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 483
+   },
+   "raw": {
+    "nodes": [
+     483,
+     483
+    ],
+    "edges": [
+     478,
+     478
+    ],
+    "length_mm": [
+     6454.09979,
+     6454.09979
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 248,
+     "3": 232,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 248,
+     "3": 232,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     418,
+     418
+    ],
+    "edges": [
+     413,
+     413
+    ],
+    "length_mm": [
+     6465.867298,
+     6465.867298
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 228,
+     "3": 165,
+     "4": 22,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 228,
+     "3": 165,
+     "4": 22,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal059": {
+   "subject": "sub-Normal059",
+   "raw_zero_length_edges": 63,
+   "clipped_U": {
+    "nodes": 133930,
+    "edges": 133924,
+    "zero_length_edges": 63,
+    "dense_nodes_deg_ne2": 541
+   },
+   "contracted_C": 63,
+   "clipped_C": {
+    "nodes": 133867,
+    "edges": 133861,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 541
+   },
+   "raw": {
+    "nodes": [
+     541,
+     541
+    ],
+    "edges": [
+     535,
+     535
+    ],
+    "length_mm": [
+     8249.305488,
+     8249.305488
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987740536650358e-14,
+    "degree_hist_U": {
+     "1": 277,
+     "3": 263,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 277,
+     "3": 263,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     468,
+     468
+    ],
+    "edges": [
+     463,
+     463
+    ],
+    "length_mm": [
+     8255.555689,
+     8255.555689
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 8.987740536650358e-14,
+    "degree_hist_U": {
+     "1": 253,
+     "3": 189,
+     "4": 25,
+     "6": 1
+    },
+    "degree_hist_C": {
+     "1": 253,
+     "3": 189,
+     "4": 25,
+     "6": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal060": {
+   "subject": "sub-Normal060",
+   "raw_zero_length_edges": 61,
+   "clipped_U": {
+    "nodes": 109519,
+    "edges": 109509,
+    "zero_length_edges": 61,
+    "dense_nodes_deg_ne2": 463
+   },
+   "contracted_C": 61,
+   "clipped_C": {
+    "nodes": 109458,
+    "edges": 109448,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 463
+   },
+   "raw": {
+    "nodes": [
+     463,
+     463
+    ],
+    "edges": [
+     453,
+     453
+    ],
+    "length_mm": [
+     6740.995414,
+     6740.995414
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 242,
+     "3": 220,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 242,
+     "3": 220,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     404,
+     404
+    ],
+    "edges": [
+     397,
+     397
+    ],
+    "length_mm": [
+     6735.529882,
+     6735.529882
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 218,
+     "3": 169,
+     "4": 16,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 218,
+     "3": 169,
+     "4": 16,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal061": {
+   "subject": "sub-Normal061",
+   "raw_zero_length_edges": 21,
+   "clipped_U": {
+    "nodes": 88781,
+    "edges": 88776,
+    "zero_length_edges": 21,
+    "dense_nodes_deg_ne2": 399
+   },
+   "contracted_C": 21,
+   "clipped_C": {
+    "nodes": 88760,
+    "edges": 88755,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 399
+   },
+   "raw": {
+    "nodes": [
+     399,
+     399
+    ],
+    "edges": [
+     394,
+     394
+    ],
+    "length_mm": [
+     5585.61296,
+     5585.61296
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 205,
+     "3": 193,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 205,
+     "3": 193,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     356,
+     356
+    ],
+    "edges": [
+     351,
+     351
+    ],
+    "length_mm": [
+     5585.872016,
+     5585.872016
+    ],
+    "node_two_way_mm": 5.0242958677880804e-14,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 191,
+     "3": 149,
+     "4": 16
+    },
+    "degree_hist_C": {
+     "1": 191,
+     "3": 149,
+     "4": 16
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal062": {
+   "subject": "sub-Normal062",
+   "raw_zero_length_edges": 25,
+   "clipped_U": {
+    "nodes": 107155,
+    "edges": 107150,
+    "zero_length_edges": 25,
+    "dense_nodes_deg_ne2": 452
+   },
+   "contracted_C": 25,
+   "clipped_C": {
+    "nodes": 107130,
+    "edges": 107125,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 452
+   },
+   "raw": {
+    "nodes": [
+     452,
+     452
+    ],
+    "edges": [
+     447,
+     447
+    ],
+    "length_mm": [
+     6689.293145,
+     6689.293145
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 232,
+     "3": 218,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 232,
+     "3": 218,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     391,
+     391
+    ],
+    "edges": [
+     386,
+     386
+    ],
+    "length_mm": [
+     6690.099283,
+     6690.099283
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 211,
+     "3": 160,
+     "4": 19,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 211,
+     "3": 160,
+     "4": 19,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal064": {
+   "subject": "sub-Normal064",
+   "raw_zero_length_edges": 50,
+   "clipped_U": {
+    "nodes": 106355,
+    "edges": 106349,
+    "zero_length_edges": 50,
+    "dense_nodes_deg_ne2": 413
+   },
+   "contracted_C": 50,
+   "clipped_C": {
+    "nodes": 106305,
+    "edges": 106299,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 413
+   },
+   "raw": {
+    "nodes": [
+     413,
+     413
+    ],
+    "edges": [
+     407,
+     407
+    ],
+    "length_mm": [
+     6489.379143,
+     6489.379143
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 213,
+     "3": 199,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 213,
+     "3": 199,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     363,
+     363
+    ],
+    "edges": [
+     358,
+     358
+    ],
+    "length_mm": [
+     6499.728942,
+     6499.728942
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 197,
+     "3": 145,
+     "4": 21
+    },
+    "degree_hist_C": {
+     "1": 197,
+     "3": 145,
+     "4": 21
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal065": {
+   "subject": "sub-Normal065",
+   "raw_zero_length_edges": 34,
+   "clipped_U": {
+    "nodes": 101829,
+    "edges": 101815,
+    "zero_length_edges": 34,
+    "dense_nodes_deg_ne2": 462
+   },
+   "contracted_C": 34,
+   "clipped_C": {
+    "nodes": 101795,
+    "edges": 101781,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 462
+   },
+   "raw": {
+    "nodes": [
+     462,
+     462
+    ],
+    "edges": [
+     448,
+     448
+    ],
+    "length_mm": [
+     6333.168993,
+     6333.168993
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 245,
+     "3": 217
+    },
+    "degree_hist_C": {
+     "1": 245,
+     "3": 217
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     391,
+     391
+    ],
+    "edges": [
+     383,
+     383
+    ],
+    "length_mm": [
+     6338.010325,
+     6338.010325
+    ],
+    "node_two_way_mm": 1.5888218580782548e-14,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 216,
+     "3": 153,
+     "4": 19,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 216,
+     "3": 153,
+     "4": 19,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal067": {
+   "subject": "sub-Normal067",
+   "raw_zero_length_edges": 65,
+   "clipped_U": {
+    "nodes": 109711,
+    "edges": 109704,
+    "zero_length_edges": 65,
+    "dense_nodes_deg_ne2": 418
+   },
+   "contracted_C": 65,
+   "clipped_C": {
+    "nodes": 109646,
+    "edges": 109639,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 418
+   },
+   "raw": {
+    "nodes": [
+     418,
+     418
+    ],
+    "edges": [
+     411,
+     411
+    ],
+    "length_mm": [
+     6776.198382,
+     6776.198382
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0545038321407553e-13,
+    "degree_hist_U": {
+     "1": 216,
+     "3": 202
+    },
+    "degree_hist_C": {
+     "1": 216,
+     "3": 202
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     378,
+     378
+    ],
+    "edges": [
+     372,
+     372
+    ],
+    "length_mm": [
+     6784.583174,
+     6784.583174
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0545038321407553e-13,
+    "degree_hist_U": {
+     "1": 204,
+     "3": 157,
+     "4": 16,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 204,
+     "3": 157,
+     "4": 16,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal068": {
+   "subject": "sub-Normal068",
+   "raw_zero_length_edges": 73,
+   "clipped_U": {
+    "nodes": 109685,
+    "edges": 109673,
+    "zero_length_edges": 73,
+    "dense_nodes_deg_ne2": 522
+   },
+   "contracted_C": 73,
+   "clipped_C": {
+    "nodes": 109612,
+    "edges": 109600,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 522
+   },
+   "raw": {
+    "nodes": [
+     522,
+     522
+    ],
+    "edges": [
+     510,
+     510
+    ],
+    "length_mm": [
+     6836.881203,
+     6836.881203
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.127086697919487e-14,
+    "degree_hist_U": {
+     "1": 274,
+     "3": 246,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 274,
+     "3": 246,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     443,
+     443
+    ],
+    "edges": [
+     433,
+     433
+    ],
+    "length_mm": [
+     6830.18419,
+     6830.18419
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.127086697919487e-14,
+    "degree_hist_U": {
+     "1": 242,
+     "3": 181,
+     "4": 19,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 242,
+     "3": 181,
+     "4": 19,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal070": {
+   "subject": "sub-Normal070",
+   "raw_zero_length_edges": 46,
+   "clipped_U": {
+    "nodes": 129681,
+    "edges": 129675,
+    "zero_length_edges": 46,
+    "dense_nodes_deg_ne2": 496
+   },
+   "contracted_C": 46,
+   "clipped_C": {
+    "nodes": 129635,
+    "edges": 129629,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 496
+   },
+   "raw": {
+    "nodes": [
+     496,
+     496
+    ],
+    "edges": [
+     490,
+     490
+    ],
+    "length_mm": [
+     8005.426965,
+     8005.426965
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 255,
+     "3": 239,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 255,
+     "3": 239,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     429,
+     429
+    ],
+    "edges": [
+     423,
+     423
+    ],
+    "length_mm": [
+     8013.763918,
+     8013.763918
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 234,
+     "3": 169,
+     "4": 25,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 234,
+     "3": 169,
+     "4": 25,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal071": {
+   "subject": "sub-Normal071",
+   "raw_zero_length_edges": 39,
+   "clipped_U": {
+    "nodes": 102845,
+    "edges": 102839,
+    "zero_length_edges": 39,
+    "dense_nodes_deg_ne2": 424
+   },
+   "contracted_C": 39,
+   "clipped_C": {
+    "nodes": 102806,
+    "edges": 102800,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 424
+   },
+   "raw": {
+    "nodes": [
+     424,
+     424
+    ],
+    "edges": [
+     418,
+     418
+    ],
+    "length_mm": [
+     6344.738032,
+     6344.738032
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 219,
+     "3": 204,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 219,
+     "3": 204,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     371,
+     371
+    ],
+    "edges": [
+     365,
+     365
+    ],
+    "length_mm": [
+     6360.056846,
+     6360.056846
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 204,
+     "3": 145,
+     "4": 19,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 204,
+     "3": 145,
+     "4": 19,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal073": {
+   "subject": "sub-Normal073",
+   "raw_zero_length_edges": 51,
+   "clipped_U": {
+    "nodes": 88031,
+    "edges": 88026,
+    "zero_length_edges": 51,
+    "dense_nodes_deg_ne2": 398
+   },
+   "contracted_C": 51,
+   "clipped_C": {
+    "nodes": 87980,
+    "edges": 87975,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 398
+   },
+   "raw": {
+    "nodes": [
+     398,
+     398
+    ],
+    "edges": [
+     393,
+     393
+    ],
+    "length_mm": [
+     5546.460752,
+     5546.460752
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.788928253162695e-14,
+    "degree_hist_U": {
+     "1": 206,
+     "3": 189,
+     "4": 2,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 206,
+     "3": 189,
+     "4": 2,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     337,
+     337
+    ],
+    "edges": [
+     332,
+     332
+    ],
+    "length_mm": [
+     5549.158353,
+     5549.158353
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.788928253162695e-14,
+    "degree_hist_U": {
+     "1": 186,
+     "3": 128,
+     "4": 21,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 186,
+     "3": 128,
+     "4": 21,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal074": {
+   "subject": "sub-Normal074",
+   "raw_zero_length_edges": 69,
+   "clipped_U": {
+    "nodes": 132132,
+    "edges": 132125,
+    "zero_length_edges": 69,
+    "dense_nodes_deg_ne2": 575
+   },
+   "contracted_C": 69,
+   "clipped_C": {
+    "nodes": 132063,
+    "edges": 132056,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 575
+   },
+   "raw": {
+    "nodes": [
+     575,
+     575
+    ],
+    "edges": [
+     568,
+     568
+    ],
+    "length_mm": [
+     8155.671883,
+     8155.671883
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 297,
+     "3": 274,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 297,
+     "3": 274,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     479,
+     479
+    ],
+    "edges": [
+     472,
+     472
+    ],
+    "length_mm": [
+     8162.952912,
+     8162.952912
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 266,
+     "3": 178,
+     "4": 31,
+     "5": 4
+    },
+    "degree_hist_C": {
+     "1": 266,
+     "3": 178,
+     "4": 31,
+     "5": 4
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal075": {
+   "subject": "sub-Normal075",
+   "raw_zero_length_edges": 41,
+   "clipped_U": {
+    "nodes": 97408,
+    "edges": 97396,
+    "zero_length_edges": 41,
+    "dense_nodes_deg_ne2": 410
+   },
+   "contracted_C": 41,
+   "clipped_C": {
+    "nodes": 97367,
+    "edges": 97355,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 410
+   },
+   "raw": {
+    "nodes": [
+     410,
+     410
+    ],
+    "edges": [
+     398,
+     398
+    ],
+    "length_mm": [
+     6037.0889,
+     6037.0889
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 217,
+     "3": 193
+    },
+    "degree_hist_C": {
+     "1": 217,
+     "3": 193
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     347,
+     347
+    ],
+    "edges": [
+     339,
+     339
+    ],
+    "length_mm": [
+     6031.054517,
+     6031.054517
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.556067554929069e-14,
+    "degree_hist_U": {
+     "1": 189,
+     "3": 144,
+     "4": 13,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 189,
+     "3": 144,
+     "4": 13,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal076": {
+   "subject": "sub-Normal076",
+   "raw_zero_length_edges": 41,
+   "clipped_U": {
+    "nodes": 67492,
+    "edges": 67487,
+    "zero_length_edges": 41,
+    "dense_nodes_deg_ne2": 299
+   },
+   "contracted_C": 41,
+   "clipped_C": {
+    "nodes": 67451,
+    "edges": 67446,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 299
+   },
+   "raw": {
+    "nodes": [
+     299,
+     299
+    ],
+    "edges": [
+     294,
+     294
+    ],
+    "length_mm": [
+     4263.87188,
+     4263.87188
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 156,
+     "3": 140,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 156,
+     "3": 140,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     256,
+     256
+    ],
+    "edges": [
+     251,
+     251
+    ],
+    "length_mm": [
+     4256.89279,
+     4256.89279
+    ],
+    "node_two_way_mm": 7.105427357601002e-15,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 139,
+     "3": 105,
+     "4": 12
+    },
+    "degree_hist_C": {
+     "1": 139,
+     "3": 105,
+     "4": 12
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal077": {
+   "subject": "sub-Normal077",
+   "raw_zero_length_edges": 14,
+   "clipped_U": {
+    "nodes": 112580,
+    "edges": 112575,
+    "zero_length_edges": 14,
+    "dense_nodes_deg_ne2": 390
+   },
+   "contracted_C": 14,
+   "clipped_C": {
+    "nodes": 112566,
+    "edges": 112561,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 390
+   },
+   "raw": {
+    "nodes": [
+     390,
+     390
+    ],
+    "edges": [
+     385,
+     385
+    ],
+    "length_mm": [
+     6865.319363,
+     6865.319363
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 200,
+     "3": 190
+    },
+    "degree_hist_C": {
+     "1": 200,
+     "3": 190
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     346,
+     346
+    ],
+    "edges": [
+     341,
+     341
+    ],
+    "length_mm": [
+     6875.105501,
+     6875.105501
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 186,
+     "3": 145,
+     "4": 14,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 186,
+     "3": 145,
+     "4": 14,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal079": {
+   "subject": "sub-Normal079",
+   "raw_zero_length_edges": 49,
+   "clipped_U": {
+    "nodes": 99091,
+    "edges": 99087,
+    "zero_length_edges": 49,
+    "dense_nodes_deg_ne2": 379
+   },
+   "contracted_C": 49,
+   "clipped_C": {
+    "nodes": 99042,
+    "edges": 99038,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 379
+   },
+   "raw": {
+    "nodes": [
+     379,
+     379
+    ],
+    "edges": [
+     375,
+     375
+    ],
+    "length_mm": [
+     6108.564518,
+     6108.564518
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 196,
+     "3": 179,
+     "4": 3,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 196,
+     "3": 179,
+     "4": 3,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     340,
+     340
+    ],
+    "edges": [
+     336,
+     336
+    ],
+    "length_mm": [
+     6124.428845,
+     6124.428845
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 187,
+     "3": 130,
+     "4": 20,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 187,
+     "3": 130,
+     "4": 20,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal080": {
+   "subject": "sub-Normal080",
+   "raw_zero_length_edges": 9,
+   "clipped_U": {
+    "nodes": 99253,
+    "edges": 99247,
+    "zero_length_edges": 9,
+    "dense_nodes_deg_ne2": 372
+   },
+   "contracted_C": 9,
+   "clipped_C": {
+    "nodes": 99244,
+    "edges": 99238,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 372
+   },
+   "raw": {
+    "nodes": [
+     372,
+     372
+    ],
+    "edges": [
+     366,
+     366
+    ],
+    "length_mm": [
+     6122.447493,
+     6122.447493
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 193,
+     "3": 178,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 193,
+     "3": 178,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     324,
+     324
+    ],
+    "edges": [
+     318,
+     318
+    ],
+    "length_mm": [
+     6139.47532,
+     6139.47532
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 181,
+     "3": 120,
+     "4": 20,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 181,
+     "3": 120,
+     "4": 20,
+     "5": 3
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal081": {
+   "subject": "sub-Normal081",
+   "raw_zero_length_edges": 82,
+   "clipped_U": {
+    "nodes": 108929,
+    "edges": 108917,
+    "zero_length_edges": 82,
+    "dense_nodes_deg_ne2": 433
+   },
+   "contracted_C": 82,
+   "clipped_C": {
+    "nodes": 108847,
+    "edges": 108835,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 433
+   },
+   "raw": {
+    "nodes": [
+     433,
+     433
+    ],
+    "edges": [
+     421,
+     421
+    ],
+    "length_mm": [
+     6734.040278,
+     6734.040278
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 230,
+     "3": 200,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 230,
+     "3": 200,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     378,
+     378
+    ],
+    "edges": [
+     368,
+     368
+    ],
+    "length_mm": [
+     6719.950623,
+     6719.950623
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 206,
+     "3": 158,
+     "4": 14
+    },
+    "degree_hist_C": {
+     "1": 206,
+     "3": 158,
+     "4": 14
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal082": {
+   "subject": "sub-Normal082",
+   "raw_zero_length_edges": 68,
+   "clipped_U": {
+    "nodes": 137988,
+    "edges": 137981,
+    "zero_length_edges": 68,
+    "dense_nodes_deg_ne2": 482
+   },
+   "contracted_C": 68,
+   "clipped_C": {
+    "nodes": 137920,
+    "edges": 137913,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 482
+   },
+   "raw": {
+    "nodes": [
+     482,
+     482
+    ],
+    "edges": [
+     475,
+     475
+    ],
+    "length_mm": [
+     8368.227547,
+     8368.227547
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 249,
+     "3": 231,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 249,
+     "3": 231,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     430,
+     430
+    ],
+    "edges": [
+     424,
+     424
+    ],
+    "length_mm": [
+     8383.299342,
+     8383.299342
+    ],
+    "node_two_way_mm": 7.105427357601002e-15,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 236,
+     "3": 165,
+     "4": 28,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 236,
+     "3": 165,
+     "4": 28,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal083": {
+   "subject": "sub-Normal083",
+   "raw_zero_length_edges": 32,
+   "clipped_U": {
+    "nodes": 95252,
+    "edges": 95247,
+    "zero_length_edges": 32,
+    "dense_nodes_deg_ne2": 356
+   },
+   "contracted_C": 32,
+   "clipped_C": {
+    "nodes": 95220,
+    "edges": 95215,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 356
+   },
+   "raw": {
+    "nodes": [
+     356,
+     356
+    ],
+    "edges": [
+     351,
+     351
+    ],
+    "length_mm": [
+     5832.821026,
+     5832.821026
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 184,
+     "3": 170,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 184,
+     "3": 170,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     309,
+     309
+    ],
+    "edges": [
+     304,
+     304
+    ],
+    "length_mm": [
+     5829.565687,
+     5829.565687
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 169,
+     "3": 122,
+     "4": 17,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 169,
+     "3": 122,
+     "4": 17,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal085": {
+   "subject": "sub-Normal085",
+   "raw_zero_length_edges": 35,
+   "clipped_U": {
+    "nodes": 105770,
+    "edges": 105756,
+    "zero_length_edges": 35,
+    "dense_nodes_deg_ne2": 382
+   },
+   "contracted_C": 35,
+   "clipped_C": {
+    "nodes": 105735,
+    "edges": 105721,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 382
+   },
+   "raw": {
+    "nodes": [
+     382,
+     382
+    ],
+    "edges": [
+     368,
+     368
+    ],
+    "length_mm": [
+     6500.095969,
+     6500.095969
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 205,
+     "3": 177
+    },
+    "degree_hist_C": {
+     "1": 205,
+     "3": 177
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     324,
+     324
+    ],
+    "edges": [
+     316,
+     316
+    ],
+    "length_mm": [
+     6511.562166,
+     6511.562166
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 180,
+     "3": 124,
+     "4": 20
+    },
+    "degree_hist_C": {
+     "1": 180,
+     "3": 124,
+     "4": 20
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal086": {
+   "subject": "sub-Normal086",
+   "raw_zero_length_edges": 21,
+   "clipped_U": {
+    "nodes": 103806,
+    "edges": 103802,
+    "zero_length_edges": 21,
+    "dense_nodes_deg_ne2": 404
+   },
+   "contracted_C": 21,
+   "clipped_C": {
+    "nodes": 103785,
+    "edges": 103781,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 404
+   },
+   "raw": {
+    "nodes": [
+     404,
+     404
+    ],
+    "edges": [
+     400,
+     400
+    ],
+    "length_mm": [
+     6401.650773,
+     6401.650773
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 206,
+     "3": 198
+    },
+    "degree_hist_C": {
+     "1": 206,
+     "3": 198
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     354,
+     354
+    ],
+    "edges": [
+     350,
+     350
+    ],
+    "length_mm": [
+     6411.308656,
+     6411.308656
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 191,
+     "3": 145,
+     "4": 16,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 191,
+     "3": 145,
+     "4": 16,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal087": {
+   "subject": "sub-Normal087",
+   "raw_zero_length_edges": 23,
+   "clipped_U": {
+    "nodes": 104300,
+    "edges": 104291,
+    "zero_length_edges": 23,
+    "dense_nodes_deg_ne2": 450
+   },
+   "contracted_C": 23,
+   "clipped_C": {
+    "nodes": 104277,
+    "edges": 104268,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 450
+   },
+   "raw": {
+    "nodes": [
+     450,
+     450
+    ],
+    "edges": [
+     441,
+     441
+    ],
+    "length_mm": [
+     6483.463094,
+     6483.463094
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 235,
+     "3": 214,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 235,
+     "3": 214,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     389,
+     389
+    ],
+    "edges": [
+     381,
+     381
+    ],
+    "length_mm": [
+     6497.096379,
+     6497.096379
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 216,
+     "3": 150,
+     "4": 19,
+     "5": 4
+    },
+    "degree_hist_C": {
+     "1": 216,
+     "3": 150,
+     "4": 19,
+     "5": 4
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal088": {
+   "subject": "sub-Normal088",
+   "raw_zero_length_edges": 9,
+   "clipped_U": {
+    "nodes": 90461,
+    "edges": 90456,
+    "zero_length_edges": 9,
+    "dense_nodes_deg_ne2": 332
+   },
+   "contracted_C": 9,
+   "clipped_C": {
+    "nodes": 90452,
+    "edges": 90447,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 332
+   },
+   "raw": {
+    "nodes": [
+     332,
+     332
+    ],
+    "edges": [
+     327,
+     327
+    ],
+    "length_mm": [
+     5622.544695,
+     5622.544695
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 172,
+     "3": 159,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 172,
+     "3": 159,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     303,
+     303
+    ],
+    "edges": [
+     298,
+     298
+    ],
+    "length_mm": [
+     5629.727854,
+     5629.727854
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.533911106286719e-14,
+    "degree_hist_U": {
+     "1": 164,
+     "3": 126,
+     "4": 11,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 164,
+     "3": 126,
+     "4": 11,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal089": {
+   "subject": "sub-Normal089",
+   "raw_zero_length_edges": 41,
+   "clipped_U": {
+    "nodes": 105961,
+    "edges": 105955,
+    "zero_length_edges": 41,
+    "dense_nodes_deg_ne2": 372
+   },
+   "contracted_C": 41,
+   "clipped_C": {
+    "nodes": 105920,
+    "edges": 105914,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 372
+   },
+   "raw": {
+    "nodes": [
+     372,
+     372
+    ],
+    "edges": [
+     366,
+     366
+    ],
+    "length_mm": [
+     6563.99443,
+     6563.99443
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 193,
+     "3": 177,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 193,
+     "3": 177,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     334,
+     334
+    ],
+    "edges": [
+     328,
+     328
+    ],
+    "length_mm": [
+     6564.327362,
+     6564.327362
+    ],
+    "node_two_way_mm": 3.1776437161565096e-14,
+    "curve_two_way_mm": 9.532931148469529e-14,
+    "degree_hist_U": {
+     "1": 180,
+     "3": 140,
+     "4": 14
+    },
+    "degree_hist_C": {
+     "1": 180,
+     "3": 140,
+     "4": 14
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal090": {
+   "subject": "sub-Normal090",
+   "raw_zero_length_edges": 45,
+   "clipped_U": {
+    "nodes": 95816,
+    "edges": 95810,
+    "zero_length_edges": 45,
+    "dense_nodes_deg_ne2": 413
+   },
+   "contracted_C": 45,
+   "clipped_C": {
+    "nodes": 95771,
+    "edges": 95765,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 413
+   },
+   "raw": {
+    "nodes": [
+     413,
+     413
+    ],
+    "edges": [
+     407,
+     407
+    ],
+    "length_mm": [
+     6009.571239,
+     6009.571239
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 213,
+     "3": 199,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 213,
+     "3": 199,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     370,
+     370
+    ],
+    "edges": [
+     364,
+     364
+    ],
+    "length_mm": [
+     6010.783445,
+     6010.783445
+    ],
+    "node_two_way_mm": 3.1776437161565096e-14,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 197,
+     "3": 161,
+     "4": 12
+    },
+    "degree_hist_C": {
+     "1": 197,
+     "3": 161,
+     "4": 12
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal091": {
+   "subject": "sub-Normal091",
+   "raw_zero_length_edges": 16,
+   "clipped_U": {
+    "nodes": 77374,
+    "edges": 77370,
+    "zero_length_edges": 16,
+    "dense_nodes_deg_ne2": 303
+   },
+   "contracted_C": 16,
+   "clipped_C": {
+    "nodes": 77358,
+    "edges": 77354,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 303
+   },
+   "raw": {
+    "nodes": [
+     303,
+     303
+    ],
+    "edges": [
+     299,
+     299
+    ],
+    "length_mm": [
+     4821.652452,
+     4821.652452
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.72664178716253e-14,
+    "degree_hist_U": {
+     "1": 156,
+     "3": 146,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 156,
+     "3": 146,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     258,
+     258
+    ],
+    "edges": [
+     254,
+     254
+    ],
+    "length_mm": [
+     4821.402505,
+     4821.402505
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.72664178716253e-14,
+    "degree_hist_U": {
+     "1": 139,
+     "3": 108,
+     "4": 10,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 139,
+     "3": 108,
+     "4": 10,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal092": {
+   "subject": "sub-Normal092",
+   "raw_zero_length_edges": 13,
+   "clipped_U": {
+    "nodes": 91326,
+    "edges": 91319,
+    "zero_length_edges": 13,
+    "dense_nodes_deg_ne2": 350
+   },
+   "contracted_C": 13,
+   "clipped_C": {
+    "nodes": 91313,
+    "edges": 91306,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 350
+   },
+   "raw": {
+    "nodes": [
+     350,
+     350
+    ],
+    "edges": [
+     343,
+     343
+    ],
+    "length_mm": [
+     5652.928381,
+     5652.928381
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 183,
+     "3": 165,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 183,
+     "3": 165,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     304,
+     304
+    ],
+    "edges": [
+     298,
+     298
+    ],
+    "length_mm": [
+     5651.880425,
+     5651.880425
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 164,
+     "3": 128,
+     "4": 12
+    },
+    "degree_hist_C": {
+     "1": 164,
+     "3": 128,
+     "4": 12
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal093": {
+   "subject": "sub-Normal093",
+   "raw_zero_length_edges": 53,
+   "clipped_U": {
+    "nodes": 113517,
+    "edges": 113511,
+    "zero_length_edges": 53,
+    "dense_nodes_deg_ne2": 439
+   },
+   "contracted_C": 53,
+   "clipped_C": {
+    "nodes": 113464,
+    "edges": 113458,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 439
+   },
+   "raw": {
+    "nodes": [
+     439,
+     439
+    ],
+    "edges": [
+     433,
+     433
+    ],
+    "length_mm": [
+     6997.90228,
+     6997.90228
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 226,
+     "3": 212,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 226,
+     "3": 212,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     390,
+     390
+    ],
+    "edges": [
+     384,
+     384
+    ],
+    "length_mm": [
+     7001.770274,
+     7001.770274
+    ],
+    "node_two_way_mm": 3.552713678800501e-15,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 211,
+     "3": 160,
+     "4": 18,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 211,
+     "3": 160,
+     "4": 18,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal094": {
+   "subject": "sub-Normal094",
+   "raw_zero_length_edges": 16,
+   "clipped_U": {
+    "nodes": 127696,
+    "edges": 127691,
+    "zero_length_edges": 16,
+    "dense_nodes_deg_ne2": 490
+   },
+   "contracted_C": 16,
+   "clipped_C": {
+    "nodes": 127680,
+    "edges": 127675,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 490
+   },
+   "raw": {
+    "nodes": [
+     490,
+     490
+    ],
+    "edges": [
+     485,
+     485
+    ],
+    "length_mm": [
+     7964.741777,
+     7964.741777
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 251,
+     "3": 237,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 251,
+     "3": 237,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     433,
+     433
+    ],
+    "edges": [
+     428,
+     428
+    ],
+    "length_mm": [
+     7988.320986,
+     7988.320986
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 238,
+     "3": 164,
+     "4": 29,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 238,
+     "3": 164,
+     "4": 29,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal095": {
+   "subject": "sub-Normal095",
+   "raw_zero_length_edges": 49,
+   "clipped_U": {
+    "nodes": 118159,
+    "edges": 118145,
+    "zero_length_edges": 49,
+    "dense_nodes_deg_ne2": 501
+   },
+   "contracted_C": 49,
+   "clipped_C": {
+    "nodes": 118110,
+    "edges": 118096,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 501
+   },
+   "raw": {
+    "nodes": [
+     501,
+     501
+    ],
+    "edges": [
+     487,
+     487
+    ],
+    "length_mm": [
+     7477.064538,
+     7477.064538
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 265,
+     "3": 235,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 265,
+     "3": 235,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     426,
+     426
+    ],
+    "edges": [
+     418,
+     418
+    ],
+    "length_mm": [
+     7486.382491,
+     7486.382491
+    ],
+    "node_two_way_mm": 1.4210854715202004e-14,
+    "curve_two_way_mm": 9.237055564881302e-14,
+    "degree_hist_U": {
+     "1": 234,
+     "3": 168,
+     "4": 22,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 234,
+     "3": 168,
+     "4": 22,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal096": {
+   "subject": "sub-Normal096",
+   "raw_zero_length_edges": 20,
+   "clipped_U": {
+    "nodes": 86213,
+    "edges": 86195,
+    "zero_length_edges": 20,
+    "dense_nodes_deg_ne2": 327
+   },
+   "contracted_C": 20,
+   "clipped_C": {
+    "nodes": 86193,
+    "edges": 86175,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 327
+   },
+   "raw": {
+    "nodes": [
+     327,
+     327
+    ],
+    "edges": [
+     309,
+     309
+    ],
+    "length_mm": [
+     5341.216784,
+     5341.216784
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 182,
+     "3": 144,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 182,
+     "3": 144,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     278,
+     278
+    ],
+    "edges": [
+     267,
+     267
+    ],
+    "length_mm": [
+     5336.555796,
+     5336.555796
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.987733679556355e-14,
+    "degree_hist_U": {
+     "1": 156,
+     "3": 111,
+     "4": 10,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 156,
+     "3": 111,
+     "4": 10,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal097": {
+   "subject": "sub-Normal097",
+   "raw_zero_length_edges": 19,
+   "clipped_U": {
+    "nodes": 67306,
+    "edges": 67300,
+    "zero_length_edges": 19,
+    "dense_nodes_deg_ne2": 302
+   },
+   "contracted_C": 19,
+   "clipped_C": {
+    "nodes": 67287,
+    "edges": 67281,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 302
+   },
+   "raw": {
+    "nodes": [
+     302,
+     302
+    ],
+    "edges": [
+     296,
+     296
+    ],
+    "length_mm": [
+     4215.367606,
+     4215.367606
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 157,
+     "3": 145
+    },
+    "degree_hist_C": {
+     "1": 157,
+     "3": 145
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     263,
+     263
+    ],
+    "edges": [
+     257,
+     257
+    ],
+    "length_mm": [
+     4212.596262,
+     4212.596262
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 142,
+     "3": 112,
+     "4": 9
+    },
+    "degree_hist_C": {
+     "1": 142,
+     "3": 112,
+     "4": 9
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal099": {
+   "subject": "sub-Normal099",
+   "raw_zero_length_edges": 70,
+   "clipped_U": {
+    "nodes": 64017,
+    "edges": 64011,
+    "zero_length_edges": 70,
+    "dense_nodes_deg_ne2": 290
+   },
+   "contracted_C": 70,
+   "clipped_C": {
+    "nodes": 63947,
+    "edges": 63941,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 290
+   },
+   "raw": {
+    "nodes": [
+     290,
+     290
+    ],
+    "edges": [
+     284,
+     284
+    ],
+    "length_mm": [
+     4048.2307,
+     4048.2307
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.944109290391274e-14,
+    "degree_hist_U": {
+     "1": 151,
+     "3": 139
+    },
+    "degree_hist_C": {
+     "1": 151,
+     "3": 139
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     258,
+     258
+    ],
+    "edges": [
+     253,
+     253
+    ],
+    "length_mm": [
+     4043.937356,
+     4043.937356
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.944109290391274e-14,
+    "degree_hist_U": {
+     "1": 138,
+     "3": 112,
+     "4": 8
+    },
+    "degree_hist_C": {
+     "1": 138,
+     "3": 112,
+     "4": 8
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal100": {
+   "subject": "sub-Normal100",
+   "raw_zero_length_edges": 108,
+   "clipped_U": {
+    "nodes": 120177,
+    "edges": 120160,
+    "zero_length_edges": 108,
+    "dense_nodes_deg_ne2": 623
+   },
+   "contracted_C": 108,
+   "clipped_C": {
+    "nodes": 120069,
+    "edges": 120052,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 623
+   },
+   "raw": {
+    "nodes": [
+     623,
+     623
+    ],
+    "edges": [
+     606,
+     606
+    ],
+    "length_mm": [
+     7625.950257,
+     7625.950257
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.426414608115578e-14,
+    "degree_hist_U": {
+     "1": 330,
+     "3": 290,
+     "4": 3
+    },
+    "degree_hist_C": {
+     "1": 330,
+     "3": 290,
+     "4": 3
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     513,
+     513
+    ],
+    "edges": [
+     500,
+     500
+    ],
+    "length_mm": [
+     7621.702025,
+     7621.702025
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.426414608115578e-14,
+    "degree_hist_U": {
+     "1": 286,
+     "3": 196,
+     "4": 29,
+     "5": 2
+    },
+    "degree_hist_C": {
+     "1": 286,
+     "3": 196,
+     "4": 29,
+     "5": 2
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal102": {
+   "subject": "sub-Normal102",
+   "raw_zero_length_edges": 26,
+   "clipped_U": {
+    "nodes": 83977,
+    "edges": 83958,
+    "zero_length_edges": 26,
+    "dense_nodes_deg_ne2": 303
+   },
+   "contracted_C": 26,
+   "clipped_C": {
+    "nodes": 83951,
+    "edges": 83932,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 303
+   },
+   "raw": {
+    "nodes": [
+     303,
+     303
+    ],
+    "edges": [
+     284,
+     284
+    ],
+    "length_mm": [
+     5211.962665,
+     5211.962665
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 171,
+     "3": 131,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 171,
+     "3": 131,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     261,
+     261
+    ],
+    "edges": [
+     250,
+     250
+    ],
+    "length_mm": [
+     5211.401431,
+     5211.401431
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 9.099386826154683e-14,
+    "degree_hist_U": {
+     "1": 147,
+     "3": 103,
+     "4": 11
+    },
+    "degree_hist_C": {
+     "1": 147,
+     "3": 103,
+     "4": 11
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal104": {
+   "subject": "sub-Normal104",
+   "raw_zero_length_edges": 15,
+   "clipped_U": {
+    "nodes": 64501,
+    "edges": 64494,
+    "zero_length_edges": 15,
+    "dense_nodes_deg_ne2": 260
+   },
+   "contracted_C": 15,
+   "clipped_C": {
+    "nodes": 64486,
+    "edges": 64479,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 260
+   },
+   "raw": {
+    "nodes": [
+     260,
+     260
+    ],
+    "edges": [
+     253,
+     253
+    ],
+    "length_mm": [
+     4056.328985,
+     4056.328985
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.24668686094292e-14,
+    "degree_hist_U": {
+     "1": 138,
+     "3": 120,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 138,
+     "3": 120,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     226,
+     226
+    ],
+    "edges": [
+     219,
+     219
+    ],
+    "length_mm": [
+     4042.15869,
+     4042.15869
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 1.0442802858320781e-13,
+    "degree_hist_U": {
+     "1": 123,
+     "3": 97,
+     "4": 6
+    },
+    "degree_hist_C": {
+     "1": 123,
+     "3": 97,
+     "4": 6
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal105": {
+   "subject": "sub-Normal105",
+   "raw_zero_length_edges": 30,
+   "clipped_U": {
+    "nodes": 85290,
+    "edges": 85282,
+    "zero_length_edges": 30,
+    "dense_nodes_deg_ne2": 356
+   },
+   "contracted_C": 30,
+   "clipped_C": {
+    "nodes": 85260,
+    "edges": 85252,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 356
+   },
+   "raw": {
+    "nodes": [
+     356,
+     356
+    ],
+    "edges": [
+     348,
+     348
+    ],
+    "length_mm": [
+     5364.050871,
+     5364.050871
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.652779469160725e-14,
+    "degree_hist_U": {
+     "1": 187,
+     "3": 167,
+     "4": 2
+    },
+    "degree_hist_C": {
+     "1": 187,
+     "3": 167,
+     "4": 2
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     309,
+     309
+    ],
+    "edges": [
+     303,
+     303
+    ],
+    "length_mm": [
+     5364.329167,
+     5364.329167
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 7.652779469160725e-14,
+    "degree_hist_U": {
+     "1": 169,
+     "3": 123,
+     "4": 17
+    },
+    "degree_hist_C": {
+     "1": 169,
+     "3": 123,
+     "4": 17
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal106": {
+   "subject": "sub-Normal106",
+   "raw_zero_length_edges": 29,
+   "clipped_U": {
+    "nodes": 78313,
+    "edges": 78308,
+    "zero_length_edges": 29,
+    "dense_nodes_deg_ne2": 293
+   },
+   "contracted_C": 29,
+   "clipped_C": {
+    "nodes": 78284,
+    "edges": 78279,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 293
+   },
+   "raw": {
+    "nodes": [
+     293,
+     293
+    ],
+    "edges": [
+     288,
+     288
+    ],
+    "length_mm": [
+     4929.58819,
+     4929.58819
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 152,
+     "3": 140,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 152,
+     "3": 140,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     266,
+     266
+    ],
+    "edges": [
+     261,
+     261
+    ],
+    "length_mm": [
+     4943.98244,
+     4943.98244
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.526512829121202e-14,
+    "degree_hist_U": {
+     "1": 145,
+     "3": 108,
+     "4": 12,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 145,
+     "3": 108,
+     "4": 12,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal107": {
+   "subject": "sub-Normal107",
+   "raw_zero_length_edges": 25,
+   "clipped_U": {
+    "nodes": 74704,
+    "edges": 74700,
+    "zero_length_edges": 25,
+    "dense_nodes_deg_ne2": 279
+   },
+   "contracted_C": 25,
+   "clipped_C": {
+    "nodes": 74679,
+    "edges": 74675,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 279
+   },
+   "raw": {
+    "nodes": [
+     279,
+     279
+    ],
+    "edges": [
+     275,
+     275
+    ],
+    "length_mm": [
+     4621.99568,
+     4621.99568
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 144,
+     "3": 134,
+     "4": 1
+    },
+    "degree_hist_C": {
+     "1": 144,
+     "3": 134,
+     "4": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     245,
+     245
+    ],
+    "edges": [
+     241,
+     241
+    ],
+    "length_mm": [
+     4630.73763,
+     4630.73763
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.644125458514252e-14,
+    "degree_hist_U": {
+     "1": 134,
+     "3": 97,
+     "4": 13,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 134,
+     "3": 97,
+     "4": 13,
+     "5": 1
+    },
+    "equal": true
+   }
+  },
+  "sub-Normal108": {
+   "subject": "sub-Normal108",
+   "raw_zero_length_edges": 87,
+   "clipped_U": {
+    "nodes": 102714,
+    "edges": 102708,
+    "zero_length_edges": 87,
+    "dense_nodes_deg_ne2": 524
+   },
+   "contracted_C": 87,
+   "clipped_C": {
+    "nodes": 102627,
+    "edges": 102621,
+    "zero_length_edges": 0,
+    "dense_nodes_deg_ne2": 524
+   },
+   "raw": {
+    "nodes": [
+     524,
+     524
+    ],
+    "edges": [
+     518,
+     518
+    ],
+    "length_mm": [
+     6583.241563,
+     6583.241563
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 271,
+     "3": 248,
+     "4": 4,
+     "5": 1
+    },
+    "degree_hist_C": {
+     "1": 271,
+     "3": 248,
+     "4": 4,
+     "5": 1
+    },
+    "equal": true
+   },
+   "gt_2mm": {
+    "nodes": [
+     451,
+     451
+    ],
+    "edges": [
+     445,
+     445
+    ],
+    "length_mm": [
+     6592.426405,
+     6592.426405
+    ],
+    "node_two_way_mm": 0.0,
+    "curve_two_way_mm": 8.673279421411239e-14,
+    "degree_hist_U": {
+     "1": 245,
+     "3": 182,
+     "4": 21,
+     "5": 3
+    },
+    "degree_hist_C": {
+     "1": 245,
+     "3": 182,
+     "4": 21,
+     "5": 3
+    },
+    "equal": true
+   }
+  }
+ }
+}
