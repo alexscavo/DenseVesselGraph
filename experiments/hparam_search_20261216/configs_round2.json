@@ -1,0 +1,82 @@
+{
+ "seed": 261216,
+ "n": 4,
+ "locked": {
+  "lr1": 0.001,
+  "weight_decay": 0.0001,
+  "lr2": 0.0003,
+  "node_weight": 1.0,
+  "centreline_pos_weight": 5.0,
+  "sigma_radius_scale": 0.5
+ },
+ "choices": {
+  "node_weight": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "centreline_pos_weight": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "sigma_radius_scale": [
+   0.25,
+   0.5,
+   0.75
+  ]
+ },
+ "log_ranges": {
+  "lr1": [
+   0.0003,
+   0.003
+  ],
+  "weight_decay": [
+   1e-05,
+   0.01
+  ],
+  "lr2": [
+   0.0001,
+   0.001
+  ]
+ },
+ "configs": [
+  {
+   "id": 0,
+   "lr1": 0.001,
+   "weight_decay": 0.0001,
+   "lr2": 0.0003,
+   "node_weight": 1.0,
+   "centreline_pos_weight": 5.0,
+   "sigma_radius_scale": 0.5
+  },
+  {
+   "id": 1,
+   "lr1": 0.000726,
+   "weight_decay": 0.000309,
+   "lr2": 0.000509,
+   "node_weight": 1.0,
+   "centreline_pos_weight": 10.0,
+   "sigma_radius_scale": 0.25
+  },
+  {
+   "id": 5,
+   "lr1": 0.000306,
+   "weight_decay": 3.71e-05,
+   "lr2": 0.000168,
+   "node_weight": 2.0,
+   "centreline_pos_weight": 5.0,
+   "sigma_radius_scale": 0.25
+  },
+  {
+   "id": 14,
+   "lr1": 0.0001,
+   "weight_decay": 3.71e-05,
+   "lr2": 0.000168,
+   "node_weight": 2.0,
+   "centreline_pos_weight": 5.0,
+   "sigma_radius_scale": 0.25
+  }
+ ],
+ "note": "round 2 (20 Dec 2026): ids 0, 1, 5 of round 1 at 2x length; id 14 = id 5 with stage-1 lr 1e-4 at 1x"
+}

@@ -30,6 +30,10 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 SCRATCH = Path(os.environ.get('SCRATCH', '/tmp'))
 O = SCRATCH / 'experiments/gnbm/dense_graph_20261030'
 DEC = SCRATCH / 'experiments/gnbm/hparam_search_20261216/decode'
+DS = Path('/lustre/fsn1/projects/rech/vnc/upz25mj/datasets')
+# Audit fixes adopted by the user for the search and every later run (18 Dec 2026; docs/research/audit_fixes_20261216.md):
+# #14 jittered GT candidates clamped to the patch (both stages), #5 exact path ends (stage 2; decoder follows final.json).
+FIXES1, FIXES2 = ['--clamp-jitter'], ['--clamp-jitter', '--exact-path-ends']
 LOCKED = dict(lr1=1e-3, weight_decay=1e-4, lr2=3e-4, node_weight=1.0, centreline_pos_weight=5.0, sigma_radius_scale=0.5)
 CHOICES = dict(node_weight=(1.0, 2.0, 4.0), centreline_pos_weight=(2.0, 5.0, 10.0), sigma_radius_scale=(0.25, 0.5, 0.75))
 LOG_RANGES = dict(lr1=(3e-4, 3e-3), weight_decay=(1e-5, 1e-2), lr2=(1e-4, 1e-3))
@@ -44,6 +48,12 @@ def entries():
                                node_grid=list(T1E.NODE_GRID), edge_grid=list(T1E.EDGE_GRID), val=None),
         'PARSE-t2pilot': dict(decode_entry='PARSE-simp2', source=T2P.SRC, decode_extra=[],
                               node_grid=[0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5], edge_grid=list(M.EDGE_GRID), val=sorted(T2P.VAL)),
+        # 18 Dec 2026 (user): the search runs on TubeTK + PARSE. Source root, normalisation (TubeTK: nonzero MAD) and
+        # validation patients (all of the entry's validation split: TubeTK 14, PARSE 23) come from each entry's cache.
+        'TubeTK-iso0513': dict(decode_entry='TubeTK-iso0513', source=DS / 'TubeTK_iso0513_20261216/sources_iso0513', decode_extra=[],
+                               node_grid=[0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5], edge_grid=list(M.EDGE_GRID), val=None),
+        'PARSE-search57': dict(decode_entry='PARSE-search57', source=DS / 'PARSE2022_dvg_20261123/search57_20261218/sources', decode_extra=[],
+                               node_grid=[0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5], edge_grid=list(M.EDGE_GRID), val=None),
     }
 
 
@@ -65,9 +75,12 @@ def sample(n, seed, out):
         print(c)
 
 
-def tasks(configs, ents, tag, out):
-    cfgs = json.loads(Path(configs).read_text())['configs']
+def tasks(configs, ents, tag, out, length=1, save_every=0, only=None):
+    """length (20 Dec 2026, round 2): multiplies both stages' updates and evaluation intervals; save_every adds
+    --save-every N to both stages; only = configuration ids to keep. Defaults = round 1."""
+    cfgs = [c for c in json.loads(Path(configs).read_text())['configs'] if only is None or c['id'] in only]
     E = entries()
+    keep = ['--save-every', str(save_every)] if save_every else []
     rows = []
     for e in ents:
         assert e in E, f'unknown entry {e}; add it to ENTRIES'
@@ -78,9 +91,9 @@ def tasks(configs, ents, tag, out):
             rows.append(dict(
                 index=len(rows), config=c['id'], entry=e, s1=s1, s2=s2, decode_dir=str(DEC / tag / e / f'hp{c["id"]:02d}'),
                 stage1=['--backbone', 'unet_wide', '--batch', '8', '--lr', str(c['lr1']), '--warmup-gt', '2000', '--sigma', '1.5', '--nms', '3',
-                        '--seed', '364505', '--updates', '60000', '--eval-every', '10000', '--run-name', s1] + shared,
-                stage2=['--updates', '7500', '--warmup-gt', '0', '--lr', str(c['lr2']), '--eval-every', '1500', '--run-name', s2,
-                        '--radius-controls', '6', '--radius-weight', '1.0'] + shared,
+                        '--seed', '364505', '--updates', str(60000 * length), '--eval-every', str(10000 * length), '--run-name', s1] + shared + FIXES1 + keep,
+                stage2=['--updates', str(7500 * length), '--warmup-gt', '0', '--lr', str(c['lr2']), '--eval-every', str(1500 * length), '--run-name', s2,
+                        '--radius-controls', '6', '--radius-weight', '1.0'] + shared + FIXES2 + keep,
                 decode_entry=E[e]['decode_entry'], decode_extra=E[e]['decode_extra'], node_grid=E[e]['node_grid']))
     Path(out).write_text(json.dumps(dict(tag=tag, configs=configs, tasks=rows), indent=1))
     print(f'{len(rows)} tasks -> {out}; submit: sbatch --array=0-{len(rows) - 1}%8 cluster/jean_zay/hparam_task_gpu.slurm {out}')
@@ -145,6 +158,9 @@ def main():
     t.add_argument('--entries', nargs='+', required=True)
     t.add_argument('--tag', required=True)
     t.add_argument('--out', required=True)
+    t.add_argument('--length', type=int, default=1, help='20 Dec 2026: training length factor (both stages)')
+    t.add_argument('--save-every', type=int, default=0)
+    t.add_argument('--only', type=int, nargs='*', help='configuration ids to keep')
     c = sub.add_parser('collect')
     c.add_argument('--tasks', required=True)
     c.add_argument('--out', required=True)
@@ -153,7 +169,7 @@ def main():
     if a.cmd == 'sample':
         sample(a.n, a.seed, a.out)
     elif a.cmd == 'tasks':
-        tasks(a.configs, a.entries, a.tag, a.out)
+        tasks(a.configs, a.entries, a.tag, a.out, a.length, a.save_every, a.only)
     else:
         collect(a.tasks, a.out, a.workers)
 

@@ -97,3 +97,21 @@ trainers now would break that check. These items change training and need a deci
   ("ridge", reported +23-39% over the direct EDT by the audit; the ~+0.1 mm IXI inflation was measured 9 Dec). A
   re-import is the moment to choose one definition or state the difference.
 - VVG `native` radius estimator dropping interior samples (audit #18; not re-checked).
+
+## Deferred items: user decision and implementation (18 Dec 2026)
+
+User (18 Dec): keep a fix unless it is wrong, nonsense or proven worse; agreed with this table.
+
+| Item | Verdict | Status |
+|---|---|---|
+| #1 label matching within max(2 mm, r) | the audit's causal claim is wrong (see above); ceiling +0.006 | **dropped** |
+| #4 `frames` flips | real, 0.2-0.3% of edges; the fix changes every edge's corridor convention | **dropped** (more risk than gain) |
+| #5 `descend` end kink | real; the padded copies themselves are zero-length, the kink is the step from the exact node to its rounded voxel (<= 0.87 voxel) | **applied, opt-in** `--exact-path-ends` (stage 2; `MODE['exact_ends']` in final.json, the decoder follows the run) |
+| #14 jittered GT nodes outside the patch | **larger than the audit said**: ~60% of GT nodes are exit nodes within 1 voxel of a face, so 23% (IXI), 22% (PARSE), 33% (BRAVA) of the jittered GT candidates fall outside the patch (exact expectation over 1,000 training patches each, 18 Dec). Stage 2 uses jittered GT candidates at every update (not only a warm-up), so the edge head trains on endpoints outside the patch that never occur at test time | **applied, opt-in** `--clamp-jitter` (both trainers; clamp to [-0.5, 63.5]) |
+
+Both switches are off by default (every earlier run and the reference runs unchanged) and on in the tuning search
+(`hparam_search_20261216.FIXES1 / FIXES2`) and every later run. The search decode also gets `--traced-only`.
+Pre-edit copies: `experiments/trainer_fixes_20261218/code_before/` (SHA256SUMS). Check: **DONE, ALL PASSED** (job 2128660, 18 Dec, `experiments/trainer_fixes_20261218/check_trainer_fixes_20261218.json`;
+`scripts/checks/check_trainer_fixes_20261218.py`: defaults bit-identical in both stages, switches recorded and acting,
+`exact_ends` unit test, decoder follows final.json). It supersedes the 16 Dec tuning-flag check for the default path
+(stage-2 final.json now records `exact_ends: false`).

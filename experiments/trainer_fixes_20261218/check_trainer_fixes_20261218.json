@@ -1,0 +1,107 @@
+{
+ "1_defaults": {
+  "passed": true
+ },
+ "2_exact_ends_toy": {
+  "passed": true,
+  "got": [
+   [
+    [
+     13.0,
+     22.0,
+     7.0
+    ],
+    [
+     12.0,
+     21.0,
+     6.0
+    ],
+    [
+     11.0,
+     21.0,
+     5.0
+    ],
+    [
+     10.300000190734863,
+     20.600000381469727,
+     5.199999809265137
+    ],
+    [
+     10.300000190734863,
+     20.600000381469727,
+     5.199999809265137
+    ],
+    [
+     10.300000190734863,
+     20.600000381469727,
+     5.199999809265137
+    ]
+   ],
+   [
+    [
+     45.0,
+     45.0,
+     45.0
+    ],
+    [
+     44.0,
+     44.0,
+     44.0
+    ],
+    [
+     43.0,
+     43.0,
+     43.0
+    ],
+    [
+     43.0,
+     43.0,
+     43.0
+    ],
+    [
+     43.0,
+     43.0,
+     43.0
+    ],
+    [
+     43.0,
+     43.0,
+     43.0
+    ]
+   ]
+  ]
+ },
+ "3_apply_saved_mode": {
+  "passed": true
+ },
+ "units_passed": true,
+ "default_stage1_bit_identical": {
+  "passed": true,
+  "log_equal": true,
+  "tensors_equal": true,
+  "differing": [],
+  "final_equal": true,
+  "exact_ends_recorded_false": true,
+  "steps": 4
+ },
+ "F_stage1": {
+  "passed": true,
+  "recorded": true,
+  "training_differs": true
+ },
+ "default_stage2_bit_identical": {
+  "passed": true,
+  "log_equal": true,
+  "tensors_equal": true,
+  "differing": [],
+  "final_equal": true,
+  "exact_ends_recorded_false": true,
+  "steps": 4
+ },
+ "F_stage2": {
+  "passed": true,
+  "recorded": true,
+  "training_differs": true
+ },
+ "all_passed": true
+}

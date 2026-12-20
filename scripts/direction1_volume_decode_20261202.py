@@ -274,6 +274,8 @@ def build_paths(nodes, pairs, con, dist, label, lo):
         vb = torch.tensor([e[1] for e in ends], device=nodes.device)
         ta = descend(dist, label, va, pairs[rr, 0].float()) + lo
         tb = descend(dist, label, vb, pairs[rr, 1].float()) + lo
+        if T.MODE['exact_ends']:  # 18 Dec 2026 (audit #5): as the run was trained (final.json mode; absent = False)
+            ta, tb = T.exact_ends(ta, a[rr]), T.exact_ends(tb, b[rr])
         full = torch.cat([ta.flip(1), tb], 1)
         full[:, 0], full[:, -1] = a[rr], b[rr]
         p = T.smooth(T.resample(full, T.SAMPLES))

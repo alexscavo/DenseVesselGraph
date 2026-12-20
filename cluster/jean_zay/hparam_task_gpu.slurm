@@ -16,6 +16,7 @@
 # full pipeline on one GPU: stage 1 (60k) -> stage 2 (7.5k, from this stage 1) -> fuse-and-decode of the validation
 # split (locked decoder settings, the entry's node grid). A finished stage (model.pt present) is skipped on a rerun.
 # usage: sbatch --array=0-<N-1>%8 hparam_task_gpu.slurm <tasks.json>      (SMOKE=1: 200 updates per stage, 1-volume decode --check)
+# SMOKE=full (19 Dec): 200 updates on the full training split (SMOKE=1 uses the first 8 patch ids, all empty on PARSE-search57), 1-volume decode
 set -eo pipefail
 export GNBM_REPO_DIR="$SLURM_SUBMIT_DIR" WANDB_MODE=offline PYTHONDONTWRITEBYTECODE=1
 export JOBSCRATCH="$SCRATCH/experiments/gnbm/dense_graph_20261030/runtime/$SLURM_JOB_ID"
@@ -32,7 +33,9 @@ field() { "$PY" -c "import json,sys; t=json.load(open('$tasks'))['tasks'][$i]; v
 E=$(field entry); S1=$(field s1); S2=$(field s2); DD=$(field decode_dir); DE=$(field decode_entry)
 read -ra A1 <<< "$(field stage1)"; read -ra A2 <<< "$(field stage2)"; read -ra DX <<< "$(field decode_extra)"; read -ra G <<< "$(field node_grid)"
 echo "=== $(date +%T) task $i: config $(field config) entry $E | $S1 -> $S2 -> $DD"
-if [ "${SMOKE:-0}" = 1 ]; then X1=(--updates 200 --eval-every 100 --smoke); X2=(--updates 200 --eval-every 100 --smoke); XD=(--subjects 1 --check); else X1=(); X2=(); XD=(); fi
+if [ "${SMOKE:-0}" = 1 ]; then X1=(--updates 200 --eval-every 100 --smoke); X2=(--updates 200 --eval-every 100 --smoke); XD=(--subjects 1 --check); 
+elif [ "${SMOKE:-0}" = full ]; then X1=(--updates 200 --eval-every 100 --warmup-gt 100); X2=(--updates 200 --eval-every 100); XD=(--subjects 1)
+else X1=(); X2=(); XD=(); fi
 if [ -e "$O/$E/$S1/model.pt" ]; then echo "stage 1 exists, skipped"; else
   echo "=== $(date +%T) stage 1"; "$PY" -u scripts/dense_graph_20261030.py --dataset "$E" --output "$O" --workers 10 "${A1[@]}" "${X1[@]}"; fi
 if [ -e "$O/$E/$S2/model.pt" ]; then echo "stage 2 exists, skipped"; else
@@ -40,6 +43,6 @@ if [ -e "$O/$E/$S2/model.pt" ]; then echo "stage 2 exists, skipped"; else
       --init-from "$O/$E/$S1/model.pt" "${A2[@]}" "${X2[@]}"; fi
 [ "$DE" != "$E" ] && { [ -e "$O/$DE/$S2" ] || ln -sfn "$O/$E/$S2" "$O/$DE/$S2"; }
 echo "=== $(date +%T) decode (validation)"
-"$PY" -u scripts/direction1_volume_decode_20261202.py "$DE" "$S2" "${DX[@]}" --save-radius --bidirectional-edges \
+"$PY" -u scripts/direction1_volume_decode_20261202.py "$DE" "$S2" "${DX[@]}" --save-radius --bidirectional-edges --traced-only \
     --node-thresholds "${G[@]}" --split val --out "$DD/val" "${XD[@]}"
 echo "=== $(date +%T) done"

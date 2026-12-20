@@ -360,3 +360,59 @@ journal plan), which fine-tunes with the tuned recipe.
     dropout was left out (it would renumber the edge-head tensors and break warm starts); weight decay covers
     regularisation.
   - New entries (rebuilt caches) must be added to `ENTRIES` in the driver before round 1.
+
+### User decisions (18 Dec 2026)
+
+- **Search datasets: TubeTK-iso0513 + PARSE** (user: "If the best option is tubetk + parse do that"). Both core targets
+  with expert / official GT, one MRA and one CT. Not chosen: IXI (no official vessel labels: pseudo-GT); SyntheticMRI
+  (clean synthetic labels, terminal recall 0.92 vs 0.07-0.31 on real data, so it tunes to a regime unlike the real
+  targets; it is also a pretraining source for E4, and tuning on it would mix the two); BRAVA and TopBrain CTA as
+  search sets (8 and 5 validation volumes: too noisy to rank configurations; BRAVA repeats TubeTK's modality; a third
+  dataset costs 1.5x). Instead, **BRAVA and TopBrain CTA serve as held-out transfer checks**: the tuned recipe vs the
+  locked recipe on them, single seed, validation only (PROPOSED, after round 3), which tests whether the recipe chosen
+  on two datasets carries over.
+- **TubeTK D1 / D2**: keep Skwerer as delivered (gap reported); keep the 14 tall-grid subjects.
+- **E4 scope**: decided after round 1 of the search.
+- **PARSE split for the search**: 57 train / 23 validation (the published 8 + the 15 gate patients); the published
+  72 / 8 / 20 stays for the final runs and the test set.
+- **Audit fixes** #5 and #14 on in every search run (`audit_fixes_20261216.md`); #1 and #4 dropped.
+
+### Search datasets (DONE, 18 Dec; checked 19 Dec)
+
+| Entry | Patients train / val | Training patches | Validation patches | Job |
+|---|---|---|---|---|
+| `TubeTK-iso0513` | 67 / 14 | 18,941 (all graph-positive) | 3,828 | 2128763 |
+| `PARSE-search57` | 57 / 23 | 57,829 (all 43,372 artery + 14,457 empty) | 1,024 (monitor only) | 2129785 |
+
+- PARSE: 17,087 training patches (29.5%) end without any GT node: the 14,457 empty ones plus 2,630 artery patches whose
+  only vessel pieces are removed by the 2 mm simplification.
+- At 60,000 updates x batch 8 = 480,000 samples, stage 1 sees TubeTK about 25 times and PARSE about 8 times (the earlier
+  4,096-patch caches: about 117 times). Round 2 (2x length) tests whether that is enough.
+- GPU tests (DONE, 19 Dec, all passed on the second set):
+  - Array 2180527 (`SMOKE=1`): TubeTK passed; PARSE stopped in the decoder's self-check because `--smoke` trains on the first
+    8 patch ids, all empty on this entry (test design, not data). Replaced by `SMOKE=full` in `hparam_task_gpu.slurm`.
+  - Array 2180733 (`SMOKE=full`, 200 updates per stage on the full split, then 1 volume decoded): both datasets completed,
+    losses finite, nonzero edge loss, both audit fixes on.
+  - Decoder self-check with `exact_ends` on and real traced pairs (reference weights, 2180734 TubeTK with the IXI model,
+    2180735 PARSE): 6 and 4 traced pairs, same pairs, path difference 0, max P(edge) difference 2.9e-5.
+  - Measured: decode about 30 s per TubeTK volume, 3-4 min per PARSE volume (about 1.5 h for 23); peak 13.3 GB in
+    training, 30.3 GB in decoding. Estimate per run about 5-6 GPU-hours, round 1 about 150-170.
+- Round 1: **27 of 28 DONE** (20 Dec), array 2182420, launched 19 Dec (user go-ahead, GT as it is; code snapshot `code_round1/`). Task list:
+  `experiments/hparam_search_20261216/tasks_round1.json` (28 tasks = 14 configurations x 2 datasets).
+- Round 1, first ranking (20 Dec, validation, one seed, each configuration at its own operating point;
+  `summary_round1.json`): TubeTK hp06 missing (8 h limit reached in stage 2 on a slow node; rerun 61723, RUNNING).
+  PARSE Edge F1 0.337-0.359, locked recipe 0.3442 (8th of 14), best hp05 0.3589. TubeTK 0.255-0.265, locked recipe 0.2601
+  (6th of 13), best hp07 0.2653. The two datasets do not agree on the order (rank correlation -0.02 over 13
+  configurations). No operating point on the edge of its grid. Paired intervals: next item.
+- Round 1, paired intervals vs the locked recipe (DONE 20 Dec, job 61724, `scripts/hparam_paired_20261220.py`,
+  `paired_round1_27of28.json`; bootstrap over volumes, so seed variation is NOT included; one seed):
+  - PARSE: hp05 +0.0147 [+0.0096, +0.0198]; hp10 +0.0065 [+0.0010, +0.0121]; hp12 +0.0059 [+0.0014, +0.0106]; hp03 and
+    hp08 worse. hp10 / hp12 are within the run-to-run noise of section 6 (0.005-0.01).
+  - TubeTK: no configuration differs from the locked recipe (best hp07 +0.0051 [-0.0030, +0.0129]; hp05 +0.0005
+    [-0.0074, +0.0080]).
+  - hp05 = stage-1 lr 3.06e-4 (bottom of the searched range 3e-4..3e-3), stage-2 lr 1.68e-4, weight decay 3.7e-5, node
+    weight 2, sigma radius scale 0.25.
+  - TubeTK, locked recipe: centreline precision 0.93, recall 0.50; Edge precision / recall 0.315 / 0.221.
+- Round 2 (**RUNNING**, user go-ahead 20 Dec; arrays 61909 (2x length) and 61910 (lr 1e-4); configs `configs_round2.json`, id 14 = hp05 with stage-1 lr 1e-4): hp00, hp01 and hp05 at 2x length on both datasets (6 runs; hp00 separates
+  the effect of length from that of the recipe), plus hp05 with stage-1 lr 1e-4 at 1x on both (2 runs: the best value sat on
+  the edge of the range). Driver: `tasks --length 2 --save-every 10000 --only ...` (20 Dec; defaults reproduce round 1).

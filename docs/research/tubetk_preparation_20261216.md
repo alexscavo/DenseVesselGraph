@@ -1,7 +1,7 @@
 # TubeTK as a core dataset: what the preparation does (16 Dec 2026)
 
-Status: **PROPOSED** (restore DONE; evaluation-GT rule decided 17 Dec, its check RUNNING; nothing built yet). Two
-decisions for the user below (D1, D2).
+Status: **DONE** (restore, evaluation-GT check, build and data checks; results in the last section). D1 = (a) keep
+Skwerer and D2 = keep the 14 tall-grid subjects (user, 18 Dec). No model trained on it yet.
 User (16 Dec): "we should necessarily use TubeTK as one of the main datasets too, restore it on scratch, and prepare it
 in terms of what is needed for the training and evaluation, but tell me exactly what you do".
 The journal plan already lists TubeTK as a core 3D target (decision of 16 Nov, `journal_plan_20261104.md` §2).
@@ -63,10 +63,13 @@ The journal plan already lists TubeTK as a core 3D target (decision of 16 Nov, `
    and `node_radius_mm` from the tree's own radii (as BRAVA's SWC radii; not the mask-EDT ridge used for IXI /
    TopBrain, a difference the audit asks to state).
 7. **Evaluation GT (whole volume).** The evaluation graph of step 4, simplified at 2 mm, as for every dataset
-   (`stitch_select_20261202.gt_of`); radius metric on the raw tree radii. Check (RUNNING, 17 Dec,
-   `scripts/checks/check_tubetk_eval_gt_20261217.py`): on all 97 subjects, the scorer's GT built from the evaluation
-   graph vs from the 5 Nov training graph, raw and at 2 mm. Smoke: Normal-099 identical (raw 290 nodes, 2 mm 258 nodes /
-   253 edges, curves within 1e-13 mm). Note: the 5 Nov thinning keeps every original sample in the edge curves (only
+   (`stitch_select_20261202.gt_of`); radius metric on the raw tree radii. Check (**DONE**, 17 Dec, job 2087323,
+   `scripts/checks/check_tubetk_eval_gt_20261217.py`, result `experiments/tubetk_prep_20261217/check_eval_gt_all97.json`):
+   the scorer's GT built from the evaluation graph vs from the 5 Nov training graph is **identical on all 97 subjects**,
+   raw (46,101 nodes / 45,350 edges in both) and at 2 mm (40,003 nodes / 39,390 edges in both); node positions and curves
+   agree within 2e-13 mm. The raw trees hold 4,658 zero-length edges (9 to 108 per subject; 4,531 inside the mask): none
+   changes what the scorer sees, so the paper can state the GT is used as delivered (clipped to the brain mask;
+   duplicate copy removed on Normal-008 / 014). Note: the 5 Nov thinning keeps every original sample in the edge curves (only
    extra degree-2 nodes, which the scorer dissolves), so it is not expected to move the GT curve.
 8. **Plan entry and tools.** New entry `TubeTK-iso0513` (training / validation lists, monitors 256 / 128 patches),
    added to `plan.json`, to the decoder's sources and to the search driver's `ENTRIES`. Old entries untouched.
@@ -78,7 +81,7 @@ Code: the 5 Nov script `prepare_tubetk_skwerer_20261105.py` (source path to the 
 normalisation) plus the resampling and radius steps used for the 12 Dec datasets; new output folder
 `$SCRATCH/datasets/TubeTK_iso0513_20261216/`. CPU jobs only.
 
-## Decisions for the user
+## Decisions (user, 18 Dec: D1 (a), D2 keep)
 
 - **D1. Carotid siphons missing from some Skwerer trees** (5 Nov QC: 17 subjects with large Bullitt vessels, r >= 2 mm
   or >= 10% of length, not covered by Skwerer, on the 41 with both trees; the 56 others cannot be checked). The model
@@ -89,3 +92,18 @@ normalisation) plus the resampling and radius steps used for the 12 Dec datasets
     would have to design and justify; only 41 of 97 subjects can be repaired.
 - **D2. The 14 tall-grid subjects** (cervical carotid / vertebral segments, mask containment issues on 096 / 099):
   keep them as they are (**recommended**: real variety; the mask clips both image and GT identically), or drop them.
+
+## Build results (DONE, 18 Dec; job 2128763, 4 h 16; checks 19 Dec)
+
+`scripts/prepare_tubetk_iso0513_20261218.py`, `cluster/jean_zay/tubetk_iso0513_build_cpu.slurm`; output
+`$SCRATCH/datasets/TubeTK_iso0513_20261216/` (24 GB); plan entry `TubeTK-iso0513`.
+
+- 97 subjects, 67 / 14 / 16; the 6 families each on one side; no patient in both train and val.
+- Patches: 18,941 train + 3,828 val = every graph-positive patch (of 41,217 / 8,470 on the grid); 0 excluded,
+  0 crop mismatches; at most 92 GT nodes in a patch. Test: indexed only, no patch files.
+- GT samples inside the brain mask >= 99.9% (1st percentile over subjects), inside the rasterized tree 97-99%.
+- Radius lookup distance p50 0.015 mm, max 0.125 mm; training guide radius p50 0.554 mm.
+- Alignment flags as on 5 Nov: Normal-023, 029, 100 (all train). Their GT brightness (0.72-0.82 of samples bright) is below
+  the median (0.889) but far above any 2 mm shifted copy (0.21-0.27), so they are not misaligned; kept.
+- Scoring uses `graphs/adaptive` (its scorer view is identical to the as-delivered tree, check above); `eval_tree.npz` per
+  subject holds the as-delivered tree with radii for the radius metric.

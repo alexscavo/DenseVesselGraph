@@ -2,3 +2,12 @@
 2026-12-16T14:58:54+01:00 GPU smoke array 2030515 (tasks_smoke.json: configs 0, 3 x IXI, PARSE; SMOKE=1)
 2026-12-16T15:11:18+01:00 GPU smoke 2030515 COMPLETED (4/4; flags printed in both stages; decode --check same pairs); collector tested on smoke (path-type fix)
 2026-12-16T15:11:41+01:00 CPU check 2030163 COMPLETED: ALL CHECKS PASSED; harness ready (round 1 waits for the GT update and the full-data caches)
+2026-12-19T13:07:56+01:00 GPU smoke array 2180527 (tasks_smoke_20261219.json: config 0 x TubeTK-iso0513, PARSE-search57; audit fixes on; SMOKE=1)
+2026-12-19T13:13:56+01:00 smoke 2180527: TubeTK passed; PARSE decode check had no nodes (first 8 train ids are empty patches: smoke design, not data)
+2026-12-19T13:13:56+01:00 full-data smoke array 2180733 (tasks_smoke_20261219b.json, SMOKE=full); exact_ends decoder check 2180734 (TubeTK, IXI ctl weights) 2180735 (PARSE, ctl weights)
+2026-12-19T13:42:04+01:00 tests 2180733 2180734 2180735 COMPLETED, all passed; round 1 task list prepared, not submitted
+2026-12-19T13:46:48+01:00 ROUND 1 array 2182420 (tasks_round1.json, 28 tasks, %8, 8 h; code and plan snapshot in code_round1/)
+2026-12-19T13:46:59+01:00 collector test 2182430 (smoke decodes); round 1 collector 2182431 (afterany:2182420)
+2026-12-20T17:06:03+01:00 ROUND 1 array 2182420: 27/28 COMPLETED, task 6 (TubeTK hp06) TIMEOUT in stage 2 -> rerun 61723 (stage 1 kept), collector 61725; paired CIs 61724
+2026-12-20T17:09:01+01:00 paired CIs 61724 COMPLETED (hp05 better on PARSE, nothing on TubeTK); round 2 proposed, not launched
+2026-12-20T17:12:21+01:00 ROUND 2 (user go-ahead): 2x length array 61909 (tasks_round2_long.json: hp00/01/05 x TubeTK, PARSE; save-every 10000; 17 h), lr array 61910 (tasks_round2_lr.json: hp14 = hp05 with lr1 1e-4, 1x; 9 h); collectors 61911 61912; driver gained --length/--save-every/--only (round 1 tasks regenerate identically)

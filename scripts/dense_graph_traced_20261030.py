@@ -63,7 +63,11 @@ INTERIOR = (6, 14, 22)  # K8 / K16 / K24
 #                 Uses only the traced path (no GT). 16-NN fallback pairs stay K8 under both rules.
 MODE = dict(soft=False, knn_fallback=True, gap_features=False, two_hop=False, passthrough=False, k_min_arc=(0.0, 0.0),
             arc_penalty=0.0, k_rule='ratio', k_fit_tol=0.5, k_fit_smooth_mm=1.0, compress_tol=0.0, roles=False, role_tau=0.5,
-            single_head=False, bridge=False, radius_k=0, radius_bias=0.0)
+            single_head=False, bridge=False, radius_k=0, radius_bias=0.0, exact_ends=False)
+# exact_ends (18 Dec 2026, audit #5, --exact-path-ends; docs/research/audit_fixes_20261216.md): in build_paths the end of
+# each descent (the node's rounded voxel, repeated while longer paths of the batch still descend) is replaced by the
+# exact node position, so a traced path no longer steps from the node back to its voxel centre (<= 0.87 voxel) and
+# does not depend on the batch. False = every earlier run; recorded in final.json, so the decoder follows the run.
 # Opt-in (8 Dec 2026, docs/research/radius_20261208.md "joint"): radius_k > 0 adds a radius head on the edge features x:
 #   MLP 256 -> radius_k controls of a clamped cubic B-spline of LOG radius (voxels) over the same 64 samples as the curve;
 #   last layer zero, bias radius_bias (log voxels; starts constant). Loss (training, --radius-weight): per positive pair,
@@ -255,6 +259,15 @@ def descend(dist_b, label_b, start, target_label, steps=256):
     return torch.stack(trace, 1).float()  # (P,T,3)
 
 
+def exact_ends(trace, node):
+    """(P,T,3) descent traces ending at the node's voxel -> the final voxel and its padded copies replaced by the exact
+    node position (P,3). Only where that voxel is the node's own (within 0.9 voxel); elsewhere the trace is unchanged.
+    A descent never revisits a voxel (strictly decreasing distance), so equality with the last entry marks the end."""
+    last = trace[:, -1:]
+    own = ((last[:, 0] - node).norm(dim=-1) < 0.9)[:, None, None]
+    return torch.where((trace == last).all(-1, keepdim=True) & own, node[:, None].expand_as(trace), trace)
+
+
 def resample(path, n):
     """Arc-length resampling of polylines (P,T,D) -> (P,n,D); D = 3 here, 2 in the 2D twin (16 Nov 2026: the last
     dimension was hard-coded to 3; identical results for D = 3)."""
@@ -319,6 +332,8 @@ def build_paths(cand, pairs, contacts, dist_b, label_b, hops=None):
         vb = torch.tensor([e[1] for e in ends], device=cand.device)
         ta = descend(dist_b, label_b, va, pairs[rows, 0].float())
         tb = descend(dist_b, label_b, vb, pairs[rows, 1].float())
+        if MODE['exact_ends']:  # 18 Dec 2026 (audit #5), opt-in
+            ta, tb = exact_ends(ta, a[rows]), exact_ends(tb, b[rows])
         full = torch.cat([ta.flip(1), tb], 1)
         full[:, 0], full[:, -1] = a[rows], b[rows]  # exact sub-voxel endpoints
         p = smooth(resample(full, SAMPLES))
@@ -1078,6 +1093,8 @@ def main():
     p.add_argument('--run-name', default=None, help='Output subfolder name')
     p.add_argument('--soft-tracing', action='store_true', help='No hard centreline mask: cost 1/(p+0.05) everywhere')
     p.add_argument('--no-knn-fallback', action='store_true', help='Candidates = geodesic contacts only')
+    p.add_argument('--exact-path-ends', action='store_true',
+                   help='18 Dec 2026 (audit #5), opt-in: traced paths start / end at the exact node, not its rounded voxel (MODE exact_ends)')
     p.add_argument('--gap-features', action='store_true', help='Edge/geometry heads read centreline statistics along the path')
     p.add_argument('--two-hop', action='store_true', help='Also propose A-B through a traced pass-through node C')
     p.add_argument('--passthrough', action='store_true', help='Node-level decision for two-hop chains (implies --two-hop)')
@@ -1202,7 +1219,9 @@ def main():
     if a.evaluate_only:  # the penalty only affects training: keep the value the model was trained with in final.json
         MODE['arc_penalty'] = saved.get('arc_penalty', 0.0)
         MODE['radius_k'], MODE['radius_bias'] = int(saved.get('radius_k', 0)), float(saved.get('radius_bias', 0.0))
+        MODE['exact_ends'] = bool(saved.get('exact_ends', False))
     else:  # 8 Dec 2026: radius head (opt-in)
+        MODE['exact_ends'] = bool(a.exact_path_ends)  # 18 Dec 2026 (audit #5), opt-in
         MODE['radius_k'], MODE['radius_bias'] = int(a.radius_controls), float(np.log(a.radius_init_vox))
     for key, arg, train_default in (('k_min_arc', a.k_min_arc, K_MIN_ARC_DEFAULT), ('k_rule', a.k_rule, K_RULE_DEFAULT),
                                     ('compress_tol', a.compress_tol, COMPRESS_TOL_DEFAULT),
@@ -1283,6 +1302,8 @@ def main():
                 gt_vox = nodes[b].to(device) * SIZE
                 if kind == 'gt':
                     c = gt_vox + torch.randn_like(gt_vox) * (0.5 / (metric.norm(dim=0) if JITTER_PER_AXIS else float(metric[0].norm())))
+                    if D.CLAMP_JITTER:  # 18 Dec 2026 (audit #14), opt-in
+                        c = c.clamp(-0.5, SIZE - 0.5)
                     mp = {i: i for i in range(len(gt_vox))}
                 else:
                     c = predicted[b][0][:D.MAX_PEAKS]

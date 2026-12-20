@@ -270,6 +270,11 @@ CENTRELINE_LOSS = 'bce'
 # WEIGHT_DECAY (--weight-decay) is the AdamW decay of both stages; --save-every N (opt-in) also keeps
 # checkpoints/model-<step>.pt every N updates (save_checkpoint). Set by configure_node_ideas; recorded in model.pt args.
 NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY = 1.0, 5.0, 1e-4
+# CLAMP_JITTER (--clamp-jitter, 18 Dec 2026, audit #14; docs/research/audit_fixes_20261216.md): the 0.5 mm-jittered GT
+# candidates are clamped to the patch [-0.5, SIZE - 0.5] (detected nodes always lie inside it). 22-33% of jittered GT
+# nodes fell outside (exit nodes sit within 1 voxel of a face). Stage 1: GT warm-up; stage 2: the GT source of every
+# update. False = every earlier run. Set by configure_node_ideas; recorded in model.pt args.
+CLAMP_JITTER = False
 DS_WEIGHTS = (1.0, 0.5, 0.25, 0.125)
 TVERSKY_FN, TVERSKY_FP = 0.75, 0.25
 NORM_MATCH_EVERY = 25
@@ -994,6 +999,8 @@ def add_node_idea_arguments(p):
                    help='16 Dec 2026 (tuning): BCE pos_weight of the centreline channel (CENTRELINE_POS_WEIGHT; 5 = every earlier run)')
     p.add_argument('--weight-decay', type=float, default=WEIGHT_DECAY,
                    help='16 Dec 2026 (tuning): AdamW weight decay (WEIGHT_DECAY; 1e-4 = every earlier run)')
+    p.add_argument('--clamp-jitter', action='store_true',
+                   help='18 Dec 2026 (audit #14), opt-in: clamp the jittered GT candidates to the patch (CLAMP_JITTER; off = every earlier run)')
     p.add_argument('--save-every', type=int, default=0,
                    help='16 Dec 2026 (tuning), opt-in: also save checkpoints/model-<step>.pt every N updates (0 = final only)')
 
@@ -1005,6 +1012,7 @@ def configure_node_ideas(a, out_dir):
     from the run's saved args; training from --context-stream or the --init-from checkpoint's args."""
     global VOTE, TERMINAL_BAG_MM, EXIT_NODES, OFFSET_MODE, OFFSET_DENSE_WEIGHT, OFFSET_HEAD, CONTEXT_STREAM, CONTEXT_WEIGHT
     global NODE_CLASSES, CENTRELINE_LOSS, NORM_MATCH_EVERY, TARGET_SIGMA, NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY
+    global CLAMP_JITTER
     TARGET_SIGMA = getattr(a, 'sigma', None)
     if a.evaluate_only:
         args = torch.load(out_dir / 'model.pt', map_location='cpu').get('args', {})
@@ -1027,6 +1035,9 @@ def configure_node_ideas(a, out_dir):
         NODE_WEIGHT = float(getattr(a, 'node_weight', NODE_WEIGHT))
         CENTRELINE_POS_WEIGHT = float(getattr(a, 'centreline_pos_weight', CENTRELINE_POS_WEIGHT))
         WEIGHT_DECAY = float(getattr(a, 'weight_decay', WEIGHT_DECAY))
+        CLAMP_JITTER = bool(getattr(a, 'clamp_jitter', False))
+        if CLAMP_JITTER:
+            print('audit fix (18 Dec 2026): jittered GT candidates clamped to the patch', flush=True)
         if (NODE_WEIGHT, CENTRELINE_POS_WEIGHT, WEIGHT_DECAY) != (1.0, 5.0, 1e-4):
             print(f'tuning (16 Dec 2026): node_weight={NODE_WEIGHT} centreline_pos_weight={CENTRELINE_POS_WEIGHT} '
                   f'weight_decay={WEIGHT_DECAY}', flush=True)
@@ -1259,6 +1270,8 @@ def patch_terms(model, feats, heat_map, nodes_vox, gt_vox, gt_edges, guides, met
         cand = nodes_vox
     else:
         cand = gt_vox + torch.randn_like(gt_vox) * (jitter_mm / voxel_mm)
+        if CLAMP_JITTER:  # 18 Dec 2026 (audit #14), opt-in
+            cand = cand.clamp(-0.5, SIZE - 0.5)
     if len(cand) < 2:
         return None
     cand_mm = cand @ metric.T

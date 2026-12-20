@@ -1,0 +1,54 @@
+{
+ "seed": 261216,
+ "n": 1,
+ "locked": {
+  "lr1": 0.001,
+  "weight_decay": 0.0001,
+  "lr2": 0.0003,
+  "node_weight": 1.0,
+  "centreline_pos_weight": 5.0,
+  "sigma_radius_scale": 0.5
+ },
+ "choices": {
+  "node_weight": [
+   1.0,
+   2.0,
+   4.0
+  ],
+  "centreline_pos_weight": [
+   2.0,
+   5.0,
+   10.0
+  ],
+  "sigma_radius_scale": [
+   0.25,
+   0.5,
+   0.75
+  ]
+ },
+ "log_ranges": {
+  "lr1": [
+   0.0003,
+   0.003
+  ],
+  "weight_decay": [
+   1e-05,
+   0.01
+  ],
+  "lr2": [
+   0.0001,
+   0.001
+  ]
+ },
+ "configs": [
+  {
+   "id": 0,
+   "lr1": 0.001,
+   "weight_decay": 0.0001,
+   "lr2": 0.0003,
+   "node_weight": 1.0,
+   "centreline_pos_weight": 5.0,
+   "sigma_radius_scale": 0.5
+  }
+ ]
+}
